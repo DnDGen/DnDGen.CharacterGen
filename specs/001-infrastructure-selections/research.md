@@ -1,0 +1,159 @@
+# Research: Read Tables Through Infrastructure's Data and Type-and-Amount Selectors
+
+## R1: What Infrastructure 8.0.1 provides
+
+- **Decision**: Use `DataSelection<T>`, `ICollectionDataSelector<T>`, `TypeAndAmountDataSelection`,
+  `ICollectionTypeAndAmountSelector`, `DataHelper`, and `BindDataSelection<T>()` as they are.
+- **Findings**:
+  - `DataSelection<T>` needs `MapTo`, `MapFrom`, `SectionCount`, and a parameterless constructor.
+    `Separator` defaults to `@`.
+  - `ICollectionDataSelector<T>` offers `SelectFrom` (`IEnumerable<T>`), `SelectOneFrom`
+    (`Single()`), `SelectAllFrom` (`Dictionary<string, IEnumerable<T>>`), `IsCollection`, and
+    `SelectRandomFrom`. `ICollectionTypeAndAmountSelector` offers the same, typed to
+    `TypeAndAmountDataSelection`, and rolls `Roll` into `AmountAsDouble` on every read.
+  - `DataHelper.Parse` throws `ArgumentException` on a wrong section count. That's what makes a
+    bare `2` unreadable as a type-and-amount entry.
+  - Infrastructure's own `SelectorsModule` binds the type-and-amount selectors. A consumer calls
+    `Kernel.BindDataSelection<X>()` once per custom selection.
+- **Alternatives**: None. Issue #161 asks for exactly these types.
+
+## R2: How TreasureGen and CreatureGen use them (I.1)
+
+- **Decision**: Follow CreatureGen's shapes, because it is the closest relative: feats, skills, and
+  adjustments.
+- **Findings** (CreatureGen `db4585a`, TreasureGen `67eb7296`):
+  - Selections are `internal class XDataSelection : DataSelection<XDataSelection>`, in
+    `Selectors/Selections`. Each has a constructor that defaults strings to empty, two
+    `public static Map` overloads, and section positions from `Tables/DataIndexConstants.cs`
+    (`BonusDataSelection.cs`).
+  - Requirement logic lives on the selection (`FeatDataSelection.ImmutableRequirementsMet`,
+    `MutableRequirementsMet`, `RequiredFeatDataSelection.RequirementMet`).
+  - Composite selectors stay where they still add something (CreatureGen's `FeatsSelector`,
+    `AttackSelector`). Wrappers that only parsed rows are deleted.
+  - Unit tests have one `XDataSelectionTests` per selection: defaults, `SectionCountIsN`, and
+    `Map` both ways by `DataIndexConstants`. Generator tests return selections from Moq setups,
+    such as `new TypeAndAmountDataSelection { AmountAsDouble = 42 }`.
+  - Tables tests build expected entries with `DataHelper.Parse(new XDataSelection { ... })`.
+    CreatureGen kept an `AdjustmentsTests` base whose `AssertAdjustment(name, value)` asserts
+    `DataHelper.Parse(new TypeAndAmountDataSelection { Type = "", Roll = value })`.
+  - The IoC tests call `AssertNotSingleton<ICollectionDataSelector<X>>()` per selection.
+- **Alternatives**: TreasureGen's pattern is the same apart from its domain. Nothing differs that
+  matters here.
+
+## R3: Adjustments as empty-type type-and-amount rows
+
+- **Decision**: Every `IAdjustmentsSelector` table becomes `<entry>@N</entry>`, read through
+  `ICollectionTypeAndAmountSelector`. `IAdjustmentsSelector` and `AdjustmentsSelector` are
+  deleted.
+- **Rationale**: This is CreatureGen's `SizeModifiers` (`@-8`) and `AdjustmentsTests` exactly. It
+  leaves one way to read a number from a table (I.2.c). A type that's readable but ignored was
+  rejected: nothing would check it, so it could drift from the truth without any test failing.
+- **Findings**:
+  - All 575 adjustment tables hold exactly one integer per row: 3,984 entries, checked by script.
+    After R8 folds the 68 feat requirement tables, 507 remain.
+  - No table in the assembly contains `@`, so neither this rewrite nor the data rows can collide
+    with existing content.
+  - The 575 `AdjustmentsTests` fixtures all assert through the base's `Adjustment(name, int)`,
+    some through a one-line `int`-keyed overload. Others assert only `CollectionNames` (the
+    empty Paladin and Ranger spell tables). No fixture reads raw entries. Only the base changes.
+- **Alternatives**:
+  - Keep `IAdjustmentsSelector` until the CreatureGen move. Rejected by the maintainer: it leaves
+    two patterns.
+  - Reimplement `AdjustmentsSelector` over the type-and-amount selector. Rejected: it's a wrapper
+    that only parses.
+- **Performance**: Each read rolls `Roll` through RollGen, but RollGen doesn't evaluate a number
+  as a roll. It converts a non-roll value such as `2` or `-1` directly, and caches every
+  deterministic value it evaluates. After the first read, a constant amount comes from memory.
+  This is why TreasureGen and CreatureGen take this path, and the change is expected to make
+  generation faster, not slower:
+  - Rows are parsed once, by Infrastructure.
+  - Feat rows no longer need follow-up lookups (R8).
+  - The stress tests' run time on the branch is compared against `main` to record the gain
+    (quickstart Q5).
+
+## R4: Data rows keep their tables (Clarifications Q1)
+
+- **Decision**: Join each collection's existing `<entry>` elements, in their current order, with
+  `@` into one `<entry>`. Section indices stay the current `DataIndexConstants` values, so the
+  join order is the existing order.
+- **Findings**:
+  - `{RACE}FeatData` covers 71 base races, 15 metaraces, and the no-metarace `FeatData`.
+    `{CLASS}FeatData` covers classes, domains, and schools: 48 test files. Each collection is one
+    feat row keyed by an id.
+  - `AdditionalFeatData` has one table, keyed by feat name. `SkillData` has one table, keyed by
+    skill.
+  - Each family's tables tests funnel through one base method (`RacialFeatData(...)`,
+    `CharacterClassFeatData(...)`, `AdditionalFeatData(...)`, `Data(...)`), so only the bases
+    change.
+  - `RacialFeatData`'s required-stat section is a comma list. It stays one section with commas
+    inside, as CreatureGen's nested lists do.
+  - Feat requirements are the exception: they fold into the feat rows (R8).
+
+## R5: `RequiredSkillSelection`
+
+- **Decision**: Replace it with an internal nested `RequiredSkillDataSelection`
+  (`Skill#Focus#Ranks`), folded into `AdditionalFeatData` (R8), as in CreatureGen. Its
+  `RequirementMet` moves with it.
+- **Rationale**: It appears in no public signature or README, and 17.0.0 is already MAJOR
+  (Clarifications Q3).
+
+## R8: Feat requirements fold into the feat rows
+
+- **Decision**: Every feat requirement becomes a section of the row it constrains, mapped by `Map`,
+  as in CreatureGen's `FeatDataSelection`:
+  - required feats on all three feat rows;
+  - required skills, abilities, classes, and taken-multiple-times on `AdditionalFeatData`.
+
+  Nested items use `#` and lists use `|`. The requirement side tables and the feat groups that
+  index them are deleted. `AdditionalFeatData` gains a `Feat` section, so the name comes from
+  parsing, not from the collection name (the maintainer's call, 2026-11-30).
+- **Rationale**:
+  - A selection that parses completely needs no follow-up lookups. Today `FeatsSelector` reads
+    `RequiredFeats` for every feat row, and for each additional feat it reads four feat groups and
+    up to three tables.
+  - This is CreatureGen's shape (I.1), which also eases the later move to consume CreatureGen.
+  - It is less work than rewriting the 68 requirement tables to `@N`, and those tables and their
+    tests would otherwise survive.
+  - This is the one exception to keeping tables as they are (Clarifications Q1), and the
+    maintainer asked for it.
+- **Findings**:
+  - `RequiredFeats` has 66 keys: 18 class feat rows, 9 racial rows, and 45 additional feats (some
+    keys appear in more than one). 20 entries have a focus, and 6 feats need more than one feat.
+  - The 68 per-feat tables are indexed by `FeatGroups` groups of matching size: `Has Class
+    Requirements` 27, `Has Skill Requirements` 21, `Has Ability Requirements` 20. `FeatsSelector`
+    is the only source reader of these, of `Taken Multiple Times`, and of `RequiredFeats`.
+  - Ability requirements use only Strength, Dexterity, Intelligence, and Wisdom. They become
+    CreatureGen's six fixed sections.
+  - Class requirements (class → minimum level) have no CreatureGen precedent. They use the same
+    nested shape as skills: `Class#Level`.
+  - Two leftovers are unread today:
+    - `Taken Multiple Times` includes `Attack Bonus`, `Dodge Bonus`, `Save Bonus`, and `Skill
+      Bonus`. None is an additional feat, and the group is read only for additional feats.
+    - `Nature SenseSkillRankRequirements` belongs to a feat that isn't in `AdditionalFeatData`.
+
+    Both are dropped with the groups and tables they live in, with this evidence (II.2.c).
+  - Racial ability minimums stay as they are: a comma list and one value meaning "any one of",
+    which is not CreatureGen's "all of".
+- **Alternatives**:
+  - Keep the side tables, reformatted. Rejected by the maintainer: properties filled after parsing
+    mean the selection doesn't stand on its own.
+  - Give `RequiredFeatDataSelection` CreatureGen's `Foci` list. Rejected: it changes what a
+    requirement means (III.3).
+
+## R6: Commit order (Clarifications Q2)
+
+- **Decision**: Smallest first, adjustments last. Each commit is green and is reviewed before the
+  next. See plan.md for the list.
+- **Rationale**:
+  - `SkillData` sets the patterns: the folder, `BindDataSelection`, the IoC test, the
+    `DataHelper` tables base. The feat commits reuse them.
+  - `RequiredFeats` stays readable until commit 6. Class and racial rows stop reading it in
+    commits 4 and 5, and commit 6 deletes it once additional feats are folded too.
+  - The 68 requirement tables leave with commit 6. The adjustments commit then swaps every
+    remaining reader at once, so no table is ever read two ways.
+
+## R7: Coverage baseline
+
+- **Decision**: Measure merged line and branch coverage of `DnDGen.CharacterGen.dll` with the new
+  `CodeCoverage.runsettings` after commit 1, and record it in tasks.md. Every later commit is
+  checked against that figure (II.2.c (CharacterGen)).
