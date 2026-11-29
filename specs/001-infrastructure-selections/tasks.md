@@ -48,13 +48,13 @@ stop** task: the maintainer reviews the commit before the next phase starts.
 
 ## Phase 2: Foundational: dead table constants (commit 2)
 
-- [ ] T005 Remove the cases for `FeatArmorAdjustments`, `FeatInitiativeBonuses`,
+- [X] T005 Remove the cases for `FeatArmorAdjustments`, `FeatInitiativeBonuses`,
   `FighterFeatLevelRequirements`, `EquivalentFeats`, `Names`, `RacialFeatHitDieRequirements`,
   `CLASSFeatLevelRequirements`, and `LevelXAnimalTricks` from
   `DnDGen.CharacterGen.Tests.Unit/Tables/TableNameConstantsTests.cs`
-- [ ] T006 Remove those eight constants from `DnDGen.CharacterGen/Tables/TableNameConstants.cs`
-- [ ] T007 [US3] Verify. Coverage must be unchanged: constants are inlined.
-- [ ] T008 Commit and stop: "Remove table name constants with no table or reader". Wait for the
+- [X] T006 Remove those eight constants from `DnDGen.CharacterGen/Tables/TableNameConstants.cs`
+- [X] T007 [US3] Verify. Coverage must be unchanged: constants are inlined.
+- [X] T008 Commit and stop: "Remove table name constants with no table or reader". Wait for the
   maintainer's review.
 
 ## Phase 3: Skills: `SkillDataSelection` (commit 3) 🎯 sets the patterns
@@ -424,10 +424,20 @@ T010, and T011, or T022, T023, and T027. The phases themselves don't overlap.
 *The first row is recorded by T003, and each later row by that phase's Verify task. Each row's
 rates must be at least the previous row's.*
 
+*Rates are the union of the five tiers' cobertura reports, computed line by line (quickstart Q4).
+A line is covered if any tier hit it. Its branches are the most any tier covered. This gives fixed
+denominators: 3,866 lines and 1,110 branches today. `dotnet-coverage merge`'s cobertura output
+doesn't: its branch total moved from 1,106 to 1,022 between two runs of the same code, because it
+depends on which lines the random integration and stress tiers happened to hit.*
+
+*Some branches are covered only by those random tiers, such as `FeatCollections.cs:43`, so a
+branch can come and go between runs with no code change. A drop that traces only to such a branch
+isn't a missing case, and is noted in the row rather than chased.*
+
 | After | Line coverage | Branch coverage |
 |---|---|---|
-| Phase 1 (baseline) | 99.68% (4,009 / 4,022) | 99.73% (1,103 / 1,106) |
-| Phase 2 | | |
+| Phase 1 (baseline) | 99.66% (3,853 / 3,866) | 99.37% (1,103 / 1,110) |
+| Phase 2 | 99.66% (3,853 / 3,866) | 99.46% (1,104 / 1,110): `FeatCollections.cs:43` hit by a random tier this run |
 | Phase 3 | | |
 | Phase 4 | | |
 | Phase 5 | | |

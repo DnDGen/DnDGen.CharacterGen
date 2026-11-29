@@ -48,16 +48,14 @@ Expected: all pass, unchanged (SC-002).
 
 ## Q4: Coverage holds
 
-Merge the five cobertura reports as CI does:
+Compute the union of the five reports line by line. A line is covered if any tier hit it, and its
+branches are the most any tier covered. Compare its line and branch rates for
+`DnDGen.CharacterGen.dll` with the previous row of the coverage log in tasks.md. Neither may drop
+(SC-004).
 
-```powershell
-dotnet-coverage merge (Get-ChildItem TestResults -Recurse -Filter *.cobertura.xml).FullName --output coverage.cobertura.xml --output-format cobertura
-```
-
-Compare the line and branch rates of `DnDGen.CharacterGen.dll` with the previous row of the
-coverage log in tasks.md. Neither may drop (SC-004). Every row is measured the same way, with the
-short stress run, so the rows compare with each other. CI's full-stress figure is compared with
-the latest release's.
+`dotnet-coverage merge`, which CI uses, isn't used for the log. Its cobertura branch total depends
+on which lines the random tiers hit, so it isn't comparable from run to run (see the coverage log's
+note). Every row is measured the same way, with the short stress run.
 
 ## Q5: Nothing hand-rolled remains (after the last commit)
 
