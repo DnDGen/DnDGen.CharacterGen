@@ -7,6 +7,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.IoC
     public abstract class IoCTests : IntegrationTests
     {
         protected void AssertNotSingleton<T>()
+            where T : class
         {
             var first = GetNewInstanceOf<T>();
             var second = GetNewInstanceOf<T>();
@@ -14,6 +15,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.IoC
         }
 
         protected void AssertNotSingleton<T>(string name)
+            where T : class
         {
             var first = GetNewInstanceOf<T>(name);
             var second = GetNewInstanceOf<T>(name);
@@ -22,6 +24,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.IoC
 
         protected void AssertNamedIsInstanceOf<I, T>(string name)
             where T : I
+            where I : class
         {
             AssertNotSingleton<I>(name);
 

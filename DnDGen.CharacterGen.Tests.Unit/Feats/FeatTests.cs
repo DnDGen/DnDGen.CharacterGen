@@ -1,7 +1,7 @@
 ﻿using DnDGen.CharacterGen.Feats;
-using Newtonsoft.Json;
 using NUnit.Framework;
 using System;
+using System.Text.Json;
 
 namespace DnDGen.CharacterGen.Tests.Unit.Feats
 {
@@ -39,7 +39,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
 
             var clone = feat.Clone();
             Assert.That(clone, Is.Not.SameAs(feat));
-            Assert.That(JsonConvert.SerializeObject(clone), Is.EqualTo(JsonConvert.SerializeObject(feat)));
+            Assert.That(JsonSerializer.Serialize(clone), Is.EqualTo(JsonSerializer.Serialize(feat)));
             Assert.That(clone.CanBeTakenMultipleTimes, Is.EqualTo(feat.CanBeTakenMultipleTimes));
             Assert.That(clone.Foci, Is.Not.SameAs(feat.Foci));
             Assert.That(clone.Foci, Is.EqualTo(feat.Foci));

@@ -167,12 +167,17 @@ namespace DnDGen.CharacterGen.Tests.Unit.Items
 
         private void SetupSelectRandomFeat(IEnumerable<Feat> feats, string[] nonProf, Feat expected)
         {
+            var common = feats.Where(f => nonProf.Contains(f.Name)).ToArray();
+            var uncommon = feats.Where(f => f.Name == FeatConstants.MartialWeaponProficiency).ToArray();
+            var rare = feats.Where(f => f.Name == FeatConstants.SimpleWeaponProficiency).ToArray();
+            var veryRare = feats.Where(f => f.Name == FeatConstants.ExoticWeaponProficiency).ToArray();
+
             mockCollectionsSelector
                 .Setup(s => s.SelectRandomFrom(
-                    RandomWeightedCollection<Feat>.EquivalentSet(feats.Where(f => nonProf.Contains(f.Name)).ToArray()),
-                    RandomWeightedCollection<Feat>.EquivalentSet(feats.Where(f => f.Name == FeatConstants.MartialWeaponProficiency).ToArray()),
-                    RandomWeightedCollection<Feat>.EquivalentSet(feats.Where(f => f.Name == FeatConstants.SimpleWeaponProficiency).ToArray()),
-                    RandomWeightedCollection<Feat>.EquivalentSet(feats.Where(f => f.Name == FeatConstants.ExoticWeaponProficiency).ToArray())))
+                    RandomWeightedCollection<Feat>.EquivalentSet(common),
+                    RandomWeightedCollection<Feat>.EquivalentSet(uncommon),
+                    RandomWeightedCollection<Feat>.EquivalentSet(rare),
+                    RandomWeightedCollection<Feat>.EquivalentSet(veryRare)))
                 .Returns(expected);
         }
 
@@ -452,7 +457,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Items
                 Expected = feats.First(f => f.Name == GetFeatName(expected[0]))
             };
 
-            private static IEnumerable<Feat> SetProficiencies(string proficiencies, string filter)
+            private static List<Feat> SetProficiencies(string proficiencies, string filter)
             {
                 var feats = new List<Feat> { new() { Name = "other feat" } };
                 feats.AddRange(proficiencies.Select(p => BuildFeat(p, filter)));

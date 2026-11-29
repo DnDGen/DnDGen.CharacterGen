@@ -15,7 +15,7 @@ namespace DnDGen.CharacterGen.Tests.Integration
             kernel = new StandardKernel(new NinjectSettings() { InjectNonPublic = true });
 
             var characterGenLoader = new CharacterGenModuleLoader();
-            characterGenLoader.LoadModules(kernel);
+            CharacterGenModuleLoader.LoadModules(kernel);
         }
 
         [SetUp]
