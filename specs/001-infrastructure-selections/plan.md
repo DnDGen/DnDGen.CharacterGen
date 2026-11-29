@@ -44,7 +44,7 @@ integration, and stress. Coverage is measured with the new `CodeCoverage.runsett
 - Rows are parsed once, by Infrastructure.
 - Feat rows need no follow-up lookups (R8).
 
-The stress tests' run time is compared against `main` to record the difference.
+The stress tests' iterations per second are compared against `main`'s to record the difference.
 
 **Constraints**: No behaviour change a consumer can see (User Story 1). One commit per model, each
 green and reviewed before the next. Coverage never drops.

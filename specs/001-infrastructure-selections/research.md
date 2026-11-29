@@ -68,7 +68,7 @@
   generation faster, not slower:
   - Rows are parsed once, by Infrastructure.
   - Feat rows no longer need follow-up lookups (R8).
-  - The stress tests' run time on the branch is compared against `main` to record the gain
+  - The stress tests' iterations per second on the branch are compared against `main`'s to record the gain
     (quickstart Q5).
 
 ## R4: Data rows keep their tables (Clarifications Q1)

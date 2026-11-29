@@ -69,5 +69,5 @@ git grep -n -e "IAdjustmentsSelector" -e "ISkillSelector" -e "FeatSelection\b" -
 git grep -n "DataIndexConstants" -- DnDGen.CharacterGen ":!DnDGen.CharacterGen/Selectors/Selections" ":!DnDGen.CharacterGen/Tables/DataIndexConstants.cs"
 ```
 
-Expected: no matches (SC-001). Record the stress tests' run time against the same run on `main`; it should be faster or the same
+Expected: no matches (SC-001). Compare the stress tests' iterations per second with `main`'s (T076); it should be higher or the same
 (R3).
