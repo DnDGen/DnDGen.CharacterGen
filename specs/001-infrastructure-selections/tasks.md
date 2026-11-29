@@ -1,0 +1,436 @@
+---
+
+description: "Task list for moving CharacterGen to Infrastructure's data and type-and-amount selectors"
+---
+
+# Tasks: Read Tables Through Infrastructure's Data and Type-and-Amount Selectors
+
+**Input**: [plan.md](plan.md), [spec.md](spec.md), [data-model.md](data-model.md),
+[research.md](research.md), [quickstart.md](quickstart.md),
+[contracts/public-api.md](contracts/public-api.md)
+
+**Tests**: Required. The DnDGen constitution's II makes tests the spec: in each phase, change the
+tests first, see them fail for the expected reason, then change tables and code.
+
+**Organisation**: One phase per commit (Clarifications Q2). Each phase ends with a **Commit and
+stop** task: the maintainer reviews the commit before the next phase starts.
+- **US2**: the conversion work (every row read one way).
+- **US1**: proving consumers see no change.
+- **US3**: per-commit green and coverage checks.
+
+**Conventions for every phase**:
+- Selections follow `BonusDataSelection` in DnDGen.CreatureGen: an internal class, a constructor
+  defaulting strings to `""` and lists to `[]`, two `public static Map` overloads, and indices
+  from `DnDGen.CharacterGen/Tables/DataIndexConstants.cs`.
+- Selection tests follow `BonusDataSelectionTests`: initialized defaults, `SectionCountIsN`, and
+  `Map` both ways (including empty and null optional sections).
+- Table rewrites are done by a throwaway script in the scratchpad, never committed. Indentation is
+  preserved, and the tables tests are the proof.
+- "Verify" means quickstart Q1–Q4: build, all five test tiers, and merged coverage. Record each
+  commit's line and branch rates in **Coverage log** at the bottom of this file. Neither rate may
+  fall below the previous row's (II.2.c (CharacterGen)):
+  - **At 100%**: any drop means a case is missing. Find the uncovered lines and add the cases.
+  - **Below 100%**: a drop below the previous row means a gap. Deleting well-covered code can
+    cause it even when no case is missing. Find the uncovered lines and add cases until the rate is
+    back at or above the previous row, before committing.
+  - Never commit below the previous row.
+
+## Phase 1: Setup: coverage settings (commit 1)
+
+- [X] T001 Add `CodeCoverage.runsettings` at the repository root: CreatureGen's file with
+  `DnDGen\.CharacterGen\.dll` (already in the working tree)
+- [ ] T002 Run all five tiers with `--settings CodeCoverage.runsettings` (quickstart Q2–Q3) and
+  confirm each report covers only `DnDGen.CharacterGen.dll`
+- [ ] T003 Merge the five cobertura reports and record the baseline line and branch rates as the first
+  row of **Coverage log** at the bottom of this file
+- [ ] T004 Commit and stop: "Add CodeCoverage.runsettings". Wait for the maintainer's review.
+
+## Phase 2: Foundational: dead table constants (commit 2)
+
+- [ ] T005 Remove the cases for `FeatArmorAdjustments`, `FeatInitiativeBonuses`,
+  `FighterFeatLevelRequirements`, `EquivalentFeats`, `Names`, `RacialFeatHitDieRequirements`,
+  `CLASSFeatLevelRequirements`, and `LevelXAnimalTricks` from
+  `DnDGen.CharacterGen.Tests.Unit/Tables/TableNameConstantsTests.cs`
+- [ ] T006 Remove those eight constants from `DnDGen.CharacterGen/Tables/TableNameConstants.cs`
+- [ ] T007 [US3] Verify. Coverage must be unchanged: constants are inlined.
+- [ ] T008 Commit and stop: "Remove table name constants with no table or reader". Wait for the
+  maintainer's review.
+
+## Phase 3: Skills: `SkillDataSelection` (commit 3) 🎯 sets the patterns
+
+**Goal**: `SkillData` is read as `SkillDataSelection` through `ICollectionDataSelector<T>`, and
+`ISkillSelector` is gone.
+
+**Independent test**: `SkillDataTests` passes against the rewritten table. `SkillsGeneratorTests`
+passes with `Mock<ICollectionDataSelector<SkillDataSelection>>`.
+
+### Tests first
+
+- [ ] T009 [P] [US2] Create `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/SkillDataSelectionTests.cs`.
+  - Defaults: `BaseStatName`, `SkillName`, `Focus` `""`; `RandomFociQuantity` 0.
+  - `SectionCountIs4`, and `Map` both ways at indices 0–3 (data-model.md).
+  - Move the `IsEqualTo` cases from `DnDGen.CharacterGen.Tests.Unit/Skills/Selectors/SkillSelectionTests.cs`,
+    including "throws while `RandomFociQuantity` is positive".
+- [ ] T010 [P] [US2] Rebase `DnDGen.CharacterGen.Tests.Integration.Tables/Skills/SkillDataTests.cs`
+  to assert each skill as the one entry `DataHelper.Parse(new SkillDataSelection { ... })`.
+  Fixtures keep their values.
+- [ ] T011 [P] [US2] In `DnDGen.CharacterGen.Tests.Integration.IoC/Modules/SelectorsModuleTests.cs`,
+  replace `AssertNotSingleton<ISkillSelector>()` with
+  `AssertNotSingleton<ICollectionDataSelector<SkillDataSelection>>()`
+- [ ] T012 [US2] In `DnDGen.CharacterGen.Tests.Unit/Skills/SkillsGeneratorTests.cs`, replace
+  `Mock<ISkillSelector>` with `Mock<ICollectionDataSelector<SkillDataSelection>>`, set up with
+  `SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, skill)`
+- [ ] T013 [US2] Run T009–T012 and confirm they fail for the expected reason: the type is missing,
+  or the entries are unjoined.
+
+### Implementation
+
+- [ ] T014 [US2] Create `DnDGen.CharacterGen/Selectors/Selections/SkillDataSelection.cs`, moving
+  `IsEqualTo` from `Skills/Selectors/SkillSelection.cs`
+- [ ] T015 [US2] Rewrite `DnDGen.CharacterGen/Skills/Tables/SkillData.xml`: join each collection's
+  4 entries with `@`, in order
+- [ ] T016 [US2] In `DnDGen.CharacterGen/IoC/Modules/SelectorsModule.cs`, call
+  `Kernel.BindDataSelection<SkillDataSelection>()` and remove the `ISkillSelector` binding
+- [ ] T017 [US2] Switch `DnDGen.CharacterGen/Skills/SkillsGenerator.cs` to
+  `ICollectionDataSelector<SkillDataSelection>`
+- [ ] T018 [US2] Confirm `SkillsGenerator`, `SelectorsModule`, and their tests are the only users of
+  `SkillSelection`/`ISkillSelector` (`git grep -w`). The plan found no others.
+- [ ] T019 [US2] Delete these, and the `SkillSelectionData` indices' old consumers:
+  - `DnDGen.CharacterGen/Skills/Selectors/ISkillSelector.cs`
+  - `DnDGen.CharacterGen/Skills/Selectors/SkillSelector.cs`
+  - `DnDGen.CharacterGen/Skills/Selectors/SkillSelection.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/Skills/Selectors/SkillSelectorTests.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/Skills/Selectors/SkillSelectionTests.cs`
+
+  Keep the indices in `DataIndexConstants`, and their cases in
+  `DnDGen.CharacterGen.Tests.Unit/Tables/DataIndexConstantsTests.cs`.
+- [ ] T020 [US3] Verify
+- [ ] T021 Commit and stop: "Read skill data through ICollectionDataSelector". Wait for the
+  maintainer's review.
+
+## Phase 4: Class feats: `CharacterClassFeatDataSelection` and nested `RequiredFeatDataSelection` (commit 4)
+
+**Goal**: `{CLASS}FeatData` rows parse completely, with required feats in section 10.
+
+**Independent test**: The `CharacterClassFeatDataTests` fixtures (48 files under
+`DnDGen.CharacterGen.Tests.Integration.Tables/Feats/Data/CharacterClasses/`) pass unchanged in
+their values. The required feats the 18 affected rows had in `RequiredFeats` are now asserted on
+those rows.
+
+### Tests first
+
+- [ ] T022 [P] [US2] Create `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/RequiredFeatDataSelectionTests.cs`.
+  - Defaults `""`, `SectionCountIs2`, `Separator` `'#'`, `Delimiter` `'|'`.
+  - `Map` both ways, including `Feat#` with no focus.
+  - Move every `RequirementMet` case from `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/RequiredFeatSelectionTests.cs`.
+- [ ] T023 [P] [US2] Create `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/CharacterClassFeatDataSelectionTests.cs`.
+  - Defaults; `SectionCountIs11`.
+  - `Map` both ways for indices 0–10 (data-model.md), with `RequiredFeats` as 0, 1, and many
+    items (II.2.b.i).
+  - Move every `RequirementsMet` case from `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/CharacterClassFeatSelectionTests.cs`.
+- [ ] T024 [US2] Rebase the `CharacterClassFeatData(...)` base in
+  `DnDGen.CharacterGen.Tests.Integration.Tables/Feats/Data/CharacterClasses/CharacterClassFeatDataTests.cs`.
+  It builds a `CharacterClassFeatDataSelection`, gains a required-feats parameter (default
+  none), and asserts `DataHelper.Parse(selection)`. For each of the 18 class rows with required
+  feats, add those feats (from `DnDGen.CharacterGen/Feats/Tables/RequiredFeats.xml`) to its
+  fixture case.
+- [ ] T025 [US2] In `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/FeatSelectorTests.cs`, change
+  the `SelectClass` cases to mock `ICollectionDataSelector<CharacterClassFeatDataSelection>`. Drop
+  their `RequiredFeats` collection setups.
+- [ ] T026 [US2] Update `DnDGen.CharacterGen.Tests.Unit/Feats/ClassFeatsGeneratorTests.cs` and
+  `DnDGen.CharacterGen.Tests.Unit/Feats/FeatFocusGeneratorTests.cs` to the new types
+- [ ] T027 [P] [US2] Add `AssertNotSingleton<ICollectionDataSelector<CharacterClassFeatDataSelection>>()`
+  to `DnDGen.CharacterGen.Tests.Integration.IoC/Modules/SelectorsModuleTests.cs`
+- [ ] T028 [US2] Run T022–T027 and confirm they fail for the expected reason
+
+### Implementation
+
+- [ ] T029 [US2] Add `RequiredFeatData` (`FeatIndex` 0, `FocusIndex` 1) and `CharacterClassFeatData.RequiredFeatsIndex`
+  (10) to `DnDGen.CharacterGen/Tables/DataIndexConstants.cs`, with cases in
+  `DnDGen.CharacterGen.Tests.Unit/Tables/DataIndexConstantsTests.cs`
+- [ ] T030 [US2] Create `DnDGen.CharacterGen/Selectors/Selections/RequiredFeatDataSelection.cs`
+  (moving `RequirementMet`). Create `CharacterClassFeatDataSelection.cs` (moving
+  `RequirementsMet`) in the same folder.
+- [ ] T031 [US2] Rewrite every `{CLASS}FeatData.xml` under `DnDGen.CharacterGen/Feats/Tables/Data/CharacterClasses/`:
+  join the 10 entries with `@`, and append section 10 from `RequiredFeats.xml` for the row's key.
+  `Feat/Focus` becomes `Feat#Focus`, `Feat` becomes `Feat#`, and items are joined with `|`.
+  Leave `RequiredFeats.xml` untouched until T053.
+- [ ] T032 [US2] Call `Kernel.BindDataSelection<CharacterClassFeatDataSelection>()` in
+  `DnDGen.CharacterGen/IoC/Modules/SelectorsModule.cs`
+- [ ] T033 [US2] Make `FeatsSelector.SelectClass` in `DnDGen.CharacterGen/Feats/Selectors/FeatsSelector.cs`
+  return the parsed rows. Update `IFeatsSelector`, `ClassFeatsGenerator`, `FeatFocusGenerator`,
+  and `IFeatFocusGenerator` to `CharacterClassFeatDataSelection` and `RequiredFeatDataSelection`.
+- [ ] T034 [US2] Delete `DnDGen.CharacterGen/Feats/Selectors/CharacterClassFeatSelection.cs` and
+  its tests. Keep `RequiredFeatSelection.cs` while racial and additional rows still use it (until
+  T053).
+- [ ] T035 [US3] Verify
+- [ ] T036 Commit and stop: "Read class feat data through ICollectionDataSelector, with required
+  feats folded in". Wait for the maintainer's review.
+
+## Phase 5: Racial feats: `RacialFeatDataSelection` (commit 5)
+
+**Goal**: `{RACE}FeatData` rows parse completely, with required feats in section 11.
+
+**Independent test**: The `RacialFeatDataTests` fixtures (71 base race and 15 metarace files,
+plus the no-metarace table) pass. The 9 rows with required feats assert them.
+
+### Tests first
+
+- [ ] T037 [P] [US2] Create `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/RacialFeatDataSelectionTests.cs`.
+  - Defaults; `SectionCountIs12`.
+  - `Map` both ways for indices 0–11. Sections 8–9 map to `MinimumAbilities` with 0, 1, and many
+    abilities sharing one value. `""` means none.
+  - Move every `RequirementsMet` case from `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/RacialFeatSelectionTests.cs`.
+- [ ] T038 [US2] Rebase the `RacialFeatData(...)` base in
+  `DnDGen.CharacterGen.Tests.Integration.Tables/Feats/Data/Racial/RacialFeatDataTests.cs`: build a
+  `RacialFeatDataSelection` with a required-feats parameter, and assert
+  `DataHelper.Parse(selection)`. Add the required feats to the 9 affected rows' cases.
+- [ ] T039 [US2] Update the `SelectRacial` cases in `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/FeatSelectorTests.cs`,
+  and `DnDGen.CharacterGen.Tests.Unit/Feats/RacialFeatsGeneratorTests.cs`, to the new type
+- [ ] T040 [P] [US2] Add `AssertNotSingleton<ICollectionDataSelector<RacialFeatDataSelection>>()`
+  to `SelectorsModuleTests.cs`
+- [ ] T041 [US2] Run T037–T040 and confirm they fail for the expected reason
+
+### Implementation
+
+- [ ] T042 [US2] Add `RacialFeatData.RequiredFeatsIndex` (11) to `DataIndexConstants.cs`, with its
+  test case
+- [ ] T043 [US2] Create `DnDGen.CharacterGen/Selectors/Selections/RacialFeatDataSelection.cs`,
+  moving `RequirementsMet` and `MinimumAbilityMet`
+- [ ] T044 [US2] Rewrite every `{RACE}FeatData.xml` and `FeatData.xml` under
+  `DnDGen.CharacterGen/Feats/Tables/Data/Racial/`: join the 11 entries with `@` and append
+  section 11, as in T031
+- [ ] T045 [US2] Bind it in `SelectorsModule.cs`. Make `FeatsSelector.SelectRacial` return the
+  parsed rows, and update `IFeatsSelector` and `RacialFeatsGenerator`.
+- [ ] T046 [US2] Delete `DnDGen.CharacterGen/Feats/Selectors/RacialFeatSelection.cs` and its tests
+- [ ] T047 [US3] Verify
+- [ ] T048 Commit and stop: "Read racial feat data through ICollectionDataSelector, with required
+  feats folded in". Wait for the maintainer's review.
+
+## Phase 6: Additional feats: `AdditionalFeatDataSelection`, requirements folded in (commit 6)
+
+**Goal**: `AdditionalFeatData` rows parse completely: 16 sections (data-model.md). The
+requirement side tables and groups are gone.
+
+**Independent test**: `AdditionalFeatDataTests` asserts, for all 109 feats, every value the
+deleted requirement tables and groups asserted. `AdditionalFeatsGeneratorTests` passes.
+
+### Tests first
+
+- [ ] T049 [P] [US2] Create the nested-selection tests in
+  `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/`:
+  - `RequiredSkillDataSelectionTests.cs`: `SectionCountIs3`, `Separator` `'#'`, `Map` both ways,
+    and `RequirementMet` cases moved from `DnDGen.CharacterGen.Tests.Unit/Skills/Selectors/RequiredSkillSelectionTests.cs`.
+  - `RequiredClassDataSelectionTests.cs`: `SectionCountIs2`, `Separator` `'#'`, `Map` both ways.
+- [ ] T050 [P] [US2] Create `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/AdditionalFeatDataSelectionTests.cs`.
+  - Defaults; `SectionCountIs16`.
+  - `Map` both ways for every index. Required feats, skills, and classes each as 0, 1, and many.
+    Abilities as 0 (absent from the dictionary) and positive. `CanBeTakenMultipleTimes` true and
+    false.
+  - Move every `ImmutableRequirementsMet` and `MutableRequirementsMet` case from
+    `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/AdditionalFeatSelectionTests.cs`.
+- [ ] T051 [US2] Rebase the `AdditionalFeatData(...)` base in
+  `DnDGen.CharacterGen.Tests.Integration.Tables/Feats/Data/Additional/AdditionalFeatDataTests.cs`
+  to build an `AdditionalFeatDataSelection` and assert `DataHelper.Parse(selection)`. Fold into
+  each feat's case:
+  - its required feats, from `RequiredFeatsTests.cs`;
+  - its skills, from `Feats/Requirements/Skills/` (21 fixtures);
+  - its abilities, from `Feats/Requirements/Abilities/` (20);
+  - its classes, from `Feats/Requirements/Classes/` (27);
+  - whether it is in `Taken Multiple Times`, from `FeatGroupsTests.cs`.
+- [ ] T052 [US2] Update `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/FeatSelectorTests.cs`
+  `SelectAdditional` cases. Update `DnDGen.CharacterGen.Tests.Unit/Feats/AdditionalFeatsGeneratorTests.cs`
+  to the new types, and drop its stale `Taken Multiple Times` collection mocks.
+- [ ] T053 [US2] Delete the tests of the folded tables and groups:
+  - `DnDGen.CharacterGen.Tests.Integration.Tables/Feats/RequiredFeatsTests.cs`;
+  - `DnDGen.CharacterGen.Tests.Integration.Tables/Feats/Requirements/` (68 fixtures);
+  - the `Has Class Requirements`, `Has Skill Requirements`, `Has Ability Requirements`, and
+    `Taken Multiple Times` cases in `FeatGroupsTests.cs`;
+  - their constant cases in `DnDGen.CharacterGen.Tests.Unit/Tables/GroupConstantsTests.cs` and
+    `TableNameConstantsTests.cs` (`RequiredFeats`, `FEATClassRequirements`,
+    `FEATAbilityRequirements`, `FEATSkillRankRequirements`).
+- [ ] T054 [P] [US2] Add `AssertNotSingleton<ICollectionDataSelector<AdditionalFeatDataSelection>>()`
+  to `SelectorsModuleTests.cs`
+- [ ] T055 [US2] Run T049–T054 and confirm they fail for the expected reason
+
+### Implementation
+
+- [ ] T056 [US2] Add the `AdditionalFeatData` indices 5–15, plus `RequiredSkillData` (0–2) and
+  `RequiredClassData` (0–1), to `DataIndexConstants.cs`, with test cases
+- [ ] T057 [US2] Create in `DnDGen.CharacterGen/Selectors/Selections/`:
+  - `RequiredSkillDataSelection.cs`, moving `RequirementMet` from
+    `Skills/Selectors/RequiredSkillSelection.cs`;
+  - `RequiredClassDataSelection.cs`;
+  - `AdditionalFeatDataSelection.cs`, moving `ImmutableRequirementsMet`,
+    `MutableRequirementsMet`, and the private focus helpers.
+- [ ] T058 [US2] Rewrite `DnDGen.CharacterGen/Feats/Tables/Data/Additional/AdditionalFeatData.xml`
+  to 16 sections. Join the 5 entries, then append:
+  - `Feat` (the collection name);
+  - required feats (`#` items joined with `|`);
+  - required skills (`Skill#Focus#Ranks`, `|`);
+  - Strength, Constitution, Dexterity, Intelligence, Wisdom, Charisma (0 when absent);
+  - required classes (`Class#Level`, `|`);
+  - `True`/`False` for taken multiple times.
+- [ ] T059 [US2] Delete these from the tables and the csproj:
+  - `DnDGen.CharacterGen/Feats/Tables/RequiredFeats.xml`;
+  - `DnDGen.CharacterGen/Feats/Tables/Requirements/` (68 tables, including the unread
+    `Nature SenseSkillRankRequirements`);
+  - the four groups in `FeatGroups.xml`.
+
+  Remove their `EmbeddedResource` entries from `DnDGen.CharacterGen/DnDGen.CharacterGen.csproj`.
+- [ ] T060 [US2] Remove these constants: `TableNameConstants.Set.Collection.RequiredFeats`,
+  `Formattable.Adjustments.FEATClassRequirements`, `FEATAbilityRequirements`, and
+  `FEATSkillRankRequirements`; and the four group constants in `GroupConstants`.
+- [ ] T061 [US2] Bind it in `SelectorsModule.cs`. Make `FeatsSelector.SelectAdditional` return the
+  parsed rows; its group lookups, `GetRequiredFeats`, and `GetRequiredSkills` are deleted. Update
+  `AdditionalFeatsGenerator`.
+- [ ] T062 [US2] With nothing left to compose, decide `FeatsSelector`'s fate (data-model.md):
+  - If each method is now a single `SelectAllFrom`, inject the data selectors into the three feat
+    generators. Then delete `IFeatsSelector`, `FeatsSelector`, `FeatSelectorTests.cs`, and the
+    `IFeatsSelector` IoC case.
+  - Otherwise keep it.
+
+  Note the decision in the commit message.
+- [ ] T063 [US2] Delete these, and their tests:
+  - `DnDGen.CharacterGen/Feats/Selectors/AdditionalFeatSelection.cs`;
+  - `RequiredFeatSelection.cs`;
+  - `DnDGen.CharacterGen/Skills/Selectors/RequiredSkillSelection.cs`.
+- [ ] T064 [US3] Verify
+- [ ] T065 Commit and stop: "Read additional feat data through ICollectionDataSelector, with every
+  requirement folded in". Wait for the maintainer's review.
+
+## Phase 7: Adjustments: `ICollectionTypeAndAmountSelector` (commit 7)
+
+**Goal**: The 507 name-to-number tables are `@N` rows read through
+`ICollectionTypeAndAmountSelector`, and `IAdjustmentsSelector` is gone.
+
+**Independent test**: All 507 `AdjustmentsTests` fixtures pass, untouched, through the rebased
+base. Every unit fixture passes with `Mock<ICollectionTypeAndAmountSelector>`.
+
+### Tests first
+
+- [ ] T066 [US2] Rebase `Adjustment(string name, int adjustment)` in
+  `DnDGen.CharacterGen.Tests.Integration.Tables/AdjustmentsTests.cs` to assert the one entry
+  `DataHelper.Parse(new TypeAndAmountDataSelection { Type = string.Empty, Roll = adjustment.ToString() })`,
+  as CreatureGen's `AdjustmentsTests` does. Fixtures don't change.
+- [ ] T067 [US2] Replace `Mock<IAdjustmentsSelector>` with `Mock<ICollectionTypeAndAmountSelector>`
+  in each fixture below. `SelectFrom(table, name)` setups become
+  `SelectOneFrom(Config.Name, table, name)` returning
+  `new TypeAndAmountDataSelection { AmountAsDouble = n }`. `SelectAllFrom(table)` setups return
+  `Dictionary<string, IEnumerable<TypeAndAmountDataSelection>>`.
+  - `DnDGen.CharacterGen.Tests.Unit/Abilities/Selectors/AbilityAdjustmentsSelectorTests.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/CharacterClasses/CharacterClassGeneratorTests.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/Combats/ArmorClassGeneratorTests.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/Combats/CombatGeneratorTests.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/Combats/HitPointsGeneratorTests.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/Feats/AdditionalFeatsGeneratorTests.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/Feats/RacialFeatsGeneratorTests.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/Leaders/LeadershipGeneratorTests.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/Leaders/Selectors/LeadershipSelectorTests.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/Magics/AnimalGeneratorTests.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/Magics/MagicGeneratorTests.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/Magics/SpellsGeneratorTests.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/Races/RaceGeneratorTests.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/Skills/SkillsGeneratorTests.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/Verifiers/RandomizerVerifierTests.cs`
+  - `FeatSelectorTests.cs`, if it survived T062
+- [ ] T068 [US2] In `DnDGen.CharacterGen.Tests.Integration.IoC/Modules/SelectorsModuleTests.cs`,
+  remove `AssertNotSingleton<IAdjustmentsSelector>()`. Switch
+  `DnDGen.CharacterGen.Tests.Integration.IoC/Factories/LeadershipGeneratorFactory.cs` to
+  `ICollectionTypeAndAmountSelector`.
+- [ ] T069 [US2] Run T066–T068 and confirm they fail for the expected reason
+
+### Implementation
+
+- [ ] T070 [US2] Rewrite the 507 adjustment tables (the families in spec row 1): each
+  `<entry>N</entry>` becomes `<entry>@N</entry>`. The script asserts each table had exactly one
+  integer per row before rewriting (research R3).
+- [ ] T071 [US2] Switch every reader to `ICollectionTypeAndAmountSelector`:
+  `SelectOneFrom(Config.Name, table, name).Amount`, or `SelectAllFrom(Config.Name, table)` with
+  `.Single().Amount`. Files:
+  - `DnDGen.CharacterGen/Abilities/Selectors/AbilityAdjustmentsSelector.cs`
+  - `DnDGen.CharacterGen/CharacterClasses/CharacterClassGenerator.cs`
+  - `DnDGen.CharacterGen/Combats/ArmorClassGenerator.cs`
+  - `DnDGen.CharacterGen/Combats/CombatGenerator.cs`
+  - `DnDGen.CharacterGen/Combats/HitPointsGenerator.cs`
+  - `DnDGen.CharacterGen/Feats/AdditionalFeatsGenerator.cs`
+  - `DnDGen.CharacterGen/Feats/RacialFeatsGenerator.cs`
+  - `DnDGen.CharacterGen/Leaders/LeadershipGenerator.cs`
+  - `DnDGen.CharacterGen/Leaders/Selectors/LeadershipSelector.cs` (score banding unchanged)
+  - `DnDGen.CharacterGen/Magics/AnimalGenerator.cs`
+  - `DnDGen.CharacterGen/Magics/MagicGenerator.cs`
+  - `DnDGen.CharacterGen/Magics/SpellsGenerator.cs`
+  - `DnDGen.CharacterGen/Races/RaceGenerator.cs`
+  - `DnDGen.CharacterGen/Skills/SkillsGenerator.cs`
+  - `DnDGen.CharacterGen/Verifiers/RandomizerVerifier.cs`
+  - `FeatsSelector.cs`, if it survived
+- [ ] T072 [US2] Delete these, and remove the `IAdjustmentsSelector` binding from
+  `SelectorsModule.cs`:
+  - `DnDGen.CharacterGen/Selectors/AdjustmentsSelector.cs`
+  - `DnDGen.CharacterGen/Selectors/IAdjustmentsSelector.cs`
+  - `DnDGen.CharacterGen.Tests.Unit/Selectors/AdjustmentsSelectorTests.cs`
+- [ ] T073 [US3] Verify
+- [ ] T074 Commit and stop: "Read adjustments through ICollectionTypeAndAmountSelector". Wait for
+  the maintainer's review.
+
+## Phase 8: Polish: release notes and final checks (commit 8)
+
+- [ ] T075 [US1] Run quickstart Q5. There must be no `IAdjustmentsSelector`, `ISkillSelector`,
+  `*FeatSelection`, or `DataIndexConstants` use outside `Selectors/Selections` and
+  `DataIndexConstants.cs` (SC-001).
+- [ ] T076 [US1] Run the stress tests on this branch and on `main` with the same settings. Record
+  both times under **Performance** below.
+- [ ] T077 [US1] Confirm every integration and stress test file is unchanged since `0346d8eb`
+  (`git diff 0346d8eb -- DnDGen.CharacterGen.Tests.Integration DnDGen.CharacterGen.Tests.Integration.Stress`),
+  so SC-002 holds as written
+- [ ] T078 Update `<PackageReleaseNotes>` in `DnDGen.CharacterGen/DnDGen.CharacterGen.csproj` for
+  17.0.0. Add that tables are read through DnDGen.Infrastructure's data and type-and-amount
+  selectors, and that the public `RequiredSkillSelection` was removed
+  ([contracts/public-api.md](contracts/public-api.md)).
+- [ ] T079 Commit and stop: "17.0.0 release notes: Infrastructure selectors". Wait for the
+  maintainer's review before the pull request is opened.
+
+## Dependencies
+
+- Phases run strictly in order, because each is one reviewed commit (Q2).
+- Phase 3 sets the patterns the later phases reuse.
+- Phases 4 and 5 leave `RequiredFeats.xml` and `RequiredFeatSelection` in place for the rows not
+  yet folded. Phase 6 removes them.
+- Phase 6 deletes the 68 requirement tables before Phase 7 rewrites the rest, so no table is
+  rewritten and then deleted.
+- Phase 7 depends on T062's decision (whether `FeatsSelector` still exists).
+
+## Parallel opportunities
+
+Within a phase, tasks marked [P] touch different files and can run together, for example T009,
+T010, and T011, or T022, T023, and T027. The phases themselves don't overlap.
+
+## Implementation strategy
+
+- **MVP**: Phases 1–3. Coverage settings, cruft removal, and one complete conversion that proves
+  every pattern (selection, binding, IoC test, tables base) before the large phases.
+- **Then**: Phases 4–7, each reviewed on its own. Phase 7 is the largest diff by file count, but
+  the most mechanical.
+
+## Coverage log
+
+*The first row is recorded by T003, and each later row by that phase's Verify task. Each row's
+rates must be at least the previous row's.*
+
+| After | Line coverage | Branch coverage |
+|---|---|---|
+| Phase 1 (baseline) | | |
+| Phase 2 | | |
+| Phase 3 | | |
+| Phase 4 | | |
+| Phase 5 | | |
+| Phase 6 | | |
+| Phase 7 | | |
+
+## Performance
+
+*Recorded by T076.*
+
+| Run | `main` | This branch |
+|---|---|---|
+| Stress tests | | |
