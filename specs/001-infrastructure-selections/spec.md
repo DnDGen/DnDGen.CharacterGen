@@ -1,6 +1,6 @@
 # Feature Specification: Read Tables Through Infrastructure's Data and Type-and-Amount Selectors
 
-**Feature Branch**: `dotnet-10` (no branch of its own yet: see Q3)
+**Feature Branch**: `dotnet-10` (released with the .NET 10 work as 17.0.0)
 
 **Created**: 2026-11-30
 
@@ -20,6 +20,32 @@ helpers, and `*Selection` classes. CharacterGen already references Infrastructur
 `/`-split strings, and with an `IAdjustmentsSelector` that converts the first entry to an `int`.
 Doing the same as TreasureGen and CreatureGen is I.1 (emulate what exists across DnDGen) and
 III.1.b (replace outdated patterns with the agreed ones).
+
+## Clarifications
+
+### Session 2026-11-30
+
+- Q: Table layout? → A: Keep it. CharacterGen will later consume CreatureGen, and many of its race
+  and feat tables will go away, so they aren't restructured now. Each table keeps its file, name,
+  and rows. Only the format of each entry changes, to the `@`-joined form the Infrastructure
+  selectors parse. A row with one value per `<entry>` becomes one `<entry>` per row.
+- Q: Delivery? → A: One pull request, with one commit per model. Work pauses after each commit for
+  the maintainer's review.
+- Q: Release? → A: Folded into 17.0.0 with the `dotnet-10` work. 17.0.0 is already MAJOR, so
+  removing the public `RequiredSkillSelection` costs nothing more. The 17.0.0 release notes gain
+  this change.
+- Q: Coverage settings? → A: Add `CodeCoverage.runsettings` at the repository root, as in
+  TreasureGen, CreatureGen, RollGen, Infrastructure, and Stress. Include only
+  `DnDGen.CharacterGen.dll` and exclude `*.g.cs`. It is its own commit (III.2).
+- Q: Unused tables? → A: All 938 embedded tables are reached through a `TableNameConstants` value.
+  `AbilityAdjustments` and `FeatData` with no prefix are the no-metarace tables
+  (`RaceConstants.Metaraces.None` is `""`). Eight constants have no table and no reader:
+  `FeatArmorAdjustments`, `FeatInitiativeBonuses`, `FighterFeatLevelRequirements`,
+  `EquivalentFeats`, `Names`, `RacialFeatHitDieRequirements`, `CLASSFeatLevelRequirements`, and
+  `LevelXAnimalTricks`. Their last readers went in 2015, except `Names`, whose last reader went
+  in 16.0.0. Each is referenced only by its own case in `TableNameConstantsTests`, and the class
+  is internal, so removing them changes nothing a consumer can see (II.2.c). They're removed, with
+  those cases, in their own commit.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -84,20 +110,22 @@ at least the baseline.
 - **Empty sections**: Many feat rows have empty fields (`FocusType`, `SizeRequirement`). In an `@`
   row these become empty sections. A row must still have exactly `SectionCount` sections, or
   `DataHelper` throws `ArgumentException`.
-- **Nested lists**: A required feat is `Feat/Focus`, and a required skill is `Skill/Focus` plus
-  ranks. When these fold into a parent row, they use CreatureGen's nested convention: items joined
-  with `,` or `|`, with `#` inside each item.
+- **Feat and focus pairs**: A required feat is `Feat` or `Feat/Focus` in `RequiredFeats`. Because
+  the tables keep their layout, these stay rows of their own table rather than folding into a
+  parent row as in CreatureGen. Each becomes a two-section entry (`Feat@Focus`, or `Feat@` with
+  no focus), because a one-section `Feat` fails `SectionCount`. `{FEAT}SkillRankRequirements` keys
+  are `Skill/Focus` names with ranks as the amount. They keep that shape, and the key is split
+  where the requirement is built.
 - **Amounts that aren't rolled**: Adjustments are fixed integers. As a `Roll` they are constant
   expressions (`2`, `-1`), which RollGen evaluates to themselves. Negative and zero values must
-  keep working (`@-8`, `@0`).
+  keep working (`@-8`, `@0`). The type is empty (`@2`), as in CreatureGen's `SizeModifiers`
+  (`@-8`), because the row's name already says what the amount is for.
 - **Numeric names**: Leadership scores and spell levels are table *names* that the code converts
   with `Convert.ToInt32`. As types they stay strings, and the same conversion applies.
 - **A missing name**: `IAdjustmentsSelector.SelectFrom` throws on a missing name (`First()`).
   `SelectOneFrom` throws too (`Single()`), so this behaviour holds.
-- **Unused table names**: `FeatArmorAdjustments`, `FeatInitiativeBonuses`,
-  `FighterFeatLevelRequirements`, `CLASSFeatLevelRequirements`, and `LevelXAnimalTricks` look
-  unreferenced. Their removal is recorded as an issue rather than done here (III.3), unless they're
-  shown to be dead (II.2.c).
+- **Unused table names**: Eight constants have no table and no reader (see Clarifications). They
+  are removed in their own commit.
 
 ## Requirements *(mandatory)*
 
@@ -116,13 +144,16 @@ at least the baseline.
 - **FR-005**: Requirement logic now on the selections (`RequirementsMet`, `ImmutableRequirementsMet`,
   `MutableRequirementsMet`, `RequirementMet`, `IsEqualTo`) MUST keep its behaviour and unit tests,
   moved onto the new selection types.
-- **FR-006**: Table layout: [NEEDS CLARIFICATION: Q1. Keep CharacterGen's one-table-per-entity
-  layout with entries rewritten to `@` form, or consolidate into CreatureGen-style tables keyed by
-  entity?]
-- **FR-007**: Delivery: [NEEDS CLARIFICATION: Q2. One pull request with a commit series per model,
-  or one pull request per model?]
-- **FR-008**: Release: [NEEDS CLARIFICATION: Q3. Fold into the unreleased 17.0.0 on `dotnet-10`, or
-  release separately after it?]
+- **FR-006**: Every table MUST keep its file, name, and rows. Only the format of each entry may
+  change, to the `@` form.
+- **FR-007**: The change MUST be one pull request with one commit per model, plus a commit for
+  `CodeCoverage.runsettings` and one for the dead table constants. Work MUST pause after each
+  commit for the maintainer's review.
+- **FR-008**: The change MUST be released in 17.0.0, and `<PackageReleaseNotes>` MUST cover it.
+- **FR-009**: `CodeCoverage.runsettings` MUST include only `DnDGen.CharacterGen.dll` and exclude
+  `*.g.cs`, matching the other DnDGen libraries.
+- **FR-010**: The eight table constants with no table and no reader MUST be removed, along with
+  their `TableNameConstantsTests` cases.
 
 ### Key Entities: the hand-rolled models and their blast radius
 
@@ -133,9 +164,9 @@ Counts are from `DnDGen.CharacterGen.csproj` and the test projects on `dotnet-10
 | 1 | `IAdjustmentsSelector` (name → `int`): 20 set tables (speeds, hit dice, CRs, level adjustments, size modifiers, skill points, cohort levels, …) and the formattable families `{RACE}AbilityAdjustments` (89 incl. ages), `{RACE}Ages` (71), `Level{X}{CLASS}SpellsPerDay`/`KnownSpells` (160 + 160), `{FEAT}ClassRequirements` (27), `{FEAT}AbilityRequirements` (20), `{FEAT}SkillRankRequirements` (21), `Level{X}FollowerQuantities` (6), `{GENDER}Heights`/`Weights` (2 + 2) | `TypeAndAmountDataSelection` via `ICollectionTypeAndAmountSelector` | ~580 XML | 19 files: all generators that inject it, plus `AbilityAdjustmentsSelector`, `LeadershipSelector`, `FeatsSelector`, `RandomizerVerifier`, `SelectorsModule` | 575 `AdjustmentsTests` fixtures; `AdjustmentsTests` base; 32 `Mock<IAdjustmentsSelector>` unit fixtures; `AdjustmentsSelectorTests` (deleted); `LeadershipSelectorTests` |
 | 2 | `RacialFeatSelection` (11 indexed `<entry>`s) + required feats + comma-split stats | `RacialFeatDataSelection` | `{RACE}FeatData` (part of 142 `FeatData`) | `FeatsSelector`, `RacialFeatsGenerator` | `RacialFeatDataTests` (all races), `FeatSelectorTests`, `RacialFeatSelectionTests`, `RacialFeatsGeneratorTests` |
 | 3 | `CharacterClassFeatSelection` (10 indexed entries) | `CharacterClassFeatDataSelection` | `{CLASS}FeatData` (rest of the 142) | `FeatsSelector`, `ClassFeatsGenerator` | `CharacterClassFeatDataTests`, `CharacterClassFeatSelectionTests`, generator tests |
-| 4 | `AdditionalFeatSelection` (5 entries + 4 group lookups + 3 adjustment families) | `AdditionalFeatDataSelection` (requirements folded in or composed, per Q1) | `AdditionalFeatData`, `FeatGroups`, and the 68 `{FEAT}*Requirements` tables in row 1 | `FeatsSelector`, `AdditionalFeatsGenerator` | `AdditionalFeatDataTests`, `AdditionalFeatSelectionTests`, requirement table tests, generator tests |
-| 5 | `RequiredFeatSelection` (`Feat/Focus` strings in `RequiredFeats`) | nested `RequiredFeatDataSelection` (`#`-separated), as in CreatureGen | `RequiredFeats` | `FeatsSelector` | `RequiredFeatsTests`, `RequiredFeatSelectionTests` |
-| 6 | `RequiredSkillSelection`, **public** (`Skill/Focus` keys + ranks) | nested internal `RequiredSkillDataSelection` | the 21 `{FEAT}SkillRankRequirements` | `FeatsSelector` | selection and requirement tests. Removing a public type is MAJOR. |
+| 4 | `AdditionalFeatSelection` (5 entries + 4 group lookups + 3 adjustment families) | `AdditionalFeatDataSelection`, with requirements still composed from their own tables | `AdditionalFeatData`, `FeatGroups`, and the 68 `{FEAT}*Requirements` tables in row 1 | `FeatsSelector`, `AdditionalFeatsGenerator` | `AdditionalFeatDataTests`, `AdditionalFeatSelectionTests`, requirement table tests, generator tests |
+| 5 | `RequiredFeatSelection` (`Feat/Focus` strings in `RequiredFeats`) | `RequiredFeatDataSelection` (`Feat@Focus`) | `RequiredFeats` | `FeatsSelector` | `RequiredFeatsTests`, `RequiredFeatSelectionTests` |
+| 6 | `RequiredSkillSelection`, **public** (`Skill/Focus` keys + ranks) | made internal, built from the type-and-amount rows of its table | the 21 `{FEAT}SkillRankRequirements` | `FeatsSelector` | selection and requirement tests. Making a public type internal is MAJOR, which 17.0.0 already is. |
 | 7 | `SkillSelection` / `ISkillSelector` (4 indexed entries) | `SkillDataSelection` via `ICollectionDataSelector<T>` | `SkillData` | `SkillsGenerator`, `SelectorsModule` | `SkillDataTests`, `SkillSelectorTests` (deleted), `SkillsGeneratorTests` |
 
 Not in scope: plain collections (groups, languages, names, `*Rolls` collections), percentile and
@@ -157,9 +188,8 @@ behaviour and only changes the selector it reads through.
 - Infrastructure 8.0.1 (on `dotnet-10`) is the target, and it has everything this change needs.
   This change builds on the `dotnet-10` work (net10.0, GitHub Actions, icon), committed as
   `44253e96`.
-- `CodeCoverage.runsettings` doesn't exist in this repository yet. The coverage baseline for
-  SC-004 needs it, from the DnDGen template as CreatureGen's 003 added it. That belongs to the
-  `dotnet-10` work, not this spec.
+- The SC-004 coverage baseline is measured with the new `CodeCoverage.runsettings`, before the
+  first model's commit.
 - Constant rolls cost little: RollGen evaluates constant expressions cheaply. CreatureGen already
   reads its adjustments this way, so no performance change past I.2.b's ±10% is expected. The
   stress tests confirm it.

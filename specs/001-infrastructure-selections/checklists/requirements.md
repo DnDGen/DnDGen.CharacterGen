@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -35,5 +35,5 @@
   maintainer, and the spec has to name types. The implementation-detail items pass on that basis,
   as in CreatureGen's spec 003: the spec names the target types (the *what* that issue #161 asks
   for), not how to write them.
-- Open: FR-006 (table layout), FR-007 (delivery), and FR-008 (release), which are Q1 to Q3. These
-  go to the maintainer before `/speckit-plan`.
+- Q1 to Q3 were answered on 2026-11-30 and recorded under Clarifications. The spec is ready for
+  `/speckit-plan`.
