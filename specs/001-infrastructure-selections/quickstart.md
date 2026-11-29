@@ -10,39 +10,54 @@ dotnet build DnDGen.CharacterGen.sln -c Release
 
 Expected: no warnings (`TreatWarningsAsErrors`).
 
-## Q2: Unit, IoC, and tables tests with coverage
+## Q2: Unit, IoC, tables, and integration tests with coverage
+
+Run them the way the shared `nuget-build.yml` does: the default configuration, with coverage and
+`CodeCoverage.runsettings`.
 
 ```powershell
-dotnet test DnDGen.CharacterGen.Tests.Unit -c Release --settings CodeCoverage.runsettings --collect "Code Coverage;Format=cobertura"
+dotnet test DnDGen.CharacterGen.Tests.Unit --collect "Code Coverage;Format=cobertura" --settings CodeCoverage.runsettings --results-directory TestResults
 ```
 
 ```powershell
-dotnet test DnDGen.CharacterGen.Tests.Integration.IoC -c Release --settings CodeCoverage.runsettings --collect "Code Coverage;Format=cobertura"
+dotnet test DnDGen.CharacterGen.Tests.Integration.IoC --collect "Code Coverage;Format=cobertura" --settings CodeCoverage.runsettings --results-directory TestResults
 ```
 
 ```powershell
-dotnet test DnDGen.CharacterGen.Tests.Integration.Tables -c Release --settings CodeCoverage.runsettings --collect "Code Coverage;Format=cobertura"
-```
-
-Expected: all pass. The tables tests prove every rewritten table holds the same values (SC-003).
-
-## Q3: Integration and stress tests
-
-```powershell
-dotnet test DnDGen.CharacterGen.Tests.Integration -c Release --settings CodeCoverage.runsettings --collect "Code Coverage;Format=cobertura"
+dotnet test DnDGen.CharacterGen.Tests.Integration.Tables --collect "Code Coverage;Format=cobertura" --settings CodeCoverage.runsettings --results-directory TestResults
 ```
 
 ```powershell
-dotnet test DnDGen.CharacterGen.Tests.Integration.Stress -c Stress --settings CodeCoverage.runsettings --collect "Code Coverage;Format=cobertura"
+dotnet test DnDGen.CharacterGen.Tests.Integration --collect "Code Coverage;Format=cobertura" --settings CodeCoverage.runsettings --results-directory TestResults
+```
+
+Expected: all pass. The tables tests prove every rewritten table holds the same values (SC-003),
+and the integration tests pass unchanged (SC-002).
+
+## Q3: Stress tests, short run
+
+Locally, the stress tests run in the default configuration. That is the short run
+(`IsFullStress = false`). The full run (`--configuration Stress`) takes about an hour and is left
+to CI, which runs it on every pull request.
+
+```powershell
+dotnet test DnDGen.CharacterGen.Tests.Integration.Stress --collect "Code Coverage;Format=cobertura" --settings CodeCoverage.runsettings --results-directory TestResults
 ```
 
 Expected: all pass, unchanged (SC-002).
 
 ## Q4: Coverage holds
 
-Merge the five cobertura reports, as the shared `nuget-build.yml` does, and compare line and
-branch rates of `DnDGen.CharacterGen.dll` with the baseline recorded in tasks.md after commit 1
-(SC-004). Neither may drop.
+Merge the five cobertura reports as CI does:
+
+```powershell
+dotnet-coverage merge (Get-ChildItem TestResults -Recurse -Filter *.cobertura.xml).FullName --output coverage.cobertura.xml --output-format cobertura
+```
+
+Compare the line and branch rates of `DnDGen.CharacterGen.dll` with the previous row of the
+coverage log in tasks.md. Neither may drop (SC-004). Every row is measured the same way, with the
+short stress run, so the rows compare with each other. CI's full-stress figure is compared with
+the latest release's.
 
 ## Q5: Nothing hand-rolled remains (after the last commit)
 

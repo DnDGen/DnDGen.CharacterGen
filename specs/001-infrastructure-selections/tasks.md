@@ -39,11 +39,12 @@ stop** task: the maintainer reviews the commit before the next phase starts.
 
 - [X] T001 Add `CodeCoverage.runsettings` at the repository root: CreatureGen's file with
   `DnDGen\.CharacterGen\.dll` (already in the working tree)
-- [ ] T002 Run all five tiers with `--settings CodeCoverage.runsettings` (quickstart Q2–Q3) and
+- [X] T002 Run all five tiers with `--settings CodeCoverage.runsettings` (quickstart Q2–Q3) and
   confirm each report covers only `DnDGen.CharacterGen.dll`
-- [ ] T003 Merge the five cobertura reports and record the baseline line and branch rates as the first
+- [X] T003 Merge the five cobertura reports and record the baseline line and branch rates as the first
   row of **Coverage log** at the bottom of this file
-- [ ] T004 Commit and stop: "Add CodeCoverage.runsettings". Wait for the maintainer's review.
+- [X] T004 Commit and stop. `CodeCoverage.runsettings` was already committed in `f13c2665`, so this
+  commit records the baseline and the local short-stress run. Wait for the maintainer's review.
 
 ## Phase 2: Foundational: dead table constants (commit 2)
 
@@ -419,7 +420,7 @@ rates must be at least the previous row's.*
 
 | After | Line coverage | Branch coverage |
 |---|---|---|
-| Phase 1 (baseline) | | |
+| Phase 1 (baseline) | 99.68% (4,009 / 4,022) | 99.73% (1,103 / 1,106) |
 | Phase 2 | | |
 | Phase 3 | | |
 | Phase 4 | | |
