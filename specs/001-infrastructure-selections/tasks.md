@@ -501,6 +501,7 @@ per-tier comparison (`gaps.py`):*
 | Phase 2 | 99.68% (4,009 / 4,022) | 99.71% (1,019 / 1,022): lower. 97 lines and 14 branches are reached only by the random tiers (Phase 2b), and the merge dropped `SetClassNameRandomizer.cs:25`'s 2/2 branches |
 | Phase 2b-1 | 99.70% (4,010 / 4,022) | 99.73% (1,105 / 1,108): back at the baseline; random-only lines now 22 in 7 files, all in 2b-2 |
 | Phase 2b-2 | 99.70% (4,010 / 4,022) | 99.73% (1,107 / 1,110): no line or branch is reached only by the random tiers; 12 lines are reached by no tier (decision pending) |
+| Phase 2b follow-up | 99.75% (4,008 / 4,018) | 99.71% (1,021 / 1,024): lower, but the same 3 branches are uncovered (`Spell.cs:23`, `RandomizerVerifier.cs:42`); only the merged total fell from 1,110 to 1,024, the merge artefact. Line by line across the tiers: 99.73% (1,105 / 1,108), unchanged |
 | Phase 3 | | |
 | Phase 4 | | |
 | Phase 5 | | |
