@@ -48,14 +48,17 @@ Expected: all pass, unchanged (SC-002).
 
 ## Q4: Coverage holds
 
-Compute the union of the five reports line by line. A line is covered if any tier hit it, and its
-branches are the most any tier covered. Compare its line and branch rates for
-`DnDGen.CharacterGen.dll` with the previous row of the coverage log in tasks.md. Neither may drop
-(SC-004).
+Merge the five reports exactly as CI does:
 
-`dotnet-coverage merge`, which CI uses, isn't used for the log. Its cobertura branch total depends
-on which lines the random tiers hit, so it isn't comparable from run to run (see the coverage log's
-note). Every row is measured the same way, with the short stress run.
+```powershell
+dotnet-coverage merge (Get-ChildItem TestResults -Recurse -Filter *.cobertura.xml).FullName --output coverage.cobertura.xml --output-format cobertura
+```
+
+Compare its line and branch rates for `DnDGen.CharacterGen.dll` with the previous row of the
+coverage log in tasks.md. Neither may drop (SC-004). If one drops, compare the per-tier reports. A
+line or branch reached only by the Integration or Stress tiers, which are random, is a missing
+deterministic case, so add one. A line the Unit, IoC, or Tables tiers do cover, but the merge
+reports as 0/0, is a merge artefact, so note it in the row.
 
 ## Q5: Nothing hand-rolled remains (after the last commit)
 

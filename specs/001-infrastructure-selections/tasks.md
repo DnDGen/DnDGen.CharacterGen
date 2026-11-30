@@ -57,6 +57,66 @@ stop** task: the maintainer reviews the commit before the next phase starts.
 - [X] T008 Commit and stop: "Remove table name constants with no table or reader". Wait for the
   maintainer's review.
 
+## Phase 2b: Deterministic coverage for lines only the random tiers reach (commits 2b-1, 2b-2)
+
+**Why**: Phase 2's merged branch coverage fell from 99.73% to 99.71%. The unit, IoC, and tables
+tiers are deterministic. Integration and stress aren't. Across the Phase 1 and 2 runs, 97 lines
+and 14 branches were reached only by the random tiers, so whether they count as covered depends on
+the run. Each is a missing unit case (II.2.c, III), fixed here even though it's outside the
+selector work. The list comes from comparing per-tier reports (scratchpad `gaps.py`). Line numbers
+are as of `e53d4298`.
+
+- **Independent test**: The per-tier comparison finds no line or branch that only Integration or
+  Stress reaches.
+- **Second wobble source**: `dotnet-coverage merge` itself can drop a line's branch data that the
+  per-tier reports have. For example, `SetClassNameRandomizer.cs:25` is 2/2 in the unit report in
+  both runs, but 0/0 in Phase 2's merged report. That isn't a missing case. It is recorded in the
+  coverage log when it moves the total.
+
+### Commit 2b-1: prototypes and verifier
+
+- [ ] T080 [P] [US3] `DnDGen.CharacterGen.Tests.Unit/Alignments/AlignmentGeneratorTests.cs`:
+  `GeneratePrototypes` returns the randomizer's `GetAllPossibleResults`
+  (`Alignments/AlignmentGenerator.cs:13-16`), with 0, 1, and many results.
+- [ ] T081 [P] [US3] `DnDGen.CharacterGen.Tests.Unit/CharacterClasses/CharacterClassGeneratorTests.cs`:
+  `GeneratePrototypes` crosses every class name with every level, and sets `IsNPC` from the
+  `NPCs` class name group (`CharacterClasses/CharacterClassGenerator.cs:119-145`). Cover 0, 1, and
+  many names and levels, and both NPC and non-NPC names.
+- [ ] T082 [P] [US3] `DnDGen.CharacterGen.Tests.Unit/Races/RaceGeneratorTests.cs`:
+  `GeneratePrototypes` crosses every base race with every metarace for the given alignment and
+  class prototype (`Races/RaceGenerator.cs:358-377`). Cover 0, 1, and many.
+- [ ] T083 [US3] `DnDGen.CharacterGen.Tests.Unit/Verifiers/RandomizerVerifierTests.cs`: one case
+  per uncovered outcome in `Verifiers/RandomizerVerifier.cs`, from lines 46–78 (set base race and
+  set metarace that do or don't verify; all-NPC classes with a forced metarace, or with a monster
+  base race randomizer) through the branches at 109, 136, 147, 176–229. Read each branch before
+  writing its case. Each case is named for the outcome a consumer sees.
+- [ ] T084 [US3] Verify (as the convention above). Then rerun the per-tier comparison and confirm
+  none of these four files appears.
+- [ ] T085 Commit and stop: "Cover prototypes and verifier branches deterministically". Wait for
+  the maintainer's review.
+
+### Commit 2b-2: single branches
+
+- [ ] T086 [P] [US3] `FeatFocusGeneratorTests.cs`: both `GenerateAllowingFocusOfAllFrom` overloads
+  return `All` when the focus type is `All`, and otherwise defer to `GenerateFrom`
+  (`Feats/FeatFocusGenerator.cs:167-179`).
+- [ ] T087 [P] [US3] `FeatCollectionsTests.cs`: a feat with fewer than two combinable entries is
+  left as is (`Feats/FeatCollections.cs:43-44`).
+- [ ] T088 [P] [US3] `ArmorGeneratorTests.cs`: `GenerateShieldFrom` returns null with no shield
+  proficiency (`Items/ArmorGenerator.cs:46-47`).
+- [ ] T089 [P] [US3] `WeaponGeneratorTests.cs`: Martial Weapon Proficiency adds the foci of
+  Weapon Familiarity feats to the possible weapons (`Items/WeaponGenerator.cs:99-103`).
+- [ ] T090 [P] [US3] `MagicGeneratorTests.cs`: spells in both lists merge their sources, and are
+  deduplicated only when asked (`Magics/MagicGenerator.cs:106-118`).
+- [ ] T091 [P] [US3] `SpellsGeneratorTests.cs`: a spell quantity without a domain spell adds none
+  (`Magics/SpellsGenerator.cs:245-246`).
+- [ ] T092 [P] [US3] `SkillsGeneratorTests.cs`: a base race with 0 monster hit dice gets no
+  monster skill points (`Skills/SkillsGenerator.cs:106-107`).
+- [ ] T093 [US3] Verify. Then rerun the per-tier comparison and confirm no line or branch remains
+  that only the random tiers reach.
+- [ ] T094 Commit and stop: "Cover single branches deterministically". Wait for the maintainer's
+  review.
+
 ## Phase 3: Skills: `SkillDataSelection` (commit 3) 🎯 sets the patterns
 
 **Goal**: `SkillData` is read as `SkillDataSelection` through `ICollectionDataSelector<T>`, and
@@ -400,6 +460,7 @@ base. Every unit fixture passes with `Mock<ICollectionTypeAndAmountSelector>`.
 ## Dependencies
 
 - Phases run strictly in order, because each is one reviewed commit (Q2).
+- Phase 2b runs before Phase 3. Each later phase's Verify has no random-only lines left to wobble.
 - Phase 3 sets the patterns the later phases reuse.
 - Phases 4 and 5 leave `RequiredFeats.xml` and `RequiredFeatSelection` in place for the rows not
   yet folded. Phase 6 removes them.
@@ -424,20 +485,19 @@ T010, and T011, or T022, T023, and T027. The phases themselves don't overlap.
 *The first row is recorded by T003, and each later row by that phase's Verify task. Each row's
 rates must be at least the previous row's.*
 
-*Rates are the union of the five tiers' cobertura reports, computed line by line (quickstart Q4).
-A line is covered if any tier hit it. Its branches are the most any tier covered. This gives fixed
-denominators: 3,866 lines and 1,110 branches today. `dotnet-coverage merge`'s cobertura output
-doesn't: its branch total moved from 1,106 to 1,022 between two runs of the same code, because it
-depends on which lines the random integration and stress tiers happened to hit.*
-
-*Some branches are covered only by those random tiers, such as `FeatCollections.cs:43`, so a
-branch can come and go between runs with no code change. A drop that traces only to such a branch
-isn't a missing case, and is noted in the row rather than chased.*
+*Rates come from merging the five tiers' cobertura reports with `dotnet-coverage merge`, exactly
+as CI does (quickstart Q4), so they match what CI will see. A drop is investigated with the
+per-tier comparison (`gaps.py`):*
+- *a line or branch only the random tiers reach is a missing deterministic case, and gets one
+  (Phase 2b);*
+- *a line the deterministic tiers do cover, but the merge reports as 0/0, is a merge artefact,
+  and is noted in the row.*
 
 | After | Line coverage | Branch coverage |
 |---|---|---|
-| Phase 1 (baseline) | 99.66% (3,853 / 3,866) | 99.37% (1,103 / 1,110) |
-| Phase 2 | 99.66% (3,853 / 3,866) | 99.46% (1,104 / 1,110): `FeatCollections.cs:43` hit by a random tier this run |
+| Phase 1 (baseline) | 99.68% (4,009 / 4,022) | 99.73% (1,103 / 1,106) |
+| Phase 2 | 99.68% (4,009 / 4,022) | 99.71% (1,019 / 1,022): lower. 97 lines and 14 branches are reached only by the random tiers (Phase 2b), and the merge dropped `SetClassNameRandomizer.cs:25`'s 2/2 branches |
+| Phase 2b | | |
 | Phase 3 | | |
 | Phase 4 | | |
 | Phase 5 | | |
