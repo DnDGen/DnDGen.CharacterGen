@@ -1534,6 +1534,26 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         }
 
         [Test]
+        public void GenerateWith_MonsterBaseRaceWithNoMonsterHitDice_GetsNoMonsterSkills()
+        {
+            mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, GroupConstants.Monsters))
+                .Returns(new[] { race.BaseRace, "other base race" });
+
+            characterClass.Level = 1;
+            classSkillPoints = 1;
+            racialSkillPoints = 2;
+            abilities[AbilityConstants.Intelligence].Value = 10;
+            monsterHitDice = 0;
+            AddMonsterSkills(3);
+            AddClassSkills(2);
+
+            var skills = skillsGenerator.GenerateWith(characterClass, race, abilities).ToArray();
+            var summaries = skills.Select(s => (s.Name, s.RankCap));
+            Assert.That(summaries, Is.EquivalentTo(new[] { ("class skill 2", 4), ("class skill 1", 4) }));
+            Assert.That(skills.Sum(s => s.Ranks), Is.EqualTo(4));
+        }
+
+        [Test]
         public void GenerateWith_OldMonsterSkillsHaveCapIncreased()
         {
             mockCollectionsSelector
@@ -2871,6 +2891,33 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             Assert.That(updatedSkills.First(s => s.IsEqualTo(skills[1])).Bonus, Is.EqualTo(5));
             Assert.That(updatedSkills.First(s => s.IsEqualTo(skills[2])).Bonus, Is.EqualTo(3));
             Assert.That(updatedSkills.First(s => s.IsEqualTo(skills[3])).Bonus, Is.EqualTo(7));
+        }
+
+        [Test]
+        public void UpdateSkillsFromFeats_SkillBonusFeatForASkillTheCharacterLacks_ChangesNoSkills()
+        {
+            var baseAbility = new Ability("base ability");
+
+            var skills = new List<Skill>
+            {
+                new("skill 1", baseAbility, 1),
+                new("skill 2", baseAbility, 1),
+            };
+            skills[0].Bonus = 1;
+            skills[1].Bonus = 2;
+
+            var feats = new List<Feat>
+            {
+                new() { Name = "feat1", Foci = ["skill 4"], Power = 3 },
+            };
+
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, FeatConstants.SkillBonus))
+                .Returns(["feat1"]);
+
+            var updatedSkills = skillsGenerator.UpdateSkillsFromFeats(skills, feats);
+            var summaries = updatedSkills.Select(s => (s.Name, s.Bonus, s.CircumstantialBonus));
+            Assert.That(summaries, Is.EquivalentTo(new[] { ("skill 1", 1, false), ("skill 2", 2, false) }));
         }
 
         [Test]

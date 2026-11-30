@@ -629,6 +629,51 @@ namespace DnDGen.CharacterGen.Tests.Unit.Items
             Assert.That(weapon, Is.EqualTo(magicalWeapon));
         }
 
+        private void SetUpMartialWeaponProficiencyWithFamiliarities(params string[] familiarWeapons)
+        {
+            additionalFeats.Clear();
+            additionalFeats.Add(new Feat { Name = FeatConstants.MartialWeaponProficiency, Foci = [FeatConstants.Foci.All] });
+            if (familiarWeapons.Any())
+                additionalFeats.Add(new Feat { Name = FeatConstants.WeaponFamiliarity, Foci = familiarWeapons });
+
+            allWeapons.Add("martial weapon 1");
+            allWeapons.Add("martial weapon 2");
+            allWeapons.AddRange(familiarWeapons);
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatFoci, FeatConstants.MartialWeaponProficiency))
+                .Returns(["martial weapon 1", "martial weapon 2"]);
+        }
+
+        [Test]
+        public void GenerateFrom_MartialWeaponProficiency_ChoosesFromMartialWeapons_WhenNoWeaponFamiliarity()
+        {
+            SetUpMartialWeaponProficiencyWithFamiliarities();
+            SetupSelectRandomWeapon(["martial weapon 1", "martial weapon 2"], "my random weapon");
+
+            var weapon = weaponGenerator.GenerateFrom(feats, characterClass, race);
+            Assert.That(weapon, Is.EqualTo(magicalWeapon));
+        }
+
+        [Test]
+        public void GenerateFrom_MartialWeaponProficiency_IncludesOneWeaponFamiliarityWeapon()
+        {
+            SetUpMartialWeaponProficiencyWithFamiliarities("familiar weapon 1");
+            SetupSelectRandomWeapon(["martial weapon 1", "martial weapon 2", "familiar weapon 1"], "my random weapon");
+
+            var weapon = weaponGenerator.GenerateFrom(feats, characterClass, race);
+            Assert.That(weapon, Is.EqualTo(magicalWeapon));
+        }
+
+        [Test]
+        public void GenerateFrom_MartialWeaponProficiency_IncludesManyWeaponFamiliarityWeapons()
+        {
+            SetUpMartialWeaponProficiencyWithFamiliarities("familiar weapon 1", "familiar weapon 2");
+            SetupSelectRandomWeapon(["martial weapon 1", "martial weapon 2", "familiar weapon 1", "familiar weapon 2"], "my random weapon");
+
+            var weapon = weaponGenerator.GenerateFrom(feats, characterClass, race);
+            Assert.That(weapon, Is.EqualTo(magicalWeapon));
+        }
+
         [Test]
         public void GenerateFrom_CanWieldSpecificMagicalWeaponProficiency()
         {

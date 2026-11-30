@@ -388,6 +388,30 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         }
 
         [Test]
+        public void RacialFeatAllowingFocusOfAll_GeneratesFocus_WhenFocusTypeIsNotAll()
+        {
+            focusTypes["focus type"] = new[] { "focus 1" };
+            var focus = featFocusGenerator.GenerateAllowingFocusOfAllFrom("feat", "focus type", skills);
+            Assert.That(focus, Is.EqualTo("focus 1"));
+        }
+
+        [Test]
+        public void ClassFeatAllowingFocusOfAll_ReturnsAll_WhenFocusTypeIsAll()
+        {
+            focusTypes["feat"] = new[] { "focus 1" };
+            var focus = featFocusGenerator.GenerateAllowingFocusOfAllFrom("feat", FeatConstants.Foci.All, skills, requiredFeats, otherFeats, characterClass);
+            Assert.That(focus, Is.EqualTo(FeatConstants.Foci.All));
+        }
+
+        [Test]
+        public void ClassFeatAllowingFocusOfAll_GeneratesFocus_WhenFocusTypeIsNotAll()
+        {
+            focusTypes["focus type"] = new[] { "focus 1" };
+            var focus = featFocusGenerator.GenerateAllowingFocusOfAllFrom("feat", "focus type", skills, requiredFeats, otherFeats, characterClass);
+            Assert.That(focus, Is.EqualTo("focus 1"));
+        }
+
+        [Test]
         public void CannotBeProficientInAllFromSkills()
         {
             focusTypes["feat"] = new[] { "focus" };

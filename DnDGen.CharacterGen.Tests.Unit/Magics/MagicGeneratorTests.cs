@@ -218,6 +218,45 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         }
 
         [Test]
+        public void RakshasaKnownSpellsInBothListsMergeSourcesAndAppearOnce()
+        {
+            race.BaseRace = RaceConstants.BaseRaces.Rakshasa;
+            characterClass.Level = 2;
+
+            var spellsPerDay = new List<SpellQuantity> { new() { Level = 1, Quantity = 1, Source = characterClass.Name } };
+            var knownSpells = new List<Spell>
+            {
+                new() { Name = "spell 1", Sources = { [characterClass.Name] = 1 } },
+                new() { Name = "spell 2", Sources = { [characterClass.Name] = 1 } },
+            };
+
+            mockSpellsGenerator.Setup(g => g.GeneratePerDay(characterClass, stats)).Returns(spellsPerDay);
+            mockSpellsGenerator.Setup(g => g.GenerateKnown(characterClass, stats)).Returns(knownSpells);
+
+            var rakshasaSpellsPerDay = new List<SpellQuantity> { new() { Level = 1, Quantity = 1, Source = CharacterClassConstants.Sorcerer } };
+            var rakshasaKnownSpells = new List<Spell>
+            {
+                new() { Name = "spell 1", Sources = { [CharacterClassConstants.Sorcerer] = 2 } },
+                new() { Name = "spell 3", Sources = { [CharacterClassConstants.Sorcerer] = 1 } },
+            };
+
+            mockSpellsGenerator
+                .Setup(g => g.GeneratePerDay(It.Is<CharacterClass>(c => c.Name == CharacterClassConstants.Sorcerer && c.Level == 7), stats))
+                .Returns(rakshasaSpellsPerDay);
+            mockSpellsGenerator
+                .Setup(g => g.GenerateKnown(It.Is<CharacterClass>(c => c.Name == CharacterClassConstants.Sorcerer && c.Level == 7), stats))
+                .Returns(rakshasaKnownSpells);
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.KnownSpells.Select(s => s.Name), Is.EquivalentTo(new[] { "spell 1", "spell 2", "spell 3" }));
+
+            var spellSources = magic.KnownSpells.ToDictionary(s => s.Name, s => s.Sources);
+            Assert.That(spellSources["spell 1"], Is.EquivalentTo(new Dictionary<string, int> { [characterClass.Name] = 1, [CharacterClassConstants.Sorcerer] = 2 }));
+            Assert.That(spellSources["spell 2"], Is.EquivalentTo(new Dictionary<string, int> { [characterClass.Name] = 1 }));
+            Assert.That(spellSources["spell 3"], Is.EquivalentTo(new Dictionary<string, int> { [CharacterClassConstants.Sorcerer] = 1 }));
+        }
+
+        [Test]
         public void DoNotGenerateAnimal()
         {
             mockAnimalGenerator.Setup(g => g.GenerateFrom(alignment, characterClass, race, feats)).Returns(string.Empty);

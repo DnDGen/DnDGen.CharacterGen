@@ -827,6 +827,19 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         }
 
         [Test]
+        public void GenerateKnown_SpecialistGetsNoExtraSpecialistCantrip()
+        {
+            characterClass.SpecialistFields = ["special domain"];
+            SetUpDomain("special domain");
+            AddSpell("special cantrip", "special domain", 0);
+            spellsKnownForClass["0"] = 1;
+            spellsKnownForClass.Remove("1");
+
+            var spellsKnown = spellsGenerator.GenerateKnown(characterClass, abilities).ToList();
+            Assert.That(spellsKnown.Select(s => s.Summary), Is.EqualTo(new[] { "spell 1 (class name/0)" }));
+        }
+
+        [Test]
         public void GenerateKnown_GetRandomKnownNonSpecialistSpellIfAllSpecialistSpellsAreKnown()
         {
             characterClass.SpecialistFields = ["special domain"];
