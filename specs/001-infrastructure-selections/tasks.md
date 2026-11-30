@@ -97,26 +97,26 @@ are as of `e53d4298`.
 
 ### Commit 2b-2: single branches
 
-- [ ] T086 [P] [US3] `FeatFocusGeneratorTests.cs`: both `GenerateAllowingFocusOfAllFrom` overloads
+- [X] T086 [P] [US3] `FeatFocusGeneratorTests.cs`: both `GenerateAllowingFocusOfAllFrom` overloads
   return `All` when the focus type is `All`, and otherwise defer to `GenerateFrom`
   (`Feats/FeatFocusGenerator.cs:167-179`).
-- [ ] T087 [P] [US3] `FeatCollectionsTests.cs`: a feat with fewer than two combinable entries is
+- [X] T087 [P] [US3] `FeatCollectionsTests.cs`: a feat with fewer than two combinable entries is
   left as is (`Feats/FeatCollections.cs:43-44`).
-- [ ] T088 [P] [US3] `ArmorGeneratorTests.cs`: `GenerateShieldFrom` returns null with no shield
+- [X] T088 [P] [US3] `ArmorGeneratorTests.cs`: `GenerateShieldFrom` returns null with no shield
   proficiency (`Items/ArmorGenerator.cs:46-47`).
-- [ ] T089 [P] [US3] `WeaponGeneratorTests.cs`: Martial Weapon Proficiency adds the foci of
+- [X] T089 [P] [US3] `WeaponGeneratorTests.cs`: Martial Weapon Proficiency adds the foci of
   Weapon Familiarity feats to the possible weapons (`Items/WeaponGenerator.cs:99-103`).
-- [ ] T090 [P] [US3] `MagicGeneratorTests.cs`: spells in both lists merge their sources, and are
+- [X] T090 [P] [US3] `MagicGeneratorTests.cs`: spells in both lists merge their sources, and are
   deduplicated only when asked (`Magics/MagicGenerator.cs:106-118`).
-- [ ] T091 [P] [US3] `SpellsGeneratorTests.cs`: a spell quantity without a domain spell adds none
+- [X] T091 [P] [US3] `SpellsGeneratorTests.cs`: a spell quantity without a domain spell adds none
   (`Magics/SpellsGenerator.cs:245-246`).
-- [ ] T092 [P] [US3] `SkillsGeneratorTests.cs`: a base race with 0 monster hit dice gets no
+- [X] T092 [P] [US3] `SkillsGeneratorTests.cs`: a base race with 0 monster hit dice gets no
   monster skill points (`Skills/SkillsGenerator.cs:106-107`); and a skill-bonus feat for a skill the
   character doesn't have changes no skills (`Skills/SkillsGenerator.cs:323-324`, found by the 2b-1
   coverage run).
-- [ ] T093 [US3] Verify. Then rerun the per-tier comparison and confirm no line or branch remains
+- [X] T093 [US3] Verify. Then rerun the per-tier comparison and confirm no line or branch remains
   that only the random tiers reach.
-- [ ] T094 Commit and stop: "Cover single branches deterministically". Wait for the maintainer's
+- [X] T094 Commit and stop: "Cover single branches deterministically". Wait for the maintainer's
   review.
 
 ## Phase 3: Skills: `SkillDataSelection` (commit 3) 🎯 sets the patterns
@@ -500,7 +500,7 @@ per-tier comparison (`gaps.py`):*
 | Phase 1 (baseline) | 99.68% (4,009 / 4,022) | 99.73% (1,103 / 1,106) |
 | Phase 2 | 99.68% (4,009 / 4,022) | 99.71% (1,019 / 1,022): lower. 97 lines and 14 branches are reached only by the random tiers (Phase 2b), and the merge dropped `SetClassNameRandomizer.cs:25`'s 2/2 branches |
 | Phase 2b-1 | 99.70% (4,010 / 4,022) | 99.73% (1,105 / 1,108): back at the baseline; random-only lines now 22 in 7 files, all in 2b-2 |
-| Phase 2b-2 | | |
+| Phase 2b-2 | 99.70% (4,010 / 4,022) | 99.73% (1,107 / 1,110): no line or branch is reached only by the random tiers; 12 lines are reached by no tier (decision pending) |
 | Phase 3 | | |
 | Phase 4 | | |
 | Phase 5 | | |
