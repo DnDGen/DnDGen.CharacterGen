@@ -51,6 +51,16 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             Assert.That(spell.Summary, Is.EqualTo("my spell (my source/9266, my other source/90210)"));
         }
 
+        [Test]
+        public void ToStringIsTheSummary()
+        {
+            spell.Name = "spell 1";
+            spell.Sources["source 1"] = 1;
+            spell.Sources["source 2"] = 2;
+
+            Assert.That(spell.ToString(), Is.EqualTo("spell 1 (source 1/1, source 2/2)"));
+        }
+
         private static Spell BuildSpell(string name, params (string Source, int Level)[] sources)
         {
             var newSpell = new Spell { Name = name };
