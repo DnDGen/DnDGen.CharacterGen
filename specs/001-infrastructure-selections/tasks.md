@@ -129,36 +129,36 @@ passes with `Mock<ICollectionDataSelector<SkillDataSelection>>`.
 
 ### Tests first
 
-- [ ] T009 [P] [US2] Create `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/SkillDataSelectionTests.cs`.
+- [X] T009 [P] [US2] Create `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/SkillDataSelectionTests.cs`.
   - Defaults: `BaseStatName`, `SkillName`, `Focus` `""`; `RandomFociQuantity` 0.
   - `SectionCountIs4`, and `Map` both ways at indices 0–3 (data-model.md).
   - Move the `IsEqualTo` cases from `DnDGen.CharacterGen.Tests.Unit/Skills/Selectors/SkillSelectionTests.cs`,
     including "throws while `RandomFociQuantity` is positive".
-- [ ] T010 [P] [US2] Rebase `DnDGen.CharacterGen.Tests.Integration.Tables/Skills/SkillDataTests.cs`
+- [X] T010 [P] [US2] Rebase `DnDGen.CharacterGen.Tests.Integration.Tables/Skills/SkillDataTests.cs`
   to assert each skill as the one entry `DataHelper.Parse(new SkillDataSelection { ... })`.
   Fixtures keep their values.
-- [ ] T011 [P] [US2] In `DnDGen.CharacterGen.Tests.Integration.IoC/Modules/SelectorsModuleTests.cs`,
+- [X] T011 [P] [US2] In `DnDGen.CharacterGen.Tests.Integration.IoC/Modules/SelectorsModuleTests.cs`,
   replace `AssertNotSingleton<ISkillSelector>()` with
   `AssertNotSingleton<ICollectionDataSelector<SkillDataSelection>>()`
-- [ ] T012 [US2] In `DnDGen.CharacterGen.Tests.Unit/Skills/SkillsGeneratorTests.cs`, replace
+- [X] T012 [US2] In `DnDGen.CharacterGen.Tests.Unit/Skills/SkillsGeneratorTests.cs`, replace
   `Mock<ISkillSelector>` with `Mock<ICollectionDataSelector<SkillDataSelection>>`, set up with
   `SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, skill)`
-- [ ] T013 [US2] Run T009–T012 and confirm they fail for the expected reason: the type is missing,
+- [X] T013 [US2] Run T009–T012 and confirm they fail for the expected reason: the type is missing,
   or the entries are unjoined.
 
 ### Implementation
 
-- [ ] T014 [US2] Create `DnDGen.CharacterGen/Selectors/Selections/SkillDataSelection.cs`, moving
+- [X] T014 [US2] Create `DnDGen.CharacterGen/Selectors/Selections/SkillDataSelection.cs`, moving
   `IsEqualTo` from `Skills/Selectors/SkillSelection.cs`
-- [ ] T015 [US2] Rewrite `DnDGen.CharacterGen/Skills/Tables/SkillData.xml`: join each collection's
+- [X] T015 [US2] Rewrite `DnDGen.CharacterGen/Skills/Tables/SkillData.xml`: join each collection's
   4 entries with `@`, in order
-- [ ] T016 [US2] In `DnDGen.CharacterGen/IoC/Modules/SelectorsModule.cs`, call
+- [X] T016 [US2] In `DnDGen.CharacterGen/IoC/Modules/SelectorsModule.cs`, call
   `Kernel.BindDataSelection<SkillDataSelection>()` and remove the `ISkillSelector` binding
-- [ ] T017 [US2] Switch `DnDGen.CharacterGen/Skills/SkillsGenerator.cs` to
+- [X] T017 [US2] Switch `DnDGen.CharacterGen/Skills/SkillsGenerator.cs` to
   `ICollectionDataSelector<SkillDataSelection>`
-- [ ] T018 [US2] Confirm `SkillsGenerator`, `SelectorsModule`, and their tests are the only users of
+- [X] T018 [US2] Confirm `SkillsGenerator`, `SelectorsModule`, and their tests are the only users of
   `SkillSelection`/`ISkillSelector` (`git grep -w`). The plan found no others.
-- [ ] T019 [US2] Delete these, and the `SkillSelectionData` indices' old consumers:
+- [X] T019 [US2] Delete these, and the `SkillSelectionData` indices' old consumers:
   - `DnDGen.CharacterGen/Skills/Selectors/ISkillSelector.cs`
   - `DnDGen.CharacterGen/Skills/Selectors/SkillSelector.cs`
   - `DnDGen.CharacterGen/Skills/Selectors/SkillSelection.cs`
@@ -167,8 +167,8 @@ passes with `Mock<ICollectionDataSelector<SkillDataSelection>>`.
 
   Keep the indices in `DataIndexConstants`, and their cases in
   `DnDGen.CharacterGen.Tests.Unit/Tables/DataIndexConstantsTests.cs`.
-- [ ] T020 [US3] Verify
-- [ ] T021 Commit and stop: "Read skill data through ICollectionDataSelector". Wait for the
+- [X] T020 [US3] Verify
+- [X] T021 Commit and stop: "Read skill data through ICollectionDataSelector". Wait for the
   maintainer's review.
 
 ## Phase 4: Class feats: `CharacterClassFeatDataSelection` and nested `RequiredFeatDataSelection` (commit 4)
@@ -504,7 +504,7 @@ per-tier comparison (`gaps.py`):*
 | Phase 2b follow-up | 99.75% (4,008 / 4,018) | 99.71% (1,021 / 1,024): lower, but the same 3 branches are uncovered (`Spell.cs:23`, `RandomizerVerifier.cs:42`); only the merged total fell from 1,110 to 1,024, the merge artefact. Line by line across the tiers: 99.73% (1,105 / 1,108), unchanged |
 | Phase 2b uncovered lines | 100.00% (4,018 / 4,018) | 99.90% (1,023 / 1,024): one real partial branch left, `FeatFocusGenerator.cs:150` (no unit test passes a skill that has a focus); case awaiting approval |
 | Phase 2b complete | 100.00% (4,018 / 4,018) | 100.00% (1,012 / 1,012): every line and branch covered, none only by the random tiers |
-| Phase 3 | | |
+| Phase 3 | 100.00% (4,025 / 4,025) | 100.00% (1,018 / 1,018): none only by the random tiers |
 | Phase 4 | | |
 | Phase 5 | | |
 | Phase 6 | | |
