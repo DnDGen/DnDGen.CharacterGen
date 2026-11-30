@@ -311,6 +311,20 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         }
 
         [Test]
+        public void IfAvailableFociFromSkillsContainSkillsWithFoci_UseSkillAndFocus()
+        {
+            focusTypes["focus type"] = new[] { "skill 1/focus 1", "skill 1/focus 2" };
+            featSkillFoci.Add("skill 1/focus 1");
+            featSkillFoci.Add("skill 1/focus 2");
+
+            var stat = new Ability("stat");
+            skills.Add(new Skill("skill 1", stat, 1, "focus 2"));
+
+            var focus = featFocusGenerator.GenerateFrom("featToFill", "focus type", skills);
+            Assert.That(focus, Is.EqualTo("skill 1/focus 2"));
+        }
+
+        [Test]
         public void IfNoWorkingSkillFociFromSkills_ReturnNoFocus()
         {
             focusTypes["focus type"] = new[] { "skill 1" };
