@@ -72,8 +72,7 @@ namespace DnDGen.CharacterGen.Magics
                 rakshasaMagic = MakeSpells(rakshasaMagic, adjustedClass, abilities);
 
                 magic.SpellsPerDay = magic.SpellsPerDay.Union(rakshasaMagic.SpellsPerDay);
-                magic.KnownSpells = CombineSpellLists(magic.KnownSpells, rakshasaMagic.KnownSpells, true);
-                magic.PreparedSpells = CombineSpellLists(magic.PreparedSpells, rakshasaMagic.PreparedSpells, false);
+                magic.KnownSpells = CombineSpellLists(magic.KnownSpells, rakshasaMagic.KnownSpells);
             }
 
             magic.Animal = animalGenerator.GenerateFrom(alignment, characterClass, race, feats);
@@ -96,7 +95,7 @@ namespace DnDGen.CharacterGen.Magics
             return magic;
         }
 
-        private IEnumerable<Spell> CombineSpellLists(IEnumerable<Spell> first, IEnumerable<Spell> second, bool deduplicate)
+        private IEnumerable<Spell> CombineSpellLists(IEnumerable<Spell> first, IEnumerable<Spell> second)
         {
             var adjustedSecond = second;
 
@@ -109,10 +108,6 @@ namespace DnDGen.CharacterGen.Magics
                 spell.Sources = spell.Sources
                     .Union(secondSpell.Sources)
                     .ToDictionary(s => s.Key, s => s.Value);
-                secondSpell.Sources = spell.Sources;
-
-                if (!deduplicate)
-                    continue;
 
                 adjustedSecond = adjustedSecond.Where(s => s.Name != spell.Name);
             }
