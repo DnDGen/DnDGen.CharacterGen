@@ -582,6 +582,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         [Test]
         public void RandomizersVerifiedIfSomeClassesArePlayerClassesAndMetaraceIsForced()
         {
+            classNames.Add(npcs[0]);
             var mockForcableMetaraceRandomizer = SetUpForcableMetaraceRandomizer(true);
 
             var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockForcableMetaraceRandomizer.Object);
@@ -591,6 +592,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         [Test]
         public void AlignmentVerifiedIfSomeClassesArePlayerClassesAndMetaraceIsForced()
         {
+            classNames.Add(npcs[0]);
             var mockForcableMetaraceRandomizer = SetUpForcableMetaraceRandomizer(true);
 
             var verified = verifier.VerifyAlignmentCompatibility(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockForcableMetaraceRandomizer.Object);
@@ -615,6 +617,26 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
 
             var verified = verifier.VerifyAlignmentCompatibility(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, monsterBaseRaceRandomizer, mockMetaraceRandomizer.Object);
             Assert.That(verified, Is.False);
+        }
+
+        [Test]
+        public void RandomizersVerifiedIfSomeClassesArePlayerClassesAndBaseRacesAreMonsters()
+        {
+            classNames.Add(npcs[0]);
+            var monsterBaseRaceRandomizer = GetMonsterBaseRaceRandomizerOffering(race.BaseRace);
+
+            var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, monsterBaseRaceRandomizer, mockMetaraceRandomizer.Object);
+            Assert.That(verified, Is.True);
+        }
+
+        [Test]
+        public void AlignmentVerifiedIfSomeClassesArePlayerClassesAndBaseRacesAreMonsters()
+        {
+            classNames.Add(npcs[0]);
+            var monsterBaseRaceRandomizer = GetMonsterBaseRaceRandomizerOffering(race.BaseRace);
+
+            var verified = verifier.VerifyAlignmentCompatibility(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, monsterBaseRaceRandomizer, mockMetaraceRandomizer.Object);
+            Assert.That(verified, Is.True);
         }
 
         [Test]
