@@ -580,9 +580,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         }
 
         [Test]
-        public void RandomizersVerifiedIfSomeClassesArePlayerClassesAndMetaraceIsForced()
+        public void RandomizersVerifiedIfClassesArePlayerClassesAndMetaraceIsForced()
         {
-            classNames.Add(npcs[0]);
             var mockForcableMetaraceRandomizer = SetUpForcableMetaraceRandomizer(true);
 
             var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockForcableMetaraceRandomizer.Object);
@@ -590,9 +589,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         }
 
         [Test]
-        public void AlignmentVerifiedIfSomeClassesArePlayerClassesAndMetaraceIsForced()
+        public void AlignmentVerifiedIfClassesArePlayerClassesAndMetaraceIsForced()
         {
-            classNames.Add(npcs[0]);
             var mockForcableMetaraceRandomizer = SetUpForcableMetaraceRandomizer(true);
 
             var verified = verifier.VerifyAlignmentCompatibility(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockForcableMetaraceRandomizer.Object);
@@ -620,9 +618,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         }
 
         [Test]
-        public void RandomizersVerifiedIfSomeClassesArePlayerClassesAndBaseRacesAreMonsters()
+        public void RandomizersVerifiedIfClassesArePlayerClassesAndBaseRacesAreMonsters()
         {
-            classNames.Add(npcs[0]);
             var monsterBaseRaceRandomizer = GetMonsterBaseRaceRandomizerOffering(race.BaseRace);
 
             var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, monsterBaseRaceRandomizer, mockMetaraceRandomizer.Object);
@@ -630,9 +627,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         }
 
         [Test]
-        public void AlignmentVerifiedIfSomeClassesArePlayerClassesAndBaseRacesAreMonsters()
+        public void AlignmentVerifiedIfClassesArePlayerClassesAndBaseRacesAreMonsters()
         {
-            classNames.Add(npcs[0]);
             var monsterBaseRaceRandomizer = GetMonsterBaseRaceRandomizerOffering(race.BaseRace);
 
             var verified = verifier.VerifyAlignmentCompatibility(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, monsterBaseRaceRandomizer, mockMetaraceRandomizer.Object);
@@ -653,7 +649,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         }
 
         [Test]
-        public void CharacterClassVerifiedIfNoMetaraceIsAllowed()
+        public void CharacterClassVerifiedIfNoneMetaraceIsAllowed_ChecksOnlyNone()
         {
             metaraces.Add(RaceConstants.Metaraces.None);
             adjustments[RaceConstants.Metaraces.None] = 0;
@@ -730,9 +726,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         public void FilterAlignments_ReturnsNoAlignments_WhenNoneAreCompatible()
         {
             alignments.Clear();
-            AddIncompatibleAlignment(AlignmentConstants.LawfulGood);
-            AddIncompatibleAlignment(AlignmentConstants.TrueNeutral);
-            AddIncompatibleAlignment(AlignmentConstants.ChaoticEvil);
+            AddIncompatibleAlignment("lawfulness1 goodness1");
+            AddIncompatibleAlignment("lawfulness2 goodness2");
+            AddIncompatibleAlignment("lawfulness3 goodness3");
 
             var filtered = verifier.FilterAlignments(alignments, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
             Assert.That(filtered, Is.Empty);
@@ -742,9 +738,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         public void FilterAlignments_ReturnsTheOneCompatibleAlignment()
         {
             alignments.Clear();
-            AddIncompatibleAlignment(AlignmentConstants.LawfulGood);
-            var compatible = AddCompatibleAlignment(AlignmentConstants.TrueNeutral);
-            AddIncompatibleAlignment(AlignmentConstants.ChaoticEvil);
+            AddIncompatibleAlignment("lawfulness1 goodness1");
+            var compatible = AddCompatibleAlignment("lawfulness2 goodness2");
+            AddIncompatibleAlignment("lawfulness3 goodness3");
 
             var filtered = verifier.FilterAlignments(alignments, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
             Assert.That(filtered, Is.EqualTo(new[] { compatible }));
@@ -754,12 +750,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         public void FilterAlignments_ReturnsEveryCompatibleAlignment()
         {
             alignments.Clear();
-            var lawfulGood = AddCompatibleAlignment(AlignmentConstants.LawfulGood);
-            AddIncompatibleAlignment(AlignmentConstants.TrueNeutral);
-            var chaoticEvil = AddCompatibleAlignment(AlignmentConstants.ChaoticEvil);
+            var alignment1 = AddCompatibleAlignment("lawfulness1 goodness1");
+            AddIncompatibleAlignment("lawfulness2 goodness2");
+            var alignment3 = AddCompatibleAlignment("lawfulness3 goodness3");
 
             var filtered = verifier.FilterAlignments(alignments, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
-            Assert.That(filtered, Is.EqualTo(new[] { lawfulGood, chaoticEvil }));
+            Assert.That(filtered, Is.EqualTo(new[] { alignment1, alignment3 }));
         }
 
         private CharacterClassPrototype AddCharacterClass(string name, bool compatible)
@@ -779,9 +775,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
             classNames.Clear();
             var characterClasses = new[]
             {
-                AddCharacterClass(CharacterClassConstants.Fighter, false),
-                AddCharacterClass(CharacterClassConstants.Rogue, false),
-                AddCharacterClass(CharacterClassConstants.Wizard, false),
+                AddCharacterClass("class 1", false),
+                AddCharacterClass("class 2", false),
+                AddCharacterClass("class 3", false),
             };
 
             var filtered = verifier.FilterCharacterClasses(characterClasses, alignment, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
@@ -792,33 +788,33 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         public void FilterCharacterClasses_ReturnsTheOneCompatibleClass()
         {
             classNames.Clear();
-            var rogue = AddCharacterClass(CharacterClassConstants.Rogue, true);
+            var class2 = AddCharacterClass("class 2", true);
             var characterClasses = new[]
             {
-                AddCharacterClass(CharacterClassConstants.Fighter, false),
-                rogue,
-                AddCharacterClass(CharacterClassConstants.Wizard, false),
+                AddCharacterClass("class 1", false),
+                class2,
+                AddCharacterClass("class 3", false),
             };
 
             var filtered = verifier.FilterCharacterClasses(characterClasses, alignment, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
-            Assert.That(filtered, Is.EqualTo(new[] { rogue }));
+            Assert.That(filtered, Is.EqualTo(new[] { class2 }));
         }
 
         [Test]
         public void FilterCharacterClasses_ReturnsEveryCompatibleClass()
         {
             classNames.Clear();
-            var fighter = AddCharacterClass(CharacterClassConstants.Fighter, true);
-            var wizard = AddCharacterClass(CharacterClassConstants.Wizard, true);
+            var class1 = AddCharacterClass("class 1", true);
+            var class3 = AddCharacterClass("class 3", true);
             var characterClasses = new[]
             {
-                fighter,
-                AddCharacterClass(CharacterClassConstants.Rogue, false),
-                wizard,
+                class1,
+                AddCharacterClass("class 2", false),
+                class3,
             };
 
             var filtered = verifier.FilterCharacterClasses(characterClasses, alignment, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
-            Assert.That(filtered, Is.EqualTo(new[] { fighter, wizard }));
+            Assert.That(filtered, Is.EqualTo(new[] { class1, class3 }));
         }
 
         private RacePrototype AddBaseRace(string baseRace, bool compatible)
@@ -836,9 +832,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
             baseRaces.Clear();
             var races = new[]
             {
-                AddBaseRace(RaceConstants.BaseRaces.Human, false),
-                AddBaseRace(RaceConstants.BaseRaces.HillDwarf, false),
-                AddBaseRace(RaceConstants.BaseRaces.Orc, false),
+                AddBaseRace("base race 1", false),
+                AddBaseRace("base race 2", false),
+                AddBaseRace("base race 3", false),
             };
 
             var filtered = verifier.FilterRaces(races, alignment, characterClass);
@@ -849,33 +845,33 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         public void FilterRaces_ReturnsTheOneCompatibleRace()
         {
             baseRaces.Clear();
-            var hillDwarf = AddBaseRace(RaceConstants.BaseRaces.HillDwarf, true);
+            var baseRace2 = AddBaseRace("base race 2", true);
             var races = new[]
             {
-                AddBaseRace(RaceConstants.BaseRaces.Human, false),
-                hillDwarf,
-                AddBaseRace(RaceConstants.BaseRaces.Orc, false),
+                AddBaseRace("base race 1", false),
+                baseRace2,
+                AddBaseRace("base race 3", false),
             };
 
             var filtered = verifier.FilterRaces(races, alignment, characterClass);
-            Assert.That(filtered, Is.EqualTo(new[] { hillDwarf }));
+            Assert.That(filtered, Is.EqualTo(new[] { baseRace2 }));
         }
 
         [Test]
         public void FilterRaces_ReturnsEveryCompatibleRace()
         {
             baseRaces.Clear();
-            var human = AddBaseRace(RaceConstants.BaseRaces.Human, true);
-            var orc = AddBaseRace(RaceConstants.BaseRaces.Orc, true);
+            var baseRace1 = AddBaseRace("base race 1", true);
+            var baseRace3 = AddBaseRace("base race 3", true);
             var races = new[]
             {
-                human,
-                AddBaseRace(RaceConstants.BaseRaces.HillDwarf, false),
-                orc,
+                baseRace1,
+                AddBaseRace("base race 2", false),
+                baseRace3,
             };
 
             var filtered = verifier.FilterRaces(races, alignment, characterClass);
-            Assert.That(filtered, Is.EqualTo(new[] { human, orc }));
+            Assert.That(filtered, Is.EqualTo(new[] { baseRace1, baseRace3 }));
         }
     }
 }

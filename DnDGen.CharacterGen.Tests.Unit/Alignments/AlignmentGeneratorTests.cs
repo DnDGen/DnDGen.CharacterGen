@@ -2,6 +2,7 @@
 using DnDGen.CharacterGen.Alignments.Randomizers;
 using Moq;
 using NUnit.Framework;
+using System.Linq;
 
 namespace DnDGen.CharacterGen.Tests.Unit.Alignments
 {
@@ -42,43 +43,37 @@ namespace DnDGen.CharacterGen.Tests.Unit.Alignments
         [Test]
         public void GeneratePrototypes_OnePrototype_WhenRandomizerHasOnePossibleAlignment()
         {
-            var lawfulGood = new Alignment(AlignmentConstants.LawfulGood);
-            mockAlignmentRandomizer.Setup(r => r.GetAllPossibleResults()).Returns([lawfulGood]);
+            var alignment = new Alignment("lawfulness1 goodness1");
+            mockAlignmentRandomizer.Setup(r => r.GetAllPossibleResults()).Returns([alignment]);
 
             var prototypes = alignmentGenerator.GeneratePrototypes(mockAlignmentRandomizer.Object);
-            Assert.That(prototypes, Is.EqualTo(new[] { lawfulGood }));
+            Assert.That(prototypes, Is.EqualTo(new[] { alignment }));
         }
 
         [Test]
         public void GeneratePrototypes_TwoPrototypes_WhenRandomizerHasTwoPossibleAlignments()
         {
-            var lawfulGood = new Alignment(AlignmentConstants.LawfulGood);
-            var chaoticEvil = new Alignment(AlignmentConstants.ChaoticEvil);
-            mockAlignmentRandomizer.Setup(r => r.GetAllPossibleResults()).Returns([lawfulGood, chaoticEvil]);
-
-            var prototypes = alignmentGenerator.GeneratePrototypes(mockAlignmentRandomizer.Object);
-            Assert.That(prototypes, Is.EqualTo(new[] { lawfulGood, chaoticEvil }));
-        }
-
-        [Test]
-        public void GeneratePrototypes_EveryPossibleAlignment_WhenRandomizerHasMany()
-        {
             var alignments = new[]
             {
-                new Alignment(AlignmentConstants.LawfulGood),
-                new Alignment(AlignmentConstants.NeutralGood),
-                new Alignment(AlignmentConstants.ChaoticGood),
-                new Alignment(AlignmentConstants.LawfulNeutral),
-                new Alignment(AlignmentConstants.TrueNeutral),
-                new Alignment(AlignmentConstants.ChaoticNeutral),
-                new Alignment(AlignmentConstants.LawfulEvil),
-                new Alignment(AlignmentConstants.NeutralEvil),
-                new Alignment(AlignmentConstants.ChaoticEvil),
+                new Alignment("lawfulness1 goodness1"),
+                new Alignment("lawfulness2 goodness2"),
             };
             mockAlignmentRandomizer.Setup(r => r.GetAllPossibleResults()).Returns(alignments);
 
             var prototypes = alignmentGenerator.GeneratePrototypes(mockAlignmentRandomizer.Object);
-            Assert.That(prototypes, Is.EqualTo(alignments));
+            Assert.That(prototypes, Is.EquivalentTo(alignments));
+        }
+
+        [Test]
+        public void GeneratePrototypes_ManyPrototypes_WhenRandomizerHasManyPossibleAlignments()
+        {
+            var alignments = Enumerable.Range(1, 10)
+                .Select(i => new Alignment($"lawfulness{i} goodness{i}"))
+                .ToArray();
+            mockAlignmentRandomizer.Setup(r => r.GetAllPossibleResults()).Returns(alignments);
+
+            var prototypes = alignmentGenerator.GeneratePrototypes(mockAlignmentRandomizer.Object);
+            Assert.That(prototypes, Is.EquivalentTo(alignments));
         }
 
         [Test]

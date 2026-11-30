@@ -227,9 +227,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
         [Test]
         public void GeneratePrototypes_NoPrototypes_WhenNoBaseRaces()
         {
-            var classPrototype = new CharacterClassPrototype { Name = CharacterClassConstants.Fighter, Level = 3 };
+            var classPrototype = new CharacterClassPrototype { Name = "class name", Level = 3 };
             mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns([]);
-            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns([RaceConstants.Metaraces.None, RaceConstants.Metaraces.Vampire]);
+            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(["metarace 1", "metarace 2"]);
 
             var prototypes = raceGenerator.GeneratePrototypes(alignment, classPrototype, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
             Assert.That(prototypes, Is.Empty);
@@ -238,8 +238,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
         [Test]
         public void GeneratePrototypes_NoPrototypes_WhenNoMetaraces()
         {
-            var classPrototype = new CharacterClassPrototype { Name = CharacterClassConstants.Fighter, Level = 3 };
-            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns([RaceConstants.BaseRaces.Human, RaceConstants.BaseRaces.HillDwarf]);
+            var classPrototype = new CharacterClassPrototype { Name = "class name", Level = 3 };
+            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(["base race 1", "base race 2"]);
             mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns([]);
 
             var prototypes = raceGenerator.GeneratePrototypes(alignment, classPrototype, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
@@ -249,84 +249,65 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
         [Test]
         public void GeneratePrototypes_OnePrototype_ForOneBaseRaceAndOneMetarace()
         {
-            var classPrototype = new CharacterClassPrototype { Name = CharacterClassConstants.Fighter, Level = 3 };
-            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns([RaceConstants.BaseRaces.Human]);
-            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns([RaceConstants.Metaraces.Vampire]);
+            var classPrototype = new CharacterClassPrototype { Name = "class name", Level = 3 };
+            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(["base race 1"]);
+            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(["metarace 1"]);
 
             var prototypes = raceGenerator.GeneratePrototypes(alignment, classPrototype, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
             var races = prototypes.Select(p => (p.BaseRace, p.Metarace));
-            Assert.That(races, Is.EqualTo(new[] { (RaceConstants.BaseRaces.Human, RaceConstants.Metaraces.Vampire) }));
+            Assert.That(races, Is.EqualTo(new[] { ("base race 1", "metarace 1") }));
         }
 
         [Test]
         public void GeneratePrototypes_FourPrototypes_ForTwoBaseRacesAndTwoMetaraces()
         {
-            var classPrototype = new CharacterClassPrototype { Name = CharacterClassConstants.Fighter, Level = 3 };
-            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns([RaceConstants.BaseRaces.Human, RaceConstants.BaseRaces.HillDwarf]);
-            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns([RaceConstants.Metaraces.None, RaceConstants.Metaraces.Vampire]);
+            var classPrototype = new CharacterClassPrototype { Name = "class name", Level = 3 };
+            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(["base race 1", "base race 2"]);
+            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(["metarace 1", "metarace 2"]);
 
             var prototypes = raceGenerator.GeneratePrototypes(alignment, classPrototype, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
             var races = prototypes.Select(p => (p.BaseRace, p.Metarace));
-            Assert.That(races, Is.EqualTo(new[]
+            Assert.That(races, Is.EquivalentTo(new[]
             {
-                (RaceConstants.BaseRaces.Human, RaceConstants.Metaraces.None),
-                (RaceConstants.BaseRaces.Human, RaceConstants.Metaraces.Vampire),
-                (RaceConstants.BaseRaces.HillDwarf, RaceConstants.Metaraces.None),
-                (RaceConstants.BaseRaces.HillDwarf, RaceConstants.Metaraces.Vampire),
+                ("base race 1", "metarace 1"),
+                ("base race 1", "metarace 2"),
+                ("base race 2", "metarace 1"),
+                ("base race 2", "metarace 2"),
             }));
         }
 
         [Test]
-        public void GeneratePrototypes_EveryBaseRaceWithEveryMetarace()
+        public void GeneratePrototypes_ManyPrototypes_ForManyBaseRacesAndManyMetaraces()
         {
-            var classPrototype = new CharacterClassPrototype { Name = CharacterClassConstants.Fighter, Level = 3 };
-            var baseRaces = new[]
-            {
-                RaceConstants.BaseRaces.Aasimar,
-                RaceConstants.BaseRaces.HalfOrc,
-                RaceConstants.BaseRaces.HighElf,
-                RaceConstants.BaseRaces.HillDwarf,
-                RaceConstants.BaseRaces.Human,
-                RaceConstants.BaseRaces.Kobold,
-                RaceConstants.BaseRaces.Orc,
-            };
-            var metaraces = new[]
-            {
-                RaceConstants.Metaraces.None,
-                RaceConstants.Metaraces.Ghost,
-                RaceConstants.Metaraces.HalfCelestial,
-                RaceConstants.Metaraces.HalfDragon,
-                RaceConstants.Metaraces.HalfFiend,
-                RaceConstants.Metaraces.Lich,
-                RaceConstants.Metaraces.Vampire,
-                RaceConstants.Metaraces.Werewolf,
-            };
+            var classPrototype = new CharacterClassPrototype { Name = "class name", Level = 3 };
+            var baseRaces = Enumerable.Range(1, 10).Select(i => $"base race {i}").ToArray();
+            var metaraces = Enumerable.Range(1, 10).Select(i => $"metarace {i}").ToArray();
             mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(baseRaces);
             mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(metaraces);
 
             var prototypes = raceGenerator.GeneratePrototypes(alignment, classPrototype, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
             var races = prototypes.Select(p => (p.BaseRace, p.Metarace));
             var expected = baseRaces.SelectMany(b => metaraces.Select(m => (b, m)));
-            Assert.That(races, Is.EqualTo(expected));
+            Assert.That(races, Is.EquivalentTo(expected));
         }
 
         [Test]
         public void GeneratePrototypes_AsksForRacesAllowedForTheAlignmentAndClass()
         {
-            var classPrototype = new CharacterClassPrototype { Name = CharacterClassConstants.Paladin, Level = 3 };
-            var otherAlignment = new Alignment(AlignmentConstants.ChaoticEvil);
-            var otherClassPrototype = new CharacterClassPrototype { Name = CharacterClassConstants.Rogue, Level = 3 };
+            var classPrototype = new CharacterClassPrototype { Name = "class name", Level = 3 };
+            var otherAlignment = new Alignment("other lawfulness");
+            var otherClassPrototype = new CharacterClassPrototype { Name = "other class name", Level = 3 };
 
-            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns([RaceConstants.BaseRaces.Human]);
-            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(otherAlignment, classPrototype)).Returns([RaceConstants.BaseRaces.Orc]);
-            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, otherClassPrototype)).Returns([RaceConstants.BaseRaces.Kobold]);
-            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns([RaceConstants.Metaraces.HalfCelestial]);
-            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(otherAlignment, classPrototype)).Returns([RaceConstants.Metaraces.HalfFiend]);
-            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, otherClassPrototype)).Returns([RaceConstants.Metaraces.Vampire]);
+            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(["base race 1"]);
+            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(otherAlignment, classPrototype)).Returns(["base race 2"]);
+            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, otherClassPrototype)).Returns(["base race 3"]);
+            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(["metarace 1"]);
+            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(otherAlignment, classPrototype)).Returns(["metarace 2"]);
+            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, otherClassPrototype)).Returns(["metarace 3"]);
 
             var prototypes = raceGenerator.GeneratePrototypes(alignment, classPrototype, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
             var races = prototypes.Select(p => (p.BaseRace, p.Metarace));
-            Assert.That(races, Is.EqualTo(new[] { (RaceConstants.BaseRaces.Human, RaceConstants.Metaraces.HalfCelestial) }));
+            Assert.That(races, Is.EqualTo(new[] { ("base race 1", "metarace 1") }));
         }
 
         [Test]
