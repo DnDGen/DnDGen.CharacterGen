@@ -151,7 +151,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         }
 
         [Test]
-        [Ignore("No levels will never be a valid use case")]
         public void RandomizersNotVerifiedIfNoLevels()
         {
             levels.Clear();
@@ -252,7 +251,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         }
 
         [Test]
-        [Ignore("No levels will never be a valid use case")]
         public void AlignmentNotVerifiedIfNoLevels()
         {
             levels.Clear();
