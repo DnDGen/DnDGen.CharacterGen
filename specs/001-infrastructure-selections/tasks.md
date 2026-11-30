@@ -75,24 +75,24 @@ are as of `e53d4298`.
 
 ### Commit 2b-1: prototypes and verifier
 
-- [ ] T080 [P] [US3] `DnDGen.CharacterGen.Tests.Unit/Alignments/AlignmentGeneratorTests.cs`:
+- [X] T080 [P] [US3] `DnDGen.CharacterGen.Tests.Unit/Alignments/AlignmentGeneratorTests.cs`:
   `GeneratePrototypes` returns the randomizer's `GetAllPossibleResults`
   (`Alignments/AlignmentGenerator.cs:13-16`), with 0, 1, and many results.
-- [ ] T081 [P] [US3] `DnDGen.CharacterGen.Tests.Unit/CharacterClasses/CharacterClassGeneratorTests.cs`:
+- [X] T081 [P] [US3] `DnDGen.CharacterGen.Tests.Unit/CharacterClasses/CharacterClassGeneratorTests.cs`:
   `GeneratePrototypes` crosses every class name with every level, and sets `IsNPC` from the
   `NPCs` class name group (`CharacterClasses/CharacterClassGenerator.cs:119-145`). Cover 0, 1, and
   many names and levels, and both NPC and non-NPC names.
-- [ ] T082 [P] [US3] `DnDGen.CharacterGen.Tests.Unit/Races/RaceGeneratorTests.cs`:
+- [X] T082 [P] [US3] `DnDGen.CharacterGen.Tests.Unit/Races/RaceGeneratorTests.cs`:
   `GeneratePrototypes` crosses every base race with every metarace for the given alignment and
   class prototype (`Races/RaceGenerator.cs:358-377`). Cover 0, 1, and many.
-- [ ] T083 [US3] `DnDGen.CharacterGen.Tests.Unit/Verifiers/RandomizerVerifierTests.cs`: one case
+- [X] T083 [US3] `DnDGen.CharacterGen.Tests.Unit/Verifiers/RandomizerVerifierTests.cs`: one case
   per uncovered outcome in `Verifiers/RandomizerVerifier.cs`, from lines 46–78 (set base race and
   set metarace that do or don't verify; all-NPC classes with a forced metarace, or with a monster
   base race randomizer) through the branches at 109, 136, 147, 176–229. Read each branch before
   writing its case. Each case is named for the outcome a consumer sees.
-- [ ] T084 [US3] Verify (as the convention above). Then rerun the per-tier comparison and confirm
+- [X] T084 [US3] Verify (as the convention above). Then rerun the per-tier comparison and confirm
   none of these four files appears.
-- [ ] T085 Commit and stop: "Cover prototypes and verifier branches deterministically". Wait for
+- [X] T085 Commit and stop: "Cover prototypes and verifier branches deterministically". Wait for
   the maintainer's review.
 
 ### Commit 2b-2: single branches
@@ -111,7 +111,9 @@ are as of `e53d4298`.
 - [ ] T091 [P] [US3] `SpellsGeneratorTests.cs`: a spell quantity without a domain spell adds none
   (`Magics/SpellsGenerator.cs:245-246`).
 - [ ] T092 [P] [US3] `SkillsGeneratorTests.cs`: a base race with 0 monster hit dice gets no
-  monster skill points (`Skills/SkillsGenerator.cs:106-107`).
+  monster skill points (`Skills/SkillsGenerator.cs:106-107`); and a skill-bonus feat for a skill the
+  character doesn't have changes no skills (`Skills/SkillsGenerator.cs:323-324`, found by the 2b-1
+  coverage run).
 - [ ] T093 [US3] Verify. Then rerun the per-tier comparison and confirm no line or branch remains
   that only the random tiers reach.
 - [ ] T094 Commit and stop: "Cover single branches deterministically". Wait for the maintainer's
@@ -497,7 +499,8 @@ per-tier comparison (`gaps.py`):*
 |---|---|---|
 | Phase 1 (baseline) | 99.68% (4,009 / 4,022) | 99.73% (1,103 / 1,106) |
 | Phase 2 | 99.68% (4,009 / 4,022) | 99.71% (1,019 / 1,022): lower. 97 lines and 14 branches are reached only by the random tiers (Phase 2b), and the merge dropped `SetClassNameRandomizer.cs:25`'s 2/2 branches |
-| Phase 2b | | |
+| Phase 2b-1 | 99.70% (4,010 / 4,022) | 99.73% (1,105 / 1,108): back at the baseline; random-only lines now 22 in 7 files, all in 2b-2 |
+| Phase 2b-2 | | |
 | Phase 3 | | |
 | Phase 4 | | |
 | Phase 5 | | |
