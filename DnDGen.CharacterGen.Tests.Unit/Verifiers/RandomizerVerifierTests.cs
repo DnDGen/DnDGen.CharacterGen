@@ -5,10 +5,13 @@ using DnDGen.CharacterGen.CharacterClasses.Randomizers.ClassNames;
 using DnDGen.CharacterGen.CharacterClasses.Randomizers.Levels;
 using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Races.Randomizers;
+using DnDGen.CharacterGen.Races.Randomizers.BaseRaces;
+using DnDGen.CharacterGen.Races.Randomizers.Metaraces;
 using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.CharacterGen.Verifiers;
 using DnDGen.Infrastructure.Selectors.Collections;
+using DnDGen.Infrastructure.Selectors.Percentiles;
 using Moq;
 using NUnit.Framework;
 using System;
@@ -417,6 +420,440 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
 
             var verified = verifier.VerifyRaceCompatibility(alignment, characterClass, race);
             Assert.That(verified, Is.True);
+        }
+
+        private Mock<ISetBaseRaceRandomizer> SetUpSetBaseRaceRandomizer(string setBaseRace)
+        {
+            var mockSetBaseRaceRandomizer = new Mock<ISetBaseRaceRandomizer>();
+            mockSetBaseRaceRandomizer.SetupGet(r => r.SetBaseRace).Returns(setBaseRace);
+            mockSetBaseRaceRandomizer.Setup(r => r.GetAllPossible(It.IsAny<Alignment>(), It.IsAny<CharacterClassPrototype>())).Returns([setBaseRace]);
+            return mockSetBaseRaceRandomizer;
+        }
+
+        private Mock<ISetMetaraceRandomizer> SetUpSetMetaraceRandomizer(string setMetarace)
+        {
+            var mockSetMetaraceRandomizer = new Mock<ISetMetaraceRandomizer>();
+            mockSetMetaraceRandomizer.SetupGet(r => r.SetMetarace).Returns(setMetarace);
+            mockSetMetaraceRandomizer.Setup(r => r.GetAllPossible(It.IsAny<Alignment>(), It.IsAny<CharacterClassPrototype>())).Returns([setMetarace]);
+            return mockSetMetaraceRandomizer;
+        }
+
+        private Mock<IForcableMetaraceRandomizer> SetUpForcableMetaraceRandomizer(bool forceMetarace)
+        {
+            var mockForcableMetaraceRandomizer = new Mock<IForcableMetaraceRandomizer>();
+            mockForcableMetaraceRandomizer.SetupGet(r => r.ForceMetarace).Returns(forceMetarace);
+            mockForcableMetaraceRandomizer.Setup(r => r.GetAllPossible(It.IsAny<Alignment>(), It.IsAny<CharacterClassPrototype>())).Returns(metaraces);
+            return mockForcableMetaraceRandomizer;
+        }
+
+        private MonsterBaseRaceRandomizer GetMonsterBaseRaceRandomizerOffering(string monsterBaseRace)
+        {
+            var tableName = string.Format(TableNameConstants.Formattable.Percentile.GOODNESSCLASSBaseRaces, alignment.Goodness, characterClass.Name);
+            var mockPercentileSelector = new Mock<IPercentileSelector>();
+            mockPercentileSelector.Setup(s => s.SelectAllFrom(Config.Name, tableName)).Returns([monsterBaseRace]);
+            mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, GroupConstants.Monsters)).Returns([monsterBaseRace]);
+
+            var monsterBaseRaceRandomizer = new MonsterBaseRaceRandomizer(mockPercentileSelector.Object, mockCollectionsSelector.Object);
+            Assert.That(monsterBaseRaceRandomizer.GetAllPossible(alignment, characterClass), Is.EqualTo(new[] { monsterBaseRace }), "Monster base race randomizer setup");
+
+            return monsterBaseRaceRandomizer;
+        }
+
+        [Test]
+        public void RandomizersNotVerifiedIfSetBaseRaceNotAllowedForAlignment()
+        {
+            var mockSetBaseRaceRandomizer = SetUpSetBaseRaceRandomizer("other base race");
+
+            var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockSetBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(verified, Is.False);
+            mockSetBaseRaceRandomizer.Verify(r => r.GetAllPossible(It.IsAny<Alignment>(), It.IsAny<CharacterClassPrototype>()), Times.Never);
+            mockMetaraceRandomizer.Verify(r => r.GetAllPossible(It.IsAny<Alignment>(), It.IsAny<CharacterClassPrototype>()), Times.Never);
+        }
+
+        [Test]
+        public void AlignmentNotVerifiedIfSetBaseRaceNotAllowedForAlignment()
+        {
+            var mockSetBaseRaceRandomizer = SetUpSetBaseRaceRandomizer("other base race");
+
+            var verified = verifier.VerifyAlignmentCompatibility(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockSetBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(verified, Is.False);
+            mockSetBaseRaceRandomizer.Verify(r => r.GetAllPossible(It.IsAny<Alignment>(), It.IsAny<CharacterClassPrototype>()), Times.Never);
+            mockMetaraceRandomizer.Verify(r => r.GetAllPossible(It.IsAny<Alignment>(), It.IsAny<CharacterClassPrototype>()), Times.Never);
+        }
+
+        [Test]
+        public void RandomizersVerifiedIfSetBaseRaceAllowedForAlignment()
+        {
+            var mockSetBaseRaceRandomizer = SetUpSetBaseRaceRandomizer(race.BaseRace);
+
+            var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockSetBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(verified, Is.True);
+        }
+
+        [Test]
+        public void AlignmentVerifiedIfSetBaseRaceAllowedForAlignment()
+        {
+            var mockSetBaseRaceRandomizer = SetUpSetBaseRaceRandomizer(race.BaseRace);
+
+            var verified = verifier.VerifyAlignmentCompatibility(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockSetBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(verified, Is.True);
+        }
+
+        [Test]
+        public void RandomizersNotVerifiedIfSetMetaraceNotAllowedForAlignment()
+        {
+            var mockSetMetaraceRandomizer = SetUpSetMetaraceRandomizer("other metarace");
+
+            var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockSetMetaraceRandomizer.Object);
+            Assert.That(verified, Is.False);
+            mockSetMetaraceRandomizer.Verify(r => r.GetAllPossible(It.IsAny<Alignment>(), It.IsAny<CharacterClassPrototype>()), Times.Never);
+            mockBaseRaceRandomizer.Verify(r => r.GetAllPossible(It.IsAny<Alignment>(), It.IsAny<CharacterClassPrototype>()), Times.Never);
+        }
+
+        [Test]
+        public void AlignmentNotVerifiedIfSetMetaraceNotAllowedForAlignment()
+        {
+            var mockSetMetaraceRandomizer = SetUpSetMetaraceRandomizer("other metarace");
+
+            var verified = verifier.VerifyAlignmentCompatibility(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockSetMetaraceRandomizer.Object);
+            Assert.That(verified, Is.False);
+            mockSetMetaraceRandomizer.Verify(r => r.GetAllPossible(It.IsAny<Alignment>(), It.IsAny<CharacterClassPrototype>()), Times.Never);
+            mockBaseRaceRandomizer.Verify(r => r.GetAllPossible(It.IsAny<Alignment>(), It.IsAny<CharacterClassPrototype>()), Times.Never);
+        }
+
+        [Test]
+        public void RandomizersVerifiedIfSetMetaraceAllowedForAlignment()
+        {
+            var mockSetMetaraceRandomizer = SetUpSetMetaraceRandomizer(race.Metarace);
+
+            var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockSetMetaraceRandomizer.Object);
+            Assert.That(verified, Is.True);
+        }
+
+        [Test]
+        public void AlignmentVerifiedIfSetMetaraceAllowedForAlignment()
+        {
+            var mockSetMetaraceRandomizer = SetUpSetMetaraceRandomizer(race.Metarace);
+
+            var verified = verifier.VerifyAlignmentCompatibility(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockSetMetaraceRandomizer.Object);
+            Assert.That(verified, Is.True);
+        }
+
+        [Test]
+        public void RandomizersNotVerifiedIfAllClassesAreNPCsAndMetaraceIsForced()
+        {
+            npcs.Add(characterClass.Name);
+            var mockForcableMetaraceRandomizer = SetUpForcableMetaraceRandomizer(true);
+
+            var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockForcableMetaraceRandomizer.Object);
+            Assert.That(verified, Is.False);
+        }
+
+        [Test]
+        public void AlignmentNotVerifiedIfAllClassesAreNPCsAndMetaraceIsForced()
+        {
+            npcs.Add(characterClass.Name);
+            var mockForcableMetaraceRandomizer = SetUpForcableMetaraceRandomizer(true);
+
+            var verified = verifier.VerifyAlignmentCompatibility(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockForcableMetaraceRandomizer.Object);
+            Assert.That(verified, Is.False);
+        }
+
+        [Test]
+        public void RandomizersVerifiedIfAllClassesAreNPCsAndMetaraceIsNotForced()
+        {
+            npcs.Add(characterClass.Name);
+            var mockForcableMetaraceRandomizer = SetUpForcableMetaraceRandomizer(false);
+
+            var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockForcableMetaraceRandomizer.Object);
+            Assert.That(verified, Is.True);
+        }
+
+        [Test]
+        public void AlignmentVerifiedIfAllClassesAreNPCsAndMetaraceIsNotForced()
+        {
+            npcs.Add(characterClass.Name);
+            var mockForcableMetaraceRandomizer = SetUpForcableMetaraceRandomizer(false);
+
+            var verified = verifier.VerifyAlignmentCompatibility(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockForcableMetaraceRandomizer.Object);
+            Assert.That(verified, Is.True);
+        }
+
+        [Test]
+        public void RandomizersVerifiedIfSomeClassesArePlayerClassesAndMetaraceIsForced()
+        {
+            var mockForcableMetaraceRandomizer = SetUpForcableMetaraceRandomizer(true);
+
+            var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockForcableMetaraceRandomizer.Object);
+            Assert.That(verified, Is.True);
+        }
+
+        [Test]
+        public void AlignmentVerifiedIfSomeClassesArePlayerClassesAndMetaraceIsForced()
+        {
+            var mockForcableMetaraceRandomizer = SetUpForcableMetaraceRandomizer(true);
+
+            var verified = verifier.VerifyAlignmentCompatibility(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockForcableMetaraceRandomizer.Object);
+            Assert.That(verified, Is.True);
+        }
+
+        [Test]
+        public void RandomizersNotVerifiedIfAllClassesAreNPCsAndBaseRacesAreMonsters()
+        {
+            npcs.Add(characterClass.Name);
+            var monsterBaseRaceRandomizer = GetMonsterBaseRaceRandomizerOffering(race.BaseRace);
+
+            var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, monsterBaseRaceRandomizer, mockMetaraceRandomizer.Object);
+            Assert.That(verified, Is.False);
+        }
+
+        [Test]
+        public void AlignmentNotVerifiedIfAllClassesAreNPCsAndBaseRacesAreMonsters()
+        {
+            npcs.Add(characterClass.Name);
+            var monsterBaseRaceRandomizer = GetMonsterBaseRaceRandomizerOffering(race.BaseRace);
+
+            var verified = verifier.VerifyAlignmentCompatibility(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, monsterBaseRaceRandomizer, mockMetaraceRandomizer.Object);
+            Assert.That(verified, Is.False);
+        }
+
+        [Test]
+        public void CharacterClassNotVerifiedIfClassNotAllowedForAlignment()
+        {
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, alignment.Full))
+                .Returns(["other class name"]);
+
+            var verified = verifier.VerifyCharacterClassCompatibility(alignment, characterClass, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(verified, Is.False);
+            mockBaseRaceRandomizer.Verify(r => r.GetAllPossible(It.IsAny<Alignment>(), It.IsAny<CharacterClassPrototype>()), Times.Never);
+            mockMetaraceRandomizer.Verify(r => r.GetAllPossible(It.IsAny<Alignment>(), It.IsAny<CharacterClassPrototype>()), Times.Never);
+        }
+
+        [Test]
+        public void CharacterClassVerifiedIfNoMetaraceIsAllowed()
+        {
+            metaraces.Add(RaceConstants.Metaraces.None);
+            adjustments[RaceConstants.Metaraces.None] = 0;
+
+            var verified = verifier.VerifyCharacterClassCompatibility(alignment, characterClass, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(verified, Is.True);
+            mockAdjustmentsSelector.Verify(s => s.SelectFrom(TableNameConstants.Set.Adjustments.LevelAdjustments, RaceConstants.Metaraces.None), Times.Once);
+            mockAdjustmentsSelector.Verify(s => s.SelectFrom(TableNameConstants.Set.Adjustments.LevelAdjustments, race.Metarace), Times.Never);
+        }
+
+        [Test]
+        public void RaceNotVerifiedIfBaseRaceNotAllowedForAlignment()
+        {
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, alignment.Full))
+                .Returns(["other base race"]);
+
+            var verified = verifier.VerifyRaceCompatibility(alignment, characterClass, race);
+            Assert.That(verified, Is.False);
+        }
+
+        [Test]
+        public void RaceNotVerifiedIfBaseRaceNotAllowedForCharacterClass()
+        {
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, characterClass.Name))
+                .Returns(["other base race"]);
+
+            var verified = verifier.VerifyRaceCompatibility(alignment, characterClass, race);
+            Assert.That(verified, Is.False);
+        }
+
+        [Test]
+        public void RaceNotVerifiedIfMetaraceNotAllowedForAlignment()
+        {
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.MetaraceGroups, alignment.Full))
+                .Returns(["other metarace"]);
+
+            var verified = verifier.VerifyRaceCompatibility(alignment, characterClass, race);
+            Assert.That(verified, Is.False);
+        }
+
+        [Test]
+        public void RaceNotVerifiedIfMetaraceNotAllowedForCharacterClass()
+        {
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.MetaraceGroups, characterClass.Name))
+                .Returns(["other metarace"]);
+
+            var verified = verifier.VerifyRaceCompatibility(alignment, characterClass, race);
+            Assert.That(verified, Is.False);
+        }
+
+        private Alignment AddIncompatibleAlignment(string full)
+        {
+            var incompatible = new Alignment(full);
+            alignments.Add(incompatible);
+            mockClassNameRandomizer.Setup(r => r.GetAllPossibleResults(incompatible)).Returns([]);
+            return incompatible;
+        }
+
+        private Alignment AddCompatibleAlignment(string full)
+        {
+            var compatible = new Alignment(full);
+            alignments.Add(compatible);
+            mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, compatible.Full)).Returns(classNames);
+            mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, compatible.Full)).Returns(baseRaces);
+            mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.MetaraceGroups, compatible.Full)).Returns(metaraces);
+            return compatible;
+        }
+
+        [Test]
+        public void FilterAlignments_ReturnsNoAlignments_WhenNoneAreCompatible()
+        {
+            alignments.Clear();
+            AddIncompatibleAlignment(AlignmentConstants.LawfulGood);
+            AddIncompatibleAlignment(AlignmentConstants.TrueNeutral);
+            AddIncompatibleAlignment(AlignmentConstants.ChaoticEvil);
+
+            var filtered = verifier.FilterAlignments(alignments, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(filtered, Is.Empty);
+        }
+
+        [Test]
+        public void FilterAlignments_ReturnsTheOneCompatibleAlignment()
+        {
+            alignments.Clear();
+            AddIncompatibleAlignment(AlignmentConstants.LawfulGood);
+            var compatible = AddCompatibleAlignment(AlignmentConstants.TrueNeutral);
+            AddIncompatibleAlignment(AlignmentConstants.ChaoticEvil);
+
+            var filtered = verifier.FilterAlignments(alignments, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(filtered, Is.EqualTo(new[] { compatible }));
+        }
+
+        [Test]
+        public void FilterAlignments_ReturnsEveryCompatibleAlignment()
+        {
+            alignments.Clear();
+            var lawfulGood = AddCompatibleAlignment(AlignmentConstants.LawfulGood);
+            AddIncompatibleAlignment(AlignmentConstants.TrueNeutral);
+            var chaoticEvil = AddCompatibleAlignment(AlignmentConstants.ChaoticEvil);
+
+            var filtered = verifier.FilterAlignments(alignments, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(filtered, Is.EqualTo(new[] { lawfulGood, chaoticEvil }));
+        }
+
+        private CharacterClassPrototype AddCharacterClass(string name, bool compatible)
+        {
+            var prototype = new CharacterClassPrototype { Name = name, Level = 1 };
+            if (compatible)
+                classNames.Add(name);
+
+            mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, name)).Returns(baseRaces);
+            mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.MetaraceGroups, name)).Returns(metaraces);
+            return prototype;
+        }
+
+        [Test]
+        public void FilterCharacterClasses_ReturnsNoClasses_WhenNoneAreCompatible()
+        {
+            classNames.Clear();
+            var characterClasses = new[]
+            {
+                AddCharacterClass(CharacterClassConstants.Fighter, false),
+                AddCharacterClass(CharacterClassConstants.Rogue, false),
+                AddCharacterClass(CharacterClassConstants.Wizard, false),
+            };
+
+            var filtered = verifier.FilterCharacterClasses(characterClasses, alignment, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(filtered, Is.Empty);
+        }
+
+        [Test]
+        public void FilterCharacterClasses_ReturnsTheOneCompatibleClass()
+        {
+            classNames.Clear();
+            var rogue = AddCharacterClass(CharacterClassConstants.Rogue, true);
+            var characterClasses = new[]
+            {
+                AddCharacterClass(CharacterClassConstants.Fighter, false),
+                rogue,
+                AddCharacterClass(CharacterClassConstants.Wizard, false),
+            };
+
+            var filtered = verifier.FilterCharacterClasses(characterClasses, alignment, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(filtered, Is.EqualTo(new[] { rogue }));
+        }
+
+        [Test]
+        public void FilterCharacterClasses_ReturnsEveryCompatibleClass()
+        {
+            classNames.Clear();
+            var fighter = AddCharacterClass(CharacterClassConstants.Fighter, true);
+            var wizard = AddCharacterClass(CharacterClassConstants.Wizard, true);
+            var characterClasses = new[]
+            {
+                fighter,
+                AddCharacterClass(CharacterClassConstants.Rogue, false),
+                wizard,
+            };
+
+            var filtered = verifier.FilterCharacterClasses(characterClasses, alignment, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(filtered, Is.EqualTo(new[] { fighter, wizard }));
+        }
+
+        private RacePrototype AddBaseRace(string baseRace, bool compatible)
+        {
+            if (compatible)
+                baseRaces.Add(baseRace);
+
+            adjustments[baseRace] = 0;
+            return new RacePrototype { BaseRace = baseRace, Metarace = race.Metarace };
+        }
+
+        [Test]
+        public void FilterRaces_ReturnsNoRaces_WhenNoneAreCompatible()
+        {
+            baseRaces.Clear();
+            var races = new[]
+            {
+                AddBaseRace(RaceConstants.BaseRaces.Human, false),
+                AddBaseRace(RaceConstants.BaseRaces.HillDwarf, false),
+                AddBaseRace(RaceConstants.BaseRaces.Orc, false),
+            };
+
+            var filtered = verifier.FilterRaces(races, alignment, characterClass);
+            Assert.That(filtered, Is.Empty);
+        }
+
+        [Test]
+        public void FilterRaces_ReturnsTheOneCompatibleRace()
+        {
+            baseRaces.Clear();
+            var hillDwarf = AddBaseRace(RaceConstants.BaseRaces.HillDwarf, true);
+            var races = new[]
+            {
+                AddBaseRace(RaceConstants.BaseRaces.Human, false),
+                hillDwarf,
+                AddBaseRace(RaceConstants.BaseRaces.Orc, false),
+            };
+
+            var filtered = verifier.FilterRaces(races, alignment, characterClass);
+            Assert.That(filtered, Is.EqualTo(new[] { hillDwarf }));
+        }
+
+        [Test]
+        public void FilterRaces_ReturnsEveryCompatibleRace()
+        {
+            baseRaces.Clear();
+            var human = AddBaseRace(RaceConstants.BaseRaces.Human, true);
+            var orc = AddBaseRace(RaceConstants.BaseRaces.Orc, true);
+            var races = new[]
+            {
+                human,
+                AddBaseRace(RaceConstants.BaseRaces.HillDwarf, false),
+                orc,
+            };
+
+            var filtered = verifier.FilterRaces(races, alignment, characterClass);
+            Assert.That(filtered, Is.EqualTo(new[] { human, orc }));
         }
     }
 }
