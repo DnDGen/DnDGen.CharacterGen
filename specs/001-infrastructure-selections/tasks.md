@@ -503,6 +503,7 @@ per-tier comparison (`gaps.py`):*
 | Phase 2b-2 | 99.70% (4,010 / 4,022) | 99.73% (1,107 / 1,110): no line or branch is reached only by the random tiers; 12 lines are reached by no tier (decision pending) |
 | Phase 2b follow-up | 99.75% (4,008 / 4,018) | 99.71% (1,021 / 1,024): lower, but the same 3 branches are uncovered (`Spell.cs:23`, `RandomizerVerifier.cs:42`); only the merged total fell from 1,110 to 1,024, the merge artefact. Line by line across the tiers: 99.73% (1,105 / 1,108), unchanged |
 | Phase 2b uncovered lines | 100.00% (4,018 / 4,018) | 99.90% (1,023 / 1,024): one real partial branch left, `FeatFocusGenerator.cs:150` (no unit test passes a skill that has a focus); case awaiting approval |
+| Phase 2b complete | 100.00% (4,018 / 4,018) | 100.00% (1,012 / 1,012): every line and branch covered, none only by the random tiers |
 | Phase 3 | | |
 | Phase 4 | | |
 | Phase 5 | | |
