@@ -220,12 +220,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             racialFeats.Add(new Feat());
             racialFeats.Add(new Feat());
 
-            racialFeats[0].Foci = new[] { "focus 1" };
+            racialFeats[0].Foci = [];
             racialFeats[0].Name = "feat 1";
             racialFeats[0].Power = 9266;
             racialFeats[0].Frequency.Quantity = 4;
             racialFeats[0].Frequency.TimePeriod = "fortnight";
-            racialFeats[1].Foci = new[] { "focus 1", "focus 2" };
+            racialFeats[1].Foci = ["focus 1"];
             racialFeats[1].Name = "feat 1";
             racialFeats[1].Power = 9266;
             racialFeats[1].Frequency.Quantity = 2;
@@ -235,8 +235,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
                 .Select(f => (f.Name, Foci: string.Join(",", f.Foci), f.Power, f.Frequency.Quantity, f.Frequency.TimePeriod));
             Assert.That(feats, Is.EquivalentTo(new[]
             {
-                ("feat 1", "focus 1", 9266, 4, "fortnight"),
-                ("feat 1", "focus 1,focus 2", 9266, 2, "fortnight"),
+                ("feat 1", "", 9266, 4, "fortnight"),
+                ("feat 1", "focus 1", 9266, 2, "fortnight"),
             }));
         }
 

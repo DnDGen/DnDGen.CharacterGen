@@ -831,6 +831,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         {
             characterClass.SpecialistFields = ["special domain"];
             SetUpDomain("special domain");
+            AddSpell("special cantrip", characterClass.Name, 0);
             AddSpell("special cantrip", "special domain", 0);
             spellsKnownForClass["0"] = 1;
             spellsKnownForClass.Remove("1");

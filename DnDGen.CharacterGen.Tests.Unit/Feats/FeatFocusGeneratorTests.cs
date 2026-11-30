@@ -406,9 +406,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void ClassFeatAllowingFocusOfAll_GeneratesFocus_WhenFocusTypeIsNotAll()
         {
-            focusTypes["focus type"] = new[] { "focus 1" };
+            otherFeats.Add(new Feat { Name = "feat", Foci = ["focus 1"] });
+            focusTypes["focus type"] = new[] { "focus 1", "focus 2" };
             var focus = featFocusGenerator.GenerateAllowingFocusOfAllFrom("feat", "focus type", skills, requiredFeats, otherFeats, characterClass);
-            Assert.That(focus, Is.EqualTo("focus 1"));
+            Assert.That(focus, Is.EqualTo("focus 2"));
         }
 
         [Test]

@@ -675,6 +675,25 @@ namespace DnDGen.CharacterGen.Tests.Unit.Items
         }
 
         [Test]
+        public void GenerateFrom_SimpleWeaponProficiency_ExcludesWeaponFamiliarityWeapons()
+        {
+            additionalFeats.Clear();
+            additionalFeats.Add(new Feat { Name = FeatConstants.SimpleWeaponProficiency, Foci = [FeatConstants.Foci.All] });
+            additionalFeats.Add(new Feat { Name = FeatConstants.WeaponFamiliarity, Foci = ["familiar weapon 1"] });
+
+            allWeapons.Add("simple weapon 1");
+            allWeapons.Add("simple weapon 2");
+            allWeapons.Add("familiar weapon 1");
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatFoci, FeatConstants.SimpleWeaponProficiency))
+                .Returns(["simple weapon 1", "simple weapon 2"]);
+            SetupSelectRandomWeapon(["simple weapon 1", "simple weapon 2"], "my random weapon");
+
+            var weapon = weaponGenerator.GenerateFrom(feats, characterClass, race);
+            Assert.That(weapon, Is.EqualTo(magicalWeapon));
+        }
+
+        [Test]
         public void GenerateFrom_CanWieldSpecificMagicalWeaponProficiency()
         {
             var wrongMagicalWeapon = CreateOneHandedMeleeWeapon("wrong weapon");

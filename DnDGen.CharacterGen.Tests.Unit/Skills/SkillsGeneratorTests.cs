@@ -2921,6 +2921,36 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         }
 
         [Test]
+        public void UpdateSkillsFromFeats_SkillBonusFeatWithoutFociForASkillTheCharacterLacks_ChangesNoSkills()
+        {
+            var baseAbility = new Ability("base ability");
+
+            var skills = new List<Skill>
+            {
+                new("skill 1", baseAbility, 1),
+                new("skill 2", baseAbility, 1),
+            };
+            skills[0].Bonus = 1;
+            skills[1].Bonus = 2;
+
+            var feats = new List<Feat>
+            {
+                new() { Name = "feat1", Power = 3 },
+            };
+
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, FeatConstants.SkillBonus))
+                .Returns(["feat1"]);
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, "feat1"))
+                .Returns(["skill 4"]);
+
+            var updatedSkills = skillsGenerator.UpdateSkillsFromFeats(skills, feats);
+            var summaries = updatedSkills.Select(s => (s.Name, s.Bonus, s.CircumstantialBonus));
+            Assert.That(summaries, Is.EquivalentTo(new[] { ("skill 1", 1, false), ("skill 2", 2, false) }));
+        }
+
+        [Test]
         public void UpdateSkillsFromFeats_ApplyFeatThatGrantSkillBonusesToSkillsWithFocus()
         {
             var baseAbility = new Ability("base ability");
