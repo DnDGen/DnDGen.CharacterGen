@@ -4,7 +4,9 @@ using DnDGen.CharacterGen.Items.Selectors;
 using DnDGen.CharacterGen.Languages.Selectors;
 using DnDGen.CharacterGen.Leaders.Selectors;
 using DnDGen.CharacterGen.Selectors;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills.Selectors;
+using DnDGen.Infrastructure.Selectors.Collections;
 using NUnit.Framework;
 
 namespace DnDGen.CharacterGen.Tests.Integration.IoC.Modules
@@ -33,7 +35,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.IoC.Modules
         [Test]
         public void SkillSelectorsAreNotGeneratedAsSingletons()
         {
-            AssertNotSingleton<ISkillSelector>();
+            AssertNotSingleton<ICollectionDataSelector<SkillDataSelection>>();
         }
 
         [Test]

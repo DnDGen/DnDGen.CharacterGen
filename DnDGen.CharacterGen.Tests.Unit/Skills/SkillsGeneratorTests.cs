@@ -4,8 +4,8 @@ using DnDGen.CharacterGen.Feats;
 using DnDGen.CharacterGen.Items;
 using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Selectors;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
-using DnDGen.CharacterGen.Skills.Selectors;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
@@ -30,7 +30,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         private List<string> classSkills;
         private List<string> monsterClassSkills;
         private List<string> crossClassSkills;
-        private Mock<ISkillSelector> mockSkillSelector;
+        private Mock<ICollectionDataSelector<SkillDataSelection>> mockSkillSelector;
         private int classSkillPoints;
         private int racialSkillPoints;
         private int monsterHitDice;
@@ -44,7 +44,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            mockSkillSelector = new Mock<ISkillSelector>();
+            mockSkillSelector = new Mock<ICollectionDataSelector<SkillDataSelection>>();
             mockPercentileSelector = new Mock<IPercentileSelector>();
             skillsGenerator = new SkillsGenerator(mockSkillSelector.Object, mockCollectionsSelector.Object, mockAdjustmentsSelector.Object, mockPercentileSelector.Object);
             characterClass = new CharacterClass();
@@ -92,12 +92,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
                 .Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>()))
                 .Returns((IEnumerable<string> ss) => ss.ElementAt(index++ % ss.Count()));
             mockCollectionsSelector
-                .Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<SkillSelection>>()))
-                .Returns((IEnumerable<SkillSelection> ss) => ss.ElementAt(index++ % ss.Count()));
+                .Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<SkillDataSelection>>()))
+                .Returns((IEnumerable<SkillDataSelection> ss) => ss.ElementAt(index++ % ss.Count()));
 
             mockSkillSelector
-                .Setup(s => s.SelectFor(It.IsAny<string>()))
-                .Returns((string skill) => new SkillSelection { SkillName = skill, BaseStatName = AbilityConstants.Intelligence });
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, It.IsAny<string>()))
+                .Returns((string _, string _, string skill) => new SkillDataSelection { SkillName = skill, BaseStatName = AbilityConstants.Intelligence });
 
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassSkills, race.BaseRace)).Returns(monsterClassSkills);
         }
@@ -323,21 +323,21 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             AddCrossClassSkills(1);
             AddSpecialistSkills(1);
 
-            var classSkillSelection = new SkillSelection();
+            var classSkillSelection = new SkillDataSelection();
             classSkillSelection.BaseStatName = "stat 1";
             classSkillSelection.SkillName = "class skill name";
 
-            var crossClassSkillSelection = new SkillSelection();
+            var crossClassSkillSelection = new SkillDataSelection();
             crossClassSkillSelection.BaseStatName = "stat 2";
             crossClassSkillSelection.SkillName = "cross-class skill name";
 
-            var specialistSkillSelection = new SkillSelection();
+            var specialistSkillSelection = new SkillDataSelection();
             specialistSkillSelection.BaseStatName = "stat 3";
             specialistSkillSelection.SkillName = "specialist class skill name";
 
-            mockSkillSelector.Setup(s => s.SelectFor(classSkills[0])).Returns(classSkillSelection);
-            mockSkillSelector.Setup(s => s.SelectFor(crossClassSkills[0])).Returns(crossClassSkillSelection);
-            mockSkillSelector.Setup(s => s.SelectFor(specialistSkills[0])).Returns(specialistSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, classSkills[0])).Returns(classSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, crossClassSkills[0])).Returns(crossClassSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, specialistSkills[0])).Returns(specialistSkillSelection);
 
             abilities["stat 1"] = new Ability("stat 1");
             abilities["stat 2"] = new Ability("stat 2");
@@ -392,12 +392,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             AddClassSkills(1);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.Focus = Guid.NewGuid().ToString();
 
-            mockSkillSelector.Setup(s => s.SelectFor(classSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, classSkills[0])).Returns(skillSelection);
 
             var skills = skillsGenerator.GenerateWith(characterClass, race, abilities);
             var skill = skills.Single();
@@ -411,12 +411,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             AddCrossClassSkills(1);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.Focus = Guid.NewGuid().ToString();
 
-            mockSkillSelector.Setup(s => s.SelectFor(crossClassSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, crossClassSkills[0])).Returns(skillSelection);
 
             var skills = skillsGenerator.GenerateWith(characterClass, race, abilities);
             var skill = skills.Single();
@@ -430,12 +430,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             AddSpecialistSkills(1);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.Focus = Guid.NewGuid().ToString();
 
-            mockSkillSelector.Setup(s => s.SelectFor(specialistSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, specialistSkills[0])).Returns(skillSelection);
 
             var skills = skillsGenerator.GenerateWith(characterClass, race, abilities);
             var skill = skills.Single();
@@ -449,12 +449,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             AddClassSkills(1);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.RandomFociQuantity = 1;
 
-            mockSkillSelector.Setup(s => s.SelectFor(classSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, classSkills[0])).Returns(skillSelection);
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, skillSelection.SkillName))
                 .Returns(new[] { "random", "other random" });
@@ -471,12 +471,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             AddCrossClassSkills(1);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.RandomFociQuantity = 1;
 
-            mockSkillSelector.Setup(s => s.SelectFor(crossClassSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, crossClassSkills[0])).Returns(skillSelection);
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, skillSelection.SkillName))
                 .Returns(new[] { "random", "other random" });
@@ -493,12 +493,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             AddSpecialistSkills(1);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.RandomFociQuantity = 1;
 
-            mockSkillSelector.Setup(s => s.SelectFor(specialistSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, specialistSkills[0])).Returns(skillSelection);
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, skillSelection.SkillName))
                 .Returns(new[] { "random", "other random" });
@@ -515,12 +515,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             AddClassSkills(1);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.RandomFociQuantity = 2;
 
-            mockSkillSelector.Setup(s => s.SelectFor(classSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, classSkills[0])).Returns(skillSelection);
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, skillSelection.SkillName))
                 .Returns(new[] { "random", "other random", "third random" });
@@ -543,12 +543,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             AddCrossClassSkills(1);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.RandomFociQuantity = 2;
 
-            mockSkillSelector.Setup(s => s.SelectFor(crossClassSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, crossClassSkills[0])).Returns(skillSelection);
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, skillSelection.SkillName))
                 .Returns(new[] { "random", "other random", "third random" });
@@ -571,12 +571,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             AddSpecialistSkills(1);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.RandomFociQuantity = 2;
 
-            mockSkillSelector.Setup(s => s.SelectFor(specialistSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, specialistSkills[0])).Returns(skillSelection);
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, skillSelection.SkillName))
                 .Returns(new[] { "random", "other random", "third random" });
@@ -599,12 +599,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             AddClassSkills(1);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.RandomFociQuantity = 2;
 
-            mockSkillSelector.Setup(s => s.SelectFor(classSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, classSkills[0])).Returns(skillSelection);
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, skillSelection.SkillName))
                 .Returns(new[] { "random", "other random", "third random" });
@@ -630,12 +630,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             AddCrossClassSkills(1);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.RandomFociQuantity = 2;
 
-            mockSkillSelector.Setup(s => s.SelectFor(crossClassSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, crossClassSkills[0])).Returns(skillSelection);
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, skillSelection.SkillName))
                 .Returns(new[] { "random", "other random", "third random" });
@@ -661,12 +661,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             AddSpecialistSkills(1);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.RandomFociQuantity = 2;
 
-            mockSkillSelector.Setup(s => s.SelectFor(specialistSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, specialistSkills[0])).Returns(skillSelection);
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, skillSelection.SkillName))
                 .Returns(new[] { "random", "other random", "third random" });
@@ -692,12 +692,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             AddClassSkills(1);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.RandomFociQuantity = SkillConstants.Foci.QuantityOfAll;
 
-            mockSkillSelector.Setup(s => s.SelectFor(classSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, classSkills[0])).Returns(skillSelection);
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, skillSelection.SkillName))
                 .Returns(new[] { "random", "other random", "third random" });
@@ -724,12 +724,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             AddCrossClassSkills(1);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.RandomFociQuantity = SkillConstants.Foci.QuantityOfAll;
 
-            mockSkillSelector.Setup(s => s.SelectFor(crossClassSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, crossClassSkills[0])).Returns(skillSelection);
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, skillSelection.SkillName))
                 .Returns(new[] { "random", "other random", "third random" });
@@ -756,12 +756,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             AddSpecialistSkills(1);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.RandomFociQuantity = SkillConstants.Foci.QuantityOfAll;
 
-            mockSkillSelector.Setup(s => s.SelectFor(specialistSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, specialistSkills[0])).Returns(skillSelection);
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, skillSelection.SkillName))
                 .Returns(new[] { "random", "other random", "third random" });
@@ -812,11 +812,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             classSkills.Add($"other class skill");
 
             mockSkillSelector
-                .Setup(s => s.SelectFor("class skill/focus"))
-                .Returns(new SkillSelection { SkillName = "class skill", BaseStatName = AbilityConstants.Intelligence, Focus = "focus" });
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "class skill/focus"))
+                .Returns(new SkillDataSelection { SkillName = "class skill", BaseStatName = AbilityConstants.Intelligence, Focus = "focus" });
             mockSkillSelector
-                .Setup(s => s.SelectFor("class skill/other focus"))
-                .Returns(new SkillSelection { SkillName = "class skill", BaseStatName = AbilityConstants.Intelligence, Focus = "other focus" });
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "class skill/other focus"))
+                .Returns(new SkillDataSelection { SkillName = "class skill", BaseStatName = AbilityConstants.Intelligence, Focus = "other focus" });
 
             mockPercentileSelector.Setup(s => s.SelectFrom<bool>(Config.Name, TableNameConstants.Set.TrueOrFalse.AssignPointToCrossClassSkill)).Returns(false);
 
@@ -870,11 +870,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             mockPercentileSelector.Setup(s => s.SelectFrom<bool>(Config.Name, TableNameConstants.Set.TrueOrFalse.AssignPointToCrossClassSkill)).Returns(true);
 
             mockSkillSelector
-                .Setup(s => s.SelectFor("cross-class skill/focus"))
-                .Returns(new SkillSelection { SkillName = "cross-class skill", BaseStatName = AbilityConstants.Intelligence, Focus = "focus" });
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "cross-class skill/focus"))
+                .Returns(new SkillDataSelection { SkillName = "cross-class skill", BaseStatName = AbilityConstants.Intelligence, Focus = "focus" });
             mockSkillSelector
-                .Setup(s => s.SelectFor("cross-class skill/other focus"))
-                .Returns(new SkillSelection { SkillName = "cross-class skill", BaseStatName = AbilityConstants.Intelligence, Focus = "other focus" });
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "cross-class skill/other focus"))
+                .Returns(new SkillDataSelection { SkillName = "cross-class skill", BaseStatName = AbilityConstants.Intelligence, Focus = "other focus" });
 
             var skills = skillsGenerator.GenerateWith(characterClass, race, abilities).ToArray();
 
@@ -960,8 +960,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             mockPercentileSelector.Setup(s => s.SelectFrom<bool>(Config.Name, TableNameConstants.Set.TrueOrFalse.AssignPointToCrossClassSkill)).Returns(false);
             var index = 0;
             mockCollectionsSelector
-                .Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<SkillSelection>>(ss => ss.Count() == 3)))
-                .Returns((IEnumerable<SkillSelection> ss) => ss.ElementAt(index++ % 4 % 3));
+                .Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<SkillDataSelection>>(ss => ss.Count() == 3)))
+                .Returns((IEnumerable<SkillDataSelection> ss) => ss.ElementAt(index++ % 4 % 3));
 
             var skills = skillsGenerator.GenerateWith(characterClass, race, abilities).ToArray();
 
@@ -985,8 +985,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             mockPercentileSelector.Setup(s => s.SelectFrom<bool>(Config.Name, TableNameConstants.Set.TrueOrFalse.AssignPointToCrossClassSkill)).Returns(true);
             var index = 0;
             mockCollectionsSelector
-                .Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<SkillSelection>>(ss => ss.Count() == 3)))
-                .Returns((IEnumerable<SkillSelection> ss) => ss.ElementAt(index++ % 4 % 3));
+                .Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<SkillDataSelection>>(ss => ss.Count() == 3)))
+                .Returns((IEnumerable<SkillDataSelection> ss) => ss.ElementAt(index++ % 4 % 3));
 
             var skills = skillsGenerator.GenerateWith(characterClass, race, abilities).ToArray();
 
@@ -1107,14 +1107,14 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             classSkills.Add("synergy 3");
 
             mockSkillSelector
-                .Setup(s => s.SelectFor("skill 2"))
-                .Returns(new SkillSelection { SkillName = "synergy 2", BaseStatName = AbilityConstants.Intelligence, Focus = "focus" });
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 2"))
+                .Returns(new SkillDataSelection { SkillName = "synergy 2", BaseStatName = AbilityConstants.Intelligence, Focus = "focus" });
             mockSkillSelector
-                .Setup(s => s.SelectFor("skill 3"))
-                .Returns(new SkillSelection { SkillName = "synergy 2", BaseStatName = AbilityConstants.Intelligence, Focus = "other focus" });
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 3"))
+                .Returns(new SkillDataSelection { SkillName = "synergy 2", BaseStatName = AbilityConstants.Intelligence, Focus = "other focus" });
             mockSkillSelector
-                .Setup(s => s.SelectFor("synergy 2/focus"))
-                .Returns(new SkillSelection { SkillName = "synergy 2", BaseStatName = AbilityConstants.Intelligence, Focus = "focus" });
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "synergy 2/focus"))
+                .Returns(new SkillDataSelection { SkillName = "synergy 2", BaseStatName = AbilityConstants.Intelligence, Focus = "focus" });
 
             var skills = skillsGenerator.GenerateWith(characterClass, race, abilities).ToArray();
 
@@ -1169,8 +1169,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             classSkills.Add("synergy 2");
 
             mockSkillSelector
-                .Setup(s => s.SelectFor("skill 1"))
-                .Returns(new SkillSelection { SkillName = "skill 1", BaseStatName = AbilityConstants.Intelligence, Focus = "focus" });
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 1"))
+                .Returns(new SkillDataSelection { SkillName = "skill 1", BaseStatName = AbilityConstants.Intelligence, Focus = "focus" });
 
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillSynergy, "skill 1/focus"))
@@ -1300,11 +1300,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             classSkills.Add("synergy 1/other focus");
 
             mockSkillSelector
-                .Setup(s => s.SelectFor("synergy 1/focus"))
-                .Returns(new SkillSelection { SkillName = "synergy 1", BaseStatName = AbilityConstants.Intelligence, Focus = "focus" });
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "synergy 1/focus"))
+                .Returns(new SkillDataSelection { SkillName = "synergy 1", BaseStatName = AbilityConstants.Intelligence, Focus = "focus" });
             mockSkillSelector
-                .Setup(s => s.SelectFor("synergy 1/other focus"))
-                .Returns(new SkillSelection { SkillName = "synergy 1", BaseStatName = AbilityConstants.Intelligence, Focus = "other focus" });
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "synergy 1/other focus"))
+                .Returns(new SkillDataSelection { SkillName = "synergy 1", BaseStatName = AbilityConstants.Intelligence, Focus = "other focus" });
             mockPercentileSelector.Setup(s => s.SelectFrom<bool>(Config.Name, TableNameConstants.Set.TrueOrFalse.AssignPointToCrossClassSkill)).Returns(false);
 
             var skills = skillsGenerator.GenerateWith(characterClass, race, abilities).ToArray();
@@ -1759,12 +1759,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
                 .Returns(allSkills[9]).Returns(allSkills[8]).Returns(allSkills[7]).Returns(allSkills[6]).Returns(allSkills[5]).Returns(allSkills[4])
                 .Returns(allSkills[3]).Returns(allSkills[1]);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.Focus = Guid.NewGuid().ToString();
 
-            mockSkillSelector.Setup(s => s.SelectFor(allSkills[6])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, allSkills[6])).Returns(skillSelection);
 
             var skills = skillsGenerator.GenerateWith(characterClass, race, abilities);
             Assert.That(skills.Count, Is.EqualTo(10));
@@ -1792,12 +1792,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
                 .Returns(allSkills[9]).Returns(allSkills[8]).Returns(allSkills[7]).Returns(allSkills[6]).Returns(allSkills[5]).Returns(allSkills[4])
                 .Returns(allSkills[3]).Returns(allSkills[1]);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.RandomFociQuantity = 1;
 
-            mockSkillSelector.Setup(s => s.SelectFor(allSkills[6])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, allSkills[6])).Returns(skillSelection);
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, skillSelection.SkillName)).Returns(new[] { "random", "other random", "third random" });
 
             var skills = skillsGenerator.GenerateWith(characterClass, race, abilities);
@@ -1826,12 +1826,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
                 .Returns(allSkills[9]).Returns(allSkills[8]).Returns(allSkills[7]).Returns(allSkills[6]).Returns(allSkills[5]).Returns(allSkills[4])
                 .Returns(allSkills[3]).Returns(allSkills[1]);
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.RandomFociQuantity = 1;
 
-            mockSkillSelector.Setup(s => s.SelectFor(allSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, allSkills[0])).Returns(skillSelection);
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, skillSelection.SkillName)).Returns(new[] { "random", "other random", "third random" });
 
             var skills = skillsGenerator.GenerateWith(characterClass, race, abilities);
@@ -1860,12 +1860,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             for (var i = 11; i > 0; i--)
                 allSkills.Add("skill " + i.ToString());
 
-            var skillSelection = new SkillSelection();
+            var skillSelection = new SkillDataSelection();
             skillSelection.BaseStatName = AbilityConstants.Intelligence;
             skillSelection.SkillName = Guid.NewGuid().ToString();
             skillSelection.RandomFociQuantity = 1;
 
-            mockSkillSelector.Setup(s => s.SelectFor(allSkills[0])).Returns(skillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, allSkills[0])).Returns(skillSelection);
             var foci = new[] { "random", "other random", "third random" };
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, skillSelection.SkillName)).Returns(foci);
 
@@ -1947,9 +1947,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
 
             abilities[AbilityConstants.Constitution] = new Ability(AbilityConstants.Constitution);
 
-            mockSkillSelector.Setup(s => s.SelectFor("skill 2")).Returns(() => new SkillSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 2" });
-            mockSkillSelector.Setup(s => s.SelectFor("skill 4")).Returns(() => new SkillSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 4" });
-            mockSkillSelector.Setup(s => s.SelectFor("skill 6")).Returns(() => new SkillSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 6" });
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 2")).Returns(() => new SkillDataSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 2" });
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 4")).Returns(() => new SkillDataSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 4" });
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 6")).Returns(() => new SkillDataSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 6" });
 
             var skills = skillsGenerator.GenerateWith(characterClass, race, abilities);
             var skillNames = skills.Select(s => s.Name);
@@ -1973,9 +1973,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             specialistSkills.Add("skill 5");
             specialistSkills.Add("skill 6");
 
-            mockSkillSelector.Setup(s => s.SelectFor("skill 2")).Returns(() => new SkillSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 2" });
-            mockSkillSelector.Setup(s => s.SelectFor("skill 4")).Returns(() => new SkillSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 4" });
-            mockSkillSelector.Setup(s => s.SelectFor("skill 6")).Returns(() => new SkillSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 6" });
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 2")).Returns(() => new SkillDataSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 2" });
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 4")).Returns(() => new SkillDataSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 4" });
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 6")).Returns(() => new SkillDataSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 6" });
 
             var skills = skillsGenerator.GenerateWith(characterClass, race, abilities);
             var skillNames = skills.Select(s => s.Name);
@@ -2000,9 +2000,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             specialistSkills.Add("skill 5");
             specialistSkills.Add("skill 6");
 
-            var constitutionSelection = new SkillSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 1" };
-            mockSkillSelector.Setup(s => s.SelectFor("skill 2")).Returns(constitutionSelection);
-            mockSkillSelector.Setup(s => s.SelectFor("skill 6")).Returns(constitutionSelection);
+            var constitutionSelection = new SkillDataSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 1" };
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 2")).Returns(constitutionSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 6")).Returns(constitutionSelection);
 
             mockPercentileSelector.Setup(s => s.SelectFrom<bool>(Config.Name, TableNameConstants.Set.TrueOrFalse.AssignPointToCrossClassSkill)).Returns(false);
 
@@ -2026,8 +2026,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             crossClassSkills.Add("skill 3");
             crossClassSkills.Add("skill 4");
 
-            var constitutionSelection = new SkillSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 4" };
-            mockSkillSelector.Setup(s => s.SelectFor("skill 4")).Returns(constitutionSelection);
+            var constitutionSelection = new SkillDataSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 4" };
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 4")).Returns(constitutionSelection);
 
             mockPercentileSelector.Setup(s => s.SelectFrom<bool>(Config.Name, TableNameConstants.Set.TrueOrFalse.AssignPointToCrossClassSkill)).Returns(true);
 
@@ -2053,8 +2053,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             monsterClassSkills.Add("skill 2");
             monsterHitDice = 2;
 
-            var constitutionSelection = new SkillSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 1" };
-            mockSkillSelector.Setup(s => s.SelectFor("skill 1")).Returns(constitutionSelection);
+            var constitutionSelection = new SkillDataSelection { BaseStatName = AbilityConstants.Constitution, SkillName = "skill 1" };
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 1")).Returns(constitutionSelection);
 
             var skills = skillsGenerator.GenerateWith(characterClass, race, abilities).ToArray();
             var skill = skills.Single();
@@ -2077,8 +2077,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             monsterClassSkills.Add("skill 2");
             monsterHitDice = 2;
 
-            var selection = new SkillSelection { BaseStatName = AbilityConstants.Charisma, Focus = "focus", SkillName = "skill with focus" };
-            mockSkillSelector.Setup(s => s.SelectFor("skill 2")).Returns(selection);
+            var selection = new SkillDataSelection { BaseStatName = AbilityConstants.Charisma, Focus = "focus", SkillName = "skill with focus" };
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 2")).Returns(selection);
 
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, "skill with random foci")).Returns(new[] { "random", "other random" });
 
@@ -2108,8 +2108,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             monsterClassSkills.Add("skill 2");
             monsterHitDice = 2;
 
-            var randomSelection = new SkillSelection { BaseStatName = AbilityConstants.Charisma, RandomFociQuantity = 1, SkillName = "skill with random foci" };
-            mockSkillSelector.Setup(s => s.SelectFor("skill 2")).Returns(randomSelection);
+            var randomSelection = new SkillDataSelection { BaseStatName = AbilityConstants.Charisma, RandomFociQuantity = 1, SkillName = "skill with random foci" };
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 2")).Returns(randomSelection);
 
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, "skill with random foci"))
@@ -2141,8 +2141,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             monsterClassSkills.Add("skill 2");
             monsterHitDice = 2;
 
-            var randomSelection = new SkillSelection { BaseStatName = AbilityConstants.Charisma, RandomFociQuantity = 2, SkillName = "skill with random foci" };
-            mockSkillSelector.Setup(s => s.SelectFor("skill 2")).Returns(randomSelection);
+            var randomSelection = new SkillDataSelection { BaseStatName = AbilityConstants.Charisma, RandomFociQuantity = 2, SkillName = "skill with random foci" };
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 2")).Returns(randomSelection);
 
             var count = 0;
             mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>())).Returns((IEnumerable<string> ss) => ss.ElementAt(count++ % ss.Count()));
@@ -2178,8 +2178,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             monsterClassSkills.Add("skill 2");
             monsterHitDice = 2;
 
-            var randomSelection = new SkillSelection { BaseStatName = AbilityConstants.Charisma, RandomFociQuantity = 2, SkillName = "skill with random foci" };
-            mockSkillSelector.Setup(s => s.SelectFor("skill 2")).Returns(randomSelection);
+            var randomSelection = new SkillDataSelection { BaseStatName = AbilityConstants.Charisma, RandomFociQuantity = 2, SkillName = "skill with random foci" };
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 2")).Returns(randomSelection);
 
             var count = 0;
             mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>())).Returns((IEnumerable<string> ss) => ss.ElementAt(count++ / 2 % ss.Count()));
@@ -2215,8 +2215,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             monsterClassSkills.Add("skill 2");
             monsterHitDice = 2;
 
-            var randomSelection = new SkillSelection { BaseStatName = AbilityConstants.Charisma, RandomFociQuantity = 3, SkillName = "skill with random foci" };
-            mockSkillSelector.Setup(s => s.SelectFor("skill 2")).Returns(randomSelection);
+            var randomSelection = new SkillDataSelection { BaseStatName = AbilityConstants.Charisma, RandomFociQuantity = 3, SkillName = "skill with random foci" };
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "skill 2")).Returns(randomSelection);
 
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, "skill with random foci")).Returns(new[] { "random", "other random" });
 
@@ -2242,29 +2242,29 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             abilities["stat 2"] = new Ability("stat 2");
             abilities["stat 3"] = new Ability("stat 3");
 
-            var professionSkillSelection = new SkillSelection();
+            var professionSkillSelection = new SkillDataSelection();
             professionSkillSelection.BaseStatName = AbilityConstants.Intelligence;
             professionSkillSelection.SkillName = SkillConstants.Profession;
             professionSkillSelection.Focus = "software developer";
 
-            var professionBonusSkillSelection = new SkillSelection();
+            var professionBonusSkillSelection = new SkillDataSelection();
             professionBonusSkillSelection.BaseStatName = "stat 1";
             professionBonusSkillSelection.SkillName = "professional skill 1";
 
-            var professionBonusWithSetFocusSkillSelection = new SkillSelection();
+            var professionBonusWithSetFocusSkillSelection = new SkillDataSelection();
             professionBonusWithSetFocusSkillSelection.BaseStatName = "stat 2";
             professionBonusWithSetFocusSkillSelection.SkillName = "professional skill 2";
             professionBonusWithSetFocusSkillSelection.Focus = "set focus";
 
-            var professionBonusWithRandomFocusSkillSelection = new SkillSelection();
+            var professionBonusWithRandomFocusSkillSelection = new SkillDataSelection();
             professionBonusWithRandomFocusSkillSelection.BaseStatName = "stat 3";
             professionBonusWithRandomFocusSkillSelection.SkillName = "professional skill 3";
             professionBonusWithRandomFocusSkillSelection.RandomFociQuantity = 1;
 
-            mockSkillSelector.Setup(s => s.SelectFor(classSkills[0])).Returns(professionSkillSelection);
-            mockSkillSelector.Setup(s => s.SelectFor("professional skill 1")).Returns(professionBonusSkillSelection);
-            mockSkillSelector.Setup(s => s.SelectFor("professional skill 2")).Returns(professionBonusWithSetFocusSkillSelection);
-            mockSkillSelector.Setup(s => s.SelectFor("professional skill 3")).Returns(professionBonusWithRandomFocusSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, classSkills[0])).Returns(professionSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "professional skill 1")).Returns(professionBonusSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "professional skill 2")).Returns(professionBonusWithSetFocusSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "professional skill 3")).Returns(professionBonusWithRandomFocusSkillSelection);
 
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, "professional skill 3")).Returns(new[] { "random", "other random" });
 
@@ -2307,29 +2307,29 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             crossClassSkills.Add("professional skill 1");
             crossClassSkills.Add("professional skill 3");
 
-            var professionSkillSelection = new SkillSelection();
+            var professionSkillSelection = new SkillDataSelection();
             professionSkillSelection.BaseStatName = AbilityConstants.Intelligence;
             professionSkillSelection.SkillName = SkillConstants.Profession;
             professionSkillSelection.Focus = "software developer";
 
-            var professionBonusSkillSelection = new SkillSelection();
+            var professionBonusSkillSelection = new SkillDataSelection();
             professionBonusSkillSelection.BaseStatName = "stat 1";
             professionBonusSkillSelection.SkillName = "professional skill 1";
 
-            var professionBonusWithSetFocusSkillSelection = new SkillSelection();
+            var professionBonusWithSetFocusSkillSelection = new SkillDataSelection();
             professionBonusWithSetFocusSkillSelection.BaseStatName = "stat 2";
             professionBonusWithSetFocusSkillSelection.SkillName = "professional skill 2";
             professionBonusWithSetFocusSkillSelection.Focus = "set focus";
 
-            var professionBonusWithRandomFocusSkillSelection = new SkillSelection();
+            var professionBonusWithRandomFocusSkillSelection = new SkillDataSelection();
             professionBonusWithRandomFocusSkillSelection.BaseStatName = "stat 3";
             professionBonusWithRandomFocusSkillSelection.SkillName = "professional skill 3";
             professionBonusWithRandomFocusSkillSelection.RandomFociQuantity = 1;
 
-            mockSkillSelector.Setup(s => s.SelectFor(classSkills[0])).Returns(professionSkillSelection);
-            mockSkillSelector.Setup(s => s.SelectFor("professional skill 1")).Returns(professionBonusSkillSelection);
-            mockSkillSelector.Setup(s => s.SelectFor("professional skill 2")).Returns(professionBonusWithSetFocusSkillSelection);
-            mockSkillSelector.Setup(s => s.SelectFor("professional skill 3")).Returns(professionBonusWithRandomFocusSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, classSkills[0])).Returns(professionSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "professional skill 1")).Returns(professionBonusSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "professional skill 2")).Returns(professionBonusWithSetFocusSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "professional skill 3")).Returns(professionBonusWithRandomFocusSkillSelection);
 
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, "professional skill 3")).Returns(new[] { "random", "other random" });
 
@@ -2374,29 +2374,29 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             abilities["stat 2"] = new Ability("stat 2");
             abilities["stat 3"] = new Ability("stat 3");
 
-            var professionSkillSelection = new SkillSelection();
+            var professionSkillSelection = new SkillDataSelection();
             professionSkillSelection.BaseStatName = AbilityConstants.Intelligence;
             professionSkillSelection.SkillName = SkillConstants.Profession;
             professionSkillSelection.RandomFociQuantity = 1;
 
-            var professionBonusSkillSelection = new SkillSelection();
+            var professionBonusSkillSelection = new SkillDataSelection();
             professionBonusSkillSelection.BaseStatName = "stat 1";
             professionBonusSkillSelection.SkillName = "professional skill 1";
 
-            var professionBonusWithSetFocusSkillSelection = new SkillSelection();
+            var professionBonusWithSetFocusSkillSelection = new SkillDataSelection();
             professionBonusWithSetFocusSkillSelection.BaseStatName = "stat 2";
             professionBonusWithSetFocusSkillSelection.SkillName = "professional skill 2";
             professionBonusWithSetFocusSkillSelection.Focus = "set focus";
 
-            var professionBonusWithRandomFocusSkillSelection = new SkillSelection();
+            var professionBonusWithRandomFocusSkillSelection = new SkillDataSelection();
             professionBonusWithRandomFocusSkillSelection.BaseStatName = "stat 3";
             professionBonusWithRandomFocusSkillSelection.SkillName = "professional skill 3";
             professionBonusWithRandomFocusSkillSelection.RandomFociQuantity = 1;
 
-            mockSkillSelector.Setup(s => s.SelectFor(classSkills[0])).Returns(professionSkillSelection);
-            mockSkillSelector.Setup(s => s.SelectFor("professional skill 1")).Returns(professionBonusSkillSelection);
-            mockSkillSelector.Setup(s => s.SelectFor("professional skill 2")).Returns(professionBonusWithSetFocusSkillSelection);
-            mockSkillSelector.Setup(s => s.SelectFor("professional skill 3")).Returns(professionBonusWithRandomFocusSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, classSkills[0])).Returns(professionSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "professional skill 1")).Returns(professionBonusSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "professional skill 2")).Returns(professionBonusWithSetFocusSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "professional skill 3")).Returns(professionBonusWithRandomFocusSkillSelection);
 
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, "professional skill 3")).Returns(new[] { "random", "other random" });
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, SkillConstants.Profession)).Returns(new[] { "random job", "other random job" });
@@ -2439,29 +2439,29 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
 
             classSkills.Add("professional skill 1");
 
-            var professionSkillSelection = new SkillSelection();
+            var professionSkillSelection = new SkillDataSelection();
             professionSkillSelection.BaseStatName = AbilityConstants.Intelligence;
             professionSkillSelection.SkillName = SkillConstants.Profession;
             professionSkillSelection.Focus = "software developer";
 
-            var professionBonusSkillSelection = new SkillSelection();
+            var professionBonusSkillSelection = new SkillDataSelection();
             professionBonusSkillSelection.BaseStatName = "stat 1";
             professionBonusSkillSelection.SkillName = "professional skill 1";
 
-            var professionBonusWithSetFocusSkillSelection = new SkillSelection();
+            var professionBonusWithSetFocusSkillSelection = new SkillDataSelection();
             professionBonusWithSetFocusSkillSelection.BaseStatName = "stat 2";
             professionBonusWithSetFocusSkillSelection.SkillName = "professional skill 2";
             professionBonusWithSetFocusSkillSelection.Focus = "set focus";
 
-            var professionBonusWithRandomFocusSkillSelection = new SkillSelection();
+            var professionBonusWithRandomFocusSkillSelection = new SkillDataSelection();
             professionBonusWithRandomFocusSkillSelection.BaseStatName = "stat 3";
             professionBonusWithRandomFocusSkillSelection.SkillName = "professional skill 3";
             professionBonusWithRandomFocusSkillSelection.RandomFociQuantity = 1;
 
-            mockSkillSelector.Setup(s => s.SelectFor(classSkills[0])).Returns(professionSkillSelection);
-            mockSkillSelector.Setup(s => s.SelectFor("professional skill 1")).Returns(professionBonusSkillSelection);
-            mockSkillSelector.Setup(s => s.SelectFor("professional skill 2")).Returns(professionBonusWithSetFocusSkillSelection);
-            mockSkillSelector.Setup(s => s.SelectFor("professional skill 3")).Returns(professionBonusWithRandomFocusSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, classSkills[0])).Returns(professionSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "professional skill 1")).Returns(professionBonusSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "professional skill 2")).Returns(professionBonusWithSetFocusSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, "professional skill 3")).Returns(professionBonusWithRandomFocusSkillSelection);
 
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, "professional skill 3")).Returns(new[] { "random", "other random" });
 
@@ -2501,12 +2501,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             abilities["stat 2"] = new Ability("stat 2");
             abilities["stat 3"] = new Ability("stat 3");
 
-            var professionSkillSelection = new SkillSelection();
+            var professionSkillSelection = new SkillDataSelection();
             professionSkillSelection.BaseStatName = AbilityConstants.Intelligence;
             professionSkillSelection.SkillName = SkillConstants.Profession;
             professionSkillSelection.Focus = "software developer";
 
-            mockSkillSelector.Setup(s => s.SelectFor(classSkills[0])).Returns(professionSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, classSkills[0])).Returns(professionSkillSelection);
 
             var professionSkills = Enumerable.Empty<string>();
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassSkills, "software developer")).Returns(professionSkills);
@@ -2529,12 +2529,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             abilities["stat 2"] = new Ability("stat 2");
             abilities["stat 3"] = new Ability("stat 3");
 
-            var otherSkillSelection = new SkillSelection();
+            var otherSkillSelection = new SkillDataSelection();
             otherSkillSelection.BaseStatName = AbilityConstants.Intelligence;
             otherSkillSelection.SkillName = "other skill";
             otherSkillSelection.Focus = "software developer";
 
-            mockSkillSelector.Setup(s => s.SelectFor(classSkills[0])).Returns(otherSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, classSkills[0])).Returns(otherSkillSelection);
 
             var professionSkills = new[] { "profession skill 1", "profession skill 2", "professional skill 3" };
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassSkills, "software developer")).Returns(professionSkills);
@@ -2559,12 +2559,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             classSkills.Add("synergy 1");
             classSkills.Add("synergy 2");
 
-            var professionSkillSelection = new SkillSelection();
+            var professionSkillSelection = new SkillDataSelection();
             professionSkillSelection.BaseStatName = AbilityConstants.Intelligence;
             professionSkillSelection.SkillName = SkillConstants.Profession;
             professionSkillSelection.Focus = "software developer";
 
-            mockSkillSelector.Setup(s => s.SelectFor(classSkills[0])).Returns(professionSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, classSkills[0])).Returns(professionSkillSelection);
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillSynergy, $"{SkillConstants.Profession}/software developer"))
                 .Returns(new[] { "synergy 1", "synergy 2" });
@@ -2618,12 +2618,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             classSkills.Add("synergy 1");
             classSkills.Add("synergy 2");
 
-            var professionSkillSelection = new SkillSelection();
+            var professionSkillSelection = new SkillDataSelection();
             professionSkillSelection.BaseStatName = AbilityConstants.Intelligence;
             professionSkillSelection.SkillName = SkillConstants.Profession;
             professionSkillSelection.Focus = "software developer";
 
-            mockSkillSelector.Setup(s => s.SelectFor(classSkills[0])).Returns(professionSkillSelection);
+            mockSkillSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, classSkills[0])).Returns(professionSkillSelection);
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillSynergy, classSkills[1]))
                 .Returns(new[] { "synergy 1", $"{SkillConstants.Profession}/software developer" });

@@ -4,7 +4,7 @@ using DnDGen.CharacterGen.Feats;
 using DnDGen.CharacterGen.Items;
 using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Selectors;
-using DnDGen.CharacterGen.Skills.Selectors;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
@@ -17,13 +17,13 @@ namespace DnDGen.CharacterGen.Skills
 {
     internal class SkillsGenerator : ISkillsGenerator
     {
-        private readonly ISkillSelector skillSelector;
+        private readonly ICollectionDataSelector<SkillDataSelection> skillSelector;
         private readonly ICollectionSelector collectionsSelector;
         private readonly IAdjustmentsSelector adjustmentsSelector;
         private readonly IPercentileSelector percentileSelector;
 
         public SkillsGenerator(
-            ISkillSelector skillSelector,
+            ICollectionDataSelector<SkillDataSelection> skillSelector,
             ICollectionSelector collectionsSelector,
             IAdjustmentsSelector adjustmentsSelector,
             IPercentileSelector percentileSelector)
@@ -67,7 +67,7 @@ namespace DnDGen.CharacterGen.Skills
             return skills;
         }
 
-        private IEnumerable<SkillSelection> AddProfessionSkills(IEnumerable<SkillSelection> classSkillSelections)
+        private IEnumerable<SkillDataSelection> AddProfessionSkills(IEnumerable<SkillDataSelection> classSkillSelections)
         {
             var professionSkill = classSkillSelections.FirstOrDefault(s => s.SkillName == SkillConstants.Profession);
 
@@ -81,15 +81,15 @@ namespace DnDGen.CharacterGen.Skills
             return classSkillSelections.Union(professionSkillSelections);
         }
 
-        private IEnumerable<SkillSelection> GetRandomClassSkillSelections()
+        private IEnumerable<SkillDataSelection> GetRandomClassSkillSelections()
         {
             var allSkills = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, GroupConstants.All);
-            var randomSkillSelections = new List<SkillSelection>();
+            var randomSkillSelections = new List<SkillDataSelection>();
 
             while (randomSkillSelections.Count < 10)
             {
                 var skill = collectionsSelector.SelectRandomFrom(allSkills);
-                var skillSelection = skillSelector.SelectFor(skill);
+                var skillSelection = skillSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, skill);
                 var explodedSelections = ExplodeSelectedSkill(skillSelection);
                 var newSelections = explodedSelections.Where(ss => !randomSkillSelections.Any(s => s.IsEqualTo(ss)));
 
@@ -142,16 +142,16 @@ namespace DnDGen.CharacterGen.Skills
             return skillsList;
         }
 
-        private IEnumerable<SkillSelection> GetSkillSelections(IEnumerable<string> skillNames)
+        private IEnumerable<SkillDataSelection> GetSkillSelections(IEnumerable<string> skillNames)
         {
-            var selections = skillNames.Select(skillSelector.SelectFor);
+            var selections = skillNames.Select(s => skillSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Collection.SkillData, s));
             var explodedSelections = selections.SelectMany(ExplodeSelectedSkill);
 
             //INFO: Calling immediate execution, since exploding includes potentially random results, and after this method is complete, we want consistent results.
             return explodedSelections.ToList();
         }
 
-        private IEnumerable<SkillSelection> ExplodeSelectedSkill(SkillSelection skillSelection)
+        private IEnumerable<SkillDataSelection> ExplodeSelectedSkill(SkillDataSelection skillSelection)
         {
             if (skillSelection.RandomFociQuantity == 0)
                 return [skillSelection];
@@ -160,15 +160,15 @@ namespace DnDGen.CharacterGen.Skills
 
             if (skillSelection.RandomFociQuantity >= skillFoci.Count)
             {
-                return skillFoci.Select(f => new SkillSelection { BaseStatName = skillSelection.BaseStatName, SkillName = skillSelection.SkillName, Focus = f });
+                return skillFoci.Select(f => new SkillDataSelection { BaseStatName = skillSelection.BaseStatName, SkillName = skillSelection.SkillName, Focus = f });
             }
 
-            var selections = new List<SkillSelection>();
+            var selections = new List<SkillDataSelection>();
 
             while (skillSelection.RandomFociQuantity > selections.Count)
             {
                 var focus = collectionsSelector.SelectRandomFrom(skillFoci);
-                var selection = new SkillSelection
+                var selection = new SkillDataSelection
                 {
                     BaseStatName = skillSelection.BaseStatName,
                     SkillName = skillSelection.SkillName,
@@ -184,8 +184,8 @@ namespace DnDGen.CharacterGen.Skills
 
         private IEnumerable<Skill> InitializeSkills(
             Dictionary<string, Ability> stats,
-            IEnumerable<SkillSelection> classSkillSelections,
-            IEnumerable<SkillSelection> crossClassSkillSelections,
+            IEnumerable<SkillDataSelection> classSkillSelections,
+            IEnumerable<SkillDataSelection> crossClassSkillSelections,
             CharacterClass characterClass)
         {
             var skills = new List<Skill>();
@@ -220,8 +220,8 @@ namespace DnDGen.CharacterGen.Skills
             CharacterClass characterClass,
             Race race,
             Dictionary<string, Ability> stats,
-            IEnumerable<SkillSelection> classSkillSelections,
-            IEnumerable<SkillSelection> crossClassSkillSelections,
+            IEnumerable<SkillDataSelection> classSkillSelections,
+            IEnumerable<SkillDataSelection> crossClassSkillSelections,
             IEnumerable<Skill> skills)
         {
             var points = GetTotalSkillPoints(characterClass.Name, characterClass.Level, stats[AbilityConstants.Intelligence], race);
@@ -255,10 +255,10 @@ namespace DnDGen.CharacterGen.Skills
             return Math.Max(perLevel * multiplier, levels);
         }
 
-        private IEnumerable<SkillSelection> GetRandomSkillCollection(
+        private IEnumerable<SkillDataSelection> GetRandomSkillCollection(
             IEnumerable<Skill> skills,
-            IEnumerable<SkillSelection> classSkillSelections,
-            IEnumerable<SkillSelection> crossClassSkillSelections)
+            IEnumerable<SkillDataSelection> classSkillSelections,
+            IEnumerable<SkillDataSelection> crossClassSkillSelections)
         {
             var validClassSkills = FilterOutInvalidSkills(classSkillSelections, skills);
             var validCrossClassSkills = FilterOutInvalidSkills(crossClassSkillSelections, skills);
@@ -276,7 +276,7 @@ namespace DnDGen.CharacterGen.Skills
             return validClassSkills;
         }
 
-        private IEnumerable<SkillSelection> FilterOutInvalidSkills(IEnumerable<SkillSelection> skillSelections, IEnumerable<Skill> skills)
+        private IEnumerable<SkillDataSelection> FilterOutInvalidSkills(IEnumerable<SkillDataSelection> skillSelections, IEnumerable<Skill> skills)
         {
             return skillSelections.Where(ss => skills.Any(s => ss.IsEqualTo(s) && s.RanksMaxedOut == false));
         }

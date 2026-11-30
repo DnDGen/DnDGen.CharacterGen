@@ -4,7 +4,8 @@ using DnDGen.CharacterGen.Items.Selectors;
 using DnDGen.CharacterGen.Languages.Selectors;
 using DnDGen.CharacterGen.Leaders.Selectors;
 using DnDGen.CharacterGen.Selectors;
-using DnDGen.CharacterGen.Skills.Selectors;
+using DnDGen.CharacterGen.Selectors.Selections;
+using DnDGen.Infrastructure.IoC.Modules;
 using Ninject.Modules;
 
 namespace DnDGen.CharacterGen.IoC.Modules
@@ -13,10 +14,11 @@ namespace DnDGen.CharacterGen.IoC.Modules
     {
         public override void Load()
         {
+            Kernel.BindDataSelection<SkillDataSelection>();
+
             Bind<ILanguageCollectionsSelector>().To<LanguageCollectionsSelector>();
             Bind<IAdjustmentsSelector>().To<AdjustmentsSelector>();
             Bind<IAbilityAdjustmentsSelector>().To<AbilityAdjustmentsSelector>();
-            Bind<ISkillSelector>().To<SkillSelector>();
             Bind<ILeadershipSelector>().To<LeadershipSelector>();
             Bind<IFeatsSelector>().To<FeatsSelector>();
             Bind<ITreasureLevelSelector>().To<TreasureLevelSelector>();
