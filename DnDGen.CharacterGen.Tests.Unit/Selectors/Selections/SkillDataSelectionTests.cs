@@ -32,64 +32,73 @@ namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
             Assert.That(selection.SectionCount, Is.EqualTo(4));
         }
 
-        [Test]
-        public void Map_FromString_ReturnsSelection()
+        [TestCase(0, "")]
+        [TestCase(1, "")]
+        [TestCase(2, "")]
+        [TestCase(SkillConstants.Foci.QuantityOfAll, "")]
+        [TestCase(0, "focus 1")]
+        public void Map_FromString_ReturnsSelection(int randomFociQuantity, string focus)
         {
             var data = new string[selection.SectionCount];
             data[DataIndexConstants.SkillSelectionData.BaseStatName] = "stat 1";
             data[DataIndexConstants.SkillSelectionData.SkillName] = "skill 1";
-            data[DataIndexConstants.SkillSelectionData.RandomFociQuantity] = "9266";
-            data[DataIndexConstants.SkillSelectionData.Focus] = "focus 1";
+            data[DataIndexConstants.SkillSelectionData.RandomFociQuantity] = randomFociQuantity.ToString();
+            data[DataIndexConstants.SkillSelectionData.Focus] = focus;
 
             var newSelection = SkillDataSelection.Map(data);
             Assert.That(newSelection.BaseStatName, Is.EqualTo("stat 1"));
             Assert.That(newSelection.SkillName, Is.EqualTo("skill 1"));
-            Assert.That(newSelection.RandomFociQuantity, Is.EqualTo(9266));
-            Assert.That(newSelection.Focus, Is.EqualTo("focus 1"));
+            Assert.That(newSelection.RandomFociQuantity, Is.EqualTo(randomFociQuantity));
+            Assert.That(newSelection.Focus, Is.EqualTo(focus));
+        }
+
+        [TestCase(0, "")]
+        [TestCase(1, "")]
+        [TestCase(2, "")]
+        [TestCase(SkillConstants.Foci.QuantityOfAll, "")]
+        [TestCase(0, "focus 1")]
+        public void Map_FromSelection_ReturnsString(int randomFociQuantity, string focus)
+        {
+            var newSelection = new SkillDataSelection
+            {
+                BaseStatName = "stat 1",
+                SkillName = "skill 1",
+                RandomFociQuantity = randomFociQuantity,
+                Focus = focus,
+            };
+
+            var data = SkillDataSelection.Map(newSelection);
+            Assert.That(data, Is.EqualTo(new[] { "stat 1", "skill 1", randomFociQuantity.ToString(), focus }));
         }
 
         [Test]
-        public void Map_FromString_ReturnsSelection_NoFocus()
+        public void MapTo_ReturnsSelection()
         {
             var data = new string[selection.SectionCount];
             data[DataIndexConstants.SkillSelectionData.BaseStatName] = "stat 1";
             data[DataIndexConstants.SkillSelectionData.SkillName] = "skill 1";
             data[DataIndexConstants.SkillSelectionData.RandomFociQuantity] = "0";
-            data[DataIndexConstants.SkillSelectionData.Focus] = string.Empty;
+            data[DataIndexConstants.SkillSelectionData.Focus] = "focus 1";
 
-            var newSelection = SkillDataSelection.Map(data);
+            var newSelection = selection.MapTo(data);
             Assert.That(newSelection.BaseStatName, Is.EqualTo("stat 1"));
             Assert.That(newSelection.SkillName, Is.EqualTo("skill 1"));
             Assert.That(newSelection.RandomFociQuantity, Is.Zero);
-            Assert.That(newSelection.Focus, Is.Empty);
+            Assert.That(newSelection.Focus, Is.EqualTo("focus 1"));
         }
 
         [Test]
-        public void Map_FromSelection_ReturnsString()
+        public void MapFrom_ReturnsString()
         {
             var newSelection = new SkillDataSelection
             {
                 BaseStatName = "stat 1",
                 SkillName = "skill 1",
-                RandomFociQuantity = 9266,
-                Focus = "focus 1",
+                RandomFociQuantity = 2,
             };
 
-            var data = SkillDataSelection.Map(newSelection);
-            Assert.That(data, Is.EqualTo(new[] { "stat 1", "skill 1", "9266", "focus 1" }));
-        }
-
-        [Test]
-        public void Map_FromSelection_ReturnsString_NoFocus()
-        {
-            var newSelection = new SkillDataSelection
-            {
-                BaseStatName = "stat 1",
-                SkillName = "skill 1",
-            };
-
-            var data = SkillDataSelection.Map(newSelection);
-            Assert.That(data, Is.EqualTo(new[] { "stat 1", "skill 1", "0", string.Empty }));
+            var data = selection.MapFrom(newSelection);
+            Assert.That(data, Is.EqualTo(new[] { "stat 1", "skill 1", "2", string.Empty }));
         }
 
         [TestCase("skill", "", "skill", "", true)]
