@@ -182,52 +182,55 @@ those rows.
 
 ### Tests first
 
-- [ ] T022 [P] [US2] Create `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/RequiredFeatDataSelectionTests.cs`.
+- [X] T022 [P] [US2] Create `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/RequiredFeatDataSelectionTests.cs`.
   - Defaults `""`, `SectionCountIs2`, `Separator` `'#'`, `Delimiter` `'|'`.
   - `Map` both ways, including `Feat#` with no focus.
   - Move every `RequirementMet` case from `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/RequiredFeatSelectionTests.cs`.
-- [ ] T023 [P] [US2] Create `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/CharacterClassFeatDataSelectionTests.cs`.
+- [X] T023 [P] [US2] Create `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/CharacterClassFeatDataSelectionTests.cs`.
   - Defaults; `SectionCountIs11`.
   - `Map` both ways for indices 0–10 (data-model.md), with `RequiredFeats` as 0, 1, and many
     items (II.2.b.i).
   - Move every `RequirementsMet` case from `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/CharacterClassFeatSelectionTests.cs`.
-- [ ] T024 [US2] Rebase the `CharacterClassFeatData(...)` base in
+- [X] T024 [US2] Rebase the `CharacterClassFeatData(...)` base in
   `DnDGen.CharacterGen.Tests.Integration.Tables/Feats/Data/CharacterClasses/CharacterClassFeatDataTests.cs`.
   It builds a `CharacterClassFeatDataSelection`, gains a required-feats parameter (default
   none), and asserts `DataHelper.Parse(selection)`. For each of the 18 class rows with required
   feats, add those feats (from `DnDGen.CharacterGen/Feats/Tables/RequiredFeats.xml`) to its
   fixture case.
-- [ ] T025 [US2] In `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/FeatSelectorTests.cs`, change
+- [X] T025 [US2] In `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/FeatSelectorTests.cs`, change
   the `SelectClass` cases to mock `ICollectionDataSelector<CharacterClassFeatDataSelection>`. Drop
   their `RequiredFeats` collection setups.
-- [ ] T026 [US2] Update `DnDGen.CharacterGen.Tests.Unit/Feats/ClassFeatsGeneratorTests.cs` and
+- [X] T026 [US2] Update `DnDGen.CharacterGen.Tests.Unit/Feats/ClassFeatsGeneratorTests.cs` and
   `DnDGen.CharacterGen.Tests.Unit/Feats/FeatFocusGeneratorTests.cs` to the new types
-- [ ] T027 [P] [US2] Add `AssertNotSingleton<ICollectionDataSelector<CharacterClassFeatDataSelection>>()`
+- [X] T027 [P] [US2] Add `AssertNotSingleton<ICollectionDataSelector<CharacterClassFeatDataSelection>>()`
   to `DnDGen.CharacterGen.Tests.Integration.IoC/Modules/SelectorsModuleTests.cs`
-- [ ] T028 [US2] Run T022–T027 and confirm they fail for the expected reason
+- [X] T028 [US2] Run T022–T027 and confirm they fail for the expected reason
 
 ### Implementation
 
-- [ ] T029 [US2] Add `RequiredFeatData` (`FeatIndex` 0, `FocusIndex` 1) and `CharacterClassFeatData.RequiredFeatsIndex`
+- [X] T029 [US2] Add `RequiredFeatData` (`FeatIndex` 0, `FocusIndex` 1) and `CharacterClassFeatData.RequiredFeatsIndex`
   (10) to `DnDGen.CharacterGen/Tables/DataIndexConstants.cs`, with cases in
   `DnDGen.CharacterGen.Tests.Unit/Tables/DataIndexConstantsTests.cs`
-- [ ] T030 [US2] Create `DnDGen.CharacterGen/Selectors/Selections/RequiredFeatDataSelection.cs`
+- [X] T030 [US2] Create `DnDGen.CharacterGen/Selectors/Selections/RequiredFeatDataSelection.cs`
   (moving `RequirementMet`). Create `CharacterClassFeatDataSelection.cs` (moving
   `RequirementsMet`) in the same folder.
-- [ ] T031 [US2] Rewrite every `{CLASS}FeatData.xml` under `DnDGen.CharacterGen/Feats/Tables/Data/CharacterClasses/`:
+- [X] T031 [US2] Rewrite every `{CLASS}FeatData.xml` under `DnDGen.CharacterGen/Feats/Tables/Data/CharacterClasses/`:
   join the 10 entries with `@`, and append section 10 from `RequiredFeats.xml` for the row's key.
   `Feat/Focus` becomes `Feat#Focus`, `Feat` becomes `Feat#`, and items are joined with `|`.
   Leave `RequiredFeats.xml` untouched until T053.
-- [ ] T032 [US2] Call `Kernel.BindDataSelection<CharacterClassFeatDataSelection>()` in
+- [X] T032 [US2] Call `Kernel.BindDataSelection<CharacterClassFeatDataSelection>()` in
   `DnDGen.CharacterGen/IoC/Modules/SelectorsModule.cs`
-- [ ] T033 [US2] Make `FeatsSelector.SelectClass` in `DnDGen.CharacterGen/Feats/Selectors/FeatsSelector.cs`
+- [X] T033 [US2] Make `FeatsSelector.SelectClass` in `DnDGen.CharacterGen/Feats/Selectors/FeatsSelector.cs`
   return the parsed rows. Update `IFeatsSelector`, `ClassFeatsGenerator`, `FeatFocusGenerator`,
   and `IFeatFocusGenerator` to `CharacterClassFeatDataSelection` and `RequiredFeatDataSelection`.
-- [ ] T034 [US2] Delete `DnDGen.CharacterGen/Feats/Selectors/CharacterClassFeatSelection.cs` and
+- [X] T034 [US2] Delete `DnDGen.CharacterGen/Feats/Selectors/CharacterClassFeatSelection.cs` and
   its tests. Keep `RequiredFeatSelection.cs` while racial and additional rows still use it (until
   T053).
-- [ ] T035 [US3] Verify
-- [ ] T036 Commit and stop: "Read class feat data through ICollectionDataSelector, with required
+  Deviation: `RequiredFeatSelection` was replaced everywhere in this phase (`d143ac22`), not kept
+  until T053, because `FeatFocusGenerator` takes required feats for both class and additional
+  feats. Racial and additional feats still fill it from `RequiredFeats.xml` until Phases 5 and 6.
+- [X] T035 [US3] Verify
+- [X] T036 Commit and stop: "Read class feat data through ICollectionDataSelector, with required
   feats folded in". Wait for the maintainer's review.
 
 ## Phase 5: Racial feats: `RacialFeatDataSelection` (commit 5)
@@ -505,7 +508,7 @@ per-tier comparison (`gaps.py`):*
 | Phase 2b uncovered lines | 100.00% (4,018 / 4,018) | 99.90% (1,023 / 1,024): one real partial branch left, `FeatFocusGenerator.cs:150` (no unit test passes a skill that has a focus); case awaiting approval |
 | Phase 2b complete | 100.00% (4,018 / 4,018) | 100.00% (1,012 / 1,012): every line and branch covered, none only by the random tiers |
 | Phase 3 | 100.00% (4,025 / 4,025) | 100.00% (1,018 / 1,018): none only by the random tiers |
-| Phase 4 | | |
+| Phase 4 | 100.00% (4,076 / 4,076) | 100.00% (1,132 / 1,132): none only by the random tiers |
 | Phase 5 | | |
 | Phase 6 | | |
 | Phase 7 | | |
