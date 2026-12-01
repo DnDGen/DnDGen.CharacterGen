@@ -25,18 +25,18 @@ namespace DnDGen.CharacterGen.Feats.Selectors
             this.classFeatDataSelector = classFeatDataSelector;
         }
 
-        public IEnumerable<RacialFeatSelection> SelectRacial(string race)
+        public IEnumerable<RacialFeatDataSelection> SelectRacial(string race)
         {
             var tableName = string.Format(TableNameConstants.Formattable.Collection.RACEFeatData, race);
             var featData = collectionsSelector.SelectAllFrom(Config.Name, tableName);
-            var racialFeatSelections = new List<RacialFeatSelection>();
+            var racialFeatSelections = new List<RacialFeatDataSelection>();
 
             foreach (var dataKVP in featData)
             {
                 //INFO: Calling ToArray so we can access indices
                 var data = dataKVP.Value.ToArray();
 
-                var racialFeatSelection = new RacialFeatSelection();
+                var racialFeatSelection = new RacialFeatDataSelection();
                 racialFeatSelection.Feat = data[DataIndexConstants.RacialFeatData.FeatNameIndex];
                 racialFeatSelection.SizeRequirement = data[DataIndexConstants.RacialFeatData.SizeRequirementIndex];
                 racialFeatSelection.Power = Convert.ToInt32(data[DataIndexConstants.RacialFeatData.PowerIndex]);

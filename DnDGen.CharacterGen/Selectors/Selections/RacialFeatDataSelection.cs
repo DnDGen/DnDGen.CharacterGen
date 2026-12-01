@@ -1,13 +1,12 @@
 ﻿using DnDGen.CharacterGen.Feats;
 using DnDGen.CharacterGen.Abilities;
 using DnDGen.CharacterGen.Races;
-using DnDGen.CharacterGen.Selectors.Selections;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace DnDGen.CharacterGen.Feats.Selectors
+namespace DnDGen.CharacterGen.Selectors.Selections
 {
-    internal class RacialFeatSelection
+    internal class RacialFeatDataSelection
     {
         public string Feat { get; set; }
         public int MinimumHitDieRequirement { get; set; }
@@ -20,7 +19,7 @@ namespace DnDGen.CharacterGen.Feats.Selectors
         public string RandomFociQuantity { get; set; }
         public IEnumerable<RequiredFeatDataSelection> RequiredFeats { get; set; }
 
-        public RacialFeatSelection()
+        public RacialFeatDataSelection()
         {
             Feat = string.Empty;
             SizeRequirement = string.Empty;

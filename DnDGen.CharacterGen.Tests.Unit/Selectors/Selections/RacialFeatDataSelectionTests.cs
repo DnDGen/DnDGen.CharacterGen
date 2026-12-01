@@ -6,12 +6,12 @@ using DnDGen.CharacterGen.Selectors.Selections;
 using NUnit.Framework;
 using System.Collections.Generic;
 
-namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
+namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
 {
     [TestFixture]
-    public class RacialFeatSelectionTests
+    public class RacialFeatDataSelectionTests
     {
-        private RacialFeatSelection selection;
+        private RacialFeatDataSelection selection;
         private Race race;
         private Dictionary<string, Ability> stats;
         private List<Feat> feats;
@@ -19,7 +19,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         [SetUp]
         public void Setup()
         {
-            selection = new RacialFeatSelection();
+            selection = new RacialFeatDataSelection();
             race = new Race();
             stats = [];
             feats = [];
@@ -31,7 +31,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         }
 
         [Test]
-        public void RacialFeatSelectionInitialization()
+        public void RacialFeatDataSelectionInitialization()
         {
             Assert.That(selection.Feat, Is.Empty);
             Assert.That(selection.Power, Is.EqualTo(0));

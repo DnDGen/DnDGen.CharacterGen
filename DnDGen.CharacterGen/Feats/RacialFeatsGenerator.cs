@@ -2,6 +2,7 @@
 using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Selectors;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
@@ -66,7 +67,7 @@ namespace DnDGen.CharacterGen.Feats
             return feats;
         }
 
-        private IEnumerable<string> GetFoci(RacialFeatSelection racialFeatSelection, IEnumerable<Skill> skills)
+        private IEnumerable<string> GetFoci(RacialFeatDataSelection racialFeatSelection, IEnumerable<Skill> skills)
         {
             if (string.IsNullOrEmpty(racialFeatSelection.FocusType))
                 return Enumerable.Empty<string>();

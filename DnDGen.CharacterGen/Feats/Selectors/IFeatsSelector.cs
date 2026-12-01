@@ -5,7 +5,7 @@ namespace DnDGen.CharacterGen.Feats.Selectors
 {
     internal interface IFeatsSelector
     {
-        IEnumerable<RacialFeatSelection> SelectRacial(string race);
+        IEnumerable<RacialFeatDataSelection> SelectRacial(string race);
         IEnumerable<AdditionalFeatSelection> SelectAdditional();
         IEnumerable<CharacterClassFeatDataSelection> SelectClass(string characterClassName);
     }

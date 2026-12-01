@@ -3,6 +3,7 @@ using DnDGen.CharacterGen.Feats;
 using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Selectors;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
@@ -24,9 +25,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         private Mock<IFeatFocusGenerator> mockFeatFocusGenerator;
         private Mock<Dice> mockDice;
         private Race race;
-        private List<RacialFeatSelection> baseRaceFeats;
-        private List<RacialFeatSelection> metaraceFeats;
-        private List<RacialFeatSelection> speciesFeats;
+        private List<RacialFeatDataSelection> baseRaceFeats;
+        private List<RacialFeatDataSelection> metaraceFeats;
+        private List<RacialFeatDataSelection> speciesFeats;
         private List<Skill> skills;
         private Dictionary<string, Ability> stats;
 
@@ -61,10 +62,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void GetBaseRacialFeats()
         {
-            var feat1 = new RacialFeatSelection();
+            var feat1 = new RacialFeatDataSelection();
             feat1.Feat = "base race feat 1";
 
-            var feat2 = new RacialFeatSelection();
+            var feat2 = new RacialFeatDataSelection();
             feat2.Feat = "base race feat 2";
             feat2.Power = 9266;
             feat2.Frequency.Quantity = 42;
@@ -91,10 +92,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void GetMetaracialFeats()
         {
-            var feat1 = new RacialFeatSelection();
+            var feat1 = new RacialFeatDataSelection();
             feat1.Feat = "metarace feat 1";
 
-            var feat2 = new RacialFeatSelection();
+            var feat2 = new RacialFeatDataSelection();
             feat2.Feat = "metarace feat 2";
             feat2.Power = 9266;
             feat2.Frequency.Quantity = 42;
@@ -121,10 +122,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void GetMetaracialSpeciesFeats()
         {
-            var feat1 = new RacialFeatSelection();
+            var feat1 = new RacialFeatDataSelection();
             feat1.Feat = "metarace species feat 1";
 
-            var feat2 = new RacialFeatSelection();
+            var feat2 = new RacialFeatDataSelection();
             feat2.Feat = "metarace species feat 2";
             feat2.Power = 9266;
             feat2.Frequency.Quantity = 42;
@@ -151,15 +152,15 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void GetAllRacialFeats()
         {
-            var baseRaceFeat = new RacialFeatSelection();
+            var baseRaceFeat = new RacialFeatDataSelection();
             baseRaceFeat.Feat = "base race feat";
             baseRaceFeats.Add(baseRaceFeat);
 
-            var metaraceFeat = new RacialFeatSelection();
+            var metaraceFeat = new RacialFeatDataSelection();
             metaraceFeat.Feat = "metarace feat";
             metaraceFeats.Add(metaraceFeat);
 
-            var speciesFeat = new RacialFeatSelection();
+            var speciesFeat = new RacialFeatDataSelection();
             speciesFeat.Feat = "metarace species feat";
             speciesFeats.Add(speciesFeat);
 
@@ -170,17 +171,17 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void DoNotGetRacialFeatThatDoNotMeetRequirements()
         {
-            var baseRaceFeat = new RacialFeatSelection();
+            var baseRaceFeat = new RacialFeatDataSelection();
             baseRaceFeat.Feat = "base race feat";
             baseRaceFeat.MinimumHitDieRequirement = 2;
             baseRaceFeats.Add(baseRaceFeat);
 
-            var metaraceFeat = new RacialFeatSelection();
+            var metaraceFeat = new RacialFeatDataSelection();
             metaraceFeat.Feat = "metarace feat";
             metaraceFeat.SizeRequirement = "size";
             metaraceFeats.Add(metaraceFeat);
 
-            var speciesFeat = new RacialFeatSelection();
+            var speciesFeat = new RacialFeatDataSelection();
             speciesFeat.Feat = "metarace species feat";
             speciesFeat.MinimumAbilities["stat"] = 15;
             speciesFeats.Add(speciesFeat);
@@ -196,17 +197,17 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void GetRacialFeatThatMeetRequirements()
         {
-            var baseRaceFeat = new RacialFeatSelection();
+            var baseRaceFeat = new RacialFeatDataSelection();
             baseRaceFeat.Feat = "base race feat";
             baseRaceFeat.MinimumHitDieRequirement = 2;
             baseRaceFeats.Add(baseRaceFeat);
 
-            var metaraceFeat = new RacialFeatSelection();
+            var metaraceFeat = new RacialFeatDataSelection();
             metaraceFeat.Feat = "metarace feat";
             metaraceFeat.SizeRequirement = "size";
             metaraceFeats.Add(metaraceFeat);
 
-            var speciesFeat = new RacialFeatSelection();
+            var speciesFeat = new RacialFeatDataSelection();
             speciesFeat.Feat = "metarace species feat";
             speciesFeat.MinimumAbilities["stat"] = 14;
             speciesFeats.Add(speciesFeat);
@@ -225,7 +226,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void NonMonstersHaveOneMonsterHitDieForSakeOfHitDiceRequirements()
         {
-            var baseRaceFeat = new RacialFeatSelection();
+            var baseRaceFeat = new RacialFeatDataSelection();
             baseRaceFeat.Feat = "racial feat";
             baseRaceFeat.MinimumHitDieRequirement = 1;
             baseRaceFeats.Add(baseRaceFeat);
@@ -244,17 +245,17 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void GetFociForFeat()
         {
-            var baseRaceFeatSelection = new RacialFeatSelection();
+            var baseRaceFeatSelection = new RacialFeatDataSelection();
             baseRaceFeatSelection.Feat = "racial feat";
             baseRaceFeatSelection.FocusType = "base focus type";
             baseRaceFeats.Add(baseRaceFeatSelection);
 
-            var metaraceFeatSelection = new RacialFeatSelection();
+            var metaraceFeatSelection = new RacialFeatDataSelection();
             metaraceFeatSelection.Feat = "metarace feat";
             metaraceFeatSelection.FocusType = "meta focus type";
             metaraceFeats.Add(metaraceFeatSelection);
 
-            var speciesFeatSelection = new RacialFeatSelection();
+            var speciesFeatSelection = new RacialFeatDataSelection();
             speciesFeatSelection.Feat = "metarace species feat";
             speciesFeatSelection.FocusType = "species focus type";
             speciesFeats.Add(speciesFeatSelection);
@@ -276,17 +277,17 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void DoNotGetEmptyFoci()
         {
-            var baseRaceFeatSelection = new RacialFeatSelection();
+            var baseRaceFeatSelection = new RacialFeatDataSelection();
             baseRaceFeatSelection.Feat = "racial feat";
             baseRaceFeatSelection.FocusType = string.Empty;
             baseRaceFeats.Add(baseRaceFeatSelection);
 
-            var metaraceFeatSelection = new RacialFeatSelection();
+            var metaraceFeatSelection = new RacialFeatDataSelection();
             metaraceFeatSelection.Feat = "metarace feat";
             metaraceFeatSelection.FocusType = string.Empty;
             metaraceFeats.Add(metaraceFeatSelection);
 
-            var speciesFeatSelection = new RacialFeatSelection();
+            var speciesFeatSelection = new RacialFeatDataSelection();
             speciesFeatSelection.Feat = "metarace species feat";
             speciesFeatSelection.FocusType = string.Empty;
             speciesFeats.Add(speciesFeatSelection);
@@ -308,7 +309,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void AddMonsterHitDiceToPower()
         {
-            var metaraceFeat = new RacialFeatSelection();
+            var metaraceFeat = new RacialFeatDataSelection();
             metaraceFeat.Feat = "metarace feat";
             metaraceFeat.Power = 10;
             metaraceFeats.Add(metaraceFeat);
@@ -331,17 +332,17 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void DoNotAddMonsterHitDiceToPower()
         {
-            var baseRaceFeatSelection = new RacialFeatSelection();
+            var baseRaceFeatSelection = new RacialFeatDataSelection();
             baseRaceFeatSelection.Feat = "different feat";
             baseRaceFeatSelection.Power = 2;
             baseRaceFeats.Add(baseRaceFeatSelection);
 
-            var metaraceFeat = new RacialFeatSelection();
+            var metaraceFeat = new RacialFeatDataSelection();
             metaraceFeat.Feat = "metarace feat";
             metaraceFeat.Power = 10;
             metaraceFeats.Add(metaraceFeat);
 
-            var speciesFeatSelection = new RacialFeatSelection();
+            var speciesFeatSelection = new RacialFeatDataSelection();
             speciesFeatSelection.Feat = "different feat";
             speciesFeatSelection.Power = 3;
             speciesFeats.Add(speciesFeatSelection);
@@ -372,7 +373,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void IfNotMonster_Add1ToPower()
         {
-            var metaraceFeat = new RacialFeatSelection();
+            var metaraceFeat = new RacialFeatDataSelection();
             metaraceFeat.Feat = "metarace feat";
             metaraceFeat.Power = 10;
             metaraceFeats.Add(metaraceFeat);
@@ -392,7 +393,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void GetOneRandomFociForRacialFeatIfNoRandomFociQuantity()
         {
-            var featSelection = new RacialFeatSelection();
+            var featSelection = new RacialFeatDataSelection();
             featSelection.Feat = "racial feat";
             featSelection.FocusType = "focus type";
 
@@ -412,7 +413,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void GetRandomFociForRacialFeat()
         {
-            var featSelection = new RacialFeatSelection();
+            var featSelection = new RacialFeatDataSelection();
             featSelection.Feat = "racial feat";
             featSelection.FocusType = "focus type";
             featSelection.RandomFociQuantity = "dice roll";
@@ -433,7 +434,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void GetNoDuplicateRandomFociForRacialFeat()
         {
-            var featSelection = new RacialFeatSelection();
+            var featSelection = new RacialFeatDataSelection();
             featSelection.Feat = "racial feat";
             featSelection.FocusType = "focus type";
             featSelection.RandomFociQuantity = "dice roll";
@@ -455,7 +456,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void GetNoRandomFociForRacialFeatIfNoFocusType()
         {
-            var featSelection = new RacialFeatSelection();
+            var featSelection = new RacialFeatDataSelection();
             featSelection.Feat = "racial feat";
             featSelection.RandomFociQuantity = "dice roll";
 
