@@ -47,7 +47,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
             Assert.That(selection.SectionCount, Is.EqualTo(11));
         }
 
-        private static string[] BuildData(string requiredFeats)
+        private static string[] BuildData(string requiredFeats, bool allowFocusOfAll = true)
         {
             var data = new string[11];
             data[DataIndexConstants.CharacterClassFeatData.FeatNameIndex] = "feat 1";
@@ -59,12 +59,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
             data[DataIndexConstants.CharacterClassFeatData.MaximumLevelRequirementIndex] = "5";
             data[DataIndexConstants.CharacterClassFeatData.FrequencyQuantityStatIndex] = "ability 1";
             data[DataIndexConstants.CharacterClassFeatData.SizeRequirementIndex] = "size 1";
-            data[DataIndexConstants.CharacterClassFeatData.AllowFocusOfAllIndex] = "True";
+            data[DataIndexConstants.CharacterClassFeatData.AllowFocusOfAllIndex] = allowFocusOfAll.ToString();
             data[DataIndexConstants.CharacterClassFeatData.RequiredFeatsIndex] = requiredFeats;
             return data;
         }
 
-        private static CharacterClassFeatDataSelection BuildSelection(params RequiredFeatDataSelection[] requiredFeats)
+        private static CharacterClassFeatDataSelection BuildSelection(bool allowFocusOfAll, params RequiredFeatDataSelection[] requiredFeats)
         {
             return new CharacterClassFeatDataSelection
             {
@@ -76,12 +76,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
                 MaximumLevel = 5,
                 FrequencyQuantityAbility = "ability 1",
                 SizeRequirement = "size 1",
-                AllowFocusOfAll = true,
+                AllowFocusOfAll = allowFocusOfAll,
                 RequiredFeats = requiredFeats,
             };
         }
 
-        private static void AssertSelection(CharacterClassFeatDataSelection actual, params (string Feat, string Focus)[] requiredFeats)
+        private static void AssertSelection(CharacterClassFeatDataSelection actual, bool allowFocusOfAll, params (string Feat, string Focus)[] requiredFeats)
         {
             Assert.That(actual.Feat, Is.EqualTo("feat 1"));
             Assert.That(actual.MinimumLevel, Is.EqualTo(2));
@@ -92,65 +92,72 @@ namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
             Assert.That(actual.MaximumLevel, Is.EqualTo(5));
             Assert.That(actual.FrequencyQuantityAbility, Is.EqualTo("ability 1"));
             Assert.That(actual.SizeRequirement, Is.EqualTo("size 1"));
-            Assert.That(actual.AllowFocusOfAll, Is.True);
+            Assert.That(actual.AllowFocusOfAll, Is.EqualTo(allowFocusOfAll));
             Assert.That(actual.RequiredFeats.Select(r => (r.Feat, r.Focus)), Is.EqualTo(requiredFeats));
         }
 
-        [Test]
-        public void Map_FromString_ReturnsSelection_NoRequiredFeats()
+        [TestCase(true)]
+        [TestCase(false)]
+        public void Map_FromString_ReturnsSelection_NoRequiredFeats(bool allowFocusOfAll)
         {
-            var newSelection = CharacterClassFeatDataSelection.Map(BuildData(string.Empty));
-            AssertSelection(newSelection);
+            var newSelection = CharacterClassFeatDataSelection.Map(BuildData(string.Empty, allowFocusOfAll));
+            AssertSelection(newSelection, allowFocusOfAll);
         }
 
-        [Test]
-        public void Map_FromString_ReturnsSelection_OneRequiredFeat()
+        [TestCase(true)]
+        [TestCase(false)]
+        public void Map_FromString_ReturnsSelection_OneRequiredFeat(bool allowFocusOfAll)
         {
-            var newSelection = CharacterClassFeatDataSelection.Map(BuildData("feat 2#focus 2"));
-            AssertSelection(newSelection, ("feat 2", "focus 2"));
+            var newSelection = CharacterClassFeatDataSelection.Map(BuildData("feat 2#focus 2", allowFocusOfAll));
+            AssertSelection(newSelection, allowFocusOfAll, ("feat 2", "focus 2"));
         }
 
-        [Test]
-        public void Map_FromString_ReturnsSelection_TwoRequiredFeats()
+        [TestCase(true)]
+        [TestCase(false)]
+        public void Map_FromString_ReturnsSelection_TwoRequiredFeats(bool allowFocusOfAll)
         {
-            var newSelection = CharacterClassFeatDataSelection.Map(BuildData("feat 2#|feat 3#focus 3"));
-            AssertSelection(newSelection, ("feat 2", string.Empty), ("feat 3", "focus 3"));
+            var newSelection = CharacterClassFeatDataSelection.Map(BuildData("feat 2#|feat 3#focus 3", allowFocusOfAll));
+            AssertSelection(newSelection, allowFocusOfAll, ("feat 2", string.Empty), ("feat 3", "focus 3"));
         }
 
-        [Test]
-        public void Map_FromSelection_ReturnsString_NoRequiredFeats()
+        [TestCase(true)]
+        [TestCase(false)]
+        public void Map_FromSelection_ReturnsString_NoRequiredFeats(bool allowFocusOfAll)
         {
-            var data = CharacterClassFeatDataSelection.Map(BuildSelection());
-            Assert.That(data, Is.EqualTo(BuildData(string.Empty)));
+            var data = CharacterClassFeatDataSelection.Map(BuildSelection(allowFocusOfAll));
+            Assert.That(data, Is.EqualTo(BuildData(string.Empty, allowFocusOfAll)));
         }
 
-        [Test]
-        public void Map_FromSelection_ReturnsString_OneRequiredFeat()
+        [TestCase(true)]
+        [TestCase(false)]
+        public void Map_FromSelection_ReturnsString_OneRequiredFeat(bool allowFocusOfAll)
         {
-            var data = CharacterClassFeatDataSelection.Map(BuildSelection(new RequiredFeatDataSelection { Feat = "feat 2", Focus = "focus 2" }));
-            Assert.That(data, Is.EqualTo(BuildData("feat 2#focus 2")));
+            var data = CharacterClassFeatDataSelection.Map(BuildSelection(allowFocusOfAll, new RequiredFeatDataSelection { Feat = "feat 2", Focus = "focus 2" }));
+            Assert.That(data, Is.EqualTo(BuildData("feat 2#focus 2", allowFocusOfAll)));
         }
 
-        [Test]
-        public void Map_FromSelection_ReturnsString_TwoRequiredFeats()
+        [TestCase(true)]
+        [TestCase(false)]
+        public void Map_FromSelection_ReturnsString_TwoRequiredFeats(bool allowFocusOfAll)
         {
             var data = CharacterClassFeatDataSelection.Map(BuildSelection(
+                allowFocusOfAll,
                 new RequiredFeatDataSelection { Feat = "feat 2" },
                 new RequiredFeatDataSelection { Feat = "feat 3", Focus = "focus 3" }));
-            Assert.That(data, Is.EqualTo(BuildData("feat 2#|feat 3#focus 3")));
+            Assert.That(data, Is.EqualTo(BuildData("feat 2#|feat 3#focus 3", allowFocusOfAll)));
         }
 
         [Test]
         public void MapTo_ReturnsSelection()
         {
             var newSelection = selection.MapTo(BuildData("feat 2#focus 2"));
-            AssertSelection(newSelection, ("feat 2", "focus 2"));
+            AssertSelection(newSelection, true, ("feat 2", "focus 2"));
         }
 
         [Test]
         public void MapFrom_ReturnsString()
         {
-            var data = selection.MapFrom(BuildSelection(new RequiredFeatDataSelection { Feat = "feat 2", Focus = "focus 2" }));
+            var data = selection.MapFrom(BuildSelection(true, new RequiredFeatDataSelection { Feat = "feat 2", Focus = "focus 2" }));
             Assert.That(data, Is.EqualTo(BuildData("feat 2#focus 2")));
         }
 
