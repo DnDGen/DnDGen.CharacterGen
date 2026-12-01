@@ -4,6 +4,7 @@ using DnDGen.CharacterGen.Combats;
 using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Selectors;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
@@ -100,18 +101,18 @@ namespace DnDGen.CharacterGen.Feats
             Dictionary<string, Ability> abilities,
             IEnumerable<Skill> skills,
             IEnumerable<Feat> preselectedFeats,
-            IEnumerable<AdditionalFeatSelection> sourceFeatSelections,
+            IEnumerable<AdditionalFeatDataSelection> sourceFeatSelections,
             int quantity)
         {
             var feats = new List<Feat>();
             var chosenFeats = new List<Feat>();
             chosenFeats.AddRange(preselectedFeats);
 
-            var chosenFeatSelections = new List<AdditionalFeatSelection>();
+            var chosenFeatSelections = new List<AdditionalFeatDataSelection>();
             var preselectedFeatSelections = GetSelectedSelections(sourceFeatSelections, preselectedFeats);
             chosenFeatSelections.AddRange(preselectedFeatSelections);
 
-            var availableFeatSelections = new List<AdditionalFeatSelection>();
+            var availableFeatSelections = new List<AdditionalFeatDataSelection>();
 
             var newAvailableFeatSelections = AddNewlyAvailableFeatSelections(availableFeatSelections, sourceFeatSelections, chosenFeatSelections, chosenFeats);
             availableFeatSelections.AddRange(newAvailableFeatSelections);
@@ -193,7 +194,7 @@ namespace DnDGen.CharacterGen.Feats
             return feats;
         }
 
-        private IEnumerable<AdditionalFeatSelection> GetSelectedSelections(IEnumerable<AdditionalFeatSelection> sourceFeatSelections, IEnumerable<Feat> preselectedFeats)
+        private IEnumerable<AdditionalFeatDataSelection> GetSelectedSelections(IEnumerable<AdditionalFeatDataSelection> sourceFeatSelections, IEnumerable<Feat> preselectedFeats)
         {
             var featNames = preselectedFeats.Select(f => f.Name);
             var featSelections = sourceFeatSelections.Where(s => featNames.Contains(s.Feat));
@@ -202,12 +203,12 @@ namespace DnDGen.CharacterGen.Feats
             return nonRepeatableFeatSelections;
         }
 
-        private bool FeatSelectionCanBeSelectedAgain(AdditionalFeatSelection featSelection)
+        private bool FeatSelectionCanBeSelectedAgain(AdditionalFeatDataSelection featSelection)
         {
             return !string.IsNullOrEmpty(featSelection.FocusType) || featSelection.CanBeTakenMultipleTimes;
         }
 
-        private bool FeatsWithFociMatch(Feat feat, AdditionalFeatSelection featSelection)
+        private bool FeatsWithFociMatch(Feat feat, AdditionalFeatDataSelection featSelection)
         {
             return feat.Frequency.TimePeriod == string.Empty
                 && feat.Name == featSelection.Feat
@@ -216,10 +217,10 @@ namespace DnDGen.CharacterGen.Feats
                 && !string.IsNullOrEmpty(featSelection.FocusType);
         }
 
-        private IEnumerable<AdditionalFeatSelection> AddNewlyAvailableFeatSelections(
-            IEnumerable<AdditionalFeatSelection> currentAdditionalFeatSelections,
-            IEnumerable<AdditionalFeatSelection> sourceFeatSelections,
-            IEnumerable<AdditionalFeatSelection> chosenFeatSelections,
+        private IEnumerable<AdditionalFeatDataSelection> AddNewlyAvailableFeatSelections(
+            IEnumerable<AdditionalFeatDataSelection> currentAdditionalFeatSelections,
+            IEnumerable<AdditionalFeatDataSelection> sourceFeatSelections,
+            IEnumerable<AdditionalFeatDataSelection> chosenFeatSelections,
             IEnumerable<Feat> chosenFeats)
         {
             var missingSelections = sourceFeatSelections.Except(currentAdditionalFeatSelections);

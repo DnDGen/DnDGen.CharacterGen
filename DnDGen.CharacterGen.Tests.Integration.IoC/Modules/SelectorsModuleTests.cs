@@ -5,7 +5,6 @@ using DnDGen.CharacterGen.Languages.Selectors;
 using DnDGen.CharacterGen.Leaders.Selectors;
 using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Selectors.Selections;
-using DnDGen.CharacterGen.Skills.Selectors;
 using DnDGen.Infrastructure.Selectors.Collections;
 using NUnit.Framework;
 

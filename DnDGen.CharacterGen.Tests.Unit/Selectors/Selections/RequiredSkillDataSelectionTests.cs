@@ -1,22 +1,22 @@
 ﻿using DnDGen.CharacterGen.Abilities;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
-using DnDGen.CharacterGen.Skills.Selectors;
 using NUnit.Framework;
 using System.Collections.Generic;
 
-namespace DnDGen.CharacterGen.Tests.Unit.Skills.Selectors
+namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
 {
     [TestFixture]
-    public class RequiredSkillSelectionTests
+    public class RequiredSkillDataSelectionTests
     {
-        private RequiredSkillSelection requiredSkillSelection;
+        private RequiredSkillDataSelection requiredSkillSelection;
         private List<Skill> otherSkills;
         private Ability baseStat;
 
         [SetUp]
         public void Setup()
         {
-            requiredSkillSelection = new RequiredSkillSelection();
+            requiredSkillSelection = new RequiredSkillDataSelection();
             otherSkills = [];
             baseStat = new Ability("stat name");
         }

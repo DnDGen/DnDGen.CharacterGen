@@ -1,15 +1,16 @@
-﻿using System.Collections.Generic;
+﻿using DnDGen.CharacterGen.Skills;
+using System.Collections.Generic;
 using System.Linq;
 
-namespace DnDGen.CharacterGen.Skills.Selectors
+namespace DnDGen.CharacterGen.Selectors.Selections
 {
-    public class RequiredSkillSelection
+    internal class RequiredSkillDataSelection
     {
         public string Skill { get; set; }
         public string Focus { get; set; }
         public int Ranks { get; set; }
 
-        public RequiredSkillSelection()
+        public RequiredSkillDataSelection()
         {
             Skill = string.Empty;
             Focus = string.Empty;

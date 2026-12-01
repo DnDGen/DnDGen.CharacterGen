@@ -1,6 +1,5 @@
 ﻿using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Selectors;
-using DnDGen.CharacterGen.Skills.Selectors;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using System;
@@ -36,10 +35,10 @@ namespace DnDGen.CharacterGen.Feats.Selectors
             return racialFeatData.SelectMany(kvp => kvp.Value);
         }
 
-        public IEnumerable<AdditionalFeatSelection> SelectAdditional()
+        public IEnumerable<AdditionalFeatDataSelection> SelectAdditional()
         {
             var featData = collectionsSelector.SelectAllFrom(Config.Name, TableNameConstants.Set.Collection.AdditionalFeatData);
-            var additionalFeatSelections = new List<AdditionalFeatSelection>();
+            var additionalFeatSelections = new List<AdditionalFeatDataSelection>();
 
             foreach (var dataKVP in featData)
             {
@@ -50,9 +49,9 @@ namespace DnDGen.CharacterGen.Feats.Selectors
             return additionalFeatSelections;
         }
 
-        private AdditionalFeatSelection SelectAdditional(KeyValuePair<string, IEnumerable<string>> dataKVP)
+        private AdditionalFeatDataSelection SelectAdditional(KeyValuePair<string, IEnumerable<string>> dataKVP)
         {
-            var additionalFeatSelection = new AdditionalFeatSelection();
+            var additionalFeatSelection = new AdditionalFeatDataSelection();
             additionalFeatSelection.Feat = dataKVP.Key;
 
             var data = dataKVP.Value.ToArray();
@@ -122,16 +121,16 @@ namespace DnDGen.CharacterGen.Feats.Selectors
             return requiredFeats;
         }
 
-        private IEnumerable<RequiredSkillSelection> GetRequiredSkills(string feat)
+        private IEnumerable<RequiredSkillDataSelection> GetRequiredSkills(string feat)
         {
             var tableName = string.Format(TableNameConstants.Formattable.Adjustments.FEATSkillRankRequirements, feat);
             var requiredSkillsAndRanks = adjustmentsSelector.SelectAllFrom(tableName);
-            var requiredSkillSelections = new List<RequiredSkillSelection>();
+            var requiredSkillSelections = new List<RequiredSkillDataSelection>();
 
             foreach (var kvp in requiredSkillsAndRanks)
             {
                 var splitData = kvp.Key.Split('/');
-                var requiredSkill = new RequiredSkillSelection();
+                var requiredSkill = new RequiredSkillDataSelection();
                 requiredSkill.Skill = splitData[0];
                 requiredSkill.Ranks = kvp.Value;
 

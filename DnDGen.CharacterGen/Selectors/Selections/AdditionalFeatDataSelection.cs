@@ -1,17 +1,16 @@
 ﻿using DnDGen.CharacterGen.Abilities;
 using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Combats;
-using DnDGen.CharacterGen.Selectors.Selections;
+using DnDGen.CharacterGen.Feats;
 using DnDGen.CharacterGen.Skills;
-using DnDGen.CharacterGen.Skills.Selectors;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.TreasureGen.Items;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace DnDGen.CharacterGen.Feats.Selectors
+namespace DnDGen.CharacterGen.Selectors.Selections
 {
-    internal class AdditionalFeatSelection
+    internal class AdditionalFeatDataSelection
     {
         public string Feat { get; set; }
         public Frequency Frequency { get; set; }
@@ -19,17 +18,17 @@ namespace DnDGen.CharacterGen.Feats.Selectors
         public IEnumerable<RequiredFeatDataSelection> RequiredFeats { get; set; }
         public int RequiredBaseAttack { get; set; }
         public Dictionary<string, int> RequiredAbilities { get; set; }
-        public IEnumerable<RequiredSkillSelection> RequiredSkills { get; set; }
+        public IEnumerable<RequiredSkillDataSelection> RequiredSkills { get; set; }
         public Dictionary<string, int> RequiredCharacterClasses { get; set; }
         public string FocusType { get; set; }
         public bool CanBeTakenMultipleTimes { get; set; }
 
-        public AdditionalFeatSelection()
+        public AdditionalFeatDataSelection()
         {
             Feat = string.Empty;
             RequiredFeats = Enumerable.Empty<RequiredFeatDataSelection>();
             RequiredAbilities = new Dictionary<string, int>();
-            RequiredSkills = Enumerable.Empty<RequiredSkillSelection>();
+            RequiredSkills = Enumerable.Empty<RequiredSkillDataSelection>();
             RequiredCharacterClasses = new Dictionary<string, int>();
             FocusType = string.Empty;
             Frequency = new Frequency();

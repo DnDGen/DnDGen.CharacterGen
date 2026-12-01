@@ -5,18 +5,17 @@ using DnDGen.CharacterGen.Feats;
 using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
-using DnDGen.CharacterGen.Skills.Selectors;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.TreasureGen.Items;
 using NUnit.Framework;
 using System.Collections.Generic;
 
-namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
+namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
 {
     [TestFixture]
-    public class AdditionalFeatSelectionTests
+    public class AdditionalFeatDataSelectionTests
     {
-        private AdditionalFeatSelection selection;
+        private AdditionalFeatDataSelection selection;
         private List<Feat> feats;
         private Dictionary<string, Ability> stats;
         private List<Skill> skills;
@@ -26,7 +25,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         [SetUp]
         public void Setup()
         {
-            selection = new AdditionalFeatSelection();
+            selection = new AdditionalFeatDataSelection();
             feats = [];
             stats = [];
             skills = [];
@@ -153,7 +152,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         [Test]
         public void SkillRequirementsNotMet()
         {
-            selection.RequiredSkills = [new RequiredSkillSelection { Skill = "skill", Ranks = 5 }];
+            selection.RequiredSkills = [new RequiredSkillDataSelection { Skill = "skill", Ranks = 5 }];
             skills.Add(new Skill("skill", stats["stat"], 10));
             skills.Add(new Skill("other skill", stats["stat"], 10));
             skills[0].Ranks = 9;
@@ -171,8 +170,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         {
             selection.RequiredSkills =
             [
-                new RequiredSkillSelection { Skill = "skill", Ranks = 5 },
-                new RequiredSkillSelection { Skill = "other skill", Ranks = 1 }
+                new RequiredSkillDataSelection { Skill = "skill", Ranks = 5 },
+                new RequiredSkillDataSelection { Skill = "other skill", Ranks = 1 }
             ];
 
             skills.Add(new Skill("skill", stats["stat"], 10));
@@ -190,7 +189,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         [Test]
         public void MeetSkillRequirementOf0Ranks()
         {
-            selection.RequiredSkills = new[] { new RequiredSkillSelection { Skill = "skill", Ranks = 0 } };
+            selection.RequiredSkills = new[] { new RequiredSkillDataSelection { Skill = "skill", Ranks = 0 } };
             skills.Add(new Skill("skill", stats["stat"], 10));
             skills[0].ClassSkill = false;
             baseAttack.BaseBonus = 1;
@@ -238,8 +237,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
 
             selection.RequiredSkills = new[]
             {
-                new RequiredSkillSelection { Skill = "class skill", Ranks = 5 },
-                new RequiredSkillSelection { Skill = "cross-class skill", Ranks = 5 }
+                new RequiredSkillDataSelection { Skill = "class skill", Ranks = 5 },
+                new RequiredSkillDataSelection { Skill = "cross-class skill", Ranks = 5 }
             };
 
             skills.Add(new Skill("class skill", stats["stat"], 10));
