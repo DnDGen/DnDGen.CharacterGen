@@ -6,7 +6,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.CharacterClass
 {
     public abstract class CharacterClassFeatDataTests : CollectionTests
     {
-        public virtual void ClassFeatData(string name, string feat, string focusType, int frequencyQuantity, string frequencyQuantityStat, string frequencyTimePeriod, int minimumLevel, int maximumLevel, int power, string sizeRequirement, bool allowFocusOfAll, string requiredFeat = "", string requiredFeatFocus = "")
+        protected void AssertClassFeatData(string name, string feat, string focusType, int frequencyQuantity, string frequencyQuantityStat, string frequencyTimePeriod, int minimumLevel, int maximumLevel, int power, string sizeRequirement, bool allowFocusOfAll, string requiredFeat = "", string requiredFeatFocus = "")
         {
             var selection = new CharacterClassFeatDataSelection
             {
