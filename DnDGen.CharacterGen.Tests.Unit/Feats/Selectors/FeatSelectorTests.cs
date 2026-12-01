@@ -17,6 +17,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
         private Mock<ICollectionDataSelector<CharacterClassFeatDataSelection>> mockClassFeatDataSelector;
+        private Mock<ICollectionDataSelector<RacialFeatDataSelection>> mockRacialFeatDataSelector;
         private Dictionary<string, IEnumerable<string>> additionalFeatsData;
 
         [SetUp]
@@ -25,7 +26,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
             mockCollectionsSelector = new Mock<ICollectionSelector>();
             mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
             mockClassFeatDataSelector = new Mock<ICollectionDataSelector<CharacterClassFeatDataSelection>>();
-            featsSelector = new FeatsSelector(mockCollectionsSelector.Object, mockAdjustmentsSelector.Object, mockClassFeatDataSelector.Object);
+            mockRacialFeatDataSelector = new Mock<ICollectionDataSelector<RacialFeatDataSelection>>();
+            featsSelector = new FeatsSelector(
+                mockCollectionsSelector.Object,
+                mockAdjustmentsSelector.Object,
+                mockClassFeatDataSelector.Object,
+                mockRacialFeatDataSelector.Object);
 
             additionalFeatsData = new Dictionary<string, IEnumerable<string>>();
 
@@ -35,132 +41,49 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         }
 
         [Test]
-        public void GetRacialFeats()
+        public void GetNoRacialFeats()
         {
-            var racialFeatData = new Dictionary<string, IEnumerable<string>>();
-            racialFeatData["racial feat 1"] = BuildRacialFeatData("racial Feat 1", string.Empty, 0, string.Empty, 600, 9266, 0, string.Empty, 0, "ginormous");
-            racialFeatData["racial feat 2"] = BuildRacialFeatData("racial Feat 2", "focusness", 42, "fortnight", 0, 0, 90210, "12d34", 14, string.Empty, "stat", "other stat");
-
             var racialFeatTableName = string.Format(TableNameConstants.Formattable.Collection.RACEFeatData, "race");
-            mockCollectionsSelector.Setup(s => s.SelectAllFrom(Config.Name, racialFeatTableName)).Returns(racialFeatData);
-
-            var featRequirements = new Dictionary<string, IEnumerable<string>>();
-            featRequirements["racial feat 1"] = new[] { "feat 1", "feat 2/focus" };
-            mockCollectionsSelector.Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Collection.RequiredFeats)).Returns(featRequirements);
+            mockRacialFeatDataSelector
+                .Setup(s => s.SelectAllFrom(Config.Name, racialFeatTableName))
+                .Returns(new Dictionary<string, IEnumerable<RacialFeatDataSelection>>());
 
             var racialFeats = featsSelector.SelectRacial("race");
-            Assert.That(racialFeats.Count(), Is.EqualTo(2));
-
-            var first = racialFeats.First();
-            var last = racialFeats.Last();
-
-            Assert.That(first.Feat, Is.EqualTo("racial Feat 1"));
-            Assert.That(first.SizeRequirement, Is.EqualTo("ginormous"));
-            Assert.That(first.MinimumHitDieRequirement, Is.EqualTo(9266));
-            Assert.That(first.Power, Is.EqualTo(0));
-            Assert.That(first.FocusType, Is.Empty);
-            Assert.That(first.Frequency.Quantity, Is.EqualTo(0));
-            Assert.That(first.Frequency.TimePeriod, Is.Empty);
-            Assert.That(first.MaximumHitDieRequirement, Is.EqualTo(600));
-            Assert.That(first.MinimumAbilities, Is.Empty);
-            Assert.That(first.RandomFociQuantity, Is.Empty);
-
-            var firstRequirement = first.RequiredFeats.First();
-            var lastRequirement = first.RequiredFeats.Last();
-            Assert.That(firstRequirement.Feat, Is.EqualTo("feat 1"));
-            Assert.That(firstRequirement.Focus, Is.Empty);
-            Assert.That(lastRequirement.Feat, Is.EqualTo("feat 2"));
-            Assert.That(lastRequirement.Focus, Is.EqualTo("focus"));
-            Assert.That(first.RequiredFeats.Count(), Is.EqualTo(2));
-
-            Assert.That(last.Feat, Is.EqualTo("racial Feat 2"));
-            Assert.That(last.SizeRequirement, Is.Empty);
-            Assert.That(last.MinimumHitDieRequirement, Is.EqualTo(0));
-            Assert.That(last.Power, Is.EqualTo(90210));
-            Assert.That(last.FocusType, Is.EqualTo("focusness"));
-            Assert.That(last.Frequency.Quantity, Is.EqualTo(42));
-            Assert.That(last.Frequency.TimePeriod, Is.EqualTo("fortnight"));
-            Assert.That(last.MaximumHitDieRequirement, Is.EqualTo(0));
-            Assert.That(last.MinimumAbilities["stat"], Is.EqualTo(14));
-            Assert.That(last.MinimumAbilities["other stat"], Is.EqualTo(14));
-            Assert.That(last.MinimumAbilities.Count, Is.EqualTo(2));
-            Assert.That(last.RandomFociQuantity, Is.EqualTo("12d34"));
-            Assert.That(last.RequiredFeats, Is.Empty);
+            Assert.That(racialFeats, Is.Empty);
         }
 
-        private IEnumerable<string> BuildRacialFeatData(string featName, string focus, int frequencyQuantity, string frequencyTimePeriod, int maxHitDice, int minHitDice, int power, string randomFociQuantity, int requiredStatValue, string size, params string[] requiredAbilities)
+        [Test]
+        public void GetRacialFeat()
         {
-            var data = new List<string>(11);
-            while (data.Count < data.Capacity)
-                data.Add(string.Empty);
+            var racialFeat = new RacialFeatDataSelection { Feat = "racial feat 1" };
+            var racialFeatTableName = string.Format(TableNameConstants.Formattable.Collection.RACEFeatData, "race");
+            mockRacialFeatDataSelector
+                .Setup(s => s.SelectAllFrom(Config.Name, racialFeatTableName))
+                .Returns(new Dictionary<string, IEnumerable<RacialFeatDataSelection>>
+                {
+                    ["racial feat id 1"] = [racialFeat],
+                });
 
-            data[DataIndexConstants.RacialFeatData.FeatNameIndex] = featName;
-            data[DataIndexConstants.RacialFeatData.FocusIndex] = focus;
-            data[DataIndexConstants.RacialFeatData.FrequencyQuantityIndex] = frequencyQuantity.ToString();
-            data[DataIndexConstants.RacialFeatData.FrequencyTimePeriodIndex] = frequencyTimePeriod;
-            data[DataIndexConstants.RacialFeatData.MaximumHitDiceRequirementIndex] = maxHitDice.ToString();
-            data[DataIndexConstants.RacialFeatData.MinimumHitDiceRequirementIndex] = minHitDice.ToString();
-            data[DataIndexConstants.RacialFeatData.PowerIndex] = power.ToString();
-            data[DataIndexConstants.RacialFeatData.RandomFociQuantity] = randomFociQuantity;
-            data[DataIndexConstants.RacialFeatData.RequiredStatIndex] = string.Join(",", requiredAbilities);
-            data[DataIndexConstants.RacialFeatData.RequiredStatMinimumValueIndex] = requiredStatValue.ToString();
-            data[DataIndexConstants.RacialFeatData.SizeRequirementIndex] = size;
-
-            return data;
+            var racialFeats = featsSelector.SelectRacial("race");
+            Assert.That(racialFeats, Is.EqualTo(new[] { racialFeat }));
         }
 
         [Test]
         public void GetDifferentRacialFeatsWithSameName()
         {
-            var racialFeatData = new Dictionary<string, IEnumerable<string>>();
-            racialFeatData["racial feat 1"] = BuildRacialFeatData("racial Feat 1", string.Empty, 0, string.Empty, 600, 9266, 0, string.Empty, 0, "ginormous");
-            racialFeatData["racial feat 2"] = BuildRacialFeatData("racial Feat 1", "focusness", 42, "fortnight", 0, 0, 90210, "12d34", 14, string.Empty, "stat", "other stat");
-
+            var racialFeat1 = new RacialFeatDataSelection { Feat = "racial feat 1", FocusType = "focus 1" };
+            var racialFeat2 = new RacialFeatDataSelection { Feat = "racial feat 1", FocusType = "focus 2" };
             var racialFeatTableName = string.Format(TableNameConstants.Formattable.Collection.RACEFeatData, "race");
-            mockCollectionsSelector.Setup(s => s.SelectAllFrom(Config.Name, racialFeatTableName)).Returns(racialFeatData);
-
-            var featRequirements = new Dictionary<string, IEnumerable<string>>();
-            featRequirements["racial feat 1"] = new[] { "feat 1", "feat 2/focus" };
-            mockCollectionsSelector.Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Collection.RequiredFeats)).Returns(featRequirements);
+            mockRacialFeatDataSelector
+                .Setup(s => s.SelectAllFrom(Config.Name, racialFeatTableName))
+                .Returns(new Dictionary<string, IEnumerable<RacialFeatDataSelection>>
+                {
+                    ["racial feat id 1"] = [racialFeat1],
+                    ["racial feat id 2"] = [racialFeat2],
+                });
 
             var racialFeats = featsSelector.SelectRacial("race");
-            Assert.That(racialFeats.Count(), Is.EqualTo(2));
-
-            var first = racialFeats.First();
-            var last = racialFeats.Last();
-
-            Assert.That(first.Feat, Is.EqualTo("racial Feat 1"));
-            Assert.That(first.SizeRequirement, Is.EqualTo("ginormous"));
-            Assert.That(first.MinimumHitDieRequirement, Is.EqualTo(9266));
-            Assert.That(first.Power, Is.EqualTo(0));
-            Assert.That(first.FocusType, Is.Empty);
-            Assert.That(first.Frequency.Quantity, Is.EqualTo(0));
-            Assert.That(first.Frequency.TimePeriod, Is.Empty);
-            Assert.That(first.MaximumHitDieRequirement, Is.EqualTo(600));
-            Assert.That(first.MinimumAbilities, Is.Empty);
-            Assert.That(first.RandomFociQuantity, Is.Empty);
-
-            var firstRequirement = first.RequiredFeats.First();
-            var lastRequirement = first.RequiredFeats.Last();
-            Assert.That(firstRequirement.Feat, Is.EqualTo("feat 1"));
-            Assert.That(firstRequirement.Focus, Is.Empty);
-            Assert.That(lastRequirement.Feat, Is.EqualTo("feat 2"));
-            Assert.That(lastRequirement.Focus, Is.EqualTo("focus"));
-            Assert.That(first.RequiredFeats.Count(), Is.EqualTo(2));
-
-            Assert.That(last.Feat, Is.EqualTo("racial Feat 1"));
-            Assert.That(last.SizeRequirement, Is.Empty);
-            Assert.That(last.MinimumHitDieRequirement, Is.EqualTo(0));
-            Assert.That(last.Power, Is.EqualTo(90210));
-            Assert.That(last.FocusType, Is.EqualTo("focusness"));
-            Assert.That(last.Frequency.Quantity, Is.EqualTo(42));
-            Assert.That(last.Frequency.TimePeriod, Is.EqualTo("fortnight"));
-            Assert.That(last.MaximumHitDieRequirement, Is.EqualTo(0));
-            Assert.That(last.MinimumAbilities["stat"], Is.EqualTo(14));
-            Assert.That(last.MinimumAbilities["other stat"], Is.EqualTo(14));
-            Assert.That(last.MinimumAbilities.Count, Is.EqualTo(2));
-            Assert.That(last.RandomFociQuantity, Is.EqualTo("12d34"));
-            Assert.That(last.RequiredFeats, Is.Empty);
+            Assert.That(racialFeats, Is.EqualTo(new[] { racialFeat1, racialFeat2 }));
         }
 
         [Test]

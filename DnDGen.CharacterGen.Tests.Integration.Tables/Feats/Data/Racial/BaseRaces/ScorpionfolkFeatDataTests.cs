@@ -109,7 +109,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.Racial.BaseRac
             0,
             "",
             0,
-            0, 0)]
+            0, 0, FeatConstants.MountedCombat)]
         [TestCase(FeatConstants.Poison,
             FeatConstants.Poison,
             "DC 17, initial damage is 1d4 Dex, secondary is 1d4 Dex",
@@ -155,9 +155,9 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.Racial.BaseRac
             "",
             0,
             0, 0)]
-        public override void RacialFeatData(string name, string feat, string focus, int frequencyQuantity, string frequencyTimePeriod, int minimumHitDiceRequirement, string sizeRequirement, int power, int maximumHitDiceRequirement, int requiredStatMinimumValue, params string[] minimumAbilities)
+        public void ScorpionfolkFeatData(string name, string feat, string focus, int frequencyQuantity, string frequencyTimePeriod, int minimumHitDiceRequirement, string sizeRequirement, int power, int maximumHitDiceRequirement, int requiredStatMinimumValue, string requiredFeat = "")
         {
-            base.RacialFeatData(name, feat, focus, frequencyQuantity, frequencyTimePeriod, minimumHitDiceRequirement, sizeRequirement, power, maximumHitDiceRequirement, requiredStatMinimumValue, minimumAbilities);
+            AssertRacialFeatData(name, feat, focus, frequencyQuantity, frequencyTimePeriod, minimumHitDiceRequirement, sizeRequirement, power, maximumHitDiceRequirement, requiredStatMinimumValue, requiredFeat: requiredFeat);
         }
     }
 }

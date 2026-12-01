@@ -40,6 +40,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
         [TestCase(DataIndexConstants.RacialFeatData.RequiredStatIndex, 8)]
         [TestCase(DataIndexConstants.RacialFeatData.RequiredStatMinimumValueIndex, 9)]
         [TestCase(DataIndexConstants.RacialFeatData.RandomFociQuantity, 10)]
+        [TestCase(DataIndexConstants.RacialFeatData.RequiredFeatsIndex, 11)]
         public void RacialFeatDataIndex(int constant, int value)
         {
             Assert.That(constant, Is.EqualTo(value));

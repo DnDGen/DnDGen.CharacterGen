@@ -3,100 +3,30 @@
 <collections>
     <collection>
         <name>Skill BonusJump</name>
-        <entry>Skill Bonus</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>2</entry>
-        <entry>Jump</entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
+        <entry>Skill Bonus@@0@2@Jump@0@@0@@0@@</entry>
     </collection>
     <collection>
       <name>Skill BonusMove Silently</name>
-      <entry>Skill Bonus</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry>2</entry>
-      <entry>Move Silently</entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
+      <entry>Skill Bonus@@0@2@Move Silently@0@@0@@0@@</entry>
     </collection>
     <collection>
       <name>Skill BonusClimb</name>
-      <entry>Skill Bonus</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry>2</entry>
-      <entry>Climb</entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
+      <entry>Skill Bonus@@0@2@Climb@0@@0@@0@@</entry>
     </collection>
     <collection>
         <name>Skill BonusListen</name>
-        <entry>Skill Bonus</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>2</entry>
-        <entry>Listen</entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
+        <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
     </collection>
     <collection>
       <name>Attack BonusThrowOrSling</name>
-      <entry>Attack Bonus</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry>1</entry>
-      <entry>Thrown weapons and slings</entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
+      <entry>Attack Bonus@@0@1@Thrown weapons and slings@0@@0@@0@@</entry>
     </collection>
     <collection>
       <name>Save BonusFear</name>
-      <entry>Save Bonus</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry>2</entry>
-      <entry>Fear</entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
+      <entry>Save Bonus@@0@2@Fear@0@@0@@0@@</entry>
     </collection>
     <collection>
         <name>Save BonusAll</name>
-        <entry>Save Bonus</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>1</entry>
-        <entry>All</entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
+        <entry>Save Bonus@@0@1@All@0@@0@@0@@</entry>
     </collection>
 </collections>

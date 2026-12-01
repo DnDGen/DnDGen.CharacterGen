@@ -3,114 +3,34 @@
 <collections>
   <collection>
     <name>Natural Armor</name>
-    <entry>Natural Armor</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>6</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Armor@@0@6@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Darkvision</name>
-    <entry>Darkvision</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>90</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Darkvision@@0@90@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Save BonusFortitude</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>3</entry>
-    <entry>Fortitude</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@3@Fortitude@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusHide</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>4</entry>
-    <entry>Hide</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@4@Hide@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusHideUnderground</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>4</entry>
-    <entry>Hide (Rocky area or underground)</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@4@Hide (Rocky area or underground)@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Natural WeaponClaw</name>
-    <entry>Natural Weapon</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Claw (x2)</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Weapon@@0@0@Claw (x2)@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Natural WeaponBite</name>
-    <entry>Natural Weapon</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Bite</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Weapon@@0@0@Bite@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Stench</name>
-    <entry>Stench</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Stench@@0@0@@0@@0@@0@@</entry>
   </collection>
 </collections>

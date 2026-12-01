@@ -238,39 +238,42 @@ those rows.
 **Goal**: `{RACE}FeatData` rows parse completely, with required feats in section 11.
 
 **Independent test**: The `RacialFeatDataTests` fixtures (71 base race and 15 metarace files,
-plus the no-metarace table) pass. The 9 rows with required feats assert them.
+plus the no-metarace table) pass. The 16 rows with required feats assert them (9 `RequiredFeats`
+keys: the 6 giants, Merrow, and Ogre share Medium Armor Proficiency).
 
 ### Tests first
 
-- [ ] T037 [P] [US2] Create `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/RacialFeatDataSelectionTests.cs`.
+- [X] T037 [P] [US2] Create `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/RacialFeatDataSelectionTests.cs`.
   - Defaults; `SectionCountIs12`.
   - `Map` both ways for indices 0–11. Sections 8–9 map to `MinimumAbilities` with 0, 1, and many
     abilities sharing one value. `""` means none.
   - Move every `RequirementsMet` case from `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/RacialFeatSelectionTests.cs`.
-- [ ] T038 [US2] Rebase the `RacialFeatData(...)` base in
+- [X] T038 [US2] Rebase the `RacialFeatData(...)` base in
   `DnDGen.CharacterGen.Tests.Integration.Tables/Feats/Data/Racial/RacialFeatDataTests.cs`: build a
   `RacialFeatDataSelection` with a required-feats parameter, and assert
-  `DataHelper.Parse(selection)`. Add the required feats to the 9 affected rows' cases.
-- [ ] T039 [US2] Update the `SelectRacial` cases in `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/FeatSelectorTests.cs`,
+  `DataHelper.Parse(selection)`. Add the required feats to the 16 affected rows' cases.
+  Done in the per-fixture shape agreed in Phase 4 review: a non-virtual `AssertRacialFeatData`, and
+  one `{RACE}FeatData` method per fixture taking only the optional parameters its cases use.
+- [X] T039 [US2] Update the `SelectRacial` cases in `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/FeatSelectorTests.cs`,
   and `DnDGen.CharacterGen.Tests.Unit/Feats/RacialFeatsGeneratorTests.cs`, to the new type
-- [ ] T040 [P] [US2] Add `AssertNotSingleton<ICollectionDataSelector<RacialFeatDataSelection>>()`
+- [X] T040 [P] [US2] Add `AssertNotSingleton<ICollectionDataSelector<RacialFeatDataSelection>>()`
   to `SelectorsModuleTests.cs`
-- [ ] T041 [US2] Run T037–T040 and confirm they fail for the expected reason
+- [X] T041 [US2] Run T037–T040 and confirm they fail for the expected reason
 
 ### Implementation
 
-- [ ] T042 [US2] Add `RacialFeatData.RequiredFeatsIndex` (11) to `DataIndexConstants.cs`, with its
+- [X] T042 [US2] Add `RacialFeatData.RequiredFeatsIndex` (11) to `DataIndexConstants.cs`, with its
   test case
-- [ ] T043 [US2] Create `DnDGen.CharacterGen/Selectors/Selections/RacialFeatDataSelection.cs`,
+- [X] T043 [US2] Create `DnDGen.CharacterGen/Selectors/Selections/RacialFeatDataSelection.cs`,
   moving `RequirementsMet` and `MinimumAbilityMet`
-- [ ] T044 [US2] Rewrite every `{RACE}FeatData.xml` and `FeatData.xml` under
+- [X] T044 [US2] Rewrite every `{RACE}FeatData.xml` and `FeatData.xml` under
   `DnDGen.CharacterGen/Feats/Tables/Data/Racial/`: join the 11 entries with `@` and append
   section 11, as in T031
-- [ ] T045 [US2] Bind it in `SelectorsModule.cs`. Make `FeatsSelector.SelectRacial` return the
+- [X] T045 [US2] Bind it in `SelectorsModule.cs`. Make `FeatsSelector.SelectRacial` return the
   parsed rows, and update `IFeatsSelector` and `RacialFeatsGenerator`.
-- [ ] T046 [US2] Delete `DnDGen.CharacterGen/Feats/Selectors/RacialFeatSelection.cs` and its tests
-- [ ] T047 [US3] Verify
-- [ ] T048 Commit and stop: "Read racial feat data through ICollectionDataSelector, with required
+- [X] T046 [US2] Delete `DnDGen.CharacterGen/Feats/Selectors/RacialFeatSelection.cs` and its tests
+- [X] T047 [US3] Verify
+- [X] T048 Commit and stop: "Read racial feat data through ICollectionDataSelector, with required
   feats folded in". Wait for the maintainer's review.
 
 ## Phase 6: Additional feats: `AdditionalFeatDataSelection`, requirements folded in (commit 6)
@@ -509,7 +512,7 @@ per-tier comparison (`gaps.py`):*
 | Phase 2b complete | 100.00% (4,018 / 4,018) | 100.00% (1,012 / 1,012): every line and branch covered, none only by the random tiers |
 | Phase 3 | 100.00% (4,025 / 4,025) | 100.00% (1,018 / 1,018): none only by the random tiers |
 | Phase 4 | 100.00% (4,076 / 4,076) | 100.00% (1,132 / 1,132): none only by the random tiers |
-| Phase 5 | | |
+| Phase 5 | 100.00% (4,114 / 4,114) | 100.00% (1,142 / 1,142): none only by the random tiers |
 | Phase 6 | | |
 | Phase 7 | | |
 

@@ -36,6 +36,7 @@
             public const int RequiredStatIndex = 8;
             public const int RequiredStatMinimumValueIndex = 9;
             public const int RandomFociQuantity = 10;
+            public const int RequiredFeatsIndex = 11;
         }
 
         internal static class AdditionalFeatData

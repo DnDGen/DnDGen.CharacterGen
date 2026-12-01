@@ -3,114 +3,34 @@
 <collections>
   <collection>
     <name>Captivating Song</name>
-    <entry>Captivating Song</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Will save DC 13 + CHA negates</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Captivating Song@@0@0@Will save DC 13 + CHA negates@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Save BonusFortitude</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>2</entry>
-    <entry>Fortitude</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@2@Fortitude@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Save BonusReflex</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>5</entry>
-    <entry>Reflex</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@5@Reflex@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Save BonusWill</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>5</entry>
-    <entry>Will</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@5@Will@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusBluff</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>4</entry>
-    <entry>Bluff</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@4@Bluff@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusListen</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>4</entry>
-    <entry>Listen</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@4@Listen@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Darkvision</name>
-    <entry>Darkvision</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>60</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Natural Armor</name>
-    <entry>Natural Armor</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>1</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Armor@@0@1@@0@@0@@0@@</entry>
   </collection>
 </collections>

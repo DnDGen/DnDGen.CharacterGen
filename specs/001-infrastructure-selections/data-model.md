@@ -106,8 +106,8 @@ Tables: `{RACE}FeatData` (base races, metaraces, and the no-metarace `FeatData`)
 | 11 | `RequiredFeats` | `RequiredFeatDataSelection` list |
 
 Sections 8 and 9 stay as they are, because they mean "any one of these abilities, at this value"
-(`MinimumAbilityMet`), not CreatureGen's "all of these". Keeps `RequirementsMet(...)`. 9 rows have
-required feats today.
+(`MinimumAbilityMet`), not CreatureGen's "all of these". Keeps `RequirementsMet(...)`. 16 rows have
+required feats today (9 `RequiredFeats` keys; the 6 giants, Merrow, and Ogre share Medium Armor Proficiency).
 
 ## AdditionalFeatDataSelection (replaces `AdditionalFeatSelection`)
 

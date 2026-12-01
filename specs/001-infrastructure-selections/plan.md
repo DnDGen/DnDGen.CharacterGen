@@ -97,7 +97,7 @@ passes quickstart Q1–Q4.
      and the `CharacterClassFeatDataTests` base is rebased.
    - Code: `FeatsSelector.SelectClass`, `ClassFeatsGenerator`, and the matching unit tests.
 5. **Racial feats: `RacialFeatDataSelection`.**
-   - Tables: every `{RACE}FeatData` row, with required feats folded in (9 rows have any), and the
+   - Tables: every `{RACE}FeatData` row, with required feats folded in (16 rows have any), and the
      `RacialFeatDataTests` base is rebased.
    - Code: `FeatsSelector.SelectRacial`, `RacialFeatsGenerator`, and the matching unit tests.
 6. **Additional feats: `AdditionalFeatDataSelection`, with nested `RequiredSkillDataSelection` and

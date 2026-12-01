@@ -3,310 +3,90 @@
 <collections>
     <collection>
         <name>Natural Armor</name>
-        <entry>Natural Armor</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>3</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
+        <entry>Natural Armor@@0@3@@0@@0@@0@@</entry>
     </collection>
     <collection>
       <name>Darkvision</name>
-      <entry>Darkvision</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry>60</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
+      <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
     </collection>
     <collection>
       <name>Save BonusWill</name>
-      <entry>Save Bonus</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry>6</entry>
-      <entry>Will</entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
+      <entry>Save Bonus@@0@6@Will@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Save BonusFortitude</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>2</entry>
-    <entry>Fortitude</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@2@Fortitude@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Save BonusReflex</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>2</entry>
-    <entry>Reflex</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@2@Reflex@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusBluff</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>8</entry>
-    <entry>Bluff</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@8@Bluff@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusConcentration</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>6</entry>
-    <entry>Concentration</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@6@Concentration@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusHide</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>8</entry>
-    <entry>Hide</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@8@Hide@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusIntimidate</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>4</entry>
-    <entry>Intimidate</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@4@Intimidate@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusMove Silently</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>8</entry>
-    <entry>Move Silently</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@8@Move Silently@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusListen</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>8</entry>
-    <entry>Listen</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@8@Listen@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusSense Motive</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>4</entry>
-    <entry>Sense Motive</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@4@Sense Motive@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusSpot</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>8</entry>
-    <entry>Spot</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@8@Spot@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Mind Blast</name>
-    <entry>Mind Blast</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Mind Blast@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Natural Weapon</name>
-    <entry>Natural Weapon</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Tentacles (x4)</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Weapon@@0@0@Tentacles (x4)@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityCharm monster</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Charm monster</entry>
-    <entry>0</entry>
-    <entry>At Will</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Charm monster@0@At Will@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityDetect thoughts</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Detect thoughts</entry>
-    <entry>0</entry>
-    <entry>At Will</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Detect thoughts@0@At Will@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityLevitate</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Levitate</entry>
-    <entry>0</entry>
-    <entry>At Will</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Levitate@0@At Will@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityPlane shift</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Plane shift</entry>
-    <entry>0</entry>
-    <entry>At Will</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Plane shift@0@At Will@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilitySuggestion</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Suggestion</entry>
-    <entry>0</entry>
-    <entry>At Will</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Suggestion@0@At Will@0@@0@@</entry>
   </collection>
   <collection>
     <name>Improved Grab</name>
-    <entry>Improved Grab</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Improved Grab@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Extract</name>
-    <entry>Extract</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Extract@@0@0@@0@@0@@0@@</entry>
   </collection>
 </collections>

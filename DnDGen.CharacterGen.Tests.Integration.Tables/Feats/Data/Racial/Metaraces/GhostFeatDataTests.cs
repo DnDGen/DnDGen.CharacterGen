@@ -50,7 +50,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.Racial.Metarac
             "",
             0,
             "",
-            0, 0, 0)]
+            0, 0, 0, FeatConstants.GhostSpecialAttack, FeatConstants.CorruptingGaze)]
         [TestCase(FeatConstants.CorruptingTouch,
             FeatConstants.CorruptingTouch,
             "",
@@ -58,7 +58,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.Racial.Metarac
             "",
             0,
             "",
-            0, 0, 0)]
+            0, 0, 0, FeatConstants.GhostSpecialAttack, FeatConstants.CorruptingTouch)]
         [TestCase(FeatConstants.DrainingTouch,
             FeatConstants.DrainingTouch,
             "",
@@ -66,7 +66,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.Racial.Metarac
             "",
             0,
             "",
-            0, 0, 0)]
+            0, 0, 0, FeatConstants.GhostSpecialAttack, FeatConstants.DrainingTouch)]
         [TestCase(FeatConstants.FrightfulMoan,
             FeatConstants.FrightfulMoan,
             "",
@@ -74,7 +74,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.Racial.Metarac
             "",
             0,
             "",
-            0, 0, 0)]
+            0, 0, 0, FeatConstants.GhostSpecialAttack, FeatConstants.FrightfulMoan)]
         [TestCase(FeatConstants.HorrificAppearance,
             FeatConstants.HorrificAppearance,
             "",
@@ -82,7 +82,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.Racial.Metarac
             "",
             0,
             "",
-            0, 0, 0)]
+            0, 0, 0, FeatConstants.GhostSpecialAttack, FeatConstants.HorrificAppearance)]
         [TestCase(FeatConstants.Malevolence,
             FeatConstants.Malevolence,
             "",
@@ -90,7 +90,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.Racial.Metarac
             FeatConstants.Frequencies.Round,
             0,
             "",
-            0, 0, 0)]
+            0, 0, 0, FeatConstants.GhostSpecialAttack, FeatConstants.Malevolence)]
         [TestCase(FeatConstants.Telekinesis,
             FeatConstants.Telekinesis,
             "",
@@ -98,7 +98,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.Racial.Metarac
             "",
             0,
             "",
-            0, 0, 0)]
+            0, 0, 0, FeatConstants.GhostSpecialAttack, FeatConstants.Telekinesis)]
         [TestCase(FeatConstants.Manifestation,
             FeatConstants.Manifestation,
             "",
@@ -155,15 +155,15 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.Racial.Metarac
             0,
             "",
             8, 0, 0)]
-        public override void RacialFeatData(string name, string feat, string focus, int frequencyQuantity, string frequencyTimePeriod, int minimumHitDiceRequirement, string sizeRequirement, int power, int maximumHitDiceRequirement, int requiredStatMinimumValue, params string[] minimumAbilities)
+        public void GhostFeatData(string name, string feat, string focus, int frequencyQuantity, string frequencyTimePeriod, int minimumHitDiceRequirement, string sizeRequirement, int power, int maximumHitDiceRequirement, int requiredStatMinimumValue, string requiredFeat = "", string requiredFeatFocus = "")
         {
-            base.RacialFeatData(name, feat, focus, frequencyQuantity, frequencyTimePeriod, minimumHitDiceRequirement, sizeRequirement, power, maximumHitDiceRequirement, requiredStatMinimumValue, minimumAbilities);
+            AssertRacialFeatData(name, feat, focus, frequencyQuantity, frequencyTimePeriod, minimumHitDiceRequirement, sizeRequirement, power, maximumHitDiceRequirement, requiredStatMinimumValue, requiredFeat: requiredFeat, requiredFeatFocus: requiredFeatFocus);
         }
 
         [Test]
         public void GhostSpecialAttackData()
         {
-            RacialFeatData(FeatConstants.GhostSpecialAttack, FeatConstants.GhostSpecialAttack, FeatConstants.GhostSpecialAttack, 0, string.Empty, 0, string.Empty, 0, 0, "1d3", 0);
+            AssertRacialFeatData(FeatConstants.GhostSpecialAttack, FeatConstants.GhostSpecialAttack, FeatConstants.GhostSpecialAttack, 0, string.Empty, 0, string.Empty, 0, 0, 0, randomFociQuantity: "1d3");
         }
 
         [TestCase(FeatConstants.GhostSpecialAttack, FeatConstants.CorruptingGaze)]

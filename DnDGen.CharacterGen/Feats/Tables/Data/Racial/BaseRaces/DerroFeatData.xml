@@ -3,142 +3,42 @@
 <collections>
   <collection>
     <name>Skill BonusHide</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>4</entry>
-    <entry>Hide</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@4@Hide@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusMove Silently</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>4</entry>
-    <entry>Move Silently</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@4@Move Silently@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityDarkness</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Darkness</entry>
-    <entry>0</entry>
-    <entry>At Will</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Darkness@0@At Will@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityGhost sound</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Ghost sound</entry>
-    <entry>0</entry>
-    <entry>At Will</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Ghost sound@0@At Will@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityDaze</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Daze</entry>
-    <entry>1</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Daze@1@Day@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilitySound burst</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Sound burst</entry>
-    <entry>1</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Sound burst@1@Day@0@@0@@</entry>
   </collection>
   <collection>
     <name>Madness</name>
-    <entry>Madness</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Madness@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Poison Use</name>
-    <entry>Poison Use</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Poison Use@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Sneak Attack</name>
-    <entry>Sneak Attack</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>1</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Sneak Attack@@0@1@@0@@0@@0@@</entry>
   </collection>
     <collection>
         <name>Vulnerability to Sunlight</name>
-        <entry>Vulnerability to Sunlight</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-      <entry></entry>
+        <entry>Vulnerability to Sunlight@@0@0@@0@@0@@0@@</entry>
     </collection>
 </collections>

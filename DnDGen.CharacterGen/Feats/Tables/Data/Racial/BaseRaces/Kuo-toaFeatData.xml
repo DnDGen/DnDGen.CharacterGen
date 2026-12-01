@@ -3,198 +3,58 @@
 <collections>
   <collection>
     <name>Natural Armor</name>
-    <entry>Natural Armor</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>6</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Armor@@0@6@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Adhesive</name>
-    <entry>Adhesive</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Adhesive@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Slippery</name>
-    <entry>Slippery</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Slippery@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Lightning Bolt</name>
-    <entry>Lightning Bolt</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Lightning Bolt@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Keen Sight</name>
-    <entry>Keen Sight</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Keen Sight@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Amphibious</name>
-    <entry>Amphibious</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Amphibious@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Light Blindness</name>
-    <entry>Light Blindness</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Light Blindness@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Resistance</name>
-    <entry>Resistance</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>10</entry>
-    <entry>Electricity</entry>
-    <entry>1</entry>
-    <entry>Round</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Resistance@@0@10@Electricity@1@Round@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusEscape Artist</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>8</entry>
-    <entry>Escape Artist</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@8@Escape Artist@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusSearch</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>4</entry>
-    <entry>Search</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@4@Search@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusSpot</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>4</entry>
-    <entry>Spot</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@4@Spot@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusSwim</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>8</entry>
-    <entry>Swim</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@8@Swim@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusSwimTake 10</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Swim (can always take 10)</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@0@Swim (can always take 10)@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>RunSwim</name>
-    <entry>Run</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Can use while swimming in a straight line</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Run@@0@0@Can use while swimming in a straight line@0@@0@@0@@</entry>
   </collection>
 </collections>

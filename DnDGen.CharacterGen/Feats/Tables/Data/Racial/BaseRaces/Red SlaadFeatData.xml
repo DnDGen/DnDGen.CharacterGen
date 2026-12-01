@@ -3,212 +3,62 @@
 <collections>
   <collection>
     <name>Save BonusFortitude</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>5</entry>
-    <entry>Fortitude</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@5@Fortitude@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Save BonusWill</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>5</entry>
-    <entry>Will</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@5@Will@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Save BonusReflex</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>5</entry>
-    <entry>Reflex</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@5@Reflex@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Natural Armor</name>
-    <entry>Natural Armor</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>8</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Armor@@0@8@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Darkvision</name>
-    <entry>Darkvision</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>60</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Stunning Croak</name>
-    <entry>Stunning Croak</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Stunning Croak@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Summon Slaad</name>
-    <entry>Summon Slaad</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>1</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Summon Slaad@@0@0@@1@Day@0@@0@@</entry>
   </collection>
   <collection>
     <name>Fast Healing</name>
-    <entry>Fast Healing</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>5</entry>
-    <entry></entry>
-    <entry>1</entry>
-    <entry>Turn</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Fast Healing@@0@5@@1@Turn@0@@0@@</entry>
   </collection>
   <collection>
     <name>Immune to Effect</name>
-    <entry>Immune to Effect</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Sonic</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Immune to Effect@@0@0@Sonic@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>ResistanceAcid</name>
-    <entry>Resistance</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>5</entry>
-    <entry>Acid</entry>
-    <entry>1</entry>
-    <entry>Round</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Resistance@@0@5@Acid@1@Round@0@@0@@</entry>
   </collection>
   <collection>
     <name>ResistanceCold</name>
-    <entry>Resistance</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>5</entry>
-    <entry>Cold</entry>
-    <entry>1</entry>
-    <entry>Round</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Resistance@@0@5@Cold@1@Round@0@@0@@</entry>
   </collection>
   <collection>
     <name>ResistanceElectricity</name>
-    <entry>Resistance</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>5</entry>
-    <entry>Electricity</entry>
-    <entry>1</entry>
-    <entry>Round</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Resistance@@0@5@Electricity@1@Round@0@@0@@</entry>
   </collection>
   <collection>
     <name>ResistanceFire</name>
-    <entry>Resistance</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>5</entry>
-    <entry>Fire</entry>
-    <entry>1</entry>
-    <entry>Round</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Resistance@@0@5@Fire@1@Round@0@@0@@</entry>
   </collection>
   <collection>
     <name>Implant</name>
-    <entry>Implant</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Implant@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Pounce</name>
-    <entry>Pounce</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Pounce@@0@0@@0@@0@@0@@</entry>
   </collection>
 </collections>

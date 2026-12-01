@@ -45,6 +45,12 @@ namespace DnDGen.CharacterGen.Tests.Integration.IoC.Modules
         }
 
         [Test]
+        public void RacialFeatDataSelectorIsNotGeneratedAsSingleton()
+        {
+            AssertNotSingleton<ICollectionDataSelector<RacialFeatDataSelection>>();
+        }
+
+        [Test]
         public void FeatsSelectorsAreNotGeneratedAsSingletons()
         {
             AssertNotSingleton<IFeatsSelector>();

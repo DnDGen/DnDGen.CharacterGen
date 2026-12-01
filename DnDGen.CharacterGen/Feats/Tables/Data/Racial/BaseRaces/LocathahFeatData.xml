@@ -3,100 +3,30 @@
 <collections>
   <collection>
     <name>Simple Weapon ProficiencyLongspear</name>
-    <entry>Simple Weapon Proficiency</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Longspear</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Simple Weapon Proficiency@@0@0@Longspear@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Simple Weapon ProficiencyLight crossbow</name>
-    <entry>Simple Weapon Proficiency</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Light crossbow</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Simple Weapon Proficiency@@0@0@Light crossbow@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Weapon FocusLongspear</name>
-    <entry>Weapon Focus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Longspear</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Weapon Focus@@0@0@Longspear@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Natural Armor</name>
-    <entry>Natural Armor</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>3</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Armor@@0@3@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusSwim</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>8</entry>
-    <entry>Swim</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@8@Swim@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusSwimTake 10</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Swim (can always take 10)</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@0@Swim (can always take 10)@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>RunSwim</name>
-    <entry>Run</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Can use while swimming in a straight line</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Run@@0@0@Can use while swimming in a straight line@0@@0@@0@@</entry>
   </collection>
 </collections>

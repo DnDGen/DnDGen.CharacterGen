@@ -3,156 +3,46 @@
 <collections>
   <collection>
     <name>Save BonusFortitude</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>1</entry>
-    <entry>Fortitude</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@1@Fortitude@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Save BonusWill</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>4</entry>
-    <entry>Will</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@4@Will@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Save BonusReflex</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>4</entry>
-    <entry>Reflex</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@4@Reflex@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Natural Armor</name>
-    <entry>Natural Armor</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>4</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Armor@@0@4@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Darkvision</name>
-    <entry>Darkvision</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>60</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Damage Reduction</name>
-    <entry>Damage Reduction</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>10</entry>
-    <entry>Must be magic to overcome</entry>
-    <entry>1</entry>
-    <entry>Hit</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Damage Reduction@@0@10@Must be magic to overcome@1@Hit@0@@0@@</entry>
   </collection>
   <collection>
     <name>Freeze</name>
-    <entry>Freeze</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Freeze@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusHide</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>2</entry>
-    <entry>Hide</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@2@Hide@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusListen</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>2</entry>
-    <entry>Listen</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusSpot</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>2</entry>
-    <entry>Spot</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@2@Spot@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusHidestone</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>8</entry>
-    <entry>Hide (when concealed against a background of stone)</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@8@Hide (when concealed against a background of stone)@0@@0@@0@@</entry>
   </collection>
 </collections>

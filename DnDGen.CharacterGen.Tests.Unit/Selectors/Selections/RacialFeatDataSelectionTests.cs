@@ -1,10 +1,11 @@
 ﻿using DnDGen.CharacterGen.Abilities;
 using DnDGen.CharacterGen.Feats;
-using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Selectors.Selections;
+using DnDGen.CharacterGen.Tables;
 using NUnit.Framework;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
 {
@@ -31,7 +32,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
         }
 
         [Test]
-        public void RacialFeatDataSelectionInitialization()
+        public void SelectionIsInitialized()
         {
             Assert.That(selection.Feat, Is.Empty);
             Assert.That(selection.Power, Is.EqualTo(0));
@@ -43,6 +44,144 @@ namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
             Assert.That(selection.MinimumAbilities, Is.Empty);
             Assert.That(selection.RandomFociQuantity, Is.Empty);
             Assert.That(selection.RequiredFeats, Is.Empty);
+        }
+
+        [Test]
+        public void SectionCountIs12()
+        {
+            Assert.That(selection.SectionCount, Is.EqualTo(12));
+        }
+
+        private static string[] BuildData(string minimumAbilities, int minimumAbilityValue, string requiredFeats)
+        {
+            var data = new string[12];
+            data[DataIndexConstants.RacialFeatData.FeatNameIndex] = "feat 1";
+            data[DataIndexConstants.RacialFeatData.SizeRequirementIndex] = "size 1";
+            data[DataIndexConstants.RacialFeatData.MinimumHitDiceRequirementIndex] = "2";
+            data[DataIndexConstants.RacialFeatData.PowerIndex] = "3";
+            data[DataIndexConstants.RacialFeatData.FocusIndex] = "focus type 1";
+            data[DataIndexConstants.RacialFeatData.FrequencyQuantityIndex] = "4";
+            data[DataIndexConstants.RacialFeatData.FrequencyTimePeriodIndex] = "time period 1";
+            data[DataIndexConstants.RacialFeatData.MaximumHitDiceRequirementIndex] = "5";
+            data[DataIndexConstants.RacialFeatData.RequiredStatIndex] = minimumAbilities;
+            data[DataIndexConstants.RacialFeatData.RequiredStatMinimumValueIndex] = minimumAbilityValue.ToString();
+            data[DataIndexConstants.RacialFeatData.RandomFociQuantity] = "roll 1";
+            data[DataIndexConstants.RacialFeatData.RequiredFeatsIndex] = requiredFeats;
+            return data;
+        }
+
+        private static RacialFeatDataSelection BuildSelection(Dictionary<string, int> minimumAbilities, params RequiredFeatDataSelection[] requiredFeats)
+        {
+            return new RacialFeatDataSelection
+            {
+                Feat = "feat 1",
+                SizeRequirement = "size 1",
+                MinimumHitDieRequirement = 2,
+                Power = 3,
+                FocusType = "focus type 1",
+                Frequency = new Frequency { Quantity = 4, TimePeriod = "time period 1" },
+                MaximumHitDieRequirement = 5,
+                MinimumAbilities = minimumAbilities,
+                RandomFociQuantity = "roll 1",
+                RequiredFeats = requiredFeats,
+            };
+        }
+
+        private static void AssertSelection(RacialFeatDataSelection actual, Dictionary<string, int> minimumAbilities, params (string Feat, string Focus)[] requiredFeats)
+        {
+            Assert.That(actual.Feat, Is.EqualTo("feat 1"));
+            Assert.That(actual.SizeRequirement, Is.EqualTo("size 1"));
+            Assert.That(actual.MinimumHitDieRequirement, Is.EqualTo(2));
+            Assert.That(actual.Power, Is.EqualTo(3));
+            Assert.That(actual.FocusType, Is.EqualTo("focus type 1"));
+            Assert.That(actual.Frequency.Quantity, Is.EqualTo(4));
+            Assert.That(actual.Frequency.TimePeriod, Is.EqualTo("time period 1"));
+            Assert.That(actual.MaximumHitDieRequirement, Is.EqualTo(5));
+            Assert.That(actual.MinimumAbilities, Is.EqualTo(minimumAbilities));
+            Assert.That(actual.RandomFociQuantity, Is.EqualTo("roll 1"));
+            Assert.That(actual.RequiredFeats.Select(r => (r.Feat, r.Focus)), Is.EqualTo(requiredFeats));
+        }
+
+        private static Dictionary<string, int> BuildAbilities(int value, params string[] abilities)
+        {
+            return abilities.ToDictionary(a => a, a => value);
+        }
+
+        [TestCase("", 0)]
+        [TestCase("ability 1", 6, "ability 1")]
+        [TestCase("ability 1,ability 2", 6, "ability 1", "ability 2")]
+        public void Map_FromString_ReturnsSelection_MinimumAbilities(string abilitiesData, int value, params string[] abilities)
+        {
+            var newSelection = RacialFeatDataSelection.Map(BuildData(abilitiesData, value, string.Empty));
+            AssertSelection(newSelection, BuildAbilities(value, abilities));
+        }
+
+        [TestCase("", 0)]
+        [TestCase("ability 1", 6, "ability 1")]
+        [TestCase("ability 1,ability 2", 6, "ability 1", "ability 2")]
+        public void Map_FromSelection_ReturnsString_MinimumAbilities(string abilitiesData, int value, params string[] abilities)
+        {
+            var data = RacialFeatDataSelection.Map(BuildSelection(BuildAbilities(value, abilities)));
+            Assert.That(data, Is.EqualTo(BuildData(abilitiesData, value, string.Empty)));
+        }
+
+        [Test]
+        public void Map_FromString_ReturnsSelection_NoRequiredFeats()
+        {
+            var newSelection = RacialFeatDataSelection.Map(BuildData(string.Empty, 0, string.Empty));
+            AssertSelection(newSelection, []);
+        }
+
+        [Test]
+        public void Map_FromString_ReturnsSelection_OneRequiredFeat()
+        {
+            var newSelection = RacialFeatDataSelection.Map(BuildData(string.Empty, 0, "feat 2#focus 2"));
+            AssertSelection(newSelection, [], ("feat 2", "focus 2"));
+        }
+
+        [Test]
+        public void Map_FromString_ReturnsSelection_TwoRequiredFeats()
+        {
+            var newSelection = RacialFeatDataSelection.Map(BuildData(string.Empty, 0, "feat 2#|feat 3#focus 3"));
+            AssertSelection(newSelection, [], ("feat 2", string.Empty), ("feat 3", "focus 3"));
+        }
+
+        [Test]
+        public void Map_FromSelection_ReturnsString_NoRequiredFeats()
+        {
+            var data = RacialFeatDataSelection.Map(BuildSelection([]));
+            Assert.That(data, Is.EqualTo(BuildData(string.Empty, 0, string.Empty)));
+        }
+
+        [Test]
+        public void Map_FromSelection_ReturnsString_OneRequiredFeat()
+        {
+            var data = RacialFeatDataSelection.Map(BuildSelection([], new RequiredFeatDataSelection { Feat = "feat 2", Focus = "focus 2" }));
+            Assert.That(data, Is.EqualTo(BuildData(string.Empty, 0, "feat 2#focus 2")));
+        }
+
+        [Test]
+        public void Map_FromSelection_ReturnsString_TwoRequiredFeats()
+        {
+            var data = RacialFeatDataSelection.Map(BuildSelection(
+                [],
+                new RequiredFeatDataSelection { Feat = "feat 2" },
+                new RequiredFeatDataSelection { Feat = "feat 3", Focus = "focus 3" }));
+            Assert.That(data, Is.EqualTo(BuildData(string.Empty, 0, "feat 2#|feat 3#focus 3")));
+        }
+
+        [Test]
+        public void MapTo_ReturnsSelection()
+        {
+            var newSelection = selection.MapTo(BuildData("ability 1", 6, "feat 2#focus 2"));
+            AssertSelection(newSelection, BuildAbilities(6, "ability 1"), ("feat 2", "focus 2"));
+        }
+
+        [Test]
+        public void MapFrom_ReturnsString()
+        {
+            var data = selection.MapFrom(BuildSelection(BuildAbilities(6, "ability 1"), new RequiredFeatDataSelection { Feat = "feat 2", Focus = "focus 2" }));
+            Assert.That(data, Is.EqualTo(BuildData("ability 1", 6, "feat 2#focus 2")));
         }
 
         [Test]

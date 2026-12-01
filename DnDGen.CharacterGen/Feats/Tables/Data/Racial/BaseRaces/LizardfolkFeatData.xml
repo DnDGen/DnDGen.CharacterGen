@@ -3,86 +3,26 @@
 <collections>
     <collection>
         <name>Simple Weapon Proficiency</name>
-        <entry>Simple Weapon Proficiency</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry>All</entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
+        <entry>Simple Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
     </collection>
     <collection>
       <name>Shield Proficiency</name>
-      <entry>Shield Proficiency</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
+      <entry>Shield Proficiency@@0@0@@0@@0@@0@@</entry>
     </collection>
     <collection>
       <name>Natural Armor</name>
-      <entry>Natural Armor</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry>5</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
+      <entry>Natural Armor@@0@5@@0@@0@@0@@</entry>
     </collection>
     <collection>
         <name>Hold Breath</name>
-        <entry>Hold Breath</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
+        <entry>Hold Breath@@0@0@@0@@0@@0@@</entry>
     </collection>
     <collection>
         <name>Natural WeaponClaw</name>
-        <entry>Natural Weapon</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry>Claw (x2)</entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
+        <entry>Natural Weapon@@0@0@Claw (x2)@0@@0@@0@@</entry>
     </collection>
     <collection>
         <name>Natural WeaponBite</name>
-        <entry>Natural Weapon</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry>Bite</entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+        <entry>Natural Weapon@@0@0@Bite@0@@0@@0@@</entry>
     </collection>
 </collections>

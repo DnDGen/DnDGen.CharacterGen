@@ -3,282 +3,82 @@
 <collections>
   <collection>
     <name>Dodge</name>
-    <entry>Dodge</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Dodge@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell Resistance</name>
-    <entry>Spell Resistance</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>15</entry>
-    <entry>Add class levels to power</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell Resistance@@0@15@Add class levels to power@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Damage Reduction</name>
-    <entry>Damage Reduction</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>10</entry>
-    <entry>Must be cold iron to overcome</entry>
-    <entry>1</entry>
-    <entry>Hit</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Damage Reduction@@0@10@Must be cold iron to overcome@1@Hit@0@@0@@</entry>
   </collection>
   <collection>
     <name>Weapon Finesse</name>
-    <entry>Weapon Finesse</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Weapon Finesse@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Natural Armor</name>
-    <entry>Natural Armor</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>1</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Armor@@0@1@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Low-Light Vision</name>
-    <entry>Low-Light Vision</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusListen</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>2</entry>
-    <entry>Listen</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusSearch</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>2</entry>
-    <entry>Search</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@2@Search@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusSpot</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>2</entry>
-    <entry>Spot</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@2@Spot@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityLesser confusion</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Lesser confusion</entry>
-    <entry>1</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Lesser confusion@1@Day@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityDancing lights</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Dancing lights</entry>
-    <entry>1</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Dancing lights@1@Day@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityDetect chaos</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Detect chaos</entry>
-    <entry>1</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Detect chaos@1@Day@0@@0@@</entry>
   </collection>
 	<collection>
 		<name>Spell-Like AbilityDetect law</name>
-		<entry>Spell-Like Ability</entry>
-		<entry></entry>
-		<entry>0</entry>
-		<entry>0</entry>
-		<entry>Detect law</entry>
-		<entry>1</entry>
-		<entry>Day</entry>
-		<entry>0</entry>
-		<entry></entry>
-		<entry>0</entry>
-		<entry></entry>
+		<entry>Spell-Like Ability@@0@0@Detect law@1@Day@0@@0@@</entry>
 	</collection>
 	<collection>
 		<name>Spell-Like AbilityDetect good</name>
-		<entry>Spell-Like Ability</entry>
-		<entry></entry>
-		<entry>0</entry>
-		<entry>0</entry>
-		<entry>Detect good</entry>
-		<entry>1</entry>
-		<entry>Day</entry>
-		<entry>0</entry>
-		<entry></entry>
-		<entry>0</entry>
-		<entry></entry>
+		<entry>Spell-Like Ability@@0@0@Detect good@1@Day@0@@0@@</entry>
 	</collection>
 	<collection>
 		<name>Spell-Like AbilityDetect evil</name>
-		<entry>Spell-Like Ability</entry>
-		<entry></entry>
-		<entry>0</entry>
-		<entry>0</entry>
-		<entry>Detect evil</entry>
-		<entry>1</entry>
-		<entry>Day</entry>
-		<entry>0</entry>
-		<entry></entry>
-		<entry>0</entry>
-		<entry></entry>
+		<entry>Spell-Like Ability@@0@0@Detect evil@1@Day@0@@0@@</entry>
 	</collection>
   <collection>
     <name>Spell-Like AbilityDetect thoughts</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Detect thoughts</entry>
-    <entry>1</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Detect thoughts@1@Day@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityDispel magic</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Dispel magic</entry>
-    <entry>1</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Dispel magic@1@Day@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityEntangle</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Entangle</entry>
-    <entry>1</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Entangle@1@Day@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityPermanent image</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Permanent image</entry>
-    <entry>1</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Permanent image@1@Day@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityGreater invisibility</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Greater invisibility</entry>
-    <entry>0</entry>
-    <entry>Constant</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Greater invisibility@0@Constant@0@@0@@</entry>
   </collection>
 </collections>

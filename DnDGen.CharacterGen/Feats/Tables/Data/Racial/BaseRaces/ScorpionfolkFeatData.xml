@@ -3,184 +3,54 @@
 <collections>
   <collection>
     <name>Poison</name>
-    <entry>Poison</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>DC 17, initial damage is 1d4 Dex, secondary is 1d4 Dex</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Poison@@0@0@DC 17, initial damage is 1d4 Dex, secondary is 1d4 Dex@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Resistance</name>
-    <entry>Resistance</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>5</entry>
-    <entry>Fire</entry>
-    <entry>1</entry>
-    <entry>Round</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Resistance@@0@5@Fire@1@Round@0@@0@@</entry>
   </collection>
   <collection>
     <name>Darkvision</name>
-    <entry>Darkvision</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>60</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Natural Armor</name>
-    <entry>Natural Armor</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>6</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Armor@@0@6@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Natural WeaponSting</name>
-    <entry>Natural Weapon</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Sting (1d8)</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Weapon@@0@0@Sting (1d8)@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Natural WeaponClaw</name>
-    <entry>Natural Weapon</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Claw (1d6) x2</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Weapon@@0@0@Claw (1d6) x2@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Save BonusFortitude</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>4</entry>
-    <entry>Fortitude</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@4@Fortitude@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Save BonusReflex</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>8</entry>
-    <entry>Reflex</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@8@Reflex@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Save BonusWill</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>8</entry>
-    <entry>Will</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@8@Will@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Trample</name>
-    <entry>Trample</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Trample@@0@0@@0@@0@@0@@Mounted Combat#</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityMajor image</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Major image</entry>
-    <entry>1</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Major image@1@Day@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityMirror image</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Mirror image</entry>
-    <entry>2</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Mirror image@2@Day@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell Resistance</name>
-    <entry>Spell Resistance</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>18</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell Resistance@@0@18@@0@@0@@0@@</entry>
   </collection>
 </collections>

@@ -3,30 +3,10 @@
 <collections>
     <collection>
         <name>Natural Armor</name>
-        <entry>Natural Armor</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>1</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry>0</entry>
-      <entry></entry>
-      <entry>0</entry>
-    <entry></entry>
+        <entry>Natural Armor@@0@1@@0@@0@@0@@</entry>
     </collection>
     <collection>
         <name>Darkvision</name>
-        <entry>Darkvision</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>60</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+        <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
     </collection>
 </collections>

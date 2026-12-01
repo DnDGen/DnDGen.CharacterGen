@@ -3,100 +3,30 @@
 <collections>
   <collection>
     <name>Natural Armor</name>
-    <entry>Natural Armor</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>4</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Armor@@0@4@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Natural WeaponClaw</name>
-    <entry>Natural Weapon</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Claw (x2)</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Weapon@@0@0@Claw (x2)@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Natural WeaponBite</name>
-    <entry>Natural Weapon</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Bite</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Weapon@@0@0@Bite@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Immune to EffectSleep</name>
-    <entry>Immune to Effect</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Sleep</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Immune to Effect@@0@0@Sleep@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Immune to EffectParalysis</name>
-    <entry>Immune to Effect</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Paralysis</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Immune to Effect@@0@0@Paralysis@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Low-Light Vision</name>
-    <entry>Low-Light Vision</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Darkvision</name>
-    <entry>Darkvision</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>60</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
   </collection>
 </collections>

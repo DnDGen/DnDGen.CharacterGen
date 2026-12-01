@@ -14,51 +14,26 @@ namespace DnDGen.CharacterGen.Feats.Selectors
         private readonly ICollectionSelector collectionsSelector;
         private readonly IAdjustmentsSelector adjustmentsSelector;
         private readonly ICollectionDataSelector<CharacterClassFeatDataSelection> classFeatDataSelector;
+        private readonly ICollectionDataSelector<RacialFeatDataSelection> racialFeatDataSelector;
 
         public FeatsSelector(
             ICollectionSelector collectionsSelector,
             IAdjustmentsSelector adjustmentsSelector,
-            ICollectionDataSelector<CharacterClassFeatDataSelection> classFeatDataSelector)
+            ICollectionDataSelector<CharacterClassFeatDataSelection> classFeatDataSelector,
+            ICollectionDataSelector<RacialFeatDataSelection> racialFeatDataSelector)
         {
             this.collectionsSelector = collectionsSelector;
             this.adjustmentsSelector = adjustmentsSelector;
             this.classFeatDataSelector = classFeatDataSelector;
+            this.racialFeatDataSelector = racialFeatDataSelector;
         }
 
         public IEnumerable<RacialFeatDataSelection> SelectRacial(string race)
         {
             var tableName = string.Format(TableNameConstants.Formattable.Collection.RACEFeatData, race);
-            var featData = collectionsSelector.SelectAllFrom(Config.Name, tableName);
-            var racialFeatSelections = new List<RacialFeatDataSelection>();
+            var racialFeatData = racialFeatDataSelector.SelectAllFrom(Config.Name, tableName);
 
-            foreach (var dataKVP in featData)
-            {
-                //INFO: Calling ToArray so we can access indices
-                var data = dataKVP.Value.ToArray();
-
-                var racialFeatSelection = new RacialFeatDataSelection();
-                racialFeatSelection.Feat = data[DataIndexConstants.RacialFeatData.FeatNameIndex];
-                racialFeatSelection.SizeRequirement = data[DataIndexConstants.RacialFeatData.SizeRequirementIndex];
-                racialFeatSelection.Power = Convert.ToInt32(data[DataIndexConstants.RacialFeatData.PowerIndex]);
-                racialFeatSelection.MinimumHitDieRequirement = Convert.ToInt32(data[DataIndexConstants.RacialFeatData.MinimumHitDiceRequirementIndex]);
-                racialFeatSelection.FocusType = data[DataIndexConstants.RacialFeatData.FocusIndex];
-                racialFeatSelection.Frequency.Quantity = Convert.ToInt32(data[DataIndexConstants.RacialFeatData.FrequencyQuantityIndex]);
-                racialFeatSelection.Frequency.TimePeriod = data[DataIndexConstants.RacialFeatData.FrequencyTimePeriodIndex];
-                racialFeatSelection.MaximumHitDieRequirement = Convert.ToInt32(data[DataIndexConstants.RacialFeatData.MaximumHitDiceRequirementIndex]);
-                racialFeatSelection.RandomFociQuantity = data[DataIndexConstants.RacialFeatData.RandomFociQuantity];
-                racialFeatSelection.RequiredFeats = GetRequiredFeats(dataKVP.Key);
-
-                var statNames = data[DataIndexConstants.RacialFeatData.RequiredStatIndex].Split(',');
-                var statValue = Convert.ToInt32(data[DataIndexConstants.RacialFeatData.RequiredStatMinimumValueIndex]);
-
-                if (string.IsNullOrEmpty(statNames[0]) == false)
-                    for (var i = 0; i < statNames.Length; i++)
-                        racialFeatSelection.MinimumAbilities[statNames[i]] = statValue;
-
-                racialFeatSelections.Add(racialFeatSelection);
-            }
-
-            return racialFeatSelections;
+            return racialFeatData.SelectMany(kvp => kvp.Value);
         }
 
         public IEnumerable<AdditionalFeatSelection> SelectAdditional()

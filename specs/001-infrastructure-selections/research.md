@@ -117,7 +117,7 @@
   - This is the one exception to keeping tables as they are (Clarifications Q1), and the
     maintainer asked for it.
 - **Findings**:
-  - `RequiredFeats` has 66 keys: 18 class feat rows, 9 racial rows, and 45 additional feats (some
+  - `RequiredFeats` has 66 keys: 18 class feat keys, 9 racial feat keys, and 45 additional feats (some
     keys appear in more than one). 20 entries have a focus, and 6 feats need more than one feat.
   - The 68 per-feat tables are indexed by `FeatGroups` groups of matching size: `Has Class
     Requirements` 27, `Has Skill Requirements` 21, `Has Ability Requirements` 20. `FeatsSelector`

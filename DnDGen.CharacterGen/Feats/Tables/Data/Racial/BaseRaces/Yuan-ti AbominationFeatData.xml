@@ -3,394 +3,114 @@
 <collections>
   <collection>
     <name>Natural Armor</name>
-    <entry>Natural Armor</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>10</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Armor@@0@10@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Darkvision</name>
-    <entry>Darkvision</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>60</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Alertness</name>
-    <entry>Alertness</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>2</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Alertness@@0@2@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Blind-Fight</name>
-    <entry>Blind-Fight</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Blind-Fight@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Alternate Form</name>
-    <entry>Alternate Form</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Alternate Form@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Aversion</name>
-    <entry>Aversion</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Aversion@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Chameleon Power</name>
-    <entry>Chameleon Power</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Chameleon Power@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Improved Grab</name>
-    <entry>Improved Grab</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Improved Grab@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Save BonusFortitude</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>3</entry>
-    <entry>Fortitude</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@3@Fortitude@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Save BonusReflex</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>6</entry>
-    <entry>Reflex</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@6@Reflex@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Save BonusWill</name>
-    <entry>Save Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>6</entry>
-    <entry>Will</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Save Bonus@@0@6@Will@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Natural Weapon</name>
-    <entry>Natural Weapon</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Constrict (1d6+6)</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Natural Weapon@@0@0@Constrict (1d6+6)@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Scent</name>
-    <entry>Scent</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Poison</name>
-    <entry>Poison</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Injury. Fortitude DC 17, initial damage 1d6 Con, secondary 1d6 Con</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Poison@@0@0@Injury. Fortitude DC 17, initial damage 1d6 Con, secondary 1d6 Con@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Produce Acid</name>
-    <entry>Produce Acid</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Produce Acid@@0@0@@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusClimb</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Climb (can always take 10)</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@0@Climb (can always take 10)@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusHide</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>10</entry>
-    <entry>Hide (when using Chameleon Power)</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@10@Hide (when using Chameleon Power)@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusSwim</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>8</entry>
-    <entry>Swim</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@8@Swim@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Skill BonusSwimTake 10</name>
-    <entry>Skill Bonus</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Swim (can always take 10)</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Skill Bonus@@0@0@Swim (can always take 10)@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell Resistance</name>
-    <entry>Spell Resistance</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>18</entry>
-    <entry>Add class levels to power</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell Resistance@@0@18@Add class levels to power@0@@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityAnimal trance</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Animal trance</entry>
-    <entry>0</entry>
-    <entry>At Will</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Animal trance@0@At Will@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityBaleful polymorph</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Baleful polymorph</entry>
-    <entry>1</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Baleful polymorph@1@Day@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityDetect poison</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Detect poison</entry>
-    <entry>0</entry>
-    <entry>At Will</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Detect poison@0@At Will@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityDeeper darkness</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Deeper darkness</entry>
-    <entry>3</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Deeper darkness@3@Day@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityEntangle</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Entangle</entry>
-    <entry>0</entry>
-    <entry>At Will</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Entangle@0@At Will@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityFear</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Fear</entry>
-    <entry>1</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Fear@1@Day@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilityNeutralize poison</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Neutralize poison</entry>
-    <entry>3</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Neutralize poison@3@Day@0@@0@@</entry>
   </collection>
   <collection>
     <name>Spell-Like AbilitySuggestion</name>
-    <entry>Spell-Like Ability</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry>Suggestion</entry>
-    <entry>3</entry>
-    <entry>Day</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
+    <entry>Spell-Like Ability@@0@0@Suggestion@3@Day@0@@0@@</entry>
   </collection>
 </collections>
