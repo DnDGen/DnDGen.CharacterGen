@@ -88,6 +88,7 @@
   - `RacialFeatData`'s required-stat section is a comma list. It stays one section with commas
     inside, as CreatureGen's nested lists do.
   - Feat requirements are the exception: they fold into the feat rows (R8).
+- **Revised (2026-12-01)**: the feat data tables are consolidated after all (R9).
 
 ## R5: `RequiredSkillSelection`
 
@@ -139,6 +140,33 @@
     mean the selection doesn't stand on its own.
   - Give `RequiredFeatDataSelection` CreatureGen's `Foci` list. Rejected: it changes what a
     requirement means (III.3).
+
+## R9: Feat data tables are consolidated (Clarifications, 2026-12-01)
+
+- **Decision**: One `ClassFeatData` table keyed by class, domain, or school, and one
+  `RacialFeatData` table keyed by race, each collection holding one `@` entry per feat.
+  `AdditionalFeatData` is one collection, `All`. Each generator reads with
+  `SelectFrom(Config.Name, table, key)`, and `FeatsSelector` is deleted.
+- **Findings**:
+  - Row keys existed only so `RequiredFeats` could look up a row's requirements. Commits 4–6 fold
+    those in, so nothing reads a row key.
+  - CreatureGen's `SpecialQualityData` uses this shape: keyed by creature, one entry per feat.
+    Its `FeatData` is keyed by feat, because its `FeatFocusGenerator` reads one feat at a time.
+    CharacterGen never reads one additional feat: both reads in `AdditionalFeatsGenerator` load
+    all 109 and filter by name.
+  - Racial rows: 1,092 rows, 493 distinct (Darkvision 60' alone appears 46 times). Class rows: 328
+    rows, 261 distinct. Consolidation doesn't deduplicate rows, but it removes 139 table files,
+    their `EmbeddedResource` entries, and the formatted table names.
+  - The no-metarace table is `FeatData`, because `RaceConstants.Metaraces.None` is `""`. Its
+    collection in `RacialFeatData` has an empty name, which commit 6b confirms Infrastructure
+    reads, or keys differently if it doesn't.
+  - Tables tests can no longer assert one row per key. Each fixture asserts its collection's
+    entry count, and each `TestCase` asserts its entry appears exactly once. Together they pin the
+    collection exactly. Order-dependency tests (Ghost, Ranger) assert entry order.
+- **Alternative rejected**: a `FeatCollection` table listing each class's or race's feats, with
+  deduplicated rows in shared data tables. It adds a lookup layer and a row id scheme, and its
+  main gain, racial deduplication, is in the tables most likely to go when CharacterGen consumes
+  CreatureGen.
 
 ## R6: Commit order (Clarifications Q2)
 

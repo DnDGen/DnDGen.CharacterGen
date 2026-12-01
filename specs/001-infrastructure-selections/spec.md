@@ -29,6 +29,7 @@ III.1.b (replace outdated patterns with the agreed ones).
   and feat tables will go away, so they aren't restructured now. Each table keeps its file, name,
   and rows. Only the format of each entry changes, to the `@`-joined form the Infrastructure
   selectors parse. A row with one value per `<entry>` becomes one `<entry>` per row.
+  Revised for the feat data tables on 2026-12-01 (below).
 - Q: Delivery? → A: One pull request, with one commit per model. Work pauses after each commit for
   the maintainer's review.
 - Q: Release? → A: Folded into 17.0.0 with the `dotnet-10` work. 17.0.0 is already MAJOR, so
@@ -65,6 +66,23 @@ III.1.b (replace outdated patterns with the agreed ones).
   every deterministic value it evaluates, so a constant amount is computed once. Together with
   parsing each row once and dropping the requirement lookups, generation is expected to get
   faster.
+
+### Session 2026-12-01
+
+- Q: Now that required feats are folded into the rows, do the per-class and per-race feat tables
+  still earn their place? → A: No. Each existed so a collection could hold one row's entries, and
+  so `RequiredFeats` could find a row by its key. Both reasons are gone. The 46 `{CLASS}FeatData`
+  tables become one `ClassFeatData` table, and the 95 `{RACE}FeatData` tables become one
+  `RacialFeatData` table, keyed by class, domain, school, or race, with one `@` entry per feat.
+  This is CreatureGen's `SpecialQualityData` shape. Racial tables may go when CharacterGen
+  consumes CreatureGen, but class and additional feats gain from it regardless (R9).
+- Q: How is `AdditionalFeatData` keyed? → A: One collection, `All`, with one entry per feat. Every
+  read loads all 109 feats and filters by name, so nothing looks up a single feat. CreatureGen's
+  `FeatData` is keyed by feat because its `FeatFocusGenerator` reads one feat; CharacterGen's is
+  handed what it needs.
+- Q: Does `FeatsSelector` stay? → A: No. With one table per kind, each read is a single
+  `SelectFrom(Config.Name, table, key)`, so the generators take the data selectors directly, and
+  `IFeatsSelector`, `FeatsSelector`, and their tests are deleted (commit 6b).
 
 ### Removals (II.2.c)
 

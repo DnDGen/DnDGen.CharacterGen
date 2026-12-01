@@ -67,7 +67,8 @@ has no class requirements to copy. `AdditionalFeatDataSelection.RequiredCharacte
 
 ## CharacterClassFeatDataSelection (replaces `CharacterClassFeatSelection`)
 
-Tables: `{CLASS}FeatData` (classes, domains, schools), one row per feat, keyed by row id.
+Table: `ClassFeatData`, keyed by class, domain, or school, one entry per feat (R9). Until commit
+6b, the `{CLASS}FeatData` tables, one row per feat, keyed by row id.
 
 | Index | Property | Type |
 |---|---|---|
@@ -88,7 +89,9 @@ today.
 
 ## RacialFeatDataSelection (replaces `RacialFeatSelection`)
 
-Tables: `{RACE}FeatData` (base races, metaraces, and the no-metarace `FeatData`), one row per feat.
+Table: `RacialFeatData`, keyed by base race, metarace, or `""` for no metarace, one entry per feat
+(R9). Until commit 6b, the `{RACE}FeatData` tables (base races, metaraces, and the no-metarace
+`FeatData`), one row per feat.
 
 | Index | Property | Type |
 |---|---|---|
@@ -111,7 +114,7 @@ required feats today (9 `RequiredFeats` keys; the 6 giants, Merrow, and Ogre sha
 
 ## AdditionalFeatDataSelection (replaces `AdditionalFeatSelection`)
 
-Table: `AdditionalFeatData`, keyed by feat name, one row. 109 feats.
+Table: `AdditionalFeatData`, one collection, `All`, with one entry per feat. 109 feats (R9).
 
 | Index | Property | Type | Replaces |
 |---|---|---|---|
@@ -139,15 +142,17 @@ projected to `kvp.Value.Single().Amount` in place of `SelectAllFrom(table)`.
 
 ## Removed
 
-- **Selectors**: `IAdjustmentsSelector`, `AdjustmentsSelector`, `ISkillSelector`, `SkillSelector`.
+- **Selectors**: `IAdjustmentsSelector`, `AdjustmentsSelector`, `ISkillSelector`, `SkillSelector`,
+  `IFeatsSelector`, `FeatsSelector`.
 - **Selections**: the four `*FeatSelection` classes and `RequiredSkillSelection`.
 - **Tables**: `RequiredFeats`, and the 68 `{FEAT}ClassRequirements`, `{FEAT}AbilityRequirements`,
-  and `{FEAT}SkillRankRequirements` tables.
+  and `{FEAT}SkillRankRequirements` tables. The 46 `{CLASS}FeatData` and 95 `{RACE}FeatData`
+  tables, merged into `ClassFeatData` and `RacialFeatData`.
 - **Feat groups**: `Has Class Requirements`, `Has Skill Requirements`, `Has Ability Requirements`,
   and `Taken Multiple Times`, with their `GroupConstants`.
 - **Table name constants**: their `TableNameConstants`, and the eight dead ones.
 
-`FeatsSelector` reduces to reading rows through `ICollectionDataSelector<T>`. Whether it still
-earns its place is decided at commit 6 (R2: CreatureGen kept its composite). It stays if it still
-combines anything, and is deleted otherwise.
+`IFeatsSelector` and `FeatsSelector` are deleted at commit 6b. With one table per kind, each read
+is a single `SelectFrom(Config.Name, table, key)`, so the three feat generators take the data
+selectors directly (R9).
 `IAbilityAdjustmentsSelector` stays, because it combines three tables.

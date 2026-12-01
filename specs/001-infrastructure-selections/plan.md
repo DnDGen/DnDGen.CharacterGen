@@ -106,9 +106,17 @@ passes quickstart Q1–Q4.
      classes, and taken-multiple-times. Delete `RequiredFeats`, the 68 requirement tables, and the
      4 feat groups with their tests and constants. The `AdditionalFeatDataTests` base absorbs the
      requirement tables' assertions.
-   - Code: `FeatsSelector` no longer composes anything. Keep it only if it still earns its place
-     (data-model). `AdditionalFeatsGenerator` and its unit tests (including the stale
-     `Taken Multiple Times` mocks) are updated, and the public `RequiredSkillSelection` is removed.
+   - `AdditionalFeatData` becomes one collection, `All`, in its final shape (R9).
+   - Code: `FeatsSelector.SelectAdditional` reads that collection; `FeatsSelector` itself goes in
+     6b. `AdditionalFeatsGenerator` and its unit tests (including the stale `Taken Multiple Times`
+     mocks) are updated, and the public `RequiredSkillSelection` is removed.
+6b. **Consolidate the feat data tables (R9).**
+   - Tables: the 46 `{CLASS}FeatData` tables become one `ClassFeatData`, and the 95
+     `{RACE}FeatData` tables one `RacialFeatData`, keyed by class or race. The tables-test
+     fixtures assert each collection's entry count and each entry once.
+   - Code: the three feat generators read through `ICollectionDataSelector<T>.SelectFrom`;
+     `IFeatsSelector`, `FeatsSelector`, `FeatSelectorTests`, and the formatted table names are
+     deleted.
 7. **Adjustments: `ICollectionTypeAndAmountSelector`.**
    - Tables: the 507 remaining tables become `@N` by script; the `AdjustmentsTests` base asserts
      `TypeAndAmountDataSelection` as CreatureGen's does.

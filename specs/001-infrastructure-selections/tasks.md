@@ -294,14 +294,16 @@ deleted requirement tables and groups asserted. `AdditionalFeatsGeneratorTests` 
 - [ ] T050 [P] [US2] Create `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/AdditionalFeatDataSelectionTests.cs`.
   - Defaults; `SectionCountIs16`.
   - `Map` both ways for every index. Required feats, skills, and classes each as 0, 1, and many.
-    Abilities as 0 (absent from the dictionary) and positive. `CanBeTakenMultipleTimes` true and
-    false.
+    Abilities as none, each of the six alone (so a swapped section fails), and two together.
+    `CanBeTakenMultipleTimes` true and false.
   - Move every `ImmutableRequirementsMet` and `MutableRequirementsMet` case from
     `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/AdditionalFeatSelectionTests.cs`.
 - [ ] T051 [US2] Rebase the `AdditionalFeatData(...)` base in
   `DnDGen.CharacterGen.Tests.Integration.Tables/Feats/Data/Additional/AdditionalFeatDataTests.cs`
-  to build an `AdditionalFeatDataSelection` and assert `DataHelper.Parse(selection)`. Fold into
-  each feat's case:
+  to build an `AdditionalFeatDataSelection` and assert `DataHelper.Parse(selection)` appears
+  exactly once in the `All` collection, which has 109 entries (R9). Each feat's `TestCase` keeps
+  its 5 values; its requirements come from dictionaries in the fixture keyed by feat, carried over
+  from the deleted tests, and a test checks every dictionary key is an additional feat. Fold in:
   - its required feats, from `RequiredFeatsTests.cs`;
   - its skills, from `Feats/Requirements/Skills/` (21 fixtures);
   - its abilities, from `Feats/Requirements/Abilities/` (20);
@@ -333,7 +335,8 @@ deleted requirement tables and groups asserted. `AdditionalFeatsGeneratorTests` 
   - `AdditionalFeatDataSelection.cs`, moving `ImmutableRequirementsMet`,
     `MutableRequirementsMet`, and the private focus helpers.
 - [ ] T058 [US2] Rewrite `DnDGen.CharacterGen/Feats/Tables/Data/Additional/AdditionalFeatData.xml`
-  to 16 sections. Join the 5 entries, then append:
+  as one collection, `All` (R9), with one 16-section entry per feat. Join the 5 entries, then
+  append:
   - `Feat` (the collection name);
   - required feats (`#` items joined with `|`);
   - required skills (`Skill#Focus#Ranks`, `|`);
@@ -353,13 +356,9 @@ deleted requirement tables and groups asserted. `AdditionalFeatsGeneratorTests` 
 - [ ] T061 [US2] Bind it in `SelectorsModule.cs`. Make `FeatsSelector.SelectAdditional` return the
   parsed rows; its group lookups, `GetRequiredFeats`, and `GetRequiredSkills` are deleted. Update
   `AdditionalFeatsGenerator`.
-- [ ] T062 [US2] With nothing left to compose, decide `FeatsSelector`'s fate (data-model.md):
-  - If each method is now a single `SelectAllFrom`, inject the data selectors into the three feat
-    generators. Then delete `IFeatsSelector`, `FeatsSelector`, `FeatSelectorTests.cs`, and the
-    `IFeatsSelector` IoC case.
-  - Otherwise keep it.
-
-  Note the decision in the commit message.
+- [ ] T062 [US2] `FeatsSelector` stays until Phase 6b, which deletes it (decided 2026-12-01, R9).
+  `SelectAdditional` reads `SelectFrom(Config.Name, AdditionalFeatData, GroupConstants.All)`, with
+  `SelectAdditional` cases for 0, 1, and 2 rows in `FeatSelectorTests.cs`.
 - [ ] T063 [US2] Delete these, and their tests:
   - `DnDGen.CharacterGen/Feats/Selectors/AdditionalFeatSelection.cs`;
   - `RequiredFeatSelection.cs`;
@@ -367,6 +366,49 @@ deleted requirement tables and groups asserted. `AdditionalFeatsGeneratorTests` 
 - [ ] T064 [US3] Verify
 - [ ] T065 Commit and stop: "Read additional feat data through ICollectionDataSelector, with every
   requirement folded in". Wait for the maintainer's review.
+
+## Phase 6b: Consolidate the feat data tables (commit 6b)
+
+**Goal**: One `ClassFeatData` and one `RacialFeatData` table, keyed by class or race, with one
+entry per feat (R9). The generators read them directly, and `FeatsSelector` is gone.
+
+**Independent test**: Each class and race fixture asserts its collection's entry count and each
+entry exactly once, with the same values as before. The generator tests pass against the data
+selectors.
+
+### Tests first
+
+- [ ] T095 [US2] Confirm Infrastructure reads a collection with an empty name (the no-metarace
+  `FeatData`, since `RaceConstants.Metaraces.None` is `""`). If it can't, choose its key and
+  record it in R9.
+- [ ] T096 [US2] Rebase `CharacterClassFeatDataTests` and `RacialFeatDataTests`: the table is
+  `ClassFeatData` or `RacialFeatData`, each fixture names its collection, a `CollectionCount`-style
+  test asserts its entry count, and `AssertClassFeatData` / `AssertRacialFeatData` assert their
+  entry appears exactly once. `CollectionNames` lists the classes, domains, and schools, or the
+  races. `FeatGroupOrderDependency` (Ghost, Ranger) asserts entry order.
+- [ ] T097 [US2] `ClassFeatsGeneratorTests`, `RacialFeatsGeneratorTests`, and
+  `AdditionalFeatsGeneratorTests` mock `ICollectionDataSelector<T>.SelectFrom` with the table and
+  key, in place of `IFeatsSelector`.
+- [ ] T098 [P] [US2] Remove the `IFeatsSelector` case from `SelectorsModuleTests.cs`. Update
+  `TableNameConstantsTests.cs`: add `ClassFeatData` and `RacialFeatData`, remove
+  `CLASSFeatData` and `RACEFeatData`.
+- [ ] T099 [US2] Run T096–T098 and confirm they fail for the expected reason
+
+### Implementation
+
+- [ ] T100 [US2] Merge the tables by script: each `{CLASS}FeatData.xml` collection's entry, in
+  order, into `ClassFeatData.xml` under the class's name, and each `{RACE}FeatData.xml` into
+  `RacialFeatData.xml`. Delete the 141 old files and their `EmbeddedResource` entries.
+- [ ] T101 [US2] Replace `Formattable.Collection.CLASSFeatData` and `RACEFeatData` with
+  `Set.Collection.ClassFeatData` and `RacialFeatData` in `TableNameConstants.cs`.
+- [ ] T102 [US2] Make `ClassFeatsGenerator`, `RacialFeatsGenerator`, and `AdditionalFeatsGenerator`
+  take `ICollectionDataSelector<T>` and read with `SelectFrom`. Delete `IFeatsSelector`,
+  `FeatsSelector`, `FeatSelectorTests.cs`, and the `SelectorsModule` binding.
+- [ ] T103 [US2] Update `CrossRaceFeatDataTests`: every base race, metarace, and metarace species
+  has a collection in `RacialFeatData`.
+- [ ] T104 [US3] Verify
+- [ ] T105 Commit and stop: "Consolidate the feat data tables, and read them without
+  FeatsSelector". Wait for the maintainer's review.
 
 ## Phase 7: Adjustments: `ICollectionTypeAndAmountSelector` (commit 7)
 
@@ -514,6 +556,7 @@ per-tier comparison (`gaps.py`):*
 | Phase 4 | 100.00% (4,076 / 4,076) | 100.00% (1,132 / 1,132): none only by the random tiers |
 | Phase 5 | 100.00% (4,114 / 4,114) | 100.00% (1,142 / 1,142): none only by the random tiers |
 | Phase 6 | | |
+| Phase 6b | | |
 | Phase 7 | | |
 
 ## Performance
