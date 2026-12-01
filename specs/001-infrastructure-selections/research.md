@@ -162,10 +162,15 @@
     reads, or keys differently if it doesn't.
   - Tables tests can no longer assert one row per key. One fixture per table
     (`ClassFeatDataTests`, `RacialFeatDataTests`) holds every row's `TestCase`, with the collection
-    as its first argument: a new class or race is new cases, not a new fixture class. Each
-    collection's entry count is a `TestCase` too, and each row asserts its entry appears exactly
-    once, so together they pin every collection. Order-dependency tests (Ghost, Ranger) assert
-    entry order.
+    as its first argument: a new class or race is new cases, not a new fixture class.
+  - Revised in review, as CreatureGen's `AdvancementsTests` and `SpecialQualityDataTests` do: a
+    `[OneTimeSetUp]` builds a dictionary of each collection's expected selections, each `TestCase`
+    is a key, and the test asserts the whole collection with `AssertCollection`. A count and
+    per-row cases could drift apart (a row added and the count raised, with no case for the row);
+    the dictionary can't. `CollectionNames` asserts the table's keys are the dictionary's. The
+    cross tests fold in: the group-based checks (all classes, base races, and metaraces) stay,
+    and the hard-coded domain, school, and species lists are covered by `CollectionNames`.
+    Order-dependency tests (Ghost, Ranger) assert entry order.
   - Merging found five rows whose values no fixture ever asserted: each was listed in its
     fixture's `CollectionNames` but had no data case. Monk's Shuriken proficiency, Dire Wereboar's
     Listen and Spot skill bonuses and Scent, and Vampire's Spot skill bonus. The merged fixtures

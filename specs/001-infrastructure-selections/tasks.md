@@ -385,11 +385,11 @@ selectors.
   record it in R9.
 - [X] T096 [US2] Merge the 46 class fixtures into one `ClassFeatDataTests`, and the 95 racial
   fixtures into one `RacialFeatDataTests` (decided in review: a new collection should mean new
-  cases, not a new test class). Each `TestCase` takes the collection first. `EntryCount` has a case
-  per collection, each row asserts its entry appears exactly once, and `CollectionNames` lists
-  every collection. Racial rows split across `RacialFeatData` (with `params` abilities),
-  `RacialFeatDataWithRequiredFeat`, and Ghost's random-foci `[Test]`. `FeatGroupOrderDependency`
-  (Ghost, Ranger) asserts entry order. Add cases for the 5 rows no fixture asserted (R9).
+  cases, not a new test class). A `[OneTimeSetUp]` dictionary holds each collection's expected
+  selections; each `TestCase` is a collection, asserted whole with `AssertCollection`, and
+  `CollectionNames` asserts the table's keys are the dictionary's (revised in review, R9).
+  `FeatGroupOrderDependency` (Ghost, Ranger) asserts entry order. Add the 5 rows no fixture
+  asserted (R9).
 - [X] T097 [US2] `ClassFeatsGeneratorTests`, `RacialFeatsGeneratorTests`, and
   `AdditionalFeatsGeneratorTests` mock `ICollectionDataSelector<T>.SelectFrom` with the table and
   key, in place of `IFeatsSelector`.
@@ -408,8 +408,9 @@ selectors.
 - [X] T102 [US2] Make `ClassFeatsGenerator`, `RacialFeatsGenerator`, and `AdditionalFeatsGenerator`
   take `ICollectionDataSelector<T>` and read with `SelectFrom`. Delete `IFeatsSelector`,
   `FeatsSelector`, `FeatSelectorTests.cs`, and the `SelectorsModule` binding.
-- [X] T103 [US2] Update `CrossClassFeatDataTests` and `CrossRaceFeatDataTests`: every class,
-  domain, school, base race, metarace, and metarace species has a collection.
+- [X] T103 [US2] Fold `CrossClassFeatDataTests` and `CrossRaceFeatDataTests` into the two fixtures:
+  every class, base race, and metarace in its group has a collection (domains, schools, and
+  species are covered by `CollectionNames`).
 - [X] T104 [US3] Verify
 - [X] T105 Commit and stop: "Consolidate the feat data tables, and read them without
   FeatsSelector". Wait for the maintainer's review.

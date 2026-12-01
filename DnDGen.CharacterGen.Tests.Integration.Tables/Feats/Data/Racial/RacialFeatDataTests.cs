@@ -10,6 +10,7 @@ using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Helpers;
 using DnDGen.TreasureGen.Items;
 using NUnit.Framework;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.Racial
@@ -17,1322 +18,1537 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.Racial
     [TestFixture]
     public class RacialFeatDataTests : CollectionTests
     {
+        private Dictionary<string, IEnumerable<RacialFeatDataSelection>> racialFeatData;
+
         protected override string tableName => TableNameConstants.Set.Collection.RacialFeatData;
+
+        [OneTimeSetUp]
+        public void OneTimeSetup()
+        {
+            racialFeatData = GetRacialFeatData();
+        }
 
         [Test]
         public override void CollectionNames()
         {
-            var names = new[]
-            {
-                RaceConstants.BaseRaces.Aasimar,
-                RaceConstants.BaseRaces.AquaticElf,
-                RaceConstants.BaseRaces.Azer,
-                RaceConstants.BaseRaces.BlueSlaad,
-                RaceConstants.BaseRaces.Bugbear,
-                RaceConstants.BaseRaces.Centaur,
-                RaceConstants.BaseRaces.CloudGiant,
-                RaceConstants.BaseRaces.DeathSlaad,
-                RaceConstants.BaseRaces.DeepDwarf,
-                RaceConstants.BaseRaces.DeepHalfling,
-                RaceConstants.BaseRaces.Derro,
-                RaceConstants.BaseRaces.Doppelganger,
-                RaceConstants.BaseRaces.Drow,
-                RaceConstants.BaseRaces.DuergarDwarf,
-                RaceConstants.BaseRaces.FireGiant,
-                RaceConstants.BaseRaces.ForestGnome,
-                RaceConstants.BaseRaces.FrostGiant,
-                RaceConstants.BaseRaces.Gargoyle,
-                RaceConstants.BaseRaces.Githyanki,
-                RaceConstants.BaseRaces.Githzerai,
-                RaceConstants.BaseRaces.Gnoll,
-                RaceConstants.BaseRaces.Goblin,
-                RaceConstants.BaseRaces.GrayElf,
-                RaceConstants.BaseRaces.GraySlaad,
-                RaceConstants.BaseRaces.GreenSlaad,
-                RaceConstants.BaseRaces.Grimlock,
-                RaceConstants.BaseRaces.HalfElf,
-                RaceConstants.BaseRaces.HalfOrc,
-                RaceConstants.BaseRaces.Harpy,
-                RaceConstants.BaseRaces.HighElf,
-                RaceConstants.BaseRaces.HillDwarf,
-                RaceConstants.BaseRaces.HillGiant,
-                RaceConstants.BaseRaces.Hobgoblin,
-                RaceConstants.BaseRaces.HoundArchon,
-                RaceConstants.BaseRaces.Human,
-                RaceConstants.BaseRaces.Janni,
-                RaceConstants.BaseRaces.Kapoacinth,
-                RaceConstants.BaseRaces.Kobold,
-                RaceConstants.BaseRaces.KuoToa,
-                RaceConstants.BaseRaces.LightfootHalfling,
-                RaceConstants.BaseRaces.Lizardfolk,
-                RaceConstants.BaseRaces.Locathah,
-                RaceConstants.BaseRaces.Merfolk,
-                RaceConstants.BaseRaces.Merrow,
-                RaceConstants.BaseRaces.MindFlayer,
-                RaceConstants.BaseRaces.Minotaur,
-                RaceConstants.BaseRaces.MountainDwarf,
-                RaceConstants.BaseRaces.Mummy,
-                RaceConstants.BaseRaces.Ogre,
-                RaceConstants.BaseRaces.OgreMage,
-                RaceConstants.BaseRaces.Orc,
-                RaceConstants.BaseRaces.Pixie,
-                RaceConstants.BaseRaces.Rakshasa,
-                RaceConstants.BaseRaces.RedSlaad,
-                RaceConstants.BaseRaces.RockGnome,
-                RaceConstants.BaseRaces.Sahuagin,
-                RaceConstants.BaseRaces.Satyr,
-                RaceConstants.BaseRaces.Scorpionfolk,
-                RaceConstants.BaseRaces.Scrag,
-                RaceConstants.BaseRaces.StoneGiant,
-                RaceConstants.BaseRaces.StormGiant,
-                RaceConstants.BaseRaces.Svirfneblin,
-                RaceConstants.BaseRaces.TallfellowHalfling,
-                RaceConstants.BaseRaces.Tiefling,
-                RaceConstants.BaseRaces.Troglodyte,
-                RaceConstants.BaseRaces.Troll,
-                RaceConstants.BaseRaces.WildElf,
-                RaceConstants.BaseRaces.WoodElf,
-                RaceConstants.BaseRaces.YuanTiAbomination,
-                RaceConstants.BaseRaces.YuanTiHalfblood,
-                RaceConstants.BaseRaces.YuanTiPureblood,
-                RaceConstants.Metaraces.Wereboar_Dire,
-                RaceConstants.Metaraces.Werewolf_Dire,
-                RaceConstants.Metaraces.Ghost,
-                RaceConstants.Metaraces.HalfCelestial,
-                RaceConstants.Metaraces.HalfDragon,
-                RaceConstants.Metaraces.HalfFiend,
-                RaceConstants.Metaraces.Lich,
-                RaceConstants.Metaraces.None,
-                RaceConstants.Metaraces.Vampire,
-                RaceConstants.Metaraces.Werebear,
-                RaceConstants.Metaraces.Wereboar,
-                RaceConstants.Metaraces.Wererat,
-                RaceConstants.Metaraces.Weretiger,
-                RaceConstants.Metaraces.Werewolf,
-                RaceConstants.Metaraces.Species.Black,
-                RaceConstants.Metaraces.Species.Blue,
-                RaceConstants.Metaraces.Species.Brass,
-                RaceConstants.Metaraces.Species.Bronze,
-                RaceConstants.Metaraces.Species.Copper,
-                RaceConstants.Metaraces.Species.Gold,
-                RaceConstants.Metaraces.Species.Green,
-                RaceConstants.Metaraces.Species.Red,
-                RaceConstants.Metaraces.Species.Silver,
-                RaceConstants.Metaraces.Species.White,
-            };
-
-            AssertCollectionNames(names);
-        }
-
-        [TestCase(RaceConstants.BaseRaces.Aasimar, 7)]
-        [TestCase(RaceConstants.BaseRaces.AquaticElf, 12)]
-        [TestCase(RaceConstants.BaseRaces.Azer, 9)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, 17)]
-        [TestCase(RaceConstants.BaseRaces.Bugbear, 7)]
-        [TestCase(RaceConstants.BaseRaces.Centaur, 5)]
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, 16)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, 37)]
-        [TestCase(RaceConstants.BaseRaces.DeepDwarf, 12)]
-        [TestCase(RaceConstants.BaseRaces.DeepHalfling, 7)]
-        [TestCase(RaceConstants.BaseRaces.Derro, 10)]
-        [TestCase(RaceConstants.BaseRaces.Doppelganger, 11)]
-        [TestCase(RaceConstants.BaseRaces.Drow, 17)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, 17)]
-        [TestCase(RaceConstants.BaseRaces.FireGiant, 14)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, 17)]
-        [TestCase(RaceConstants.BaseRaces.FrostGiant, 14)]
-        [TestCase(RaceConstants.BaseRaces.Gargoyle, 11)]
-        [TestCase(RaceConstants.BaseRaces.Githyanki, 2)]
-        [TestCase(RaceConstants.BaseRaces.Githzerai, 3)]
-        [TestCase(RaceConstants.BaseRaces.Gnoll, 2)]
-        [TestCase(RaceConstants.BaseRaces.Goblin, 3)]
-        [TestCase(RaceConstants.BaseRaces.GrayElf, 11)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, 28)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, 23)]
-        [TestCase(RaceConstants.BaseRaces.Grimlock, 8)]
-        [TestCase(RaceConstants.BaseRaces.HalfElf, 9)]
-        [TestCase(RaceConstants.BaseRaces.HalfOrc, 2)]
-        [TestCase(RaceConstants.BaseRaces.Harpy, 8)]
-        [TestCase(RaceConstants.BaseRaces.HighElf, 11)]
-        [TestCase(RaceConstants.BaseRaces.HillDwarf, 11)]
-        [TestCase(RaceConstants.BaseRaces.HillGiant, 12)]
-        [TestCase(RaceConstants.BaseRaces.Hobgoblin, 2)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, 23)]
-        [TestCase(RaceConstants.BaseRaces.Human, 0)]
-        [TestCase(RaceConstants.BaseRaces.Janni, 15)]
-        [TestCase(RaceConstants.BaseRaces.Kapoacinth, 11)]
-        [TestCase(RaceConstants.BaseRaces.Kobold, 4)]
-        [TestCase(RaceConstants.BaseRaces.KuoToa, 14)]
-        [TestCase(RaceConstants.BaseRaces.LightfootHalfling, 7)]
-        [TestCase(RaceConstants.BaseRaces.Lizardfolk, 6)]
-        [TestCase(RaceConstants.BaseRaces.Locathah, 7)]
-        [TestCase(RaceConstants.BaseRaces.Merfolk, 5)]
-        [TestCase(RaceConstants.BaseRaces.Merrow, 10)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, 22)]
-        [TestCase(RaceConstants.BaseRaces.Minotaur, 14)]
-        [TestCase(RaceConstants.BaseRaces.MountainDwarf, 11)]
-        [TestCase(RaceConstants.BaseRaces.Mummy, 6)]
-        [TestCase(RaceConstants.BaseRaces.Ogre, 10)]
-        [TestCase(RaceConstants.BaseRaces.OgreMage, 15)]
-        [TestCase(RaceConstants.BaseRaces.Orc, 2)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, 20)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, 16)]
-        [TestCase(RaceConstants.BaseRaces.RedSlaad, 15)]
-        [TestCase(RaceConstants.BaseRaces.RockGnome, 12)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, 23)]
-        [TestCase(RaceConstants.BaseRaces.Satyr, 13)]
-        [TestCase(RaceConstants.BaseRaces.Scorpionfolk, 13)]
-        [TestCase(RaceConstants.BaseRaces.Scrag, 11)]
-        [TestCase(RaceConstants.BaseRaces.StoneGiant, 13)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, 20)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, 17)]
-        [TestCase(RaceConstants.BaseRaces.TallfellowHalfling, 7)]
-        [TestCase(RaceConstants.BaseRaces.Tiefling, 7)]
-        [TestCase(RaceConstants.BaseRaces.Troglodyte, 8)]
-        [TestCase(RaceConstants.BaseRaces.Troll, 11)]
-        [TestCase(RaceConstants.BaseRaces.WildElf, 11)]
-        [TestCase(RaceConstants.BaseRaces.WoodElf, 11)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, 28)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, 21)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, 15)]
-        [TestCase(RaceConstants.Metaraces.Wereboar_Dire, 15)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, 19)]
-        [TestCase(RaceConstants.Metaraces.Ghost, 15)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, 27)]
-        [TestCase(RaceConstants.Metaraces.HalfDragon, 7)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, 24)]
-        [TestCase(RaceConstants.Metaraces.Lich, 15)]
-        [TestCase(RaceConstants.Metaraces.None, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, 29)]
-        [TestCase(RaceConstants.Metaraces.Werebear, 15)]
-        [TestCase(RaceConstants.Metaraces.Wereboar, 10)]
-        [TestCase(RaceConstants.Metaraces.Wererat, 13)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, 20)]
-        [TestCase(RaceConstants.Metaraces.Werewolf, 14)]
-        [TestCase(RaceConstants.Metaraces.Species.Black, 2)]
-        [TestCase(RaceConstants.Metaraces.Species.Blue, 2)]
-        [TestCase(RaceConstants.Metaraces.Species.Brass, 2)]
-        [TestCase(RaceConstants.Metaraces.Species.Bronze, 2)]
-        [TestCase(RaceConstants.Metaraces.Species.Copper, 2)]
-        [TestCase(RaceConstants.Metaraces.Species.Gold, 2)]
-        [TestCase(RaceConstants.Metaraces.Species.Green, 2)]
-        [TestCase(RaceConstants.Metaraces.Species.Red, 2)]
-        [TestCase(RaceConstants.Metaraces.Species.Silver, 2)]
-        [TestCase(RaceConstants.Metaraces.Species.White, 2)]
-        public void EntryCount(string collection, int count)
-        {
-            Assert.That(table[collection].Count(), Is.EqualTo(count));
-        }
-
-        [TestCase(RaceConstants.BaseRaces.Aasimar, FeatConstants.SpellLikeAbility, SpellConstants.Daylight, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Aasimar, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Aasimar, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Aasimar, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Aasimar, FeatConstants.Resistance, FeatConstants.Foci.Cold, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Aasimar, FeatConstants.Resistance, FeatConstants.Foci.Electricity, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Aasimar, FeatConstants.Resistance, FeatConstants.Foci.Acid, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.AquaticElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Longsword, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.AquaticElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Rapier, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.AquaticElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Longbow, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.AquaticElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Shortbow, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.AquaticElf, FeatConstants.SaveBonus, CharacterClassConstants.Schools.Enchantment, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.AquaticElf, FeatConstants.ImmuneToEffect, SpellConstants.Sleep, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.AquaticElf, FeatConstants.SuperiorLowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.AquaticElf, FeatConstants.Gills, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.AquaticElf, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.AquaticElf, FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.AquaticElf, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.AquaticElf, FeatConstants.PassiveSecretDoorSearch, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Azer, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Azer, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Azer, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Azer, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Azer, FeatConstants.NaturalArmor, "", 0, "", 0, "", 6, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Azer, FeatConstants.Heat, "", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Azer, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Fire, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Azer, FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 13, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Azer, FeatConstants.VulnerabilityToEffect, FeatConstants.Foci.Cold, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 6, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 6, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 6, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.NaturalArmor, "", 0, "", 0, "", 9, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.SpellLikeAbility, SpellConstants.HoldPerson, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.SpellLikeAbility, SpellConstants.Passwall, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.SpellLikeAbility, SpellConstants.Telekinesis, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.SpellLikeAbility, SpellConstants.ChaosHammer, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.SlaadFever, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.SummonSlaad, "", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.FastHealing, "", 1, FeatConstants.Frequencies.Turn, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Sonic, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.Resistance, FeatConstants.Foci.Acid, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.Resistance, FeatConstants.Foci.Cold, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.Resistance, FeatConstants.Foci.Electricity, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.BlueSlaad, FeatConstants.Resistance, FeatConstants.Foci.Fire, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Bugbear, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Bugbear, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Bugbear, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Bugbear, FeatConstants.NaturalArmor, "", 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Bugbear, FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Bugbear, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Bugbear, FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Centaur, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Centaur, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Centaur, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Centaur, FeatConstants.NaturalArmor, "", 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Centaur, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 7, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, FeatConstants.NaturalArmor, "", 0, "", 0, "", 12, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, FeatConstants.RockThrowing, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, FeatConstants.RockCatching, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, FeatConstants.SpellLikeAbility, SpellConstants.Levitate, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, FeatConstants.SpellLikeAbility, SpellConstants.ObscuringMist, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, FeatConstants.SpellLikeAbility, SpellConstants.FogCloud, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 9, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 9, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 9, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.NaturalArmor, "", 0, "", 0, "", 12, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.Telepathy, "", 0, "", 0, "", 100, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.Stun, "", 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.AnimateObjects, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.ChaosHammer, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.DeeperDarkness, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.DetectMagic, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.DispelLaw, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.Fear, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.FingerOfDeath, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.Fireball, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.Fly, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.Identify, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.Invisibility, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.MagicCircleAgainstLaw, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.SeeInvisibility, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.Shatter, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.CircleOfDeath, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.CloakOfChaos, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.WordOfChaos, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.Implosion, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SpellLikeAbility, SpellConstants.PowerWordBlind, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.ChangeShape, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.DamageReduction, "Must be lawful to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SummonSlaad, "", 2, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.FastHealing, "", 1, FeatConstants.Frequencies.Turn, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Sonic, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.Resistance, FeatConstants.Foci.Acid, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.Resistance, FeatConstants.Foci.Cold, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.Resistance, FeatConstants.Foci.Electricity, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.Resistance, FeatConstants.Foci.Fire, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SkillBonus, SkillConstants.Survival + " (when tracking)", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeathSlaad, FeatConstants.SkillBonus, SkillConstants.UseRope + " (when using to bind someone or something)", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepDwarf, FeatConstants.SkillBonus, SkillConstants.Appraise + " (Stone or metal items)", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepDwarf, FeatConstants.AttackBonus, "Goblinoids", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepDwarf, FeatConstants.AttackBonus, "Orcs", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepDwarf, FeatConstants.SaveBonus, "Spells and spell-like effects", 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepDwarf, FeatConstants.SaveBonus, "Poison", 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepDwarf, FeatConstants.DodgeBonus, "Giants", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepDwarf, FeatConstants.Stability, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepDwarf, FeatConstants.WeaponFamiliarity, WeaponConstants.DwarvenWaraxe, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepDwarf, FeatConstants.WeaponFamiliarity, WeaponConstants.DwarvenUrgrosh, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepDwarf, FeatConstants.Stonecunning, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepDwarf, FeatConstants.Darkvision, "", 0, "", 0, "", 90, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepDwarf, FeatConstants.LightSensitivity, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepHalfling, FeatConstants.SaveBonus, "Fear", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepHalfling, FeatConstants.SaveBonus, FeatConstants.Foci.All, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepHalfling, FeatConstants.AttackBonus, "Thrown weapons and slings", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepHalfling, FeatConstants.Stonecunning, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepHalfling, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepHalfling, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DeepHalfling, FeatConstants.SkillBonus, SkillConstants.Appraise + " (Stone or metal items)", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Derro, FeatConstants.Madness, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Derro, FeatConstants.PoisonUse, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Derro, FeatConstants.SneakAttack, "", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Derro, FeatConstants.SpellLikeAbility, SpellConstants.Darkness, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Derro, FeatConstants.SpellLikeAbility, SpellConstants.GhostSound, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Derro, FeatConstants.SpellLikeAbility, SpellConstants.Daze, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Derro, FeatConstants.SpellLikeAbility, SpellConstants.SoundBurst, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Derro, FeatConstants.VulnerabilityToSunlight, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Derro, FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Derro, FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Doppelganger, FeatConstants.SkillBonus, SkillConstants.Bluff, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Doppelganger, FeatConstants.SkillBonus, SkillConstants.Disguise, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Doppelganger, FeatConstants.SkillBonus, SkillConstants.Disguise + " (when using Change Shape)", 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Doppelganger, FeatConstants.SkillBonus, SkillConstants.Bluff + " (when reading minds)", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Doppelganger, FeatConstants.SkillBonus, SkillConstants.Disguise + " (when reading minds)", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Doppelganger, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Doppelganger, FeatConstants.NaturalArmor, "", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Doppelganger, FeatConstants.SpellLikeAbility, SpellConstants.DetectThoughts, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Doppelganger, FeatConstants.ChangeShape, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Doppelganger, FeatConstants.ImmuneToEffect, "Charm", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Doppelganger, FeatConstants.ImmuneToEffect, "Sleep", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.SaveBonus, CharacterClassConstants.Schools.Enchantment, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.ImmuneToEffect, SpellConstants.Sleep, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.SaveBonus, "Will (spells and spell-like abilities)", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.Darkvision, "", 0, "", 0, "", 120, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.MartialWeaponProficiency, WeaponConstants.HandCrossbow, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.MartialWeaponProficiency, WeaponConstants.Rapier, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.MartialWeaponProficiency, WeaponConstants.ShortSword, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.PassiveSecretDoorSearch, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.SpellResistance, "Add class level to strength", 0, "", 0, "", 11, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.SpellLikeAbility, SpellConstants.DancingLights, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.SpellLikeAbility, SpellConstants.Darkness, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.SpellLikeAbility, SpellConstants.FaerieFire, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.LightBlindness, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Drow, FeatConstants.Poison, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.SkillBonus, SkillConstants.Appraise + " (Stone or metal items)", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.AttackBonus, "Goblinoids", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.AttackBonus, "Orcs", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.SaveBonus, "Spells and spell-like effects", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.SpellLikeAbility, SpellConstants.EnlargePerson, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.SpellLikeAbility, SpellConstants.Invisibility, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.ImmuneToEffect, "Paralysis", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.ImmuneToEffect, "Phantasms", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.ImmuneToEffect, "Poison", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.DodgeBonus, "Giants", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.Stability, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.Stonecunning, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.Darkvision, "", 0, "", 0, "", 120, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.DuergarDwarf, FeatConstants.LightSensitivity, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FireGiant, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 9, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FireGiant, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 7, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FireGiant, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FireGiant, FeatConstants.NaturalArmor, "", 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FireGiant, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FireGiant, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Fire, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FireGiant, FeatConstants.VulnerabilityToEffect, FeatConstants.Foci.Cold, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FireGiant, FeatConstants.RockThrowing, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FireGiant, FeatConstants.RockCatching, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FireGiant, FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FireGiant, FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FireGiant, FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FireGiant, FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.WeaponFamiliarity, WeaponConstants.GnomeHookedHammer, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.SaveBonus, CharacterClassConstants.Schools.Illusion, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.ImprovedSpell, CharacterClassConstants.Schools.Illusion, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.AttackBonus, "Goblinoids", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.AttackBonus, RaceConstants.BaseRaces.Kobold, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.AttackBonus, RaceConstants.BaseRaces.Orc, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.AttackBonus, "Reptilian humanoids", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.DodgeBonus, "Giant", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.SpellLikeAbility, SpellConstants.DancingLights, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 10, AbilityConstants.Charisma)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.SpellLikeAbility, SpellConstants.GhostSound, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 10, AbilityConstants.Charisma)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.SpellLikeAbility, SpellConstants.SpeakWithAnimals + " (Forest animals)", 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.SpellLikeAbility, SpellConstants.Prestidigitation, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 10, AbilityConstants.Charisma)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.SpellLikeAbility, SpellConstants.PassWithoutTrace, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.ForestGnome, FeatConstants.SkillBonus, SkillConstants.Hide + " (in wooded areas)", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FrostGiant, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 9, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FrostGiant, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FrostGiant, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FrostGiant, FeatConstants.NaturalArmor, "", 0, "", 0, "", 9, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FrostGiant, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FrostGiant, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Cold, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FrostGiant, FeatConstants.VulnerabilityToEffect, FeatConstants.Foci.Fire, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FrostGiant, FeatConstants.RockThrowing, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FrostGiant, FeatConstants.RockCatching, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FrostGiant, FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FrostGiant, FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FrostGiant, FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.FrostGiant, FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Gargoyle, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Gargoyle, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Gargoyle, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Gargoyle, FeatConstants.NaturalArmor, "", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Gargoyle, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Gargoyle, FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Gargoyle, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Gargoyle, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Gargoyle, FeatConstants.SkillBonus, SkillConstants.Hide + " (when concealed against a background of stone)", 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Gargoyle, FeatConstants.DamageReduction, "Must be magic to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Gargoyle, FeatConstants.Freeze, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Githyanki, FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Githyanki, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Githzerai, FeatConstants.InertialArmor, "", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Githzerai, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Githzerai, FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Gnoll, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Gnoll, FeatConstants.NaturalArmor, "", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Goblin, FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Goblin, FeatConstants.SkillBonus, SkillConstants.Ride, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Goblin, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GrayElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Longsword, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GrayElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Rapier, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GrayElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Longbow, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GrayElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Shortbow, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GrayElf, FeatConstants.SaveBonus, CharacterClassConstants.Schools.Enchantment, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GrayElf, FeatConstants.ImmuneToEffect, SpellConstants.Sleep, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GrayElf, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GrayElf, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GrayElf, FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GrayElf, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GrayElf, FeatConstants.PassiveSecretDoorSearch, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 7, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 7, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 7, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.NaturalArmor, "", 0, "", 0, "", 11, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SpellLikeAbility, SpellConstants.ChaosHammer, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SpellLikeAbility, SpellConstants.DeeperDarkness, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SpellLikeAbility, SpellConstants.DetectMagic, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SpellLikeAbility, SpellConstants.Identify, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SpellLikeAbility, SpellConstants.Invisibility, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SpellLikeAbility, SpellConstants.LightningBolt, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SpellLikeAbility, SpellConstants.MagicCircleAgainstLaw, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SpellLikeAbility, SpellConstants.SeeInvisibility, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SpellLikeAbility, SpellConstants.Shatter, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SpellLikeAbility, SpellConstants.AnimateObjects, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SpellLikeAbility, SpellConstants.DispelLaw, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SpellLikeAbility, SpellConstants.Fly, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SpellLikeAbility, SpellConstants.PowerWordStun, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.ChangeShape, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.DamageReduction, "Must be lawful to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SummonSlaad, "", 2, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.FastHealing, "", 1, FeatConstants.Frequencies.Turn, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Sonic, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.Resistance, FeatConstants.Foci.Acid, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.Resistance, FeatConstants.Foci.Cold, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.Resistance, FeatConstants.Foci.Electricity, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.Resistance, FeatConstants.Foci.Fire, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GraySlaad, FeatConstants.SkillBonus, SkillConstants.Survival + " (when tracking)", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 6, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 6, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 6, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.NaturalArmor, "", 0, "", 0, "", 13, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.SpellLikeAbility, SpellConstants.ChaosHammer, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.SpellLikeAbility, SpellConstants.DetectMagic, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.SpellLikeAbility, SpellConstants.DetectThoughts, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.SpellLikeAbility, SpellConstants.Fear, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.SpellLikeAbility, SpellConstants.ProtectionFromLaw, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.SpellLikeAbility, SpellConstants.SeeInvisibility, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.SpellLikeAbility, SpellConstants.DispelLaw, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.SpellLikeAbility, SpellConstants.DeeperDarkness, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.SpellLikeAbility, SpellConstants.Fireball, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.ChangeShape, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.SummonSlaad, "", 2, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.FastHealing, "", 1, FeatConstants.Frequencies.Turn, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Sonic, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.Resistance, FeatConstants.Foci.Acid, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.Resistance, FeatConstants.Foci.Cold, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.Resistance, FeatConstants.Foci.Electricity, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.Resistance, FeatConstants.Foci.Fire, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.GreenSlaad, FeatConstants.SkillBonus, SkillConstants.Survival + " (when tracking)", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Grimlock, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Grimlock, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Grimlock, FeatConstants.NaturalArmor, "", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Grimlock, FeatConstants.Blindsight, "", 0, "", 0, "", 40, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Grimlock, FeatConstants.ImmuneToEffect, "Gaze attacks, visual effects, illusions, and other attack forms that rely on sight", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Grimlock, FeatConstants.SkillBonus, SkillConstants.Hide + " (In mountains or underground)", 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Grimlock, FeatConstants.MartialWeaponProficiency, WeaponConstants.Battleaxe, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Grimlock, FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HalfElf, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HalfElf, FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HalfElf, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HalfElf, FeatConstants.SkillBonus, SkillConstants.Diplomacy, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HalfElf, FeatConstants.SkillBonus, SkillConstants.GatherInformation, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HalfElf, FeatConstants.SaveBonus, CharacterClassConstants.Schools.Enchantment, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HalfElf, FeatConstants.ImmuneToEffect, "Sleep", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HalfElf, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HalfElf, FeatConstants.ElvenBlood, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HalfOrc, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HalfOrc, FeatConstants.OrcBlood, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Harpy, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Harpy, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Harpy, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Harpy, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Harpy, FeatConstants.NaturalArmor, "", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Harpy, FeatConstants.SkillBonus, SkillConstants.Bluff, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Harpy, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Harpy, FeatConstants.CaptivatingSong, "Will save DC 13 + CHA negates", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HighElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Longsword, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HighElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Rapier, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HighElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Longbow, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HighElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Shortbow, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HighElf, FeatConstants.SaveBonus, CharacterClassConstants.Schools.Enchantment, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HighElf, FeatConstants.ImmuneToEffect, SpellConstants.Sleep, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HighElf, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HighElf, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HighElf, FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HighElf, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HighElf, FeatConstants.PassiveSecretDoorSearch, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillDwarf, FeatConstants.SkillBonus, SkillConstants.Appraise + " (Stone or metal items)", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillDwarf, FeatConstants.AttackBonus, "Goblinoids", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillDwarf, FeatConstants.AttackBonus, "Orcs", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillDwarf, FeatConstants.SaveBonus, "Spells and spell-like effects", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillDwarf, FeatConstants.SaveBonus, "Poison", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillDwarf, FeatConstants.DodgeBonus, "Giants", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillDwarf, FeatConstants.Stability, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillDwarf, FeatConstants.WeaponFamiliarity, WeaponConstants.DwarvenWaraxe, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillDwarf, FeatConstants.WeaponFamiliarity, WeaponConstants.DwarvenUrgrosh, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillDwarf, FeatConstants.Stonecunning, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillDwarf, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillGiant, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillGiant, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillGiant, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillGiant, FeatConstants.NaturalArmor, "", 0, "", 0, "", 9, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillGiant, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillGiant, FeatConstants.RockThrowing, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillGiant, FeatConstants.RockCatching, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillGiant, FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillGiant, FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillGiant, FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HillGiant, FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Hobgoblin, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Hobgoblin, FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.AuraOfMenace, "Will DC 15 + CHA", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Electricity, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.ImmuneToEffect, "Petrification", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.SaveBonus, "Against poison", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.NaturalArmor, "", 0, "", 0, "", 9, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.NaturalWeapon, "Bite (1d8)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.NaturalWeapon, "Slam (1d4)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.SpellLikeAbility, SpellConstants.MagicCircleAgainstEvil, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.SpellLikeAbility, SpellConstants.Teleport_Greater, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.SpellLikeAbility, SpellConstants.Tongues, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.SpellLikeAbility, SpellConstants.Aid, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.SpellLikeAbility, SpellConstants.ContinualFlame, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.SpellLikeAbility, SpellConstants.DetectEvil, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.SpellLikeAbility, SpellConstants.Message, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.ChangeShape, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.DamageReduction, "Must be evil to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.HoundArchon, FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 16, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Janni, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Janni, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Janni, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Janni, FeatConstants.ImprovedInitiative, "", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Janni, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Janni, FeatConstants.NaturalArmor, "", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Janni, FeatConstants.ChangeSize, "", 2, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Janni, FeatConstants.SpellLikeAbility, SpellConstants.Invisibility + " (self only)", 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Janni, FeatConstants.SpellLikeAbility, SpellConstants.SpeakWithAnimals, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Janni, FeatConstants.SpellLikeAbility, SpellConstants.CreateFoodAndWater, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Janni, FeatConstants.SpellLikeAbility, SpellConstants.EtherealJaunt, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Janni, FeatConstants.SpellLikeAbility, SpellConstants.PlaneShift, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Janni, FeatConstants.Resistance, FeatConstants.Foci.Fire, 10, FeatConstants.Frequencies.Hit, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Janni, FeatConstants.ElementalEndurance, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Janni, FeatConstants.Telepathy, "", 0, "", 0, "", 100, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Kapoacinth, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Kapoacinth, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Kapoacinth, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Kapoacinth, FeatConstants.NaturalArmor, "", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Kapoacinth, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Kapoacinth, FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Kapoacinth, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Kapoacinth, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Kapoacinth, FeatConstants.SkillBonus, SkillConstants.Hide + " (when concealed against a background of stone)", 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Kapoacinth, FeatConstants.DamageReduction, "Must be magic to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Kapoacinth, FeatConstants.Freeze, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Kobold, FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Kobold, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Kobold, FeatConstants.NaturalArmor, "", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Kobold, FeatConstants.LightSensitivity, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.KuoToa, FeatConstants.NaturalArmor, "", 0, "", 0, "", 6, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.KuoToa, FeatConstants.Amphibious, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.KuoToa, FeatConstants.Adhesive, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.KuoToa, FeatConstants.LightningBolt, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.KuoToa, FeatConstants.KeenSight, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.KuoToa, FeatConstants.Slippery, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.KuoToa, FeatConstants.LightBlindness, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.KuoToa, FeatConstants.Resistance, FeatConstants.Foci.Electricity, 1, FeatConstants.Frequencies.Round, 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.KuoToa, FeatConstants.SkillBonus, SkillConstants.EscapeArtist, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.KuoToa, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.KuoToa, FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.KuoToa, FeatConstants.SkillBonus, SkillConstants.Swim, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.KuoToa, FeatConstants.SkillBonus, SkillConstants.Swim + " (can always take 10)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.KuoToa, FeatConstants.Run, "Can use while swimming in a straight line", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.LightfootHalfling, FeatConstants.SaveBonus, "Fear", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.LightfootHalfling, FeatConstants.SaveBonus, FeatConstants.Foci.All, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.LightfootHalfling, FeatConstants.AttackBonus, "Thrown weapons and slings", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.LightfootHalfling, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.LightfootHalfling, FeatConstants.SkillBonus, SkillConstants.Climb, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.LightfootHalfling, FeatConstants.SkillBonus, SkillConstants.Jump, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.LightfootHalfling, FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Lizardfolk, FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Lizardfolk, FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Lizardfolk, FeatConstants.NaturalArmor, "", 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Lizardfolk, FeatConstants.HoldBreath, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Lizardfolk, FeatConstants.NaturalWeapon, "Claw (x2)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Lizardfolk, FeatConstants.NaturalWeapon, "Bite", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Locathah, FeatConstants.SkillBonus, SkillConstants.Swim, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Locathah, FeatConstants.SkillBonus, SkillConstants.Swim + " (can always take 10)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Locathah, FeatConstants.Run, "Can use while swimming in a straight line", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Locathah, FeatConstants.NaturalArmor, "", 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Locathah, FeatConstants.SimpleWeaponProficiency, WeaponConstants.Longspear, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Locathah, FeatConstants.SimpleWeaponProficiency, WeaponConstants.LightCrossbow, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Locathah, FeatConstants.WeaponFocus, WeaponConstants.Longspear, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Merfolk, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Merfolk, FeatConstants.Amphibious, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Merfolk, FeatConstants.SkillBonus, SkillConstants.Swim, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Merfolk, FeatConstants.SkillBonus, SkillConstants.Swim + " (can always take 10)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Merfolk, FeatConstants.Run, "Can use while swimming in a straight line", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Merrow, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Merrow, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Merrow, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Merrow, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Merrow, FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Merrow, FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Merrow, FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Merrow, FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Merrow, FeatConstants.NaturalArmor, "", 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.SaveBonus, "Fortitude", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.SaveBonus, "Reflex", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.SaveBonus, "Will", 0, "", 0, "", 6, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.NaturalArmor, "", 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.SkillBonus, SkillConstants.Bluff, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.SkillBonus, SkillConstants.Concentration, 0, "", 0, "", 6, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.SkillBonus, SkillConstants.Intimidate, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.SkillBonus, SkillConstants.SenseMotive, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.MindBlast, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.NaturalWeapon, "Tentacles (x4)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.SpellLikeAbility, SpellConstants.CharmMonster, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.SpellLikeAbility, SpellConstants.DetectThoughts, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.SpellLikeAbility, SpellConstants.Levitate, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.SpellLikeAbility, SpellConstants.PlaneShift, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.SpellLikeAbility, SpellConstants.Suggestion, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.ImprovedGrab, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MindFlayer, FeatConstants.Extract, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Minotaur, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Minotaur, FeatConstants.MartialWeaponProficiency, WeaponConstants.Greataxe, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Minotaur, FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Minotaur, FeatConstants.NaturalArmor, "", 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Minotaur, FeatConstants.NaturalWeapon, "Gore", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Minotaur, FeatConstants.PowerfulCharge, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Minotaur, FeatConstants.NaturalCunning, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Minotaur, FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Minotaur, FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Minotaur, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Minotaur, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Minotaur, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Minotaur, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Minotaur, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MountainDwarf, FeatConstants.SkillBonus, SkillConstants.Appraise + " (Stone or metal items)", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MountainDwarf, FeatConstants.AttackBonus, "Goblinoids", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MountainDwarf, FeatConstants.AttackBonus, "Orcs", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MountainDwarf, FeatConstants.SaveBonus, "Spells and spell-like effects", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MountainDwarf, FeatConstants.SaveBonus, "Poison", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MountainDwarf, FeatConstants.DodgeBonus, "Giants", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MountainDwarf, FeatConstants.Stability, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MountainDwarf, FeatConstants.WeaponFamiliarity, WeaponConstants.DwarvenWaraxe, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MountainDwarf, FeatConstants.WeaponFamiliarity, WeaponConstants.DwarvenUrgrosh, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MountainDwarf, FeatConstants.Stonecunning, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.MountainDwarf, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Mummy, FeatConstants.NaturalArmor, "", 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Mummy, FeatConstants.Despair, "Save DC is 14 + CHA", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Mummy, FeatConstants.MummyRot, "Save DC is 14 + CHA", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Mummy, FeatConstants.DamageReduction, "Nothing overcomes", 1, FeatConstants.Frequencies.Hit, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Mummy, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Mummy, FeatConstants.VulnerabilityToEffect, FeatConstants.Foci.Fire, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Ogre, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Ogre, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Ogre, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Ogre, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Ogre, FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Ogre, FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Ogre, FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Ogre, FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Ogre, FeatConstants.NaturalArmor, "", 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.OgreMage, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.OgreMage, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.OgreMage, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.OgreMage, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.OgreMage, FeatConstants.NaturalArmor, "", 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.OgreMage, FeatConstants.SpellLikeAbility, SpellConstants.Darkness, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.OgreMage, FeatConstants.SpellLikeAbility, SpellConstants.Invisibility, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.OgreMage, FeatConstants.SpellLikeAbility, SpellConstants.CharmPerson, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.OgreMage, FeatConstants.SpellLikeAbility, SpellConstants.ConeOfCold, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.OgreMage, FeatConstants.SpellLikeAbility, SpellConstants.GaseousForm, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.OgreMage, FeatConstants.SpellLikeAbility, SpellConstants.Sleep, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.OgreMage, FeatConstants.Flight, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.OgreMage, FeatConstants.ChangeShape, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.OgreMage, FeatConstants.Regeneration, "", 5, FeatConstants.Frequencies.Round, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.OgreMage, FeatConstants.SpellResistance, "", 0, "", 0, "", 19, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Orc, FeatConstants.LightSensitivity, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Orc, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.Dodge, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.WeaponFinesse, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.NaturalArmor, "", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.DamageReduction, "Must be cold iron to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 15, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.SpellLikeAbility, SpellConstants.Confusion_Lesser, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.SpellLikeAbility, SpellConstants.DancingLights, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.SpellLikeAbility, SpellConstants.DetectChaos, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.SpellLikeAbility, SpellConstants.DetectEvil, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.SpellLikeAbility, SpellConstants.DetectGood, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.SpellLikeAbility, SpellConstants.DetectLaw, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.SpellLikeAbility, SpellConstants.DetectThoughts, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.SpellLikeAbility, SpellConstants.DispelMagic, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.SpellLikeAbility, SpellConstants.Entangle, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.SpellLikeAbility, SpellConstants.PermanentImage, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Pixie, FeatConstants.SpellLikeAbility, SpellConstants.Invisibility_Greater, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, FeatConstants.SkillBonus, SkillConstants.Bluff, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, FeatConstants.SkillBonus, SkillConstants.Disguise, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, FeatConstants.SkillBonus, SkillConstants.Disguise + " (when using Change Shape)", 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, FeatConstants.SkillBonus, SkillConstants.Bluff + " (when using Detect Thoughts)", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, FeatConstants.SkillBonus, SkillConstants.Disguise + " (when using Detect Thoughts)", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, FeatConstants.NaturalArmor, "", 0, "", 0, "", 9, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, FeatConstants.NaturalWeapon, "Bite (1d6)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, FeatConstants.NaturalWeapon, "Claw (1d4) x2", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, FeatConstants.SpellLikeAbility, SpellConstants.DetectThoughts, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, FeatConstants.ChangeShape, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, FeatConstants.DamageReduction, "Must be both good and piercing to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 15, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Rakshasa, FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 27, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RedSlaad, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RedSlaad, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RedSlaad, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RedSlaad, FeatConstants.NaturalArmor, "", 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RedSlaad, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RedSlaad, FeatConstants.Pounce, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RedSlaad, FeatConstants.Implant, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RedSlaad, FeatConstants.StunningCroak, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RedSlaad, FeatConstants.SummonSlaad, "", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RedSlaad, FeatConstants.FastHealing, "", 1, FeatConstants.Frequencies.Turn, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RedSlaad, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Sonic, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RedSlaad, FeatConstants.Resistance, FeatConstants.Foci.Acid, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RedSlaad, FeatConstants.Resistance, FeatConstants.Foci.Cold, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RedSlaad, FeatConstants.Resistance, FeatConstants.Foci.Electricity, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RedSlaad, FeatConstants.Resistance, FeatConstants.Foci.Fire, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RockGnome, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RockGnome, FeatConstants.WeaponFamiliarity, WeaponConstants.GnomeHookedHammer, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RockGnome, FeatConstants.SaveBonus, CharacterClassConstants.Schools.Illusion, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RockGnome, FeatConstants.ImprovedSpell, CharacterClassConstants.Schools.Illusion, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RockGnome, FeatConstants.AttackBonus, "Goblinoids", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RockGnome, FeatConstants.AttackBonus, RaceConstants.BaseRaces.Kobold, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RockGnome, FeatConstants.DodgeBonus, "Giant", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RockGnome, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RockGnome, FeatConstants.SpellLikeAbility, SpellConstants.SpeakWithAnimals + " (burrowing animals only), duration 1 minute", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.RockGnome, FeatConstants.SpellLikeAbility, SpellConstants.DancingLights, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 10, AbilityConstants.Charisma)]
-        [TestCase(RaceConstants.BaseRaces.RockGnome, FeatConstants.SpellLikeAbility, SpellConstants.GhostSound, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 10, AbilityConstants.Charisma)]
-        [TestCase(RaceConstants.BaseRaces.RockGnome, FeatConstants.SpellLikeAbility, SpellConstants.Prestidigitation, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 10, AbilityConstants.Charisma)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.SkillBonus, SkillConstants.Swim, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.SkillBonus, SkillConstants.Swim + " (can always take 10)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.Run, "Can use while swimming in a straight line", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.SkillBonus, SkillConstants.Hide + " (when underwater)", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.SkillBonus, SkillConstants.Listen + " (when underwater)", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.SkillBonus, SkillConstants.Spot + " (when underwater)", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.SkillBonus, SkillConstants.Survival + " (within 50 miles of its home)", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.SkillBonus, SkillConstants.Profession + "/" + SkillConstants.Foci.Profession.Hunter + " (within 50 miles of its home)", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.SkillBonus, SkillConstants.HandleAnimal + " (when working with sharks)", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.NaturalArmor, "", 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.NaturalWeapon, "Talon (1d4) x2", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.NaturalWeapon, "Bite (1d4-1)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.Blindsense, "", 0, "", 0, "", 30, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.BloodFrenzy, "", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.Rake, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.FreshwaterSensitivity, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.LightBlindness, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.SpeakWithSharks, "", 0, "", 0, "", 150, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Sahuagin, FeatConstants.WaterDependent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Satyr, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Satyr, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Satyr, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Satyr, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Satyr, FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Satyr, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Satyr, FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Satyr, FeatConstants.SkillBonus, SkillConstants.Perform, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Satyr, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Satyr, FeatConstants.NaturalArmor, "", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Satyr, FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Satyr, FeatConstants.NaturalWeapon, "Head butt (1d6)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Satyr, FeatConstants.DamageReduction, "Must be cold iron to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scorpionfolk, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scorpionfolk, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scorpionfolk, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scorpionfolk, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scorpionfolk, FeatConstants.Resistance, FeatConstants.Foci.Fire, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scorpionfolk, FeatConstants.SpellResistance, "", 0, "", 0, "", 18, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scorpionfolk, FeatConstants.NaturalArmor, "", 0, "", 0, "", 6, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scorpionfolk, FeatConstants.Poison, "DC 17, initial damage is 1d4 Dex, secondary is 1d4 Dex", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scorpionfolk, FeatConstants.NaturalWeapon, "Sting (1d8)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scorpionfolk, FeatConstants.NaturalWeapon, "Claw (1d6) x2", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scorpionfolk, FeatConstants.SpellLikeAbility, SpellConstants.MajorImage, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scorpionfolk, FeatConstants.SpellLikeAbility, SpellConstants.MirrorImage, 2, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scrag, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scrag, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scrag, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scrag, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scrag, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scrag, FeatConstants.NaturalArmor, "", 0, "", 0, "", 9, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scrag, FeatConstants.NaturalWeapon, "Claw (1d6) x2", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scrag, FeatConstants.NaturalWeapon, "Bite (1d6)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scrag, FeatConstants.Rend, "If both claws hit, does additional 2d6 + (1.5 x Strength Bonus) damage", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scrag, FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Scrag, FeatConstants.Regeneration, "Only if mostly immersed in water", 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StoneGiant, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 9, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StoneGiant, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StoneGiant, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StoneGiant, FeatConstants.SkillBonus, SkillConstants.Hide + " (in rocky terrain)", 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StoneGiant, FeatConstants.NaturalArmor, "", 0, "", 0, "", 11, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StoneGiant, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StoneGiant, FeatConstants.RockThrowing, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StoneGiant, FeatConstants.RockCatching, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StoneGiant, FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StoneGiant, FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StoneGiant, FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StoneGiant, FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 11, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 6, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.SkillBonus, SkillConstants.Swim, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.NaturalArmor, "", 0, "", 0, "", 12, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.RockThrowing, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.RockCatching, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.WaterBreathing, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Electricity, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.SpellLikeAbility, SpellConstants.FreedomOfMovement, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.SpellLikeAbility, SpellConstants.CallLightning, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.SpellLikeAbility, SpellConstants.ChainLightning, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.SpellLikeAbility, SpellConstants.ControlWeather, 2, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.SpellLikeAbility, SpellConstants.Levitate, 2, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.Darkvision, "", 0, "", 0, "", 120, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.WeaponFamiliarity, WeaponConstants.GnomeHookedHammer, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.SaveBonus, FeatConstants.Foci.All, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.ImprovedSpell, CharacterClassConstants.Schools.Illusion, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.AttackBonus, "Goblinoids", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.AttackBonus, RaceConstants.BaseRaces.Kobold, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.DodgeBonus, "", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.Stonecunning, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.SpellResistance, "also increases by class levels", 0, "", 0, "", 11, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.SkillBonus, SkillConstants.Hide + " (Underground)", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.SpellLikeAbility, SpellConstants.BlindnessDeafness, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.SpellLikeAbility, SpellConstants.Blur, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.SpellLikeAbility, SpellConstants.DisguiseSelf, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Svirfneblin, FeatConstants.SpellLikeAbility, SpellConstants.Nondetection, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.TallfellowHalfling, FeatConstants.SaveBonus, "Fear", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.TallfellowHalfling, FeatConstants.SaveBonus, FeatConstants.Foci.All, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.TallfellowHalfling, FeatConstants.AttackBonus, "Thrown weapons and slings", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.TallfellowHalfling, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.TallfellowHalfling, FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.TallfellowHalfling, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.TallfellowHalfling, FeatConstants.PassiveSecretDoorSearch, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Tiefling, FeatConstants.SpellLikeAbility, SpellConstants.Darkness, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Tiefling, FeatConstants.SkillBonus, SkillConstants.Bluff, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Tiefling, FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Tiefling, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Tiefling, FeatConstants.Resistance, FeatConstants.Foci.Cold, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Tiefling, FeatConstants.Resistance, FeatConstants.Foci.Electricity, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Tiefling, FeatConstants.Resistance, FeatConstants.Foci.Fire, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troglodyte, FeatConstants.Darkvision, "", 0, "", 0, "", 90, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troglodyte, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troglodyte, FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troglodyte, FeatConstants.SkillBonus, SkillConstants.Hide + " (Rocky area or underground)", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troglodyte, FeatConstants.NaturalArmor, "", 0, "", 0, "", 6, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troglodyte, FeatConstants.NaturalWeapon, "Claw (x2)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troglodyte, FeatConstants.NaturalWeapon, "Bite", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troglodyte, FeatConstants.Stench, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troll, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troll, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troll, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troll, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troll, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troll, FeatConstants.NaturalArmor, "", 0, "", 0, "", 9, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troll, FeatConstants.NaturalWeapon, "Claw (1d6) x2", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troll, FeatConstants.NaturalWeapon, "Bite (1d6)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troll, FeatConstants.Rend, "If both claws hit, does additional 2d6 + (1.5 x Strength Bonus) damage", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troll, FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.Troll, FeatConstants.Regeneration, "", 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WildElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Longsword, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WildElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Rapier, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WildElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Longbow, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WildElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Shortbow, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WildElf, FeatConstants.SaveBonus, CharacterClassConstants.Schools.Enchantment, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WildElf, FeatConstants.ImmuneToEffect, SpellConstants.Sleep, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WildElf, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WildElf, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WildElf, FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WildElf, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WildElf, FeatConstants.PassiveSecretDoorSearch, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WoodElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Longsword, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WoodElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Rapier, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WoodElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Longbow, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WoodElf, FeatConstants.MartialWeaponProficiency, WeaponConstants.Shortbow, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WoodElf, FeatConstants.SaveBonus, CharacterClassConstants.Schools.Enchantment, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WoodElf, FeatConstants.ImmuneToEffect, SpellConstants.Sleep, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WoodElf, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WoodElf, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WoodElf, FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WoodElf, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.WoodElf, FeatConstants.PassiveSecretDoorSearch, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 6, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 6, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.NaturalArmor, "", 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.BlindFight, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.NaturalWeapon, "Constrict (1d6+6)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.Aversion, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.ImprovedGrab, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.Poison, "Injury. Fortitude DC 17, initial damage 1d6 Con, secondary 1d6 Con", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.ProduceAcid, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.AlternateForm, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.ChameleonPower, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 18, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.SkillBonus, SkillConstants.Climb + " (can always take 10)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.SkillBonus, SkillConstants.Swim, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.SkillBonus, SkillConstants.Swim + " (can always take 10)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.SkillBonus, SkillConstants.Hide + " (when using Chameleon Power)", 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.SpellLikeAbility, SpellConstants.DetectPoison, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.SpellLikeAbility, SpellConstants.AnimalTrance, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.SpellLikeAbility, SpellConstants.Entangle, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.SpellLikeAbility, SpellConstants.DeeperDarkness, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.SpellLikeAbility, SpellConstants.NeutralizePoison, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.SpellLikeAbility, SpellConstants.Suggestion, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.SpellLikeAbility, SpellConstants.BalefulPolymorph, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination, FeatConstants.SpellLikeAbility, SpellConstants.Fear, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.BlindFight, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.NaturalArmor, "", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.Poison, "Injury. Fortitude DC 14, initial damage 1d6 Con, secondary 1d6 Con", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.ProduceAcid, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.AlternateForm, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.ChameleonPower, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 16, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.SkillBonus, SkillConstants.Hide + " (when using Chameleon Power)", 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.SpellLikeAbility, SpellConstants.DetectPoison, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.SpellLikeAbility, SpellConstants.CauseFear, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.SpellLikeAbility, SpellConstants.AnimalTrance, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.SpellLikeAbility, SpellConstants.Entangle, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.SpellLikeAbility, SpellConstants.DeeperDarkness, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.SpellLikeAbility, SpellConstants.NeutralizePoison, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood, FeatConstants.SpellLikeAbility, SpellConstants.Suggestion, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, FeatConstants.BlindFight, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, FeatConstants.NaturalArmor, "", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 14, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, FeatConstants.SkillBonus, SkillConstants.Disguise + " (when impersonating a human)", 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, FeatConstants.SpellLikeAbility, SpellConstants.DetectPoison, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, FeatConstants.SpellLikeAbility, SpellConstants.AnimalTrance, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, FeatConstants.SpellLikeAbility, SpellConstants.Entangle, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, FeatConstants.SpellLikeAbility, SpellConstants.Darkness, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, FeatConstants.SpellLikeAbility, SpellConstants.CharmPerson, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, FeatConstants.SpellLikeAbility, SpellConstants.CauseFear, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar_Dire, FeatConstants.AlternateForm, RaceConstants.BaseRaces.Animals.DireBoar, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar_Dire, FeatConstants.Empathy, RaceConstants.BaseRaces.Animals.DireBoar, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar_Dire, FeatConstants.Lycanthropy, RaceConstants.Metaraces.Wereboar_Dire, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar_Dire, FeatConstants.Ferocity, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar_Dire, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar_Dire, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar_Dire, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar_Dire, FeatConstants.NaturalArmor, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar_Dire, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar_Dire, FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar_Dire, FeatConstants.Endurance, "", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar_Dire, FeatConstants.IronWill, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar_Dire, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar_Dire, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar_Dire, FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.AlternateForm, RaceConstants.BaseRaces.Animals.DireWolf, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.Empathy, RaceConstants.BaseRaces.Animals.DireWolf, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.Lycanthropy, RaceConstants.Metaraces.Werewolf_Dire, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.IronWill, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.Track, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.SkillBonus, SkillConstants.Survival + " (when tracking by scent)", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.NaturalArmor, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.Trip, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.Run, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf_Dire, FeatConstants.WeaponFocus, "Bite", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.Manifestation, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.Rejuvenation, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.TurnResistance, "", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellLikeAbility, SpellConstants.Daylight, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SmiteEvil, "", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.NaturalArmor, "", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.ImmuneToEffect, "Disease", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.Resistance, FeatConstants.Foci.Acid, 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.Resistance, FeatConstants.Foci.Cold, 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.Resistance, FeatConstants.Foci.Electricity, 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.DamageReduction, "Must be magical to overcome", 1, FeatConstants.Frequencies.Hit, 1, "", 5, 11, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.DamageReduction, "Must be magical to overcome", 1, FeatConstants.Frequencies.Hit, 12, "", 10, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellResistance, "", 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SaveBonus, "Fortitude (Poison)", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellLikeAbility, SpellConstants.ProtectionFromEvil, 3, FeatConstants.Frequencies.Day, 1, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellLikeAbility, SpellConstants.Bless, 1, FeatConstants.Frequencies.Day, 1, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellLikeAbility, SpellConstants.Aid, 1, FeatConstants.Frequencies.Day, 3, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellLikeAbility, SpellConstants.DetectEvil, 1, FeatConstants.Frequencies.Day, 3, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellLikeAbility, SpellConstants.CureSeriousWounds, 1, FeatConstants.Frequencies.Day, 5, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellLikeAbility, SpellConstants.NeutralizePoison, 1, FeatConstants.Frequencies.Day, 5, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellLikeAbility, SpellConstants.HolySmite, 1, FeatConstants.Frequencies.Day, 7, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellLikeAbility, SpellConstants.RemoveDisease, 1, FeatConstants.Frequencies.Day, 7, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellLikeAbility, SpellConstants.DispelEvil, 1, FeatConstants.Frequencies.Day, 9, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellLikeAbility, SpellConstants.HolyWord, 1, FeatConstants.Frequencies.Day, 11, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellLikeAbility, SpellConstants.HolyAura, 3, FeatConstants.Frequencies.Day, 13, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellLikeAbility, SpellConstants.Hallow, 1, FeatConstants.Frequencies.Day, 13, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellLikeAbility, SpellConstants.CharmMonster_Mass, 1, FeatConstants.Frequencies.Day, 15, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellLikeAbility, SpellConstants.SummonMonsterIX + " (Celestials only)", 1, FeatConstants.Frequencies.Day, 17, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfCelestial, FeatConstants.SpellLikeAbility, SpellConstants.Resurrection, 1, FeatConstants.Frequencies.Day, 19, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfDragon, FeatConstants.NaturalWeapon, "Claw (x2)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfDragon, FeatConstants.NaturalWeapon, "Bite", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfDragon, FeatConstants.ImmuneToEffect, "Paralysis", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfDragon, FeatConstants.ImmuneToEffect, "Sleep", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfDragon, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfDragon, FeatConstants.NaturalArmor, "", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfDragon, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.SmiteGood, "", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.NaturalArmor, "", 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.NaturalWeapon, "Claw (x2)", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.NaturalWeapon, "Bite", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.ImmuneToEffect, "Poison", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.Resistance, FeatConstants.Foci.Acid, 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.Resistance, FeatConstants.Foci.Cold, 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.Resistance, FeatConstants.Foci.Electricity, 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.Resistance, FeatConstants.Foci.Fire, 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.DamageReduction, "Must be magical to overcome", 1, FeatConstants.Frequencies.Hit, 1, "", 5, 11, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.DamageReduction, "Must be magical to overcome", 1, FeatConstants.Frequencies.Hit, 12, "", 10, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.SpellResistance, "", 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.SpellLikeAbility, SpellConstants.Darkness, 3, FeatConstants.Frequencies.Day, 1, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.SpellLikeAbility, SpellConstants.Desecrate, 1, FeatConstants.Frequencies.Day, 3, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.SpellLikeAbility, SpellConstants.UnholyBlight, 1, FeatConstants.Frequencies.Day, 5, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.SpellLikeAbility, SpellConstants.Poison, 3, FeatConstants.Frequencies.Day, 7, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.SpellLikeAbility, SpellConstants.Contagion, 1, FeatConstants.Frequencies.Day, 9, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.SpellLikeAbility, SpellConstants.Blasphemy, 1, FeatConstants.Frequencies.Day, 11, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.SpellLikeAbility, SpellConstants.UnholyAura, 3, FeatConstants.Frequencies.Day, 13, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.SpellLikeAbility, SpellConstants.Unhallow, 1, FeatConstants.Frequencies.Day, 13, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.SpellLikeAbility, SpellConstants.HorridWilting, 1, FeatConstants.Frequencies.Day, 15, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.SpellLikeAbility, SpellConstants.SummonMonsterIX + " (Fiends only)", 1, FeatConstants.Frequencies.Day, 17, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.HalfFiend, FeatConstants.SpellLikeAbility, SpellConstants.Destruction, 1, FeatConstants.Frequencies.Day, 19, "", 0, 0, 8, AbilityConstants.Wisdom, AbilityConstants.Intelligence)]
-        [TestCase(RaceConstants.Metaraces.Lich, FeatConstants.ArmorBonus, "", 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Lich, FeatConstants.FearAura, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Lich, FeatConstants.ParalyzingTouch, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Lich, FeatConstants.TurnResistance, "", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Lich, FeatConstants.DamageReduction, "Must be magical and bludgeoning to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 15, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Lich, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Cold, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Lich, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Electricity, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Lich, FeatConstants.ImmuneToEffect, SpellConstants.Polymorph, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Lich, FeatConstants.ImmuneToEffect, "Mind-affecting attacks", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Lich, FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Lich, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Lich, FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Lich, FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Lich, FeatConstants.SkillBonus, SkillConstants.SenseMotive, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Lich, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.ArmorBonus, "", 0, "", 0, "", 6, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.Slam, "1d8", 0, "", 0, RaceConstants.Sizes.Large, 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.Slam, "1d6", 0, "", 0, RaceConstants.Sizes.Medium, 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.Slam, "1d4", 0, "", 0, RaceConstants.Sizes.Small, 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.BloodDrain, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.ChildrenOfTheNight, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.Dominate, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.CreateSpawn, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.EnergyDrain, "", 1, FeatConstants.Frequencies.Round, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.AlternateForm, "Bat, dire bat, wolf, or dire wolf", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.DamageReduction, "Must be magical and silver to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.FastHealing, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.GaseousForm, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.Resistance, FeatConstants.Foci.Cold, 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.Resistance, FeatConstants.Foci.Electricity, 0, "", 0, "", 10, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.SpellLikeAbility, SpellConstants.SpiderClimb, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.TurnResistance, "", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.SkillBonus, SkillConstants.Bluff, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.SkillBonus, SkillConstants.SenseMotive, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.CombatReflexes, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.Dodge, "", 0, "", 0, "", 1, 0, 13, AbilityConstants.Dexterity)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.ImprovedInitiative, "", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.LightningReflexes, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Vampire, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 8, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werebear, FeatConstants.AlternateForm, RaceConstants.BaseRaces.Animals.BrownBear, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werebear, FeatConstants.Empathy, "Bears and dire bears", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werebear, FeatConstants.Lycanthropy, RaceConstants.Metaraces.Werebear, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werebear, FeatConstants.ImprovedGrab, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werebear, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werebear, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werebear, FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werebear, FeatConstants.SkillBonus, SkillConstants.Swim, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werebear, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werebear, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werebear, FeatConstants.NaturalArmor, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werebear, FeatConstants.IronWill, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werebear, FeatConstants.Track, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werebear, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werebear, FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar, FeatConstants.AlternateForm, RaceConstants.BaseRaces.Animals.Boar, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar, FeatConstants.Empathy, RaceConstants.BaseRaces.Animals.Boar, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar, FeatConstants.Lycanthropy, RaceConstants.Metaraces.Wereboar, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar, FeatConstants.Ferocity, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar, FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar, FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar, FeatConstants.NaturalArmor, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar, FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wereboar, FeatConstants.IronWill, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wererat, FeatConstants.AlternateForm, "Rat", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wererat, FeatConstants.Empathy, "Rat", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wererat, FeatConstants.Lycanthropy, "Wererat", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wererat, FeatConstants.Disease, "Filth fever", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wererat, FeatConstants.IronWill, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wererat, FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wererat, FeatConstants.SaveBonus, "All", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wererat, FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wererat, FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wererat, FeatConstants.NaturalArmor, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wererat, FeatConstants.WeaponFinesse, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wererat, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Wererat, FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.AlternateForm, "Tiger", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.Empathy, "Tiger", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.Lycanthropy, "Weretiger", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.ImprovedGrab, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.Pounce, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.Rake, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.IronWill, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.SaveBonus, "Fortitude", 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.SaveBonus, "Reflex", 0, "", 0, "", 5, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.SaveBonus, "Will", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.SkillBonus, SkillConstants.Hide + " (Tall grass or heavy undergrowth)", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.SkillBonus, SkillConstants.Balance, 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.NaturalArmor, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Weretiger, FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf, FeatConstants.AlternateForm, "Wolf", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf, FeatConstants.Empathy, "Wolf", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf, FeatConstants.Lycanthropy, "Werewolf", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf, FeatConstants.IronWill, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf, FeatConstants.Track, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf, FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf, FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 1, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf, FeatConstants.SkillBonus, SkillConstants.Survival + " (when tracking by scent)", 0, "", 0, "", 4, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf, FeatConstants.SaveBonus, "Fortitude", 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf, FeatConstants.SaveBonus, "Reflex", 0, "", 0, "", 3, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf, FeatConstants.NaturalArmor, "", 0, "", 0, "", 2, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf, FeatConstants.Trip, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf, FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Werewolf, FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Black, FeatConstants.NaturalWeapon, "Breath (60 ft line of acid) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Black, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Acid, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Blue, FeatConstants.NaturalWeapon, "Breath (60 ft line of lightning) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Blue, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Electricity, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Brass, FeatConstants.NaturalWeapon, "Breath (60 ft line of fire) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Brass, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Fire, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Bronze, FeatConstants.NaturalWeapon, "Breath (60 ft line of lightning) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Bronze, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Electricity, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Copper, FeatConstants.NaturalWeapon, "Breath (60 ft line of acid) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Copper, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Acid, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Gold, FeatConstants.NaturalWeapon, "Breath (30 ft cone of fire) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Gold, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Fire, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Green, FeatConstants.NaturalWeapon, "Breath (30 ft cone of acid gas) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Green, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Acid, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Red, FeatConstants.NaturalWeapon, "Breath (30 ft cone of fire) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Red, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Fire, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Silver, FeatConstants.NaturalWeapon, "Breath (30 ft cone of cold) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.Silver, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Cold, 0, "", 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.White, FeatConstants.NaturalWeapon, "Breath (30 ft cone of cold) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0)]
-        [TestCase(RaceConstants.Metaraces.Species.White, FeatConstants.ImmuneToEffect, FeatConstants.Foci.Cold, 0, "", 0, "", 0, 0, 0)]
-        public void RacialFeatData(string collection, string feat, string focus, int frequencyQuantity, string frequencyTimePeriod, int minimumHitDiceRequirement, string sizeRequirement, int power, int maximumHitDiceRequirement, int requiredStatMinimumValue, params string[] minimumAbilities)
-        {
-            AssertRacialFeatData(collection, feat, focus, frequencyQuantity, frequencyTimePeriod, minimumHitDiceRequirement, sizeRequirement, power, maximumHitDiceRequirement, requiredStatMinimumValue, minimumAbilities);
-        }
-
-        [TestCase(RaceConstants.BaseRaces.CloudGiant, FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, FeatConstants.LightArmorProficiency)]
-        [TestCase(RaceConstants.BaseRaces.FireGiant, FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, FeatConstants.LightArmorProficiency)]
-        [TestCase(RaceConstants.BaseRaces.FrostGiant, FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, FeatConstants.LightArmorProficiency)]
-        [TestCase(RaceConstants.BaseRaces.HillGiant, FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, FeatConstants.LightArmorProficiency)]
-        [TestCase(RaceConstants.BaseRaces.Merrow, FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, FeatConstants.LightArmorProficiency)]
-        [TestCase(RaceConstants.BaseRaces.Ogre, FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, FeatConstants.LightArmorProficiency)]
-        [TestCase(RaceConstants.BaseRaces.Scorpionfolk, FeatConstants.Trample, "", 0, "", 0, "", 0, 0, 0, FeatConstants.MountedCombat)]
-        [TestCase(RaceConstants.BaseRaces.StoneGiant, FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, FeatConstants.LightArmorProficiency)]
-        [TestCase(RaceConstants.BaseRaces.StormGiant, FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, FeatConstants.LightArmorProficiency)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.CorruptingGaze, "", 0, "", 0, "", 0, 0, 0, FeatConstants.GhostSpecialAttack, FeatConstants.CorruptingGaze)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.CorruptingTouch, "", 0, "", 0, "", 0, 0, 0, FeatConstants.GhostSpecialAttack, FeatConstants.CorruptingTouch)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.DrainingTouch, "", 0, "", 0, "", 0, 0, 0, FeatConstants.GhostSpecialAttack, FeatConstants.DrainingTouch)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.FrightfulMoan, "", 0, "", 0, "", 0, 0, 0, FeatConstants.GhostSpecialAttack, FeatConstants.FrightfulMoan)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.HorrificAppearance, "", 0, "", 0, "", 0, 0, 0, FeatConstants.GhostSpecialAttack, FeatConstants.HorrificAppearance)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.Malevolence, "", 1, FeatConstants.Frequencies.Round, 0, "", 0, 0, 0, FeatConstants.GhostSpecialAttack, FeatConstants.Malevolence)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.Telekinesis, "", 0, "", 0, "", 0, 0, 0, FeatConstants.GhostSpecialAttack, FeatConstants.Telekinesis)]
-        public void RacialFeatDataWithRequiredFeat(string collection, string feat, string focus, int frequencyQuantity, string frequencyTimePeriod, int minimumHitDiceRequirement, string sizeRequirement, int power, int maximumHitDiceRequirement, int requiredStatMinimumValue, string requiredFeat, string requiredFeatFocus = "")
-        {
-            AssertRacialFeatData(collection, feat, focus, frequencyQuantity, frequencyTimePeriod, minimumHitDiceRequirement, sizeRequirement, power, maximumHitDiceRequirement, requiredStatMinimumValue, requiredFeat: requiredFeat, requiredFeatFocus: requiredFeatFocus);
+            AssertCollectionNames(racialFeatData.Keys);
         }
 
         [Test]
-        public void GhostSpecialAttackData()
+        public void AllBaseRacesHaveFeatData()
         {
-            AssertRacialFeatData(RaceConstants.Metaraces.Ghost, FeatConstants.GhostSpecialAttack, FeatConstants.GhostSpecialAttack, 0, string.Empty, 0, string.Empty, 0, 0, 0, randomFociQuantity: "1d3");
+            var baseRaceGroups = collectionsMapper.Map(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups);
+            Assert.That(table.Keys, Is.SupersetOf(baseRaceGroups[GroupConstants.All]));
         }
 
-        private void AssertRacialFeatData(
-            string collection,
+        [Test]
+        public void AllMetaracesHaveFeatData()
+        {
+            var metaraceGroups = collectionsMapper.Map(Config.Name, TableNameConstants.Set.Collection.MetaraceGroups);
+            Assert.That(table.Keys, Is.SupersetOf(metaraceGroups[GroupConstants.All]));
+        }
+
+        [TestCase(RaceConstants.BaseRaces.Aasimar)]
+        [TestCase(RaceConstants.BaseRaces.AquaticElf)]
+        [TestCase(RaceConstants.BaseRaces.Azer)]
+        [TestCase(RaceConstants.BaseRaces.BlueSlaad)]
+        [TestCase(RaceConstants.BaseRaces.Bugbear)]
+        [TestCase(RaceConstants.BaseRaces.Centaur)]
+        [TestCase(RaceConstants.BaseRaces.CloudGiant)]
+        [TestCase(RaceConstants.BaseRaces.DeathSlaad)]
+        [TestCase(RaceConstants.BaseRaces.DeepDwarf)]
+        [TestCase(RaceConstants.BaseRaces.DeepHalfling)]
+        [TestCase(RaceConstants.BaseRaces.Derro)]
+        [TestCase(RaceConstants.BaseRaces.Doppelganger)]
+        [TestCase(RaceConstants.BaseRaces.Drow)]
+        [TestCase(RaceConstants.BaseRaces.DuergarDwarf)]
+        [TestCase(RaceConstants.BaseRaces.FireGiant)]
+        [TestCase(RaceConstants.BaseRaces.ForestGnome)]
+        [TestCase(RaceConstants.BaseRaces.FrostGiant)]
+        [TestCase(RaceConstants.BaseRaces.Gargoyle)]
+        [TestCase(RaceConstants.BaseRaces.Githyanki)]
+        [TestCase(RaceConstants.BaseRaces.Githzerai)]
+        [TestCase(RaceConstants.BaseRaces.Gnoll)]
+        [TestCase(RaceConstants.BaseRaces.Goblin)]
+        [TestCase(RaceConstants.BaseRaces.GrayElf)]
+        [TestCase(RaceConstants.BaseRaces.GraySlaad)]
+        [TestCase(RaceConstants.BaseRaces.GreenSlaad)]
+        [TestCase(RaceConstants.BaseRaces.Grimlock)]
+        [TestCase(RaceConstants.BaseRaces.HalfElf)]
+        [TestCase(RaceConstants.BaseRaces.HalfOrc)]
+        [TestCase(RaceConstants.BaseRaces.Harpy)]
+        [TestCase(RaceConstants.BaseRaces.HighElf)]
+        [TestCase(RaceConstants.BaseRaces.HillDwarf)]
+        [TestCase(RaceConstants.BaseRaces.HillGiant)]
+        [TestCase(RaceConstants.BaseRaces.Hobgoblin)]
+        [TestCase(RaceConstants.BaseRaces.HoundArchon)]
+        [TestCase(RaceConstants.BaseRaces.Human)]
+        [TestCase(RaceConstants.BaseRaces.Janni)]
+        [TestCase(RaceConstants.BaseRaces.Kapoacinth)]
+        [TestCase(RaceConstants.BaseRaces.Kobold)]
+        [TestCase(RaceConstants.BaseRaces.KuoToa)]
+        [TestCase(RaceConstants.BaseRaces.LightfootHalfling)]
+        [TestCase(RaceConstants.BaseRaces.Lizardfolk)]
+        [TestCase(RaceConstants.BaseRaces.Locathah)]
+        [TestCase(RaceConstants.BaseRaces.Merfolk)]
+        [TestCase(RaceConstants.BaseRaces.Merrow)]
+        [TestCase(RaceConstants.BaseRaces.MindFlayer)]
+        [TestCase(RaceConstants.BaseRaces.Minotaur)]
+        [TestCase(RaceConstants.BaseRaces.MountainDwarf)]
+        [TestCase(RaceConstants.BaseRaces.Mummy)]
+        [TestCase(RaceConstants.BaseRaces.Ogre)]
+        [TestCase(RaceConstants.BaseRaces.OgreMage)]
+        [TestCase(RaceConstants.BaseRaces.Orc)]
+        [TestCase(RaceConstants.BaseRaces.Pixie)]
+        [TestCase(RaceConstants.BaseRaces.Rakshasa)]
+        [TestCase(RaceConstants.BaseRaces.RedSlaad)]
+        [TestCase(RaceConstants.BaseRaces.RockGnome)]
+        [TestCase(RaceConstants.BaseRaces.Sahuagin)]
+        [TestCase(RaceConstants.BaseRaces.Satyr)]
+        [TestCase(RaceConstants.BaseRaces.Scorpionfolk)]
+        [TestCase(RaceConstants.BaseRaces.Scrag)]
+        [TestCase(RaceConstants.BaseRaces.StoneGiant)]
+        [TestCase(RaceConstants.BaseRaces.StormGiant)]
+        [TestCase(RaceConstants.BaseRaces.Svirfneblin)]
+        [TestCase(RaceConstants.BaseRaces.TallfellowHalfling)]
+        [TestCase(RaceConstants.BaseRaces.Tiefling)]
+        [TestCase(RaceConstants.BaseRaces.Troglodyte)]
+        [TestCase(RaceConstants.BaseRaces.Troll)]
+        [TestCase(RaceConstants.BaseRaces.WildElf)]
+        [TestCase(RaceConstants.BaseRaces.WoodElf)]
+        [TestCase(RaceConstants.BaseRaces.YuanTiAbomination)]
+        [TestCase(RaceConstants.BaseRaces.YuanTiHalfblood)]
+        [TestCase(RaceConstants.BaseRaces.YuanTiPureblood)]
+        [TestCase(RaceConstants.Metaraces.Wereboar_Dire)]
+        [TestCase(RaceConstants.Metaraces.Werewolf_Dire)]
+        [TestCase(RaceConstants.Metaraces.Ghost)]
+        [TestCase(RaceConstants.Metaraces.HalfCelestial)]
+        [TestCase(RaceConstants.Metaraces.HalfDragon)]
+        [TestCase(RaceConstants.Metaraces.HalfFiend)]
+        [TestCase(RaceConstants.Metaraces.Lich)]
+        [TestCase(RaceConstants.Metaraces.None)]
+        [TestCase(RaceConstants.Metaraces.Vampire)]
+        [TestCase(RaceConstants.Metaraces.Werebear)]
+        [TestCase(RaceConstants.Metaraces.Wereboar)]
+        [TestCase(RaceConstants.Metaraces.Wererat)]
+        [TestCase(RaceConstants.Metaraces.Weretiger)]
+        [TestCase(RaceConstants.Metaraces.Werewolf)]
+        [TestCase(RaceConstants.Metaraces.Species.Black)]
+        [TestCase(RaceConstants.Metaraces.Species.Blue)]
+        [TestCase(RaceConstants.Metaraces.Species.Brass)]
+        [TestCase(RaceConstants.Metaraces.Species.Bronze)]
+        [TestCase(RaceConstants.Metaraces.Species.Copper)]
+        [TestCase(RaceConstants.Metaraces.Species.Gold)]
+        [TestCase(RaceConstants.Metaraces.Species.Green)]
+        [TestCase(RaceConstants.Metaraces.Species.Red)]
+        [TestCase(RaceConstants.Metaraces.Species.Silver)]
+        [TestCase(RaceConstants.Metaraces.Species.White)]
+        public void RacialFeatData(string collection)
+        {
+            Assert.That(racialFeatData, Contains.Key(collection));
+            AssertCollection(collection, [.. racialFeatData[collection].Select(DataHelper.Parse)]);
+        }
+
+        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.GhostSpecialAttack, FeatConstants.CorruptingGaze)]
+        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.GhostSpecialAttack, FeatConstants.CorruptingTouch)]
+        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.GhostSpecialAttack, FeatConstants.DrainingTouch)]
+        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.GhostSpecialAttack, FeatConstants.FrightfulMoan)]
+        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.GhostSpecialAttack, FeatConstants.HorrificAppearance)]
+        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.GhostSpecialAttack, FeatConstants.Malevolence)]
+        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.GhostSpecialAttack, FeatConstants.Telekinesis)]
+        public void FeatGroupOrderDependency(string collection, string prerequisiteFeat, string dependentFeat)
+        {
+            var feats = table[collection].Select(DataHelper.Parse<RacialFeatDataSelection>).Select(f => f.Feat).ToList();
+            var prerequisiteIndex = feats.IndexOf(prerequisiteFeat);
+            var dependentIndex = feats.IndexOf(dependentFeat);
+
+            Assert.That(prerequisiteIndex, Is.Not.Negative);
+            Assert.That(dependentIndex, Is.Not.Negative);
+            Assert.That(prerequisiteIndex, Is.LessThan(dependentIndex));
+        }
+
+        private static Dictionary<string, IEnumerable<RacialFeatDataSelection>> GetRacialFeatData()
+        {
+            var data = new Dictionary<string, IEnumerable<RacialFeatDataSelection>>();
+
+            data[RaceConstants.BaseRaces.Aasimar] =
+            [
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Daylight, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Cold, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Electricity, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Acid, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.AquaticElf] =
+            [
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Longsword, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Rapier, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Longbow, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Shortbow, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, CharacterClassConstants.Schools.Enchantment, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, SpellConstants.Sleep, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SuperiorLowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Gills, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.PassiveSecretDoorSearch, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Azer] =
+            [
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 6, 0, 0),
+                RacialFeat(FeatConstants.Heat, "", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Fire, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 13, 0, 0),
+                RacialFeat(FeatConstants.VulnerabilityToEffect, FeatConstants.Foci.Cold, 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.BlueSlaad] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 6, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 6, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 6, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 9, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.HoldPerson, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Passwall, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Telekinesis, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.ChaosHammer, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SlaadFever, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SummonSlaad, "", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.FastHealing, "", 1, FeatConstants.Frequencies.Turn, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Sonic, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Acid, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Cold, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Electricity, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Fire, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Bugbear] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Centaur] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.CloudGiant] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 7, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 12, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.RockThrowing, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.RockCatching, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Levitate, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.ObscuringMist, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.FogCloud, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.LightArmorProficiency),
+            ];
+            data[RaceConstants.BaseRaces.DeathSlaad] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 9, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 9, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 9, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 12, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.Telepathy, "", 0, "", 0, "", 100, 0, 0),
+                RacialFeat(FeatConstants.Stun, "", 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.AnimateObjects, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.ChaosHammer, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DeeperDarkness, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectMagic, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DispelLaw, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Fear, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.FingerOfDeath, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Fireball, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Fly, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Identify, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Invisibility, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.MagicCircleAgainstLaw, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.SeeInvisibility, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Shatter, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.CircleOfDeath, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.CloakOfChaos, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.WordOfChaos, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Implosion, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.PowerWordBlind, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ChangeShape, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.DamageReduction, "Must be lawful to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.SummonSlaad, "", 2, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.FastHealing, "", 1, FeatConstants.Frequencies.Turn, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Sonic, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Acid, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Cold, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Electricity, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Fire, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Survival + " (when tracking)", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.UseRope + " (when using to bind someone or something)", 0, "", 0, "", 2, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.DeepDwarf] =
+            [
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Appraise + " (Stone or metal items)", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, "Goblinoids", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, "Orcs", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Spells and spell-like effects", 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Poison", 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.DodgeBonus, "Giants", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Stability, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.WeaponFamiliarity, WeaponConstants.DwarvenWaraxe, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.WeaponFamiliarity, WeaponConstants.DwarvenUrgrosh, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Stonecunning, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 90, 0, 0),
+                RacialFeat(FeatConstants.LightSensitivity, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.DeepHalfling] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, "Fear", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, FeatConstants.Foci.All, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, "Thrown weapons and slings", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.Stonecunning, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Appraise + " (Stone or metal items)", 0, "", 0, "", 2, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Derro] =
+            [
+                RacialFeat(FeatConstants.Madness, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.PoisonUse, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SneakAttack, "", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Darkness, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.GhostSound, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Daze, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.SoundBurst, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.VulnerabilityToSunlight, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 4, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Doppelganger] =
+            [
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Bluff, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Disguise, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Disguise + " (when using Change Shape)", 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Bluff + " (when reading minds)", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Disguise + " (when reading minds)", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectThoughts, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ChangeShape, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, "Charm", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, "Sleep", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Drow] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, CharacterClassConstants.Schools.Enchantment, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, SpellConstants.Sleep, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Will (spells and spell-like abilities)", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 120, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.HandCrossbow, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Rapier, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.ShortSword, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.PassiveSecretDoorSearch, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SpellResistance, "Add class level to strength", 0, "", 0, "", 11, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DancingLights, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Darkness, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.FaerieFire, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LightBlindness, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Poison, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.DuergarDwarf] =
+            [
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Appraise + " (Stone or metal items)", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, "Goblinoids", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, "Orcs", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Spells and spell-like effects", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.EnlargePerson, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Invisibility, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, "Paralysis", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, "Phantasms", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, "Poison", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.DodgeBonus, "Giants", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Stability, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Stonecunning, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 120, 0, 0),
+                RacialFeat(FeatConstants.LightSensitivity, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.FireGiant] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 9, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 7, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Fire, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.VulnerabilityToEffect, FeatConstants.Foci.Cold, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.RockThrowing, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.RockCatching, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.LightArmorProficiency),
+            ];
+            data[RaceConstants.BaseRaces.ForestGnome] =
+            [
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.WeaponFamiliarity, WeaponConstants.GnomeHookedHammer, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, CharacterClassConstants.Schools.Illusion, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.ImprovedSpell, CharacterClassConstants.Schools.Illusion, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, "Goblinoids", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, RaceConstants.BaseRaces.Kobold, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, RaceConstants.BaseRaces.Orc, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, "Reptilian humanoids", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.DodgeBonus, "Giant", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DancingLights, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 10, minimumAbilities: [AbilityConstants.Charisma]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.GhostSound, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 10, minimumAbilities: [AbilityConstants.Charisma]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.SpeakWithAnimals + " (Forest animals)", 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Prestidigitation, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 10, minimumAbilities: [AbilityConstants.Charisma]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.PassWithoutTrace, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide + " (in wooded areas)", 0, "", 0, "", 4, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.FrostGiant] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 9, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 9, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Cold, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.VulnerabilityToEffect, FeatConstants.Foci.Fire, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.RockThrowing, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.RockCatching, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.LightArmorProficiency),
+            ];
+            data[RaceConstants.BaseRaces.Gargoyle] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide + " (when concealed against a background of stone)", 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.DamageReduction, "Must be magic to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.Freeze, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Githyanki] =
+            [
+                RacialFeat(FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Githzerai] =
+            [
+                RacialFeat(FeatConstants.InertialArmor, "", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 5, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Gnoll] =
+            [
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 1, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Goblin] =
+            [
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Ride, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.GrayElf] =
+            [
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Longsword, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Rapier, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Longbow, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Shortbow, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, CharacterClassConstants.Schools.Enchantment, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, SpellConstants.Sleep, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.PassiveSecretDoorSearch, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.GraySlaad] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 7, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 7, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 7, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 11, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.ChaosHammer, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DeeperDarkness, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectMagic, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Identify, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Invisibility, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.LightningBolt, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.MagicCircleAgainstLaw, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.SeeInvisibility, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Shatter, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.AnimateObjects, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DispelLaw, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Fly, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.PowerWordStun, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ChangeShape, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.DamageReduction, "Must be lawful to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.SummonSlaad, "", 2, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.FastHealing, "", 1, FeatConstants.Frequencies.Turn, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Sonic, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Acid, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Cold, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Electricity, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Fire, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Survival + " (when tracking)", 0, "", 0, "", 2, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.GreenSlaad] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 6, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 6, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 6, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 13, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.ChaosHammer, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectMagic, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectThoughts, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Fear, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.ProtectionFromLaw, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.SeeInvisibility, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DispelLaw, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DeeperDarkness, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Fireball, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ChangeShape, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SummonSlaad, "", 2, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.FastHealing, "", 1, FeatConstants.Frequencies.Turn, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Sonic, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Acid, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Cold, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Electricity, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Fire, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Survival + " (when tracking)", 0, "", 0, "", 2, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Grimlock] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Blindsight, "", 0, "", 0, "", 40, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, "Gaze attacks, visual effects, illusions, and other attack forms that rely on sight", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide + " (In mountains or underground)", 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Battleaxe, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.HalfElf] =
+            [
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Diplomacy, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.GatherInformation, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, CharacterClassConstants.Schools.Enchantment, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, "Sleep", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ElvenBlood, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.HalfOrc] =
+            [
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.OrcBlood, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Harpy] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Bluff, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.CaptivatingSong, "Will save DC 13 + CHA negates", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.HighElf] =
+            [
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Longsword, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Rapier, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Longbow, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Shortbow, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, CharacterClassConstants.Schools.Enchantment, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, SpellConstants.Sleep, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.PassiveSecretDoorSearch, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.HillDwarf] =
+            [
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Appraise + " (Stone or metal items)", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, "Goblinoids", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, "Orcs", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Spells and spell-like effects", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Poison", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.DodgeBonus, "Giants", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Stability, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.WeaponFamiliarity, WeaponConstants.DwarvenWaraxe, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.WeaponFamiliarity, WeaponConstants.DwarvenUrgrosh, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Stonecunning, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.HillGiant] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 9, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.RockThrowing, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.RockCatching, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.LightArmorProficiency),
+            ];
+            data[RaceConstants.BaseRaces.Hobgoblin] =
+            [
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 4, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.HoundArchon] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.AuraOfMenace, "Will DC 15 + CHA", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Electricity, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, "Petrification", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Against poison", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 9, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Bite (1d8)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Slam (1d4)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.MagicCircleAgainstEvil, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Teleport_Greater, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Tongues, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Aid, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.ContinualFlame, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectEvil, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Message, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ChangeShape, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.DamageReduction, "Must be evil to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 16, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Human] = [];
+            data[RaceConstants.BaseRaces.Janni] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.ImprovedInitiative, "", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.ChangeSize, "", 2, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Invisibility + " (self only)", 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.SpeakWithAnimals, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.CreateFoodAndWater, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.EtherealJaunt, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.PlaneShift, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Fire, 10, FeatConstants.Frequencies.Hit, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ElementalEndurance, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Telepathy, "", 0, "", 0, "", 100, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Kapoacinth] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide + " (when concealed against a background of stone)", 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.DamageReduction, "Must be magic to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.Freeze, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Kobold] =
+            [
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.LightSensitivity, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.KuoToa] =
+            [
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 6, 0, 0),
+                RacialFeat(FeatConstants.Amphibious, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Adhesive, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LightningBolt, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.KeenSight, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Slippery, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LightBlindness, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Electricity, 1, FeatConstants.Frequencies.Round, 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.EscapeArtist, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Swim, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Swim + " (can always take 10)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Run, "Can use while swimming in a straight line", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.LightfootHalfling] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, "Fear", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, FeatConstants.Foci.All, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, "Thrown weapons and slings", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Climb, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Jump, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 2, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Lizardfolk] =
+            [
+                RacialFeat(FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.HoldBreath, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Claw (x2)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Bite", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Locathah] =
+            [
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Swim, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Swim + " (can always take 10)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Run, "Can use while swimming in a straight line", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.SimpleWeaponProficiency, WeaponConstants.Longspear, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SimpleWeaponProficiency, WeaponConstants.LightCrossbow, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.WeaponFocus, WeaponConstants.Longspear, 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Merfolk] =
+            [
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Amphibious, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Swim, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Swim + " (can always take 10)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Run, "Can use while swimming in a straight line", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Merrow] =
+            [
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.LightArmorProficiency),
+            ];
+            data[RaceConstants.BaseRaces.MindFlayer] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, "Fortitude", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Reflex", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Will", 0, "", 0, "", 6, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Bluff, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Concentration, 0, "", 0, "", 6, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Intimidate, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.SenseMotive, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.MindBlast, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Tentacles (x4)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.CharmMonster, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectThoughts, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Levitate, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.PlaneShift, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Suggestion, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImprovedGrab, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Extract, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Minotaur] =
+            [
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Greataxe, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Gore", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.PowerfulCharge, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalCunning, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 5, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.MountainDwarf] =
+            [
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Appraise + " (Stone or metal items)", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, "Goblinoids", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, "Orcs", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Spells and spell-like effects", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Poison", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.DodgeBonus, "Giants", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Stability, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.WeaponFamiliarity, WeaponConstants.DwarvenWaraxe, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.WeaponFamiliarity, WeaponConstants.DwarvenUrgrosh, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Stonecunning, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Mummy] =
+            [
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.Despair, "Save DC is 14 + CHA", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MummyRot, "Save DC is 14 + CHA", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.DamageReduction, "Nothing overcomes", 1, FeatConstants.Frequencies.Hit, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.VulnerabilityToEffect, FeatConstants.Foci.Fire, 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Ogre] =
+            [
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.LightArmorProficiency),
+            ];
+            data[RaceConstants.BaseRaces.OgreMage] =
+            [
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Darkness, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Invisibility, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.CharmPerson, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.ConeOfCold, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.GaseousForm, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Sleep, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Flight, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ChangeShape, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Regeneration, "", 5, FeatConstants.Frequencies.Round, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellResistance, "", 0, "", 0, "", 19, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Orc] =
+            [
+                RacialFeat(FeatConstants.LightSensitivity, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Pixie] =
+            [
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Dodge, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.WeaponFinesse, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.DamageReduction, "Must be cold iron to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 15, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Confusion_Lesser, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DancingLights, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectChaos, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectEvil, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectGood, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectLaw, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectThoughts, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DispelMagic, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Entangle, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.PermanentImage, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Invisibility_Greater, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Rakshasa] =
+            [
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Bluff, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Disguise, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Disguise + " (when using Change Shape)", 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Bluff + " (when using Detect Thoughts)", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Disguise + " (when using Detect Thoughts)", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 9, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Bite (1d6)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Claw (1d4) x2", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectThoughts, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ChangeShape, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.DamageReduction, "Must be both good and piercing to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 15, 0, 0),
+                RacialFeat(FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 27, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.RedSlaad] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.Pounce, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Implant, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.StunningCroak, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SummonSlaad, "", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.FastHealing, "", 1, FeatConstants.Frequencies.Turn, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Sonic, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Acid, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Cold, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Electricity, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Fire, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.RockGnome] =
+            [
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.WeaponFamiliarity, WeaponConstants.GnomeHookedHammer, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, CharacterClassConstants.Schools.Illusion, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.ImprovedSpell, CharacterClassConstants.Schools.Illusion, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, "Goblinoids", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, RaceConstants.BaseRaces.Kobold, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.DodgeBonus, "Giant", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.SpeakWithAnimals + " (burrowing animals only), duration 1 minute", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DancingLights, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 10, minimumAbilities: [AbilityConstants.Charisma]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.GhostSound, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 10, minimumAbilities: [AbilityConstants.Charisma]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Prestidigitation, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 10, minimumAbilities: [AbilityConstants.Charisma]),
+            ];
+            data[RaceConstants.BaseRaces.Sahuagin] =
+            [
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Swim, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Swim + " (can always take 10)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Run, "Can use while swimming in a straight line", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide + " (when underwater)", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen + " (when underwater)", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot + " (when underwater)", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Survival + " (within 50 miles of its home)", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Profession + "/" + SkillConstants.Foci.Profession.Hunter + " (within 50 miles of its home)", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.HandleAnimal + " (when working with sharks)", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Talon (1d4) x2", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Bite (1d4-1)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Blindsense, "", 0, "", 0, "", 30, 0, 0),
+                RacialFeat(FeatConstants.BloodFrenzy, "", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Rake, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.FreshwaterSensitivity, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LightBlindness, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpeakWithSharks, "", 0, "", 0, "", 150, 0, 0),
+                RacialFeat(FeatConstants.WaterDependent, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Satyr] =
+            [
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Perform, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Head butt (1d6)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.DamageReduction, "Must be cold iron to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 5, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Scorpionfolk] =
+            [
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Fire, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SpellResistance, "", 0, "", 0, "", 18, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 6, 0, 0),
+                RacialFeat(FeatConstants.Poison, "DC 17, initial damage is 1d4 Dex, secondary is 1d4 Dex", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Sting (1d8)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Claw (1d6) x2", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.MajorImage, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.MirrorImage, 2, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Trample, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.MountedCombat),
+            ];
+            data[RaceConstants.BaseRaces.Scrag] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 9, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Claw (1d6) x2", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Bite (1d6)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Rend, "If both claws hit, does additional 2d6 + (1.5 x Strength Bonus) damage", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Regeneration, "Only if mostly immersed in water", 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.StoneGiant] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 9, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide + " (in rocky terrain)", 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 11, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.RockThrowing, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.RockCatching, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.LightArmorProficiency),
+            ];
+            data[RaceConstants.BaseRaces.StormGiant] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 11, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 6, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Swim, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 12, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.RockThrowing, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.RockCatching, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.WaterBreathing, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Electricity, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.FreedomOfMovement, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.CallLightning, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.ChainLightning, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.ControlWeather, 2, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Levitate, 2, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.LightArmorProficiency),
+            ];
+            data[RaceConstants.BaseRaces.Svirfneblin] =
+            [
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 120, 0, 0),
+                RacialFeat(FeatConstants.WeaponFamiliarity, WeaponConstants.GnomeHookedHammer, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, FeatConstants.Foci.All, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.ImprovedSpell, CharacterClassConstants.Schools.Illusion, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, "Goblinoids", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, RaceConstants.BaseRaces.Kobold, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.DodgeBonus, "", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Stonecunning, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SpellResistance, "also increases by class levels", 0, "", 0, "", 11, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide + " (Underground)", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.BlindnessDeafness, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Blur, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DisguiseSelf, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Nondetection, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.TallfellowHalfling] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, "Fear", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, FeatConstants.Foci.All, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.AttackBonus, "Thrown weapons and slings", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.PassiveSecretDoorSearch, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Tiefling] =
+            [
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Darkness, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Bluff, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Cold, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Electricity, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Fire, 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Troglodyte] =
+            [
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 90, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide + " (Rocky area or underground)", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 6, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Claw (x2)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Bite", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Stench, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.Troll] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 9, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Claw (1d6) x2", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Bite (1d6)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Rend, "If both claws hit, does additional 2d6 + (1.5 x Strength Bonus) damage", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Regeneration, "", 1, FeatConstants.Frequencies.Round, 0, "", 5, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.WildElf] =
+            [
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Longsword, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Rapier, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Longbow, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Shortbow, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, CharacterClassConstants.Schools.Enchantment, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, SpellConstants.Sleep, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.PassiveSecretDoorSearch, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.WoodElf] =
+            [
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Longsword, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Rapier, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Longbow, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.MartialWeaponProficiency, WeaponConstants.Shortbow, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, CharacterClassConstants.Schools.Enchantment, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, SpellConstants.Sleep, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.PassiveSecretDoorSearch, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.YuanTiAbomination] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 6, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 6, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.BlindFight, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Constrict (1d6+6)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Aversion, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImprovedGrab, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Poison, "Injury. Fortitude DC 17, initial damage 1d6 Con, secondary 1d6 Con", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ProduceAcid, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.AlternateForm, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ChameleonPower, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 18, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Climb + " (can always take 10)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Swim, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Swim + " (can always take 10)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide + " (when using Chameleon Power)", 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectPoison, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.AnimalTrance, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Entangle, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DeeperDarkness, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.NeutralizePoison, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Suggestion, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.BalefulPolymorph, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Fear, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.YuanTiHalfblood] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.BlindFight, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Poison, "Injury. Fortitude DC 14, initial damage 1d6 Con, secondary 1d6 Con", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ProduceAcid, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.AlternateForm, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ChameleonPower, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 16, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide + " (when using Chameleon Power)", 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectPoison, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.CauseFear, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.AnimalTrance, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Entangle, 3, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DeeperDarkness, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.NeutralizePoison, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Suggestion, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.BaseRaces.YuanTiPureblood] =
+            [
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.BlindFight, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SpellResistance, "Add class levels to power", 0, "", 0, "", 14, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Disguise + " (when impersonating a human)", 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectPoison, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.AnimalTrance, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Entangle, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Darkness, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.CharmPerson, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.CauseFear, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Wereboar_Dire] =
+            [
+                RacialFeat(FeatConstants.AlternateForm, RaceConstants.BaseRaces.Animals.DireBoar, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Empathy, RaceConstants.BaseRaces.Animals.DireBoar, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Lycanthropy, RaceConstants.Metaraces.Wereboar_Dire, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Ferocity, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.Endurance, "", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.IronWill, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Werewolf_Dire] =
+            [
+                RacialFeat(FeatConstants.AlternateForm, RaceConstants.BaseRaces.Animals.DireWolf, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Empathy, RaceConstants.BaseRaces.Animals.DireWolf, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Lycanthropy, RaceConstants.Metaraces.Werewolf_Dire, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.IronWill, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.Track, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Survival + " (when tracking by scent)", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.Trip, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.Run, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.WeaponFocus, "Bite", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Ghost] =
+            [
+                RacialFeat(FeatConstants.GhostSpecialAttack, FeatConstants.GhostSpecialAttack, 0, string.Empty, 0, string.Empty, 0, 0, 0, randomFociQuantity: "1d3"),
+                RacialFeat(FeatConstants.Manifestation, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Rejuvenation, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.TurnResistance, "", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.CorruptingGaze, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.GhostSpecialAttack, requiredFeatFocus: FeatConstants.CorruptingGaze),
+                RacialFeat(FeatConstants.CorruptingTouch, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.GhostSpecialAttack, requiredFeatFocus: FeatConstants.CorruptingTouch),
+                RacialFeat(FeatConstants.DrainingTouch, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.GhostSpecialAttack, requiredFeatFocus: FeatConstants.DrainingTouch),
+                RacialFeat(FeatConstants.FrightfulMoan, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.GhostSpecialAttack, requiredFeatFocus: FeatConstants.FrightfulMoan),
+                RacialFeat(FeatConstants.HorrificAppearance, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.GhostSpecialAttack, requiredFeatFocus: FeatConstants.HorrificAppearance),
+                RacialFeat(FeatConstants.Malevolence, "", 1, FeatConstants.Frequencies.Round, 0, "", 0, 0, 0, requiredFeat: FeatConstants.GhostSpecialAttack, requiredFeatFocus: FeatConstants.Malevolence),
+                RacialFeat(FeatConstants.Telekinesis, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.GhostSpecialAttack, requiredFeatFocus: FeatConstants.Telekinesis),
+            ];
+            data[RaceConstants.Metaraces.HalfCelestial] =
+            [
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Daylight, 0, FeatConstants.Frequencies.AtWill, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SmiteEvil, "", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, "Disease", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Acid, 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Cold, 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Electricity, 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.DamageReduction, "Must be magical to overcome", 1, FeatConstants.Frequencies.Hit, 1, "", 5, 11, 0),
+                RacialFeat(FeatConstants.DamageReduction, "Must be magical to overcome", 1, FeatConstants.Frequencies.Hit, 12, "", 10, 0, 0),
+                RacialFeat(FeatConstants.SpellResistance, "", 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Fortitude (Poison)", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.ProtectionFromEvil, 3, FeatConstants.Frequencies.Day, 1, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Bless, 1, FeatConstants.Frequencies.Day, 1, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Aid, 1, FeatConstants.Frequencies.Day, 3, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DetectEvil, 1, FeatConstants.Frequencies.Day, 3, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.CureSeriousWounds, 1, FeatConstants.Frequencies.Day, 5, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.NeutralizePoison, 1, FeatConstants.Frequencies.Day, 5, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.HolySmite, 1, FeatConstants.Frequencies.Day, 7, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.RemoveDisease, 1, FeatConstants.Frequencies.Day, 7, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.DispelEvil, 1, FeatConstants.Frequencies.Day, 9, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.HolyWord, 1, FeatConstants.Frequencies.Day, 11, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.HolyAura, 3, FeatConstants.Frequencies.Day, 13, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Hallow, 1, FeatConstants.Frequencies.Day, 13, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.CharmMonster_Mass, 1, FeatConstants.Frequencies.Day, 15, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.SummonMonsterIX + " (Celestials only)", 1, FeatConstants.Frequencies.Day, 17, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Resurrection, 1, FeatConstants.Frequencies.Day, 19, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+            ];
+            data[RaceConstants.Metaraces.HalfDragon] =
+            [
+                RacialFeat(FeatConstants.NaturalWeapon, "Claw (x2)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Bite", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, "Paralysis", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, "Sleep", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.HalfFiend] =
+            [
+                RacialFeat(FeatConstants.SmiteGood, "", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Claw (x2)", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.NaturalWeapon, "Bite", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, "Poison", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Acid, 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Cold, 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Electricity, 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Fire, 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.DamageReduction, "Must be magical to overcome", 1, FeatConstants.Frequencies.Hit, 1, "", 5, 11, 0),
+                RacialFeat(FeatConstants.DamageReduction, "Must be magical to overcome", 1, FeatConstants.Frequencies.Hit, 12, "", 10, 0, 0),
+                RacialFeat(FeatConstants.SpellResistance, "", 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Darkness, 3, FeatConstants.Frequencies.Day, 1, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Desecrate, 1, FeatConstants.Frequencies.Day, 3, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.UnholyBlight, 1, FeatConstants.Frequencies.Day, 5, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Poison, 3, FeatConstants.Frequencies.Day, 7, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Contagion, 1, FeatConstants.Frequencies.Day, 9, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Blasphemy, 1, FeatConstants.Frequencies.Day, 11, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.UnholyAura, 3, FeatConstants.Frequencies.Day, 13, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Unhallow, 1, FeatConstants.Frequencies.Day, 13, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.HorridWilting, 1, FeatConstants.Frequencies.Day, 15, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.SummonMonsterIX + " (Fiends only)", 1, FeatConstants.Frequencies.Day, 17, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.Destruction, 1, FeatConstants.Frequencies.Day, 19, "", 0, 0, 8, minimumAbilities: [AbilityConstants.Wisdom, AbilityConstants.Intelligence]),
+            ];
+            data[RaceConstants.Metaraces.Lich] =
+            [
+                RacialFeat(FeatConstants.ArmorBonus, "", 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.FearAura, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ParalyzingTouch, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.TurnResistance, "", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.DamageReduction, "Must be magical and bludgeoning to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 15, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Cold, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Electricity, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, SpellConstants.Polymorph, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, "Mind-affecting attacks", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.SenseMotive, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 8, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.None] = [];
+            data[RaceConstants.Metaraces.Vampire] =
+            [
+                RacialFeat(FeatConstants.ArmorBonus, "", 0, "", 0, "", 6, 0, 0),
+                RacialFeat(FeatConstants.Slam, "1d8", 0, "", 0, RaceConstants.Sizes.Large, 0, 0, 0),
+                RacialFeat(FeatConstants.Slam, "1d6", 0, "", 0, RaceConstants.Sizes.Medium, 0, 0, 0),
+                RacialFeat(FeatConstants.Slam, "1d4", 0, "", 0, RaceConstants.Sizes.Small, 0, 0, 0),
+                RacialFeat(FeatConstants.BloodDrain, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ChildrenOfTheNight, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Dominate, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.CreateSpawn, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.EnergyDrain, "", 1, FeatConstants.Frequencies.Round, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.AlternateForm, "Bat, dire bat, wolf, or dire wolf", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.DamageReduction, "Must be magical and silver to overcome", 1, FeatConstants.Frequencies.Hit, 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.FastHealing, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.GaseousForm, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Cold, 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.Resistance, FeatConstants.Foci.Electricity, 0, "", 0, "", 10, 0, 0),
+                RacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.SpiderClimb, 0, FeatConstants.Frequencies.Constant, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.TurnResistance, "", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Bluff, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Search, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.SenseMotive, 0, "", 0, "", 8, 0, 0),
+                RacialFeat(FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.CombatReflexes, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Dodge, "", 0, "", 0, "", 1, 0, 13, minimumAbilities: [AbilityConstants.Dexterity]),
+                RacialFeat(FeatConstants.ImprovedInitiative, "", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.LightningReflexes, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 8, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Werebear] =
+            [
+                RacialFeat(FeatConstants.AlternateForm, RaceConstants.BaseRaces.Animals.BrownBear, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Empathy, "Bears and dire bears", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Lycanthropy, RaceConstants.Metaraces.Werebear, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImprovedGrab, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Swim, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.IronWill, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.Track, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Wereboar] =
+            [
+                RacialFeat(FeatConstants.AlternateForm, RaceConstants.BaseRaces.Animals.Boar, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Empathy, RaceConstants.BaseRaces.Animals.Boar, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Lycanthropy, RaceConstants.Metaraces.Wereboar, 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Ferocity, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.IronWill, "", 0, "", 0, "", 2, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Wererat] =
+            [
+                RacialFeat(FeatConstants.AlternateForm, "Rat", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Empathy, "Rat", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Lycanthropy, "Wererat", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Disease, "Filth fever", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.IronWill, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "All", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.WeaponFinesse, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Weretiger] =
+            [
+                RacialFeat(FeatConstants.AlternateForm, "Tiger", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Empathy, "Tiger", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Lycanthropy, "Weretiger", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImprovedGrab, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Pounce, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Rake, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.IronWill, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.Alertness, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Fortitude", 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Reflex", 0, "", 0, "", 5, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Will", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide + " (Tall grass or heavy undergrowth)", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.MoveSilently, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Balance, 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Werewolf] =
+            [
+                RacialFeat(FeatConstants.AlternateForm, "Wolf", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Empathy, "Wolf", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.Lycanthropy, "Werewolf", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.IronWill, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.Track, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Listen, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Spot, 0, "", 0, "", 1, 0, 0),
+                RacialFeat(FeatConstants.SkillBonus, SkillConstants.Survival + " (when tracking by scent)", 0, "", 0, "", 4, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Fortitude", 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.SaveBonus, "Reflex", 0, "", 0, "", 3, 0, 0),
+                RacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 2, 0, 0),
+                RacialFeat(FeatConstants.Trip, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.LowLightVision, "", 0, "", 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.Scent, "", 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Species.Black] =
+            [
+                RacialFeat(FeatConstants.NaturalWeapon, "Breath (60 ft line of acid) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Acid, 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Species.Blue] =
+            [
+                RacialFeat(FeatConstants.NaturalWeapon, "Breath (60 ft line of lightning) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Electricity, 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Species.Brass] =
+            [
+                RacialFeat(FeatConstants.NaturalWeapon, "Breath (60 ft line of fire) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Fire, 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Species.Bronze] =
+            [
+                RacialFeat(FeatConstants.NaturalWeapon, "Breath (60 ft line of lightning) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Electricity, 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Species.Copper] =
+            [
+                RacialFeat(FeatConstants.NaturalWeapon, "Breath (60 ft line of acid) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Acid, 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Species.Gold] =
+            [
+                RacialFeat(FeatConstants.NaturalWeapon, "Breath (30 ft cone of fire) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Fire, 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Species.Green] =
+            [
+                RacialFeat(FeatConstants.NaturalWeapon, "Breath (30 ft cone of acid gas) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Acid, 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Species.Red] =
+            [
+                RacialFeat(FeatConstants.NaturalWeapon, "Breath (30 ft cone of fire) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Fire, 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Species.Silver] =
+            [
+                RacialFeat(FeatConstants.NaturalWeapon, "Breath (30 ft cone of cold) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Cold, 0, "", 0, "", 0, 0, 0),
+            ];
+            data[RaceConstants.Metaraces.Species.White] =
+            [
+                RacialFeat(FeatConstants.NaturalWeapon, "Breath (30 ft cone of cold) (see Half-Dragon monster listing)", 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                RacialFeat(FeatConstants.ImmuneToEffect, FeatConstants.Foci.Cold, 0, "", 0, "", 0, 0, 0),
+            ];
+
+            return data;
+        }
+
+        private static RacialFeatDataSelection RacialFeat(
             string feat,
             string focus,
             int frequencyQuantity,
@@ -1363,25 +1579,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.Racial
             if (!string.IsNullOrEmpty(requiredFeat))
                 selection.RequiredFeats = [new RequiredFeatDataSelection { Feat = requiredFeat, Focus = requiredFeatFocus }];
 
-            Assert.That(table[collection], Has.Exactly(1).EqualTo(DataHelper.Parse(selection)));
-        }
-
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.GhostSpecialAttack, FeatConstants.CorruptingGaze)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.GhostSpecialAttack, FeatConstants.CorruptingTouch)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.GhostSpecialAttack, FeatConstants.DrainingTouch)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.GhostSpecialAttack, FeatConstants.FrightfulMoan)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.GhostSpecialAttack, FeatConstants.HorrificAppearance)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.GhostSpecialAttack, FeatConstants.Malevolence)]
-        [TestCase(RaceConstants.Metaraces.Ghost, FeatConstants.GhostSpecialAttack, FeatConstants.Telekinesis)]
-        public void FeatGroupOrderDependency(string collection, string prerequisiteFeat, string dependentFeat)
-        {
-            var feats = table[collection].Select(DataHelper.Parse<RacialFeatDataSelection>).Select(f => f.Feat).ToList();
-            var prerequisiteIndex = feats.IndexOf(prerequisiteFeat);
-            var dependentIndex = feats.IndexOf(dependentFeat);
-
-            Assert.That(prerequisiteIndex, Is.Not.Negative);
-            Assert.That(dependentIndex, Is.Not.Negative);
-            Assert.That(prerequisiteIndex, Is.LessThan(dependentIndex));
+            return selection;
         }
     }
 }
