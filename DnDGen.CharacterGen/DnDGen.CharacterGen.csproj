@@ -394,7 +394,7 @@
     <EmbeddedResource Include="Combats\Tables\SizeModifiers.xml" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Feats\Tables\Data\Additional\AdditionalFeatData.xml" />
+    <EmbeddedResource Include="Feats\Tables\Data\AdditionalFeatData.xml" />
     <EmbeddedResource Include="Feats\Tables\Data\ClassFeatData.xml" />
     <EmbeddedResource Include="Feats\Tables\Data\RacialFeatData.xml" />
   </ItemGroup>

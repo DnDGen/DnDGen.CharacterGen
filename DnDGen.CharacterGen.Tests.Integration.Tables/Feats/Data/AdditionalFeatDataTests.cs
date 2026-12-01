@@ -10,7 +10,7 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.Additional
+namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data
 {
     [TestFixture]
     public class AdditionalFeatDataTests : CollectionTests
