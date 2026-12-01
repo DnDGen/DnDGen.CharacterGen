@@ -3,15 +3,6 @@
 <collections>
     <collection>
         <name>Cast Spell Bonus</name>
-        <entry>Cast Spell Bonus</entry>
-        <entry>1</entry>
-        <entry>Healing</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>True</entry>
+        <entry>Cast Spell Bonus@1@Healing@0@0@@0@@@True@</entry>
     </collection>
 </collections>

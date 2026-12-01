@@ -13,11 +13,16 @@ namespace DnDGen.CharacterGen.Feats.Selectors
     {
         private readonly ICollectionSelector collectionsSelector;
         private readonly IAdjustmentsSelector adjustmentsSelector;
+        private readonly ICollectionDataSelector<CharacterClassFeatDataSelection> classFeatDataSelector;
 
-        public FeatsSelector(ICollectionSelector collectionsSelector, IAdjustmentsSelector adjustmentsSelector)
+        public FeatsSelector(
+            ICollectionSelector collectionsSelector,
+            IAdjustmentsSelector adjustmentsSelector,
+            ICollectionDataSelector<CharacterClassFeatDataSelection> classFeatDataSelector)
         {
             this.collectionsSelector = collectionsSelector;
             this.adjustmentsSelector = adjustmentsSelector;
+            this.classFeatDataSelector = classFeatDataSelector;
         }
 
         public IEnumerable<RacialFeatSelection> SelectRacial(string race)
@@ -112,30 +117,9 @@ namespace DnDGen.CharacterGen.Feats.Selectors
         public IEnumerable<CharacterClassFeatDataSelection> SelectClass(string characterClassName)
         {
             var tableName = string.Format(TableNameConstants.Formattable.Collection.CLASSFeatData, characterClassName);
-            var featData = collectionsSelector.SelectAllFrom(Config.Name, tableName);
-            var classFeatSelections = new List<CharacterClassFeatDataSelection>();
+            var classFeatData = classFeatDataSelector.SelectAllFrom(Config.Name, tableName);
 
-            foreach (var dataKVP in featData)
-            {
-                var data = dataKVP.Value.ToArray();
-
-                var classFeatSelection = new CharacterClassFeatDataSelection();
-                classFeatSelection.Feat = data[DataIndexConstants.CharacterClassFeatData.FeatNameIndex];
-                classFeatSelection.FocusType = data[DataIndexConstants.CharacterClassFeatData.FocusTypeIndex];
-                classFeatSelection.Frequency.Quantity = Convert.ToInt32(data[DataIndexConstants.CharacterClassFeatData.FrequencyQuantityIndex]);
-                classFeatSelection.Frequency.TimePeriod = data[DataIndexConstants.CharacterClassFeatData.FrequencyTimePeriodIndex];
-                classFeatSelection.MinimumLevel = Convert.ToInt32(data[DataIndexConstants.CharacterClassFeatData.MinimumLevelRequirementIndex]);
-                classFeatSelection.Power = Convert.ToInt32(data[DataIndexConstants.CharacterClassFeatData.PowerIndex]);
-                classFeatSelection.MaximumLevel = Convert.ToInt32(data[DataIndexConstants.CharacterClassFeatData.MaximumLevelRequirementIndex]);
-                classFeatSelection.FrequencyQuantityAbility = data[DataIndexConstants.CharacterClassFeatData.FrequencyQuantityStatIndex];
-                classFeatSelection.RequiredFeats = GetRequiredFeats(dataKVP.Key);
-                classFeatSelection.SizeRequirement = data[DataIndexConstants.CharacterClassFeatData.SizeRequirementIndex];
-                classFeatSelection.AllowFocusOfAll = Convert.ToBoolean(data[DataIndexConstants.CharacterClassFeatData.AllowFocusOfAllIndex]);
-
-                classFeatSelections.Add(classFeatSelection);
-            }
-
-            return classFeatSelections;
+            return classFeatData.SelectMany(kvp => kvp.Value);
         }
 
         private IEnumerable<RequiredFeatDataSelection> GetRequiredFeats(string feat)

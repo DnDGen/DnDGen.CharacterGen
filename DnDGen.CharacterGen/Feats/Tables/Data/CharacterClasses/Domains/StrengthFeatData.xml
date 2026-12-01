@@ -3,15 +3,6 @@
 <collections>
     <collection>
         <name>Supernatural Strength</name>
-        <entry>Supernatural Strength</entry>
-        <entry>0</entry>
-        <entry>Enhance strength by cleric level, lasts 1 round</entry>
-        <entry>0</entry>
-        <entry>1</entry>
-        <entry>Day</entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>True</entry>
+        <entry>Supernatural Strength@0@Enhance strength by cleric level, lasts 1 round@0@1@Day@0@@@True@</entry>
     </collection>
 </collections>

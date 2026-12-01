@@ -3,15 +3,6 @@
 <collections>
     <collection>
         <name>Use Magic Device as Wizard</name>
-        <entry>Use Magic Device as Wizard</entry>
-        <entry>0</entry>
-        <entry>Use as if a Wizard of half your Cleric level</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>True</entry>
+        <entry>Use Magic Device as Wizard@0@Use as if a Wizard of half your Cleric level@0@0@@0@@@True@</entry>
     </collection>
 </collections>

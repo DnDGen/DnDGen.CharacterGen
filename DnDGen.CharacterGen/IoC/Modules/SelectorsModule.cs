@@ -14,6 +14,7 @@ namespace DnDGen.CharacterGen.IoC.Modules
     {
         public override void Load()
         {
+            Kernel.BindDataSelection<CharacterClassFeatDataSelection>();
             Kernel.BindDataSelection<SkillDataSelection>();
 
             Bind<ILanguageCollectionsSelector>().To<LanguageCollectionsSelector>();

@@ -1,15 +1,16 @@
 ﻿using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Feats;
-using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Selectors.Selections;
+using DnDGen.CharacterGen.Tables;
 using NUnit.Framework;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
 {
     [TestFixture]
-    public class CharacterClassFeatSelectionTests
+    public class CharacterClassFeatDataSelectionTests
     {
         private CharacterClassFeatDataSelection selection;
         private CharacterClass characterClass;
@@ -38,6 +39,119 @@ namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
             Assert.That(selection.FrequencyQuantityAbility, Is.Empty);
             Assert.That(selection.SizeRequirement, Is.Empty);
             Assert.That(selection.AllowFocusOfAll, Is.False);
+        }
+
+        [Test]
+        public void SectionCountIs11()
+        {
+            Assert.That(selection.SectionCount, Is.EqualTo(11));
+        }
+
+        private static string[] BuildData(string requiredFeats)
+        {
+            var data = new string[11];
+            data[DataIndexConstants.CharacterClassFeatData.FeatNameIndex] = "feat 1";
+            data[DataIndexConstants.CharacterClassFeatData.MinimumLevelRequirementIndex] = "2";
+            data[DataIndexConstants.CharacterClassFeatData.FocusTypeIndex] = "focus type 1";
+            data[DataIndexConstants.CharacterClassFeatData.PowerIndex] = "3";
+            data[DataIndexConstants.CharacterClassFeatData.FrequencyQuantityIndex] = "4";
+            data[DataIndexConstants.CharacterClassFeatData.FrequencyTimePeriodIndex] = "time period 1";
+            data[DataIndexConstants.CharacterClassFeatData.MaximumLevelRequirementIndex] = "5";
+            data[DataIndexConstants.CharacterClassFeatData.FrequencyQuantityStatIndex] = "ability 1";
+            data[DataIndexConstants.CharacterClassFeatData.SizeRequirementIndex] = "size 1";
+            data[DataIndexConstants.CharacterClassFeatData.AllowFocusOfAllIndex] = "True";
+            data[DataIndexConstants.CharacterClassFeatData.RequiredFeatsIndex] = requiredFeats;
+            return data;
+        }
+
+        private static CharacterClassFeatDataSelection BuildSelection(params RequiredFeatDataSelection[] requiredFeats)
+        {
+            return new CharacterClassFeatDataSelection
+            {
+                Feat = "feat 1",
+                MinimumLevel = 2,
+                FocusType = "focus type 1",
+                Power = 3,
+                Frequency = new Frequency { Quantity = 4, TimePeriod = "time period 1" },
+                MaximumLevel = 5,
+                FrequencyQuantityAbility = "ability 1",
+                SizeRequirement = "size 1",
+                AllowFocusOfAll = true,
+                RequiredFeats = requiredFeats,
+            };
+        }
+
+        private static void AssertSelection(CharacterClassFeatDataSelection actual, params (string Feat, string Focus)[] requiredFeats)
+        {
+            Assert.That(actual.Feat, Is.EqualTo("feat 1"));
+            Assert.That(actual.MinimumLevel, Is.EqualTo(2));
+            Assert.That(actual.FocusType, Is.EqualTo("focus type 1"));
+            Assert.That(actual.Power, Is.EqualTo(3));
+            Assert.That(actual.Frequency.Quantity, Is.EqualTo(4));
+            Assert.That(actual.Frequency.TimePeriod, Is.EqualTo("time period 1"));
+            Assert.That(actual.MaximumLevel, Is.EqualTo(5));
+            Assert.That(actual.FrequencyQuantityAbility, Is.EqualTo("ability 1"));
+            Assert.That(actual.SizeRequirement, Is.EqualTo("size 1"));
+            Assert.That(actual.AllowFocusOfAll, Is.True);
+            Assert.That(actual.RequiredFeats.Select(r => (r.Feat, r.Focus)), Is.EqualTo(requiredFeats));
+        }
+
+        [Test]
+        public void Map_FromString_ReturnsSelection_NoRequiredFeats()
+        {
+            var newSelection = CharacterClassFeatDataSelection.Map(BuildData(string.Empty));
+            AssertSelection(newSelection);
+        }
+
+        [Test]
+        public void Map_FromString_ReturnsSelection_OneRequiredFeat()
+        {
+            var newSelection = CharacterClassFeatDataSelection.Map(BuildData("feat 2#focus 2"));
+            AssertSelection(newSelection, ("feat 2", "focus 2"));
+        }
+
+        [Test]
+        public void Map_FromString_ReturnsSelection_TwoRequiredFeats()
+        {
+            var newSelection = CharacterClassFeatDataSelection.Map(BuildData("feat 2#|feat 3#focus 3"));
+            AssertSelection(newSelection, ("feat 2", string.Empty), ("feat 3", "focus 3"));
+        }
+
+        [Test]
+        public void Map_FromSelection_ReturnsString_NoRequiredFeats()
+        {
+            var data = CharacterClassFeatDataSelection.Map(BuildSelection());
+            Assert.That(data, Is.EqualTo(BuildData(string.Empty)));
+        }
+
+        [Test]
+        public void Map_FromSelection_ReturnsString_OneRequiredFeat()
+        {
+            var data = CharacterClassFeatDataSelection.Map(BuildSelection(new RequiredFeatDataSelection { Feat = "feat 2", Focus = "focus 2" }));
+            Assert.That(data, Is.EqualTo(BuildData("feat 2#focus 2")));
+        }
+
+        [Test]
+        public void Map_FromSelection_ReturnsString_TwoRequiredFeats()
+        {
+            var data = CharacterClassFeatDataSelection.Map(BuildSelection(
+                new RequiredFeatDataSelection { Feat = "feat 2" },
+                new RequiredFeatDataSelection { Feat = "feat 3", Focus = "focus 3" }));
+            Assert.That(data, Is.EqualTo(BuildData("feat 2#|feat 3#focus 3")));
+        }
+
+        [Test]
+        public void MapTo_ReturnsSelection()
+        {
+            var newSelection = selection.MapTo(BuildData("feat 2#focus 2"));
+            AssertSelection(newSelection, ("feat 2", "focus 2"));
+        }
+
+        [Test]
+        public void MapFrom_ReturnsString()
+        {
+            var data = selection.MapFrom(BuildSelection(new RequiredFeatDataSelection { Feat = "feat 2", Focus = "focus 2" }));
+            Assert.That(data, Is.EqualTo(BuildData("feat 2#focus 2")));
         }
 
         [TestCase(1, false)]

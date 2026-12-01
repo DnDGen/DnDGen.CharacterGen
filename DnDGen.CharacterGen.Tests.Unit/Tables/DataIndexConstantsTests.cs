@@ -16,7 +16,15 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
         [TestCase(DataIndexConstants.CharacterClassFeatData.FrequencyQuantityStatIndex, 7)]
         [TestCase(DataIndexConstants.CharacterClassFeatData.SizeRequirementIndex, 8)]
         [TestCase(DataIndexConstants.CharacterClassFeatData.AllowFocusOfAllIndex, 9)]
+        [TestCase(DataIndexConstants.CharacterClassFeatData.RequiredFeatsIndex, 10)]
         public void CharacterClassFeatDataIndex(int constant, int value)
+        {
+            Assert.That(constant, Is.EqualTo(value));
+        }
+
+        [TestCase(DataIndexConstants.RequiredFeatData.FeatIndex, 0)]
+        [TestCase(DataIndexConstants.RequiredFeatData.FocusIndex, 1)]
+        public void RequiredFeatDataIndex(int constant, int value)
         {
             Assert.That(constant, Is.EqualTo(value));
         }

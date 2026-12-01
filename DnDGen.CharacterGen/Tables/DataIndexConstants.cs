@@ -14,6 +14,13 @@
             public const int FrequencyQuantityStatIndex = 7;
             public const int SizeRequirementIndex = 8;
             public const int AllowFocusOfAllIndex = 9;
+            public const int RequiredFeatsIndex = 10;
+        }
+
+        internal static class RequiredFeatData
+        {
+            public const int FeatIndex = 0;
+            public const int FocusIndex = 1;
         }
 
         internal static class RacialFeatData

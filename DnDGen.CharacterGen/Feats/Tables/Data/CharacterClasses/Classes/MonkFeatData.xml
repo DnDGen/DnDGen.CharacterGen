@@ -3,1016 +3,314 @@
 <collections>
     <collection>
         <name>Abundant Step</name>
-        <entry>Abundant Step</entry>
-        <entry>12</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>1</entry>
-        <entry>Day</entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>True</entry>
+        <entry>Abundant Step@12@@0@1@Day@0@@@True@</entry>
     </collection>
   <collection>
     <name>Armor Bonus1</name>
-    <entry>Armor Bonus</entry>
-    <entry>5</entry>
-    <entry></entry>
-    <entry>1</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>9</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Armor Bonus@5@@1@0@@9@@@True@</entry>
   </collection>
   <collection>
     <name>Armor Bonus2</name>
-    <entry>Armor Bonus</entry>
-    <entry>10</entry>
-    <entry></entry>
-    <entry>2</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>14</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Armor Bonus@10@@2@0@@14@@@True@</entry>
   </collection>
   <collection>
     <name>Armor Bonus3</name>
-    <entry>Armor Bonus</entry>
-    <entry>15</entry>
-    <entry></entry>
-    <entry>3</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>19</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Armor Bonus@15@@3@0@@19@@@True@</entry>
   </collection>
   <collection>
     <name>Armor Bonus4</name>
-    <entry>Armor Bonus</entry>
-    <entry>20</entry>
-    <entry></entry>
-    <entry>4</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Armor Bonus@20@@4@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Armor BonusWisdom</name>
-    <entry>Armor Bonus</entry>
-    <entry>1</entry>
-    <entry>Add Wisdom bonus to AC if unarmored and unencumbered</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Armor Bonus@1@Add Wisdom bonus to AC if unarmored and unencumbered@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Simple Weapon ProficiencyClub</name>
-    <entry>Simple Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Club</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Simple Weapon Proficiency@1@Club@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Simple Weapon ProficiencyDagger</name>
-    <entry>Simple Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Dagger</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Simple Weapon Proficiency@1@Dagger@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Simple Weapon ProficiencyHeavy crossbow</name>
-    <entry>Simple Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Heavy crossbow</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Simple Weapon Proficiency@1@Heavy crossbow@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Simple Weapon ProficiencyLight crossbow</name>
-    <entry>Simple Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Light crossbow</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Simple Weapon Proficiency@1@Light crossbow@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Simple Weapon ProficiencySling</name>
-    <entry>Simple Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Sling</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Simple Weapon Proficiency@1@Sling@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Martial Weapon ProficiencyHandaxe</name>
-    <entry>Martial Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Handaxe</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Martial Weapon Proficiency@1@Handaxe@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Simple Weapon ProficiencyJavelin</name>
-    <entry>Simple Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Javelin</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Simple Weapon Proficiency@1@Javelin@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Exotic Weapon ProficiencyKama</name>
-    <entry>Exotic Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Kama</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Exotic Weapon Proficiency@1@Kama@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Exotic Weapon ProficiencyNunchaku</name>
-    <entry>Exotic Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Nunchaku</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Exotic Weapon Proficiency@1@Nunchaku@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Simple Weapon ProficiencyQuarterstaff</name>
-    <entry>Simple Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Quarterstaff</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Simple Weapon Proficiency@1@Quarterstaff@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Exotic Weapon ProficiencyShuriken</name>
-    <entry>Exotic Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Shuriken</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Exotic Weapon Proficiency@1@Shuriken@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Exotic Weapon ProficiencySiangham</name>
-    <entry>Exotic Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Siangham</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Exotic Weapon Proficiency@1@Siangham@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Flurry of Blows</name>
-    <entry>Flurry of Blows</entry>
-    <entry>1</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Flurry of Blows@1@@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Greater Flurry</name>
-    <entry>Greater Flurry</entry>
-    <entry>11</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Greater Flurry@11@@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeSmall1d4</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>1</entry>
-    <entry>1d4</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>3</entry>
-    <entry></entry>
-    <entry>Small</entry>
-    <entry>True</entry>
+    <entry>Monk Unarmed Strike@1@1d4@0@0@@3@@Small@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeSmall1d6</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>4</entry>
-    <entry>1d6</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>7</entry>
-    <entry></entry>
-    <entry>Small</entry>
-      <entry>True</entry>
+    <entry>Monk Unarmed Strike@4@1d6@0@0@@7@@Small@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeSmall1d8</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>8</entry>
-    <entry>1d8</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>11</entry>
-    <entry></entry>
-    <entry>Small</entry>
-    <entry>True</entry>
+    <entry>Monk Unarmed Strike@8@1d8@0@0@@11@@Small@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeSmall1d10</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>12</entry>
-    <entry>1d10</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>15</entry>
-    <entry></entry>
-    <entry>Small</entry>
-    <entry>True</entry>
+    <entry>Monk Unarmed Strike@12@1d10@0@0@@15@@Small@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeSmall2d6</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>16</entry>
-    <entry>2d6</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>19</entry>
-    <entry></entry>
-    <entry>Small</entry>
-      <entry>True</entry>
+    <entry>Monk Unarmed Strike@16@2d6@0@0@@19@@Small@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeSmall2d8</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>20</entry>
-    <entry>2d8</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>Small</entry>
-      <entry>True</entry>
+    <entry>Monk Unarmed Strike@20@2d8@0@0@@0@@Small@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeMedium1d6</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>1</entry>
-    <entry>1d6</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>3</entry>
-    <entry></entry>
-    <entry>Medium</entry>
-    <entry>True</entry>
+    <entry>Monk Unarmed Strike@1@1d6@0@0@@3@@Medium@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeMedium1d8</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>4</entry>
-    <entry>1d8</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>7</entry>
-    <entry></entry>
-    <entry>Medium</entry>
-      <entry>True</entry>
+    <entry>Monk Unarmed Strike@4@1d8@0@0@@7@@Medium@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeMedium1d10</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>8</entry>
-    <entry>1d10</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>11</entry>
-    <entry></entry>
-    <entry>Medium</entry>
-    <entry>True</entry>
+    <entry>Monk Unarmed Strike@8@1d10@0@0@@11@@Medium@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeMedium2d6</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>12</entry>
-    <entry>2d6</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>15</entry>
-    <entry></entry>
-    <entry>Medium</entry>
-      <entry>True</entry>
+    <entry>Monk Unarmed Strike@12@2d6@0@0@@15@@Medium@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeMedium2d8</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>16</entry>
-    <entry>2d8</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>19</entry>
-    <entry></entry>
-    <entry>Medium</entry>
-    <entry>True</entry>
+    <entry>Monk Unarmed Strike@16@2d8@0@0@@19@@Medium@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeMedium2d10</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>20</entry>
-    <entry>2d10</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>Medium</entry>
-    <entry>True</entry>
+    <entry>Monk Unarmed Strike@20@2d10@0@0@@0@@Medium@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeLarge1d8</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>1</entry>
-    <entry>1d8</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>3</entry>
-    <entry></entry>
-    <entry>Large</entry>
-    <entry>True</entry>
+    <entry>Monk Unarmed Strike@1@1d8@0@0@@3@@Large@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeLarge2d6</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>4</entry>
-    <entry>2d6</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>7</entry>
-    <entry></entry>
-    <entry>Large</entry>
-      <entry>True</entry>
+    <entry>Monk Unarmed Strike@4@2d6@0@0@@7@@Large@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeLarge2d8</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>8</entry>
-    <entry>2d8</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>11</entry>
-    <entry></entry>
-    <entry>Large</entry>
-    <entry>True</entry>
+    <entry>Monk Unarmed Strike@8@2d8@0@0@@11@@Large@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeLarge3d6</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>12</entry>
-    <entry>3d6</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>15</entry>
-    <entry></entry>
-    <entry>Large</entry>
-    <entry>True</entry>
+    <entry>Monk Unarmed Strike@12@3d6@0@0@@15@@Large@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeLarge3d8</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>16</entry>
-    <entry>3d8</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>19</entry>
-    <entry></entry>
-    <entry>Large</entry>
-    <entry>True</entry>
+    <entry>Monk Unarmed Strike@16@3d8@0@0@@19@@Large@True@</entry>
   </collection>
   <collection>
     <name>Monk Unarmed StrikeLarge4d8</name>
-    <entry>Monk Unarmed Strike</entry>
-    <entry>20</entry>
-    <entry>4d8</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>Large</entry>
-      <entry>True</entry>
+    <entry>Monk Unarmed Strike@20@4d8@0@0@@0@@Large@True@</entry>
   </collection>
   <collection>
     <name>Improved Unarmed Strike</name>
-    <entry>Improved Unarmed Strike</entry>
-    <entry>1</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Improved Unarmed Strike@1@@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Monk Bonus Feat1</name>
-    <entry>Monk Bonus Feat</entry>
-    <entry>1</entry>
-    <entry>Monk Bonus Feat1</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Monk Bonus Feat@1@Monk Bonus Feat1@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Monk Bonus Feat2</name>
-    <entry>Monk Bonus Feat</entry>
-    <entry>2</entry>
-    <entry>Monk Bonus Feat2</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Monk Bonus Feat@2@Monk Bonus Feat2@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Monk Bonus Feat6</name>
-    <entry>Monk Bonus Feat</entry>
-    <entry>6</entry>
-    <entry>Monk Bonus Feat6</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Monk Bonus Feat@6@Monk Bonus Feat6@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Improved GrappleMonk</name>
-    <entry>Improved Grapple</entry>
-    <entry>1</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Improved Grapple@1@@0@0@@0@@@True@Monk Bonus Feat#Improved Grapple</entry>
   </collection>
   <collection>
     <name>Stunning FistMonk</name>
-    <entry>Stunning Fist</entry>
-    <entry>1</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Stunning Fist@1@@0@0@@0@@@True@Monk Bonus Feat#Stunning Fist</entry>
   </collection>
   <collection>
     <name>Combat ReflexesMonk</name>
-    <entry>Combat Reflexes</entry>
-    <entry>1</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Combat Reflexes@1@@0@0@@0@@@True@Monk Bonus Feat#Combat Reflexes</entry>
   </collection>
   <collection>
     <name>Deflect ArrowsMonk</name>
-    <entry>Deflect Arrows</entry>
-    <entry>1</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Deflect Arrows@1@@0@0@@0@@@True@Monk Bonus Feat#Deflect Arrows</entry>
   </collection>
   <collection>
     <name>Improved DisarmMonk</name>
-    <entry>Improved Disarm</entry>
-    <entry>1</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Improved Disarm@1@@0@0@@0@@@True@Monk Bonus Feat#Improved Disarm</entry>
   </collection>
   <collection>
     <name>Improved TripMonk</name>
-    <entry>Improved Trip</entry>
-    <entry>1</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Improved Trip@1@@0@0@@0@@@True@Monk Bonus Feat#Improved Trip</entry>
   </collection>
   <collection>
     <name>Evasion</name>
-    <entry>Evasion</entry>
-    <entry>2</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Evasion@2@@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Fast Movement10</name>
-    <entry>Fast Movement</entry>
-    <entry>3</entry>
-    <entry></entry>
-    <entry>10</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>5</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Fast Movement@3@@10@0@@5@@@True@</entry>
   </collection>
   <collection>
     <name>Fast Movement20</name>
-    <entry>Fast Movement</entry>
-    <entry>6</entry>
-    <entry></entry>
-    <entry>20</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>8</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Fast Movement@6@@20@0@@8@@@True@</entry>
   </collection>
   <collection>
     <name>Fast Movement30</name>
-    <entry>Fast Movement</entry>
-    <entry>9</entry>
-    <entry></entry>
-    <entry>30</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>11</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Fast Movement@9@@30@0@@11@@@True@</entry>
   </collection>
   <collection>
     <name>Fast Movement40</name>
-    <entry>Fast Movement</entry>
-    <entry>12</entry>
-    <entry></entry>
-    <entry>40</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>14</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Fast Movement@12@@40@0@@14@@@True@</entry>
   </collection>
   <collection>
     <name>Fast Movement50</name>
-    <entry>Fast Movement</entry>
-    <entry>15</entry>
-    <entry></entry>
-    <entry>50</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>17</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Fast Movement@15@@50@0@@17@@@True@</entry>
   </collection>
   <collection>
     <name>Fast Movement60</name>
-    <entry>Fast Movement</entry>
-    <entry>18</entry>
-    <entry></entry>
-    <entry>60</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Fast Movement@18@@60@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Still Mind</name>
-    <entry>Still Mind</entry>
-    <entry>3</entry>
-    <entry></entry>
-    <entry>2</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Still Mind@3@@2@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Ki StrikeMagic</name>
-    <entry>Ki Strike</entry>
-    <entry>4</entry>
-    <entry>Magic</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Ki Strike@4@Magic@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Ki StrikeLawful</name>
-    <entry>Ki Strike</entry>
-    <entry>10</entry>
-    <entry>Lawful</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Ki Strike@10@Lawful@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Ki StrikeAdamantine</name>
-    <entry>Ki Strike</entry>
-    <entry>16</entry>
-    <entry>Adamantine</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Ki Strike@16@Adamantine@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Diamond Body</name>
-    <entry>Diamond Body</entry>
-    <entry>11</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Diamond Body@11@@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Diamond Soul</name>
-    <entry>Diamond Soul</entry>
-    <entry>13</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Diamond Soul@13@@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Empty Body</name>
-    <entry>Empty Body</entry>
-    <entry>19</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Empty Body@19@@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Slow Fall20</name>
-    <entry>Slow Fall</entry>
-    <entry>4</entry>
-    <entry></entry>
-    <entry>20</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>5</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Slow Fall@4@@20@0@@5@@@True@</entry>
   </collection>
   <collection>
     <name>Slow Fall30</name>
-    <entry>Slow Fall</entry>
-    <entry>6</entry>
-    <entry></entry>
-    <entry>30</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>7</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Slow Fall@6@@30@0@@7@@@True@</entry>
   </collection>
   <collection>
     <name>Slow Fall40</name>
-    <entry>Slow Fall</entry>
-    <entry>8</entry>
-    <entry></entry>
-    <entry>40</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>9</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Slow Fall@8@@40@0@@9@@@True@</entry>
   </collection>
   <collection>
     <name>Slow Fall50</name>
-    <entry>Slow Fall</entry>
-    <entry>10</entry>
-    <entry></entry>
-    <entry>50</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>11</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Slow Fall@10@@50@0@@11@@@True@</entry>
   </collection>
   <collection>
     <name>Slow Fall60</name>
-    <entry>Slow Fall</entry>
-    <entry>12</entry>
-    <entry></entry>
-    <entry>60</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>13</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Slow Fall@12@@60@0@@13@@@True@</entry>
   </collection>
   <collection>
     <name>Slow Fall70</name>
-    <entry>Slow Fall</entry>
-    <entry>14</entry>
-    <entry></entry>
-    <entry>70</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>15</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Slow Fall@14@@70@0@@15@@@True@</entry>
   </collection>
   <collection>
     <name>Slow Fall80</name>
-    <entry>Slow Fall</entry>
-    <entry>16</entry>
-    <entry></entry>
-    <entry>80</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>17</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Slow Fall@16@@80@0@@17@@@True@</entry>
   </collection>
   <collection>
     <name>Slow Fall90</name>
-    <entry>Slow Fall</entry>
-    <entry>18</entry>
-    <entry></entry>
-    <entry>90</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>19</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Slow Fall@18@@90@0@@19@@@True@</entry>
   </collection>
   <collection>
     <name>Slow FallAny</name>
-    <entry>Slow Fall</entry>
-    <entry>20</entry>
-    <entry>Any distance</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Slow Fall@20@Any distance@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Purity of Body</name>
-    <entry>Purity of Body</entry>
-    <entry>5</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Purity of Body@5@@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Wholeness of Body</name>
-    <entry>Wholeness of Body</entry>
-    <entry>7</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Wholeness of Body@7@@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Improved Evasion</name>
-    <entry>Improved Evasion</entry>
-    <entry>9</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Improved Evasion@9@@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Quivering Palm</name>
-    <entry>Quivering Palm</entry>
-    <entry>15</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>1</entry>
-    <entry>Week</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Quivering Palm@15@@0@1@Week@0@@@True@</entry>
   </collection>
   <collection>
     <name>Timeless Body</name>
-    <entry>Timeless Body</entry>
-    <entry>17</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Timeless Body@17@@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Tongue of Sun and Moon</name>
-    <entry>Tongue of Sun and Moon</entry>
-    <entry>17</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Tongue of Sun and Moon@17@@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Perfect Self</name>
-    <entry>Perfect Self</entry>
-    <entry>20</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Perfect Self@20@@0@0@@0@@@True@</entry>
   </collection>
 </collections>

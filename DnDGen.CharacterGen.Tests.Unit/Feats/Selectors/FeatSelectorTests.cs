@@ -1,5 +1,6 @@
 ﻿using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Selectors;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using Moq;
@@ -15,6 +16,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         private IFeatsSelector featsSelector;
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionDataSelector<CharacterClassFeatDataSelection>> mockClassFeatDataSelector;
         private Dictionary<string, IEnumerable<string>> additionalFeatsData;
 
         [SetUp]
@@ -22,7 +24,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         {
             mockCollectionsSelector = new Mock<ICollectionSelector>();
             mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
-            featsSelector = new FeatsSelector(mockCollectionsSelector.Object, mockAdjustmentsSelector.Object);
+            mockClassFeatDataSelector = new Mock<ICollectionDataSelector<CharacterClassFeatDataSelection>>();
+            featsSelector = new FeatsSelector(mockCollectionsSelector.Object, mockAdjustmentsSelector.Object, mockClassFeatDataSelector.Object);
 
             additionalFeatsData = new Dictionary<string, IEnumerable<string>>();
 
@@ -163,125 +166,37 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         [Test]
         public void GetClassFeats()
         {
-            var classFeatData = new Dictionary<string, IEnumerable<string>>();
-            classFeatData["class feat 1"] = BuildClassFeatData("class Feat 1", "focus type A", 3, "Daily", 4, 1, 0, true, string.Empty, "stat");
-            classFeatData["class feat 2"] = BuildClassFeatData("class Feat 2", string.Empty, 0, string.Empty, 0, 5, 9266, false, "large", string.Empty);
-
+            var classFeat1 = new CharacterClassFeatDataSelection { Feat = "class feat 1" };
+            var classFeat2 = new CharacterClassFeatDataSelection { Feat = "class feat 2" };
             var classFeatTableName = string.Format(TableNameConstants.Formattable.Collection.CLASSFeatData, "class name");
-            mockCollectionsSelector.Setup(s => s.SelectAllFrom(Config.Name, classFeatTableName)).Returns(classFeatData);
-
-            var featRequirements = new Dictionary<string, IEnumerable<string>>();
-            featRequirements["class feat 1"] = new[] { "feat 1", "feat 2/focus" };
-            mockCollectionsSelector.Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Collection.RequiredFeats)).Returns(featRequirements);
+            mockClassFeatDataSelector
+                .Setup(s => s.SelectAllFrom(Config.Name, classFeatTableName))
+                .Returns(new Dictionary<string, IEnumerable<CharacterClassFeatDataSelection>>
+                {
+                    ["class feat id 1"] = [classFeat1],
+                    ["class feat id 2"] = [classFeat2],
+                });
 
             var classFeats = featsSelector.SelectClass("class name");
-            Assert.That(classFeats.Count(), Is.EqualTo(2));
-
-            var first = classFeats.First();
-            var last = classFeats.Last();
-
-            Assert.That(first.Feat, Is.EqualTo("class Feat 1"));
-            Assert.That(first.FocusType, Is.EqualTo("focus type A"));
-            Assert.That(first.MinimumLevel, Is.EqualTo(1));
-            Assert.That(first.Power, Is.EqualTo(0));
-            Assert.That(first.Frequency.Quantity, Is.EqualTo(3));
-            Assert.That(first.Frequency.TimePeriod, Is.EqualTo("Daily"));
-            Assert.That(first.FrequencyQuantityAbility, Is.EqualTo("stat"));
-            Assert.That(first.MaximumLevel, Is.EqualTo(4));
-            Assert.That(first.SizeRequirement, Is.Empty);
-            Assert.That(first.AllowFocusOfAll, Is.True);
-
-            var firstRequirement = first.RequiredFeats.First();
-            var lastRequirement = first.RequiredFeats.Last();
-            Assert.That(firstRequirement.Feat, Is.EqualTo("feat 1"));
-            Assert.That(firstRequirement.Focus, Is.Empty);
-            Assert.That(lastRequirement.Feat, Is.EqualTo("feat 2"));
-            Assert.That(lastRequirement.Focus, Is.EqualTo("focus"));
-            Assert.That(first.RequiredFeats.Count(), Is.EqualTo(2));
-
-            Assert.That(last.Feat, Is.EqualTo("class Feat 2"));
-            Assert.That(last.FocusType, Is.Empty);
-            Assert.That(last.MinimumLevel, Is.EqualTo(5));
-            Assert.That(last.Power, Is.EqualTo(9266));
-            Assert.That(last.Frequency.Quantity, Is.EqualTo(0));
-            Assert.That(last.Frequency.TimePeriod, Is.Empty);
-            Assert.That(last.FrequencyQuantityAbility, Is.Empty);
-            Assert.That(last.MaximumLevel, Is.EqualTo(0));
-            Assert.That(last.RequiredFeats, Is.Empty);
-            Assert.That(last.SizeRequirement, Is.EqualTo("large"));
-            Assert.That(last.AllowFocusOfAll, Is.False);
-        }
-
-        private IEnumerable<string> BuildClassFeatData(string featName, string focus, int frequencyQuantity, string frequencyTimePeriod, int maxLevel, int minLevel, int power, bool allowFocusOfAll, string size, string frequencyQuantityStat)
-        {
-            var data = new List<string>(10);
-            while (data.Count < data.Capacity)
-                data.Add(string.Empty);
-
-            data[DataIndexConstants.CharacterClassFeatData.AllowFocusOfAllIndex] = allowFocusOfAll.ToString();
-            data[DataIndexConstants.CharacterClassFeatData.FeatNameIndex] = featName;
-            data[DataIndexConstants.CharacterClassFeatData.FocusTypeIndex] = focus;
-            data[DataIndexConstants.CharacterClassFeatData.FrequencyQuantityIndex] = frequencyQuantity.ToString();
-            data[DataIndexConstants.CharacterClassFeatData.FrequencyQuantityStatIndex] = frequencyQuantityStat;
-            data[DataIndexConstants.CharacterClassFeatData.FrequencyTimePeriodIndex] = frequencyTimePeriod;
-            data[DataIndexConstants.CharacterClassFeatData.MaximumLevelRequirementIndex] = maxLevel.ToString();
-            data[DataIndexConstants.CharacterClassFeatData.MinimumLevelRequirementIndex] = minLevel.ToString();
-            data[DataIndexConstants.CharacterClassFeatData.PowerIndex] = power.ToString();
-            data[DataIndexConstants.CharacterClassFeatData.SizeRequirementIndex] = size;
-
-            return data;
+            Assert.That(classFeats, Is.EqualTo(new[] { classFeat1, classFeat2 }));
         }
 
         [Test]
         public void GetDifferentClassFeatsWithSameName()
         {
-            var classFeatData = new Dictionary<string, IEnumerable<string>>();
-            classFeatData["class feat 1"] = BuildClassFeatData("class Feat 1", "focus type A", 3, "Daily", 4, 1, 0, true, string.Empty, "stat");
-            classFeatData["class feat 2"] = BuildClassFeatData("class Feat 1", string.Empty, 0, string.Empty, 0, 5, 9266, false, "large", string.Empty);
-
+            var classFeat1 = new CharacterClassFeatDataSelection { Feat = "class feat 1", MinimumLevel = 1 };
+            var classFeat2 = new CharacterClassFeatDataSelection { Feat = "class feat 1", MinimumLevel = 5 };
             var classFeatTableName = string.Format(TableNameConstants.Formattable.Collection.CLASSFeatData, "class name");
-            mockCollectionsSelector.Setup(s => s.SelectAllFrom(Config.Name, classFeatTableName)).Returns(classFeatData);
-
-            var featRequirements = new Dictionary<string, IEnumerable<string>>();
-            featRequirements["class feat 1"] = new[] { "feat 1", "feat 2/focus" };
-            mockCollectionsSelector.Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Collection.RequiredFeats)).Returns(featRequirements);
+            mockClassFeatDataSelector
+                .Setup(s => s.SelectAllFrom(Config.Name, classFeatTableName))
+                .Returns(new Dictionary<string, IEnumerable<CharacterClassFeatDataSelection>>
+                {
+                    ["class feat id 1"] = [classFeat1],
+                    ["class feat id 2"] = [classFeat2],
+                });
 
             var classFeats = featsSelector.SelectClass("class name");
-            Assert.That(classFeats.Count(), Is.EqualTo(2));
-
-            var first = classFeats.First();
-            var last = classFeats.Last();
-
-            Assert.That(first.Feat, Is.EqualTo("class Feat 1"));
-            Assert.That(first.FocusType, Is.EqualTo("focus type A"));
-            Assert.That(first.MinimumLevel, Is.EqualTo(1));
-            Assert.That(first.Power, Is.EqualTo(0));
-            Assert.That(first.Frequency.Quantity, Is.EqualTo(3));
-            Assert.That(first.Frequency.TimePeriod, Is.EqualTo("Daily"));
-            Assert.That(first.FrequencyQuantityAbility, Is.EqualTo("stat"));
-            Assert.That(first.MaximumLevel, Is.EqualTo(4));
-            Assert.That(first.SizeRequirement, Is.Empty);
-            Assert.That(first.AllowFocusOfAll, Is.True);
-
-            var firstRequirement = first.RequiredFeats.First();
-            var lastRequirement = first.RequiredFeats.Last();
-            Assert.That(firstRequirement.Feat, Is.EqualTo("feat 1"));
-            Assert.That(firstRequirement.Focus, Is.Empty);
-            Assert.That(lastRequirement.Feat, Is.EqualTo("feat 2"));
-            Assert.That(lastRequirement.Focus, Is.EqualTo("focus"));
-            Assert.That(first.RequiredFeats.Count(), Is.EqualTo(2));
-
-            Assert.That(last.Feat, Is.EqualTo("class Feat 1"));
-            Assert.That(last.FocusType, Is.Empty);
-            Assert.That(last.MinimumLevel, Is.EqualTo(5));
-            Assert.That(last.Power, Is.EqualTo(9266));
-            Assert.That(last.Frequency.Quantity, Is.EqualTo(0));
-            Assert.That(last.Frequency.TimePeriod, Is.Empty);
-            Assert.That(last.FrequencyQuantityAbility, Is.Empty);
-            Assert.That(last.MaximumLevel, Is.EqualTo(0));
-            Assert.That(last.RequiredFeats, Is.Empty);
-            Assert.That(last.SizeRequirement, Is.EqualTo("large"));
-            Assert.That(last.AllowFocusOfAll, Is.False);
+            Assert.That(classFeats, Is.EqualTo(new[] { classFeat1, classFeat2 }));
         }
 
         [Test]

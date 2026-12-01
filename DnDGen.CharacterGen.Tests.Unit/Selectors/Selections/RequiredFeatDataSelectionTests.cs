@@ -1,13 +1,13 @@
 ﻿using DnDGen.CharacterGen.Feats;
 using DnDGen.CharacterGen.Selectors.Selections;
+using DnDGen.CharacterGen.Tables;
 using NUnit.Framework;
 using System.Collections.Generic;
-using DnDGen.CharacterGen.Feats.Selectors;
 
 namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
 {
     [TestFixture]
-    public class RequiredFeatSelectionTests
+    public class RequiredFeatDataSelectionTests
     {
         private RequiredFeatDataSelection requiredFeatSelection;
         private List<Feat> otherFeats;
@@ -24,6 +24,68 @@ namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
         {
             Assert.That(requiredFeatSelection.Feat, Is.Empty);
             Assert.That(requiredFeatSelection.Focus, Is.Empty);
+        }
+
+        [Test]
+        public void SectionCountIs2()
+        {
+            Assert.That(requiredFeatSelection.SectionCount, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void SeparatorIsHash()
+        {
+            Assert.That(requiredFeatSelection.Separator, Is.EqualTo('#'));
+        }
+
+        [Test]
+        public void DelimiterIsPipe()
+        {
+            Assert.That(RequiredFeatDataSelection.Delimiter, Is.EqualTo('|'));
+        }
+
+        [TestCase("")]
+        [TestCase("focus 1")]
+        public void Map_FromString_ReturnsSelection(string focus)
+        {
+            var data = new string[requiredFeatSelection.SectionCount];
+            data[DataIndexConstants.RequiredFeatData.FeatIndex] = "feat 1";
+            data[DataIndexConstants.RequiredFeatData.FocusIndex] = focus;
+
+            var newSelection = RequiredFeatDataSelection.Map(data);
+            Assert.That(newSelection.Feat, Is.EqualTo("feat 1"));
+            Assert.That(newSelection.Focus, Is.EqualTo(focus));
+        }
+
+        [TestCase("")]
+        [TestCase("focus 1")]
+        public void Map_FromSelection_ReturnsString(string focus)
+        {
+            var newSelection = new RequiredFeatDataSelection { Feat = "feat 1", Focus = focus };
+
+            var data = RequiredFeatDataSelection.Map(newSelection);
+            Assert.That(data, Is.EqualTo(new[] { "feat 1", focus }));
+        }
+
+        [Test]
+        public void MapTo_ReturnsSelection()
+        {
+            var data = new string[requiredFeatSelection.SectionCount];
+            data[DataIndexConstants.RequiredFeatData.FeatIndex] = "feat 1";
+            data[DataIndexConstants.RequiredFeatData.FocusIndex] = "focus 1";
+
+            var newSelection = requiredFeatSelection.MapTo(data);
+            Assert.That(newSelection.Feat, Is.EqualTo("feat 1"));
+            Assert.That(newSelection.Focus, Is.EqualTo("focus 1"));
+        }
+
+        [Test]
+        public void MapFrom_ReturnsString()
+        {
+            var newSelection = new RequiredFeatDataSelection { Feat = "feat 1", Focus = "focus 1" };
+
+            var data = requiredFeatSelection.MapFrom(newSelection);
+            Assert.That(data, Is.EqualTo(new[] { "feat 1", "focus 1" }));
         }
 
         [Test]

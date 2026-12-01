@@ -3,28 +3,10 @@
 <collections>
     <collection>
         <name>Martial Weapon Proficiency</name>
-        <entry>Martial Weapon Proficiency</entry>
-        <entry>0</entry>
-        <entry>All</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>False</entry>
+        <entry>Martial Weapon Proficiency@0@All@0@0@@0@@@False@</entry>
     </collection>
   <collection>
     <name>Weapon Focus</name>
-    <entry>Weapon Focus</entry>
-    <entry>0</entry>
-    <entry>Weapons with unarmed, grapple, and ray</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>False</entry>
+    <entry>Weapon Focus@0@Weapons with unarmed, grapple, and ray@0@0@@0@@@False@WeaponProficiency#</entry>
   </collection>
 </collections>

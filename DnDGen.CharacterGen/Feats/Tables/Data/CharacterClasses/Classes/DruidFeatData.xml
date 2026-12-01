@@ -3,444 +3,138 @@
 <collections>
     <collection>
         <name>Simple Weapon ProficiencyQuarterstaff</name>
-        <entry>Simple Weapon Proficiency</entry>
-        <entry>1</entry>
-        <entry>Quarterstaff</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>True</entry>
+        <entry>Simple Weapon Proficiency@1@Quarterstaff@0@0@@0@@@True@</entry>
     </collection>
   <collection>
     <name>Simple Weapon ProficiencyDagger</name>
-    <entry>Simple Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Dagger</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-      <entry>True</entry>
+    <entry>Simple Weapon Proficiency@1@Dagger@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Simple Weapon ProficiencyClub</name>
-    <entry>Simple Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Club</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Simple Weapon Proficiency@1@Club@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Simple Weapon ProficiencyDart</name>
-    <entry>Simple Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Dart</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Simple Weapon Proficiency@1@Dart@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Simple Weapon ProficiencySling</name>
-    <entry>Simple Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Sling</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Simple Weapon Proficiency@1@Sling@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Simple Weapon ProficiencyShortspear</name>
-    <entry>Simple Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Shortspear</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Simple Weapon Proficiency@1@Shortspear@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Simple Weapon ProficiencyLongspear</name>
-    <entry>Simple Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Longspear</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Simple Weapon Proficiency@1@Longspear@0@0@@0@@@True@</entry>
   </collection>
   <collection>
     <name>Simple Weapon ProficiencySickle</name>
-    <entry>Simple Weapon Proficiency</entry>
-    <entry>1</entry>
-    <entry>Sickle</entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Simple Weapon Proficiency@1@Sickle@0@0@@0@@@True@</entry>
   </collection>
     <collection>
         <name>Martial Weapon ProficiencyScimitar</name>
-        <entry>Martial Weapon Proficiency</entry>
-        <entry>1</entry>
-        <entry>Scimitar</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Martial Weapon Proficiency@1@Scimitar@0@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>Light Armor Proficiency</name>
-        <entry>Light Armor Proficiency</entry>
-        <entry>1</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>True</entry>
+        <entry>Light Armor Proficiency@1@@0@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>Medium Armor Proficiency</name>
-        <entry>Medium Armor Proficiency</entry>
-        <entry>1</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>True</entry>
+        <entry>Medium Armor Proficiency@1@@0@0@@0@@@True@Light Armor Proficiency#</entry>
     </collection>
     <collection>
         <name>Shield Proficiency</name>
-        <entry>Shield Proficiency</entry>
-        <entry>1</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>True</entry>
+        <entry>Shield Proficiency@1@@0@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>Nature Sense</name>
-        <entry>Nature Sense</entry>
-        <entry>1</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>True</entry>
+        <entry>Nature Sense@1@@2@0@@0@@@True@</entry>
     </collection>
   <collection>
     <name>Timeless Body</name>
-    <entry>Timeless Body</entry>
-    <entry>15</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry></entry>
-    <entry></entry>
-    <entry>True</entry>
+    <entry>Timeless Body@15@@0@0@@0@@@True@</entry>
   </collection>
     <collection>
         <name>Wild Empathy</name>
-        <entry>Wild Empathy</entry>
-        <entry>1</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Wild Empathy@1@@0@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>Wild Shape1</name>
-        <entry>Wild Shape</entry>
-        <entry>5</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>1</entry>
-        <entry>Day</entry>
-        <entry>5</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Wild Shape@5@@0@1@Day@5@@@True@</entry>
     </collection>
     <collection>
         <name>Wild Shape2</name>
-        <entry>Wild Shape</entry>
-        <entry>6</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>2</entry>
-        <entry>Day</entry>
-        <entry>6</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Wild Shape@6@@0@2@Day@6@@@True@</entry>
     </collection>
     <collection>
         <name>Wild Shape3</name>
-        <entry>Wild Shape</entry>
-        <entry>7</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>3</entry>
-        <entry>Day</entry>
-        <entry>9</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Wild Shape@7@@0@3@Day@9@@@True@</entry>
     </collection>
     <collection>
         <name>Wild Shape4</name>
-        <entry>Wild Shape</entry>
-        <entry>10</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>4</entry>
-        <entry>Day</entry>
-        <entry>13</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Wild Shape@10@@0@4@Day@13@@@True@</entry>
     </collection>
     <collection>
         <name>Wild Shape5</name>
-        <entry>Wild Shape</entry>
-        <entry>14</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>5</entry>
-        <entry>Day</entry>
-        <entry>17</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Wild Shape@14@@0@5@Day@17@@@True@</entry>
     </collection>
     <collection>
         <name>Wild Shape6</name>
-        <entry>Wild Shape</entry>
-        <entry>18</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>6</entry>
-        <entry>Day</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Wild Shape@18@@0@6@Day@0@@@True@</entry>
     </collection>
     <collection>
         <name>Wild ShapeTiny</name>
-        <entry>Wild Shape</entry>
-        <entry>11</entry>
-        <entry>Tiny</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Wild Shape@11@Tiny@0@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>Wild ShapeLarge</name>
-        <entry>Wild Shape</entry>
-        <entry>8</entry>
-        <entry>Large</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Wild Shape@8@Large@0@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>Wild ShapeHuge</name>
-        <entry>Wild Shape</entry>
-        <entry>15</entry>
-        <entry>Huge</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Wild Shape@15@Huge@0@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>Wild ShapePlant</name>
-        <entry>Wild Shape</entry>
-        <entry>12</entry>
-        <entry>Plant</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Wild Shape@12@Plant@0@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>Wild ShapeElemental1</name>
-        <entry>Wild Shape</entry>
-        <entry>16</entry>
-        <entry>Elemental</entry>
-        <entry>0</entry>
-        <entry>1</entry>
-        <entry>Day</entry>
-        <entry>17</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Wild Shape@16@Elemental@0@1@Day@17@@@True@</entry>
     </collection>
     <collection>
         <name>Wild ShapeElemental2</name>
-        <entry>Wild Shape</entry>
-        <entry>18</entry>
-        <entry>Elemental</entry>
-        <entry>0</entry>
-        <entry>2</entry>
-        <entry>Day</entry>
-        <entry>19</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Wild Shape@18@Elemental@0@2@Day@19@@@True@</entry>
     </collection>
     <collection>
         <name>Wild ShapeElemental3</name>
-        <entry>Wild Shape</entry>
-        <entry>20</entry>
-        <entry>Elemental</entry>
-        <entry>0</entry>
-        <entry>3</entry>
-        <entry>Day</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Wild Shape@20@Elemental@0@3@Day@0@@@True@</entry>
     </collection>
     <collection>
         <name>Wild ShapeElementalHuge</name>
-        <entry>Wild Shape</entry>
-        <entry>20</entry>
-        <entry>Huge Elemental</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Wild Shape@20@Huge Elemental@0@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>A Thousand Faces</name>
-        <entry>A Thousand Faces</entry>
-        <entry>13</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>A Thousand Faces@13@@0@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>Resist Nature's Lure</name>
-        <entry>Resist Nature's Lure</entry>
-        <entry>4</entry>
-        <entry></entry>
-        <entry>4</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Resist Nature's Lure@4@@4@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>Woodland Stride</name>
-        <entry>Woodland Stride</entry>
-        <entry>2</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Woodland Stride@2@@0@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>Trackless Step</name>
-        <entry>Trackless Step</entry>
-        <entry>3</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Trackless Step@3@@0@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>Venom Immunity</name>
-        <entry>Venom Immunity</entry>
-        <entry>9</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry></entry>
-      <entry>True</entry>
+        <entry>Venom Immunity@9@@0@0@@0@@@True@</entry>
     </collection>
 </collections>

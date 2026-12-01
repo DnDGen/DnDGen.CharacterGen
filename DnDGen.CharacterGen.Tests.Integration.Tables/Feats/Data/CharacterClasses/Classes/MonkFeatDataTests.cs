@@ -513,7 +513,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.CharacterClass
             1,
             0,
             0,
-            "", true)]
+            "", true, FeatConstants.MonkBonusFeat, FeatConstants.ImprovedGrapple)]
         [TestCase(FeatConstants.StunningFist + CharacterClassConstants.Monk,
             FeatConstants.StunningFist,
             "",
@@ -523,7 +523,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.CharacterClass
             1,
             0,
             0,
-            "", true)]
+            "", true, FeatConstants.MonkBonusFeat, FeatConstants.StunningFist)]
         [TestCase(FeatConstants.CombatReflexes + CharacterClassConstants.Monk,
             FeatConstants.CombatReflexes,
             "",
@@ -533,7 +533,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.CharacterClass
             1,
             0,
             0,
-            "", true)]
+            "", true, FeatConstants.MonkBonusFeat, FeatConstants.CombatReflexes)]
         [TestCase(FeatConstants.DeflectArrows + CharacterClassConstants.Monk,
             FeatConstants.DeflectArrows,
             "",
@@ -543,7 +543,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.CharacterClass
             1,
             0,
             0,
-            "", true)]
+            "", true, FeatConstants.MonkBonusFeat, FeatConstants.DeflectArrows)]
         [TestCase(FeatConstants.ImprovedDisarm + CharacterClassConstants.Monk,
             FeatConstants.ImprovedDisarm,
             "",
@@ -553,7 +553,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.CharacterClass
             1,
             0,
             0,
-            "", true)]
+            "", true, FeatConstants.MonkBonusFeat, FeatConstants.ImprovedDisarm)]
         [TestCase(FeatConstants.ImprovedTrip + CharacterClassConstants.Monk,
             FeatConstants.ImprovedTrip,
             "",
@@ -563,7 +563,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.CharacterClass
             1,
             0,
             0,
-            "", true)]
+            "", true, FeatConstants.MonkBonusFeat, FeatConstants.ImprovedTrip)]
         [TestCase(FeatConstants.Evasion,
             FeatConstants.Evasion,
             "",
@@ -874,9 +874,9 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.CharacterClass
             0,
             0,
             "", true)]
-        public override void ClassFeatData(string name, string feat, string focusType, int frequencyQuantity, string frequencyQuantityStat, string frequencyTimePeriod, int minimumLevel, int maximumLevel, int strength, string sizeRequirement, bool allowFocusOfAll)
+        public override void ClassFeatData(string name, string feat, string focusType, int frequencyQuantity, string frequencyQuantityStat, string frequencyTimePeriod, int minimumLevel, int maximumLevel, int strength, string sizeRequirement, bool allowFocusOfAll, string requiredFeat = "", string requiredFeatFocus = "")
         {
-            base.ClassFeatData(name, feat, focusType, frequencyQuantity, frequencyQuantityStat, frequencyTimePeriod, minimumLevel, maximumLevel, strength, sizeRequirement, allowFocusOfAll);
+            base.ClassFeatData(name, feat, focusType, frequencyQuantity, frequencyQuantityStat, frequencyTimePeriod, minimumLevel, maximumLevel, strength, sizeRequirement, allowFocusOfAll, requiredFeat, requiredFeatFocus);
         }
     }
 }

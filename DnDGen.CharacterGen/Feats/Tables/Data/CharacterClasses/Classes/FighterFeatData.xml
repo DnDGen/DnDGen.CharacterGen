@@ -3,93 +3,30 @@
 <collections>
     <collection>
         <name>Simple Weapon Proficiency</name>
-        <entry>Simple Weapon Proficiency</entry>
-        <entry>1</entry>
-        <entry>All</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>True</entry>
+        <entry>Simple Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>Martial Weapon Proficiency</name>
-        <entry>Martial Weapon Proficiency</entry>
-        <entry>1</entry>
-        <entry>All</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>True</entry>
+        <entry>Martial Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>Medium Armor Proficiency</name>
-        <entry>Medium Armor Proficiency</entry>
-        <entry>1</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>True</entry>
+        <entry>Medium Armor Proficiency@1@@0@0@@0@@@True@Light Armor Proficiency#</entry>
     </collection>
     <collection>
         <name>Light Armor Proficiency</name>
-        <entry>Light Armor Proficiency</entry>
-        <entry>1</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>True</entry>
+        <entry>Light Armor Proficiency@1@@0@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>Heavy Armor Proficiency</name>
-        <entry>Heavy Armor Proficiency</entry>
-        <entry>1</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>True</entry>
+        <entry>Heavy Armor Proficiency@1@@0@0@@0@@@True@Medium Armor Proficiency#</entry>
     </collection>
     <collection>
         <name>Shield Proficiency</name>
-        <entry>Shield Proficiency</entry>
-        <entry>1</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>True</entry>
+        <entry>Shield Proficiency@1@@0@0@@0@@@True@</entry>
     </collection>
     <collection>
         <name>Tower Shield Proficiency</name>
-        <entry>Tower Shield Proficiency</entry>
-        <entry>1</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry></entry>
-      <entry></entry>
-      <entry>True</entry>
+        <entry>Tower Shield Proficiency@1@@0@0@@0@@@True@Shield Proficiency#</entry>
     </collection>
 </collections>
