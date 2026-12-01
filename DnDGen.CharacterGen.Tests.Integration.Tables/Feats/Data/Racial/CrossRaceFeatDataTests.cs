@@ -25,37 +25,27 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.Racial
         }
 
         [Test]
-        public void AllBaseRacesHaveFeatDataTables()
+        public void AllBaseRacesHaveFeatData()
         {
             var baseRaceGroups = collectionsMapper.Map(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups);
             var allBaseRaces = baseRaceGroups[GroupConstants.All];
 
-            foreach (var baseRace in allBaseRaces)
-            {
-                var tableName = string.Format(TableNameConstants.Formattable.Collection.RACEFeatData, baseRace);
-                var featsData = collectionsMapper.Map(Config.Name, tableName);
-
-                Assert.That(featsData, Is.Not.Null);
-            }
+            var featData = collectionsMapper.Map(Config.Name, TableNameConstants.Set.Collection.RacialFeatData);
+            Assert.That(featData.Keys, Is.SupersetOf(allBaseRaces));
         }
 
         [Test]
-        public void AllMetaracesHaveFeatDataTables()
+        public void AllMetaracesHaveFeatData()
         {
             var metaraceGroups = collectionsMapper.Map(Config.Name, TableNameConstants.Set.Collection.MetaraceGroups);
             var allMetaraces = metaraceGroups[GroupConstants.All];
 
-            foreach (var metarRace in allMetaraces)
-            {
-                var tableName = string.Format(TableNameConstants.Formattable.Collection.RACEFeatData, metarRace);
-                var featsData = collectionsMapper.Map(Config.Name, tableName);
-
-                Assert.That(featsData, Is.Not.Null);
-            }
+            var featData = collectionsMapper.Map(Config.Name, TableNameConstants.Set.Collection.RacialFeatData);
+            Assert.That(featData.Keys, Is.SupersetOf(allMetaraces));
         }
 
         [Test]
-        public void AllMetaraceSpeciesHaveFeatDataTables()
+        public void AllMetaraceSpeciesHaveFeatData()
         {
             var metaraceSpecies = new[]
             {
@@ -71,13 +61,8 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.Racial
                 RaceConstants.Metaraces.Species.White,
             };
 
-            foreach (var species in metaraceSpecies)
-            {
-                var tableName = string.Format(TableNameConstants.Formattable.Collection.RACEFeatData, species);
-                var featsData = collectionsMapper.Map(Config.Name, tableName);
-
-                Assert.That(featsData, Is.Not.Null);
-            }
+            var featData = collectionsMapper.Map(Config.Name, TableNameConstants.Set.Collection.RacialFeatData);
+            Assert.That(featData.Keys, Is.SupersetOf(metaraceSpecies));
         }
     }
 }

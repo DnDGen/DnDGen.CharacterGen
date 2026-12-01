@@ -1,6 +1,5 @@
 ﻿using DnDGen.CharacterGen.Abilities;
 using DnDGen.CharacterGen.Feats;
-using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Selectors.Selections;
@@ -21,7 +20,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         private IRacialFeatsGenerator racialFeatsGenerator;
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
-        private Mock<IFeatsSelector> mockFeatsSelector;
+        private Mock<ICollectionDataSelector<RacialFeatDataSelection>> mockRacialFeatDataSelector;
         private Mock<IFeatFocusGenerator> mockFeatFocusGenerator;
         private Mock<Dice> mockDice;
         private Race race;
@@ -36,10 +35,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         {
             mockCollectionsSelector = new Mock<ICollectionSelector>();
             mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
-            mockFeatsSelector = new Mock<IFeatsSelector>();
+            mockRacialFeatDataSelector = new Mock<ICollectionDataSelector<RacialFeatDataSelection>>();
             mockFeatFocusGenerator = new Mock<IFeatFocusGenerator>();
             mockDice = new Mock<Dice>();
-            racialFeatsGenerator = new RacialFeatsGenerator(mockCollectionsSelector.Object, mockAdjustmentsSelector.Object, mockFeatsSelector.Object, mockFeatFocusGenerator.Object, mockDice.Object);
+            racialFeatsGenerator = new RacialFeatsGenerator(mockCollectionsSelector.Object, mockAdjustmentsSelector.Object, mockRacialFeatDataSelector.Object, mockFeatFocusGenerator.Object, mockDice.Object);
 
             race = new Race();
             baseRaceFeats = [];
@@ -54,9 +53,15 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             stats["stat"] = new Ability("stat");
             stats["stat"].Value = 14;
 
-            mockFeatsSelector.Setup(s => s.SelectRacial("base race")).Returns(baseRaceFeats);
-            mockFeatsSelector.Setup(s => s.SelectRacial("metarace")).Returns(metaraceFeats);
-            mockFeatsSelector.Setup(s => s.SelectRacial("metarace species")).Returns(speciesFeats);
+            mockRacialFeatDataSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.RacialFeatData, "base race"))
+                .Returns(baseRaceFeats);
+            mockRacialFeatDataSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.RacialFeatData, "metarace"))
+                .Returns(metaraceFeats);
+            mockRacialFeatDataSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.RacialFeatData, "metarace species"))
+                .Returns(speciesFeats);
         }
 
         [Test]

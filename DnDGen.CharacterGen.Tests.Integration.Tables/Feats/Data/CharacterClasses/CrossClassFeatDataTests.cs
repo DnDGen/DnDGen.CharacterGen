@@ -25,22 +25,17 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.CharacterClass
         }
 
         [Test]
-        public void AllClassesHaveFeatDataTables()
+        public void AllClassesHaveFeatData()
         {
             var classNameGroups = collectionsMapper.Map(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups);
             var allClasses = classNameGroups[GroupConstants.All];
 
-            foreach (var className in allClasses)
-            {
-                var tableName = string.Format(TableNameConstants.Formattable.Collection.CLASSFeatData, className);
-                var featsData = collectionsMapper.Map(Config.Name, tableName);
-
-                Assert.That(featsData, Is.Not.Null);
-            }
+            var featData = collectionsMapper.Map(Config.Name, TableNameConstants.Set.Collection.ClassFeatData);
+            Assert.That(featData.Keys, Is.SupersetOf(allClasses));
         }
 
         [Test]
-        public void AllDomainsHaveFeatDataTables()
+        public void AllDomainsHaveFeatData()
         {
             var domains = new[]
             {
@@ -68,17 +63,12 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.CharacterClass
                 CharacterClassConstants.Domains.Water,
             };
 
-            foreach (var domain in domains)
-            {
-                var tableName = string.Format(TableNameConstants.Formattable.Collection.CLASSFeatData, domain);
-                var featsData = collectionsMapper.Map(Config.Name, tableName);
-
-                Assert.That(featsData, Is.Not.Null);
-            }
+            var featData = collectionsMapper.Map(Config.Name, TableNameConstants.Set.Collection.ClassFeatData);
+            Assert.That(featData.Keys, Is.SupersetOf(domains));
         }
 
         [Test]
-        public void AllSchoolsHaveFeatDataTables()
+        public void AllSchoolsHaveFeatData()
         {
             var schools = new[]
             {
@@ -92,13 +82,8 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data.CharacterClass
                 CharacterClassConstants.Schools.Transmutation,
             };
 
-            foreach (var school in schools)
-            {
-                var tableName = string.Format(TableNameConstants.Formattable.Collection.CLASSFeatData, school);
-                var featsData = collectionsMapper.Map(Config.Name, tableName);
-
-                Assert.That(featsData, Is.Not.Null);
-            }
+            var featData = collectionsMapper.Map(Config.Name, TableNameConstants.Set.Collection.ClassFeatData);
+            Assert.That(featData.Keys, Is.SupersetOf(schools));
         }
     }
 }

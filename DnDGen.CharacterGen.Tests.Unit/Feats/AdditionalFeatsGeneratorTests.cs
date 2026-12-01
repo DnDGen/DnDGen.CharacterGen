@@ -2,7 +2,6 @@
 using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Combats;
 using DnDGen.CharacterGen.Feats;
-using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Selectors;
@@ -20,7 +19,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
     public class AdditionalFeatsGeneratorTests
     {
         private Mock<ICollectionSelector> mockCollectionsSelector;
-        private Mock<IFeatsSelector> mockFeatsSelector;
+        private Mock<ICollectionDataSelector<AdditionalFeatDataSelection>> mockAdditionalFeatDataSelector;
         private Mock<IFeatFocusGenerator> mockFeatFocusGenerator;
         private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
         private IAdditionalFeatsGenerator additionalFeatsGenerator;
@@ -39,10 +38,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         public void Setup()
         {
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            mockFeatsSelector = new Mock<IFeatsSelector>();
+            mockAdditionalFeatDataSelector = new Mock<ICollectionDataSelector<AdditionalFeatDataSelection>>();
             mockFeatFocusGenerator = new Mock<IFeatFocusGenerator>();
             mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
-            additionalFeatsGenerator = new AdditionalFeatsGenerator(mockCollectionsSelector.Object, mockFeatsSelector.Object, mockFeatFocusGenerator.Object, mockAdjustmentsSelector.Object);
+            additionalFeatsGenerator = new AdditionalFeatsGenerator(mockCollectionsSelector.Object, mockAdditionalFeatDataSelector.Object, mockFeatFocusGenerator.Object, mockAdjustmentsSelector.Object);
             characterClass = new CharacterClass();
             race = new Race();
             stats = [];
@@ -57,7 +56,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
 
             monsters.Add("monster");
 
-            mockFeatsSelector.Setup(s => s.SelectAdditional()).Returns(additionalFeatSelections);
+            mockAdditionalFeatDataSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.AdditionalFeatData, GroupConstants.All))
+                .Returns(additionalFeatSelections);
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.FighterBonusFeats))
                 .Returns(fighterBonusFeats);

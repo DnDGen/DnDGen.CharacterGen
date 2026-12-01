@@ -380,36 +380,38 @@ selectors.
 
 ### Tests first
 
-- [ ] T095 [US2] Confirm Infrastructure reads a collection with an empty name (the no-metarace
+- [X] T095 [US2] Confirm Infrastructure reads a collection with an empty name (the no-metarace
   `FeatData`, since `RaceConstants.Metaraces.None` is `""`). If it can't, choose its key and
   record it in R9.
-- [ ] T096 [US2] Rebase `CharacterClassFeatDataTests` and `RacialFeatDataTests`: the table is
-  `ClassFeatData` or `RacialFeatData`, each fixture names its collection, a `CollectionCount`-style
-  test asserts its entry count, and `AssertClassFeatData` / `AssertRacialFeatData` assert their
-  entry appears exactly once. `CollectionNames` lists the classes, domains, and schools, or the
-  races. `FeatGroupOrderDependency` (Ghost, Ranger) asserts entry order.
-- [ ] T097 [US2] `ClassFeatsGeneratorTests`, `RacialFeatsGeneratorTests`, and
+- [X] T096 [US2] Merge the 46 class fixtures into one `ClassFeatDataTests`, and the 95 racial
+  fixtures into one `RacialFeatDataTests` (decided in review: a new collection should mean new
+  cases, not a new test class). Each `TestCase` takes the collection first. `EntryCount` has a case
+  per collection, each row asserts its entry appears exactly once, and `CollectionNames` lists
+  every collection. Racial rows split across `RacialFeatData` (with `params` abilities),
+  `RacialFeatDataWithRequiredFeat`, and Ghost's random-foci `[Test]`. `FeatGroupOrderDependency`
+  (Ghost, Ranger) asserts entry order. Add cases for the 5 rows no fixture asserted (R9).
+- [X] T097 [US2] `ClassFeatsGeneratorTests`, `RacialFeatsGeneratorTests`, and
   `AdditionalFeatsGeneratorTests` mock `ICollectionDataSelector<T>.SelectFrom` with the table and
   key, in place of `IFeatsSelector`.
-- [ ] T098 [P] [US2] Remove the `IFeatsSelector` case from `SelectorsModuleTests.cs`. Update
+- [X] T098 [P] [US2] Remove the `IFeatsSelector` case from `SelectorsModuleTests.cs`. Update
   `TableNameConstantsTests.cs`: add `ClassFeatData` and `RacialFeatData`, remove
   `CLASSFeatData` and `RACEFeatData`.
-- [ ] T099 [US2] Run T096–T098 and confirm they fail for the expected reason
+- [X] T099 [US2] Run T096–T098 and confirm they fail for the expected reason
 
 ### Implementation
 
-- [ ] T100 [US2] Merge the tables by script: each `{CLASS}FeatData.xml` collection's entry, in
+- [X] T100 [US2] Merge the tables by script: each `{CLASS}FeatData.xml` collection's entry, in
   order, into `ClassFeatData.xml` under the class's name, and each `{RACE}FeatData.xml` into
   `RacialFeatData.xml`. Delete the 141 old files and their `EmbeddedResource` entries.
-- [ ] T101 [US2] Replace `Formattable.Collection.CLASSFeatData` and `RACEFeatData` with
+- [X] T101 [US2] Replace `Formattable.Collection.CLASSFeatData` and `RACEFeatData` with
   `Set.Collection.ClassFeatData` and `RacialFeatData` in `TableNameConstants.cs`.
-- [ ] T102 [US2] Make `ClassFeatsGenerator`, `RacialFeatsGenerator`, and `AdditionalFeatsGenerator`
+- [X] T102 [US2] Make `ClassFeatsGenerator`, `RacialFeatsGenerator`, and `AdditionalFeatsGenerator`
   take `ICollectionDataSelector<T>` and read with `SelectFrom`. Delete `IFeatsSelector`,
   `FeatsSelector`, `FeatSelectorTests.cs`, and the `SelectorsModule` binding.
-- [ ] T103 [US2] Update `CrossRaceFeatDataTests`: every base race, metarace, and metarace species
-  has a collection in `RacialFeatData`.
-- [ ] T104 [US3] Verify
-- [ ] T105 Commit and stop: "Consolidate the feat data tables, and read them without
+- [X] T103 [US2] Update `CrossClassFeatDataTests` and `CrossRaceFeatDataTests`: every class,
+  domain, school, base race, metarace, and metarace species has a collection.
+- [X] T104 [US3] Verify
+- [X] T105 Commit and stop: "Consolidate the feat data tables, and read them without
   FeatsSelector". Wait for the maintainer's review.
 
 ## Phase 7: Adjustments: `ICollectionTypeAndAmountSelector` (commit 7)
@@ -506,6 +508,15 @@ base. Every unit fixture passes with `Mock<ICollectionTypeAndAmountSelector>`.
   17.0.0. Add that tables are read through DnDGen.Infrastructure's data and type-and-amount
   selectors, and that the public `RequiredSkillSelection` was removed
   ([contracts/public-api.md](contracts/public-api.md)).
+- [ ] T106 Cleanup scan, after Phase 7, before the release notes. Look for and list, with evidence,
+  for the maintainer to decide:
+  - dead constants (`TableNameConstants`, `GroupConstants`, `DataIndexConstants`, and others) with
+    no reader outside their own tests;
+  - dead tables: embedded tables no code reads, and collections or entries no code reads;
+  - consolidation opportunities like Phase 6b's: families of per-name tables that could be one
+    keyed table, and selectors that only wrap one `Select*From`.
+
+  Agreed removals go in their own commit, with II.2.c evidence in spec.md's Removals.
 - [ ] T079 Commit and stop: "17.0.0 release notes: Infrastructure selectors". Wait for the
   maintainer's review before the pull request is opened.
 
@@ -558,7 +569,7 @@ per-tier comparison (`gaps.py`):*
 | Phase 4 | 100.00% (4,076 / 4,076) | 100.00% (1,132 / 1,132): none only by the random tiers |
 | Phase 5 | 100.00% (4,114 / 4,114) | 100.00% (1,142 / 1,142): none only by the random tiers |
 | Phase 6 | 100.00% (4,145 / 4,145) | 100.00% (1,160 / 1,160): none only by the random tiers |
-| Phase 6b | | |
+| Phase 6b | 100.00% (4,120 / 4,120) | 100.00% (1,062 / 1,062): none only by the random tiers. Totals fell with FeatsSelector and the per-table name formatting removed |
 | Phase 7 | | |
 
 ## Performance

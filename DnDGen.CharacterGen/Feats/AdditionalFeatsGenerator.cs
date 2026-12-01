@@ -1,7 +1,6 @@
 ﻿using DnDGen.CharacterGen.Abilities;
 using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Combats;
-using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Selectors.Selections;
@@ -16,18 +15,18 @@ namespace DnDGen.CharacterGen.Feats
     internal class AdditionalFeatsGenerator : IAdditionalFeatsGenerator
     {
         private readonly ICollectionSelector collectionsSelector;
-        private readonly IFeatsSelector featsSelector;
+        private readonly ICollectionDataSelector<AdditionalFeatDataSelection> additionalFeatDataSelector;
         private readonly IFeatFocusGenerator featFocusGenerator;
         private readonly IAdjustmentsSelector adjustmentsSelector;
 
         public AdditionalFeatsGenerator(
             ICollectionSelector collectionsSelector,
-            IFeatsSelector featsSelector,
+            ICollectionDataSelector<AdditionalFeatDataSelection> additionalFeatDataSelector,
             IFeatFocusGenerator featFocusGenerator,
             IAdjustmentsSelector adjustmentsSelector)
         {
             this.collectionsSelector = collectionsSelector;
-            this.featsSelector = featsSelector;
+            this.additionalFeatDataSelector = additionalFeatDataSelector;
             this.featFocusGenerator = featFocusGenerator;
             this.adjustmentsSelector = adjustmentsSelector;
         }
@@ -252,7 +251,7 @@ namespace DnDGen.CharacterGen.Feats
             BaseAttack baseAttack,
             IEnumerable<Feat> selectedFeats)
         {
-            var featSelections = featsSelector.SelectAdditional();
+            var featSelections = additionalFeatDataSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.AdditionalFeatData, GroupConstants.All);
 
             if (!string.IsNullOrEmpty(groupName))
             {

@@ -160,9 +160,16 @@
   - The no-metarace table is `FeatData`, because `RaceConstants.Metaraces.None` is `""`. Its
     collection in `RacialFeatData` has an empty name, which commit 6b confirms Infrastructure
     reads, or keys differently if it doesn't.
-  - Tables tests can no longer assert one row per key. Each fixture asserts its collection's
-    entry count, and each `TestCase` asserts its entry appears exactly once. Together they pin the
-    collection exactly. Order-dependency tests (Ghost, Ranger) assert entry order.
+  - Tables tests can no longer assert one row per key. One fixture per table
+    (`ClassFeatDataTests`, `RacialFeatDataTests`) holds every row's `TestCase`, with the collection
+    as its first argument: a new class or race is new cases, not a new fixture class. Each
+    collection's entry count is a `TestCase` too, and each row asserts its entry appears exactly
+    once, so together they pin every collection. Order-dependency tests (Ghost, Ranger) assert
+    entry order.
+  - Merging found five rows whose values no fixture ever asserted: each was listed in its
+    fixture's `CollectionNames` but had no data case. Monk's Shuriken proficiency, Dire Wereboar's
+    Listen and Spot skill bonuses and Scent, and Vampire's Spot skill bonus. The merged fixtures
+    assert them, with the tables' current values.
 - **Alternative rejected**: a `FeatCollection` table listing each class's or race's feats, with
   deduplicated rows in shared data tables. It adds a lookup layer and a row id scheme, and its
   main gain, racial deduplication, is in the tables most likely to go when CharacterGen consumes

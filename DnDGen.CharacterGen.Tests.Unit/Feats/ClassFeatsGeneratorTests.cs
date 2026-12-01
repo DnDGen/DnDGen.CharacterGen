@@ -4,19 +4,19 @@ using DnDGen.CharacterGen.Feats;
 using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
+using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using Moq;
 using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
-using DnDGen.CharacterGen.Feats.Selectors;
 
 namespace DnDGen.CharacterGen.Tests.Unit.Feats
 {
     [TestFixture]
     public class ClassFeatsGeneratorTests
     {
-        private Mock<IFeatsSelector> mockFeatsSelector;
+        private Mock<ICollectionDataSelector<CharacterClassFeatDataSelection>> mockClassFeatDataSelector;
         private Mock<IFeatFocusGenerator> mockFeatFocusGenerator;
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private IClassFeatsGenerator classFeatsGenerator;
@@ -30,10 +30,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [SetUp]
         public void Setup()
         {
-            mockFeatsSelector = new Mock<IFeatsSelector>();
+            mockClassFeatDataSelector = new Mock<ICollectionDataSelector<CharacterClassFeatDataSelection>>();
             mockFeatFocusGenerator = new Mock<IFeatFocusGenerator>();
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            classFeatsGenerator = new ClassFeatsGenerator(mockFeatsSelector.Object, mockFeatFocusGenerator.Object, mockCollectionsSelector.Object);
+            classFeatsGenerator = new ClassFeatsGenerator(mockClassFeatDataSelector.Object, mockFeatFocusGenerator.Object, mockCollectionsSelector.Object);
             characterClass = new CharacterClass();
             stats = new Dictionary<string, Ability>();
             stats[AbilityConstants.Intelligence] = new Ability(AbilityConstants.Intelligence);
@@ -42,7 +42,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             skills = new List<Skill>();
             race = new Race();
 
-            mockFeatsSelector.Setup(s => s.SelectClass(It.IsAny<string>())).Returns(Enumerable.Empty<CharacterClassFeatDataSelection>());
+            mockClassFeatDataSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassFeatData, It.IsAny<string>()))
+                .Returns([]);
             mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<Feat>>())).Returns((IEnumerable<Feat> c) => c.First());
 
             characterClass.Name = "class name";
@@ -152,7 +154,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             if (classFeatSelections.ContainsKey(className) == false)
             {
                 classFeatSelections[className] = new List<CharacterClassFeatDataSelection>();
-                mockFeatsSelector.Setup(s => s.SelectClass(className)).Returns(classFeatSelections[className]);
+                mockClassFeatDataSelector
+                    .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassFeatData, className))
+                    .Returns(classFeatSelections[className]);
             }
 
             classFeatSelections[className].Add(selection);

@@ -1,5 +1,4 @@
 ﻿using DnDGen.CharacterGen.Abilities.Selectors;
-using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Items.Selectors;
 using DnDGen.CharacterGen.Languages.Selectors;
 using DnDGen.CharacterGen.Leaders.Selectors;
@@ -53,12 +52,6 @@ namespace DnDGen.CharacterGen.Tests.Integration.IoC.Modules
         public void AdditionalFeatDataSelectorIsNotGeneratedAsSingleton()
         {
             AssertNotSingleton<ICollectionDataSelector<AdditionalFeatDataSelection>>();
-        }
-
-        [Test]
-        public void FeatsSelectorsAreNotGeneratedAsSingletons()
-        {
-            AssertNotSingleton<IFeatsSelector>();
         }
 
         [Test]

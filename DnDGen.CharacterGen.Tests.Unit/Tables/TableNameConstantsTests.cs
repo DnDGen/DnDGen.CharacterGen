@@ -33,6 +33,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
         [TestCase(TableNameConstants.Set.Collection.AutomaticLanguages, "AutomaticLanguages")]
         [TestCase(TableNameConstants.Set.Collection.BaseRaceGroups, "BaseRaceGroups")]
         [TestCase(TableNameConstants.Set.Collection.BonusLanguages, "BonusLanguages")]
+        [TestCase(TableNameConstants.Set.Collection.ClassFeatData, "ClassFeatData")]
         [TestCase(TableNameConstants.Set.Collection.ClassNameGroups, "ClassNameGroups")]
         [TestCase(TableNameConstants.Set.Collection.ClassSkills, "ClassSkills")]
         [TestCase(TableNameConstants.Set.Collection.DragonSpecies, "DragonSpecies")]
@@ -43,6 +44,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
         [TestCase(TableNameConstants.Set.Collection.MaximumAgeRolls, "MaximumAgeRolls")]
         [TestCase(TableNameConstants.Set.Collection.MetaraceGroups, "MetaraceGroups")]
         [TestCase(TableNameConstants.Set.Collection.ProhibitedFields, "ProhibitedFields")]
+        [TestCase(TableNameConstants.Set.Collection.RacialFeatData, "RacialFeatData")]
         [TestCase(TableNameConstants.Set.Collection.SkillData, "SkillData")]
         [TestCase(TableNameConstants.Set.Collection.SkillGroups, "SkillGroups")]
         [TestCase(TableNameConstants.Set.Collection.SkillSynergy, "SkillSynergy")]
@@ -67,8 +69,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
         [TestCase(TableNameConstants.Formattable.Adjustments.RACEAges, "{0}Ages")]
         [TestCase(TableNameConstants.Formattable.Collection.CLASSTYPEAgeRolls, "{0}AgeRolls")]
         [TestCase(TableNameConstants.Formattable.Collection.CLASSSpellLevels, "{0}SpellLevels")]
-        [TestCase(TableNameConstants.Formattable.Collection.CLASSFeatData, "{0}FeatData")]
-        [TestCase(TableNameConstants.Formattable.Collection.RACEFeatData, "{0}FeatData")]
         [TestCase(TableNameConstants.Formattable.Percentile.GOODNESSCharacterClasses, "{0}CharacterClasses")]
         [TestCase(TableNameConstants.Formattable.Percentile.GOODNESSCLASSBaseRaces, "{0}{1}BaseRaces")]
         [TestCase(TableNameConstants.Formattable.Percentile.GOODNESSCLASSMetaraces, "{0}{1}Metaraces")]
@@ -84,18 +84,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
         {
             var tableName = TableNameConstants.Formattable.Percentile.LevelXPower(9266);
             Assert.That(tableName, Is.EqualTo("Level9266Power"));
-        }
-
-        [Test]
-        public void RaceFeatDataTable()
-        {
-            Assert.That(TableNameConstants.Formattable.Collection.RACEFeatData, Is.EqualTo("{0}FeatData"));
-        }
-
-        [Test]
-        public void ClassFeatDataTable()
-        {
-            Assert.That(TableNameConstants.Formattable.Collection.CLASSFeatData, Is.EqualTo("{0}FeatData"));
         }
 
         [Test]

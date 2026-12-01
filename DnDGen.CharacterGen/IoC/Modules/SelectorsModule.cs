@@ -1,5 +1,4 @@
 ﻿using DnDGen.CharacterGen.Abilities.Selectors;
-using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Items.Selectors;
 using DnDGen.CharacterGen.Languages.Selectors;
 using DnDGen.CharacterGen.Leaders.Selectors;
@@ -23,7 +22,6 @@ namespace DnDGen.CharacterGen.IoC.Modules
             Bind<IAdjustmentsSelector>().To<AdjustmentsSelector>();
             Bind<IAbilityAdjustmentsSelector>().To<AbilityAdjustmentsSelector>();
             Bind<ILeadershipSelector>().To<LeadershipSelector>();
-            Bind<IFeatsSelector>().To<FeatsSelector>();
             Bind<ITreasureLevelSelector>().To<TreasureLevelSelector>();
         }
     }

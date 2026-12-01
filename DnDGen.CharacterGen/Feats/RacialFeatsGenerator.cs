@@ -1,5 +1,4 @@
 ﻿using DnDGen.CharacterGen.Abilities;
-using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Selectors.Selections;
@@ -16,28 +15,28 @@ namespace DnDGen.CharacterGen.Feats
     {
         private readonly ICollectionSelector collectionsSelector;
         private readonly IAdjustmentsSelector adjustmentsSelector;
-        private readonly IFeatsSelector featsSelector;
+        private readonly ICollectionDataSelector<RacialFeatDataSelection> racialFeatDataSelector;
         private readonly IFeatFocusGenerator featFocusGenerator;
         private readonly Dice dice;
 
         public RacialFeatsGenerator(
             ICollectionSelector collectionsSelector,
             IAdjustmentsSelector adjustmentsSelector,
-            IFeatsSelector featsSelector,
+            ICollectionDataSelector<RacialFeatDataSelection> racialFeatDataSelector,
             IFeatFocusGenerator featFocusGenerator,
             Dice dice)
         {
             this.collectionsSelector = collectionsSelector;
             this.adjustmentsSelector = adjustmentsSelector;
-            this.featsSelector = featsSelector;
+            this.racialFeatDataSelector = racialFeatDataSelector;
             this.featFocusGenerator = featFocusGenerator;
             this.dice = dice;
         }
 
         public IEnumerable<Feat> GenerateWith(Race race, IEnumerable<Skill> skills, Dictionary<string, Ability> abilities)
         {
-            var baseRacialFeatSelections = featsSelector.SelectRacial(race.BaseRace);
-            var metaracialFeatSelections = featsSelector.SelectRacial(race.Metarace);
+            var baseRacialFeatSelections = racialFeatDataSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.RacialFeatData, race.BaseRace);
+            var metaracialFeatSelections = racialFeatDataSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.RacialFeatData, race.Metarace);
             var featToIncreasePower = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.AddMonsterHitDiceToPower);
             var monsterHitDice = GetMonsterHitDice(race.BaseRace);
 
@@ -45,7 +44,7 @@ namespace DnDGen.CharacterGen.Feats
                 if (featToIncreasePower.Contains(selection.Feat))
                     selection.Power += monsterHitDice;
 
-            var metaraceSpeciesFeatSelections = featsSelector.SelectRacial(race.MetaraceSpecies);
+            var metaraceSpeciesFeatSelections = racialFeatDataSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.RacialFeatData, race.MetaraceSpecies);
             var allRacialFeatSelections = baseRacialFeatSelections.Union(metaracialFeatSelections).Union(metaraceSpeciesFeatSelections);
             var feats = new List<Feat>();
 

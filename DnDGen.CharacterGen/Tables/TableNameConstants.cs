@@ -37,6 +37,7 @@
                 public const string AutomaticLanguages = "AutomaticLanguages";
                 public const string BaseRaceGroups = "BaseRaceGroups";
                 public const string BonusLanguages = "BonusLanguages";
+                public const string ClassFeatData = "ClassFeatData";
                 public const string ClassNameGroups = "ClassNameGroups";
                 public const string ClassSkills = "ClassSkills";
                 public const string DragonSpecies = "DragonSpecies";
@@ -47,6 +48,7 @@
                 public const string MaximumAgeRolls = "MaximumAgeRolls";
                 public const string MetaraceGroups = "MetaraceGroups";
                 public const string ProhibitedFields = "ProhibitedFields";
+                public const string RacialFeatData = "RacialFeatData";
                 public const string SkillData = "SkillData";
                 public const string SkillGroups = "SkillGroups";
                 public const string SkillSynergy = "SkillSynergy";
@@ -90,8 +92,6 @@
 
             internal static class Collection
             {
-                public const string RACEFeatData = "{0}FeatData";
-                public const string CLASSFeatData = "{0}FeatData";
                 public const string CLASSTYPEAgeRolls = "{0}AgeRolls";
                 public const string CLASSSpellLevels = "{0}SpellLevels";
             }
