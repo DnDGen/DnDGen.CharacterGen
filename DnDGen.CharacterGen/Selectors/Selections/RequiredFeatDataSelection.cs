@@ -2,14 +2,14 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace DnDGen.CharacterGen.Feats.Selectors
+namespace DnDGen.CharacterGen.Selectors.Selections
 {
-    internal class RequiredFeatSelection
+    internal class RequiredFeatDataSelection
     {
         public string Feat { get; set; }
         public string Focus { get; set; }
 
-        public RequiredFeatSelection()
+        public RequiredFeatDataSelection()
         {
             Feat = string.Empty;
             Focus = string.Empty;

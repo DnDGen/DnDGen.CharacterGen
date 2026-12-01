@@ -3,6 +3,7 @@ using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Combats;
 using DnDGen.CharacterGen.Feats;
 using DnDGen.CharacterGen.Feats.Selectors;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
 using DnDGen.CharacterGen.Skills.Selectors;
 using DnDGen.CharacterGen.Tables;
@@ -271,8 +272,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
             feats[0].Name = "feat";
             selection.RequiredFeats = new[]
             {
-                new RequiredFeatSelection { Feat = "feat" },
-                new RequiredFeatSelection { Feat = "other required feat" }
+                new RequiredFeatDataSelection { Feat = "feat" },
+                new RequiredFeatDataSelection { Feat = "other required feat" }
             };
 
             var met = selection.MutableRequirementsMet(feats);
@@ -288,8 +289,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
             feats[1].Name = "other required feat";
             selection.RequiredFeats = new[]
             {
-                new RequiredFeatSelection { Feat = "feat" },
-                new RequiredFeatSelection { Feat = "other required feat" }
+                new RequiredFeatDataSelection { Feat = "feat" },
+                new RequiredFeatDataSelection { Feat = "other required feat" }
             };
 
             var met = selection.MutableRequirementsMet(feats);
@@ -308,8 +309,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
 
             selection.RequiredFeats = new[]
             {
-                new RequiredFeatSelection { Feat = "feat" },
-                new RequiredFeatSelection { Feat = "other required feat" }
+                new RequiredFeatDataSelection { Feat = "feat" },
+                new RequiredFeatDataSelection { Feat = "other required feat" }
             };
 
             var met = selection.MutableRequirementsMet(feats);
@@ -321,7 +322,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         {
             selection.RequiredFeats = new[]
             {
-                new RequiredFeatSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency }
+                new RequiredFeatDataSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency }
             };
 
             var met = selection.MutableRequirementsMet(feats);
@@ -333,8 +334,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         {
             selection.RequiredFeats = new[]
             {
-                new RequiredFeatSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency },
-                new RequiredFeatSelection { Feat = "feat" }
+                new RequiredFeatDataSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency },
+                new RequiredFeatDataSelection { Feat = "feat" }
             };
 
             var met = selection.MutableRequirementsMet(feats);
@@ -348,8 +349,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
             feats[0].Name = "feat";
             selection.RequiredFeats = new[]
             {
-                new RequiredFeatSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency },
-                new RequiredFeatSelection { Feat = "feat" }
+                new RequiredFeatDataSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency },
+                new RequiredFeatDataSelection { Feat = "feat" }
             };
 
             var met = selection.MutableRequirementsMet(feats);
@@ -361,7 +362,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         {
             selection.RequiredFeats = new[]
             {
-                new RequiredFeatSelection { Feat = FeatConstants.ShieldProficiency }
+                new RequiredFeatDataSelection { Feat = FeatConstants.ShieldProficiency }
             };
 
             var met = selection.MutableRequirementsMet(feats);
@@ -375,7 +376,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
             feats[0].Name = FeatConstants.ShieldProficiency;
             selection.RequiredFeats = new[]
             {
-                new RequiredFeatSelection { Feat = FeatConstants.ShieldProficiency }
+                new RequiredFeatDataSelection { Feat = FeatConstants.ShieldProficiency }
             };
 
             var met = selection.MutableRequirementsMet(feats);

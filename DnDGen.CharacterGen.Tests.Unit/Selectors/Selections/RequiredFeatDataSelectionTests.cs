@@ -1,20 +1,21 @@
 ﻿using DnDGen.CharacterGen.Feats;
+using DnDGen.CharacterGen.Selectors.Selections;
 using NUnit.Framework;
 using System.Collections.Generic;
 using DnDGen.CharacterGen.Feats.Selectors;
 
-namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
+namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
 {
     [TestFixture]
     public class RequiredFeatSelectionTests
     {
-        private RequiredFeatSelection requiredFeatSelection;
+        private RequiredFeatDataSelection requiredFeatSelection;
         private List<Feat> otherFeats;
 
         [SetUp]
         public void Setup()
         {
-            requiredFeatSelection = new RequiredFeatSelection();
+            requiredFeatSelection = new RequiredFeatDataSelection();
             otherFeats = new List<Feat>();
         }
 

@@ -1,5 +1,6 @@
 ﻿using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Feats.Selectors;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
@@ -22,7 +23,7 @@ namespace DnDGen.CharacterGen.Feats
             string feat,
             string focusType,
             IEnumerable<Skill> skills,
-            IEnumerable<RequiredFeatSelection> requiredFeats,
+            IEnumerable<RequiredFeatDataSelection> requiredFeats,
             IEnumerable<Feat> otherFeats,
             CharacterClass characterClass)
         {
@@ -161,7 +162,7 @@ namespace DnDGen.CharacterGen.Feats
             string feat,
             string focusType,
             IEnumerable<Skill> skills,
-            IEnumerable<RequiredFeatSelection> requiredFeats,
+            IEnumerable<RequiredFeatDataSelection> requiredFeats,
             IEnumerable<Feat> otherFeats,
             CharacterClass characterClass)
         {

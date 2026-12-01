@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using DnDGen.CharacterGen.Selectors.Selections;
+using System.Collections.Generic;
 
 namespace DnDGen.CharacterGen.Feats.Selectors
 {
@@ -6,6 +7,6 @@ namespace DnDGen.CharacterGen.Feats.Selectors
     {
         IEnumerable<RacialFeatSelection> SelectRacial(string race);
         IEnumerable<AdditionalFeatSelection> SelectAdditional();
-        IEnumerable<CharacterClassFeatSelection> SelectClass(string characterClassName);
+        IEnumerable<CharacterClassFeatDataSelection> SelectClass(string characterClassName);
     }
 }

@@ -1,6 +1,7 @@
 ﻿using DnDGen.CharacterGen.Abilities;
 using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Races;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
 using DnDGen.Infrastructure.Selectors.Collections;
 using System.Collections.Generic;
@@ -27,7 +28,7 @@ namespace DnDGen.CharacterGen.Feats
             var characterClassFeatSelections = featsSelector.SelectClass(characterClass.Name);
             var classFeats = GetClassFeats(characterClassFeatSelections, race, racialFeats, abilities, characterClass, skills);
 
-            var specialistSelections = Enumerable.Empty<CharacterClassFeatSelection>();
+            var specialistSelections = Enumerable.Empty<CharacterClassFeatDataSelection>();
             foreach (var specialistField in characterClass.SpecialistFields)
             {
                 var specialistFeatSelections = featsSelector.SelectClass(specialistField);
@@ -44,7 +45,7 @@ namespace DnDGen.CharacterGen.Feats
             return classFeats;
         }
 
-        private IEnumerable<Feat> GetClassFeats(IEnumerable<CharacterClassFeatSelection> classFeatSelections, Race race, IEnumerable<Feat> earnedFeat, Dictionary<string, Ability> stats, CharacterClass characterClass, IEnumerable<Skill> skills)
+        private IEnumerable<Feat> GetClassFeats(IEnumerable<CharacterClassFeatDataSelection> classFeatSelections, Race race, IEnumerable<Feat> earnedFeat, Dictionary<string, Ability> stats, CharacterClass characterClass, IEnumerable<Skill> skills)
         {
             var classFeats = new List<Feat>();
 
@@ -69,7 +70,7 @@ namespace DnDGen.CharacterGen.Feats
             return classFeats;
         }
 
-        private Feat BuildFeatFrom(CharacterClassFeatSelection selection, string focus, IEnumerable<Feat> earnedFeat, Dictionary<string, Ability> stats, CharacterClass characterClass, IEnumerable<Skill> skills)
+        private Feat BuildFeatFrom(CharacterClassFeatDataSelection selection, string focus, IEnumerable<Feat> earnedFeat, Dictionary<string, Ability> stats, CharacterClass characterClass, IEnumerable<Skill> skills)
         {
             var feat = new Feat();
             feat.Name = selection.Feat;

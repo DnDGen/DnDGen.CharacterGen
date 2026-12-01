@@ -1,6 +1,7 @@
 ﻿using DnDGen.CharacterGen.Feats;
 using DnDGen.CharacterGen.Abilities;
 using DnDGen.CharacterGen.Races;
+using DnDGen.CharacterGen.Selectors.Selections;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -17,7 +18,7 @@ namespace DnDGen.CharacterGen.Feats.Selectors
         public int Power { get; set; }
         public Dictionary<string, int> MinimumAbilities { get; set; }
         public string RandomFociQuantity { get; set; }
-        public IEnumerable<RequiredFeatSelection> RequiredFeats { get; set; }
+        public IEnumerable<RequiredFeatDataSelection> RequiredFeats { get; set; }
 
         public RacialFeatSelection()
         {
@@ -27,7 +28,7 @@ namespace DnDGen.CharacterGen.Feats.Selectors
             FocusType = string.Empty;
             MinimumAbilities = new Dictionary<string, int>();
             RandomFociQuantity = string.Empty;
-            RequiredFeats = Enumerable.Empty<RequiredFeatSelection>();
+            RequiredFeats = Enumerable.Empty<RequiredFeatDataSelection>();
         }
 
         public bool RequirementsMet(Race race, int monsterHitDice, Dictionary<string, Ability> abilities, IEnumerable<Feat> feats)

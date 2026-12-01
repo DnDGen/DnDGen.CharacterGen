@@ -1,6 +1,7 @@
 ﻿using DnDGen.CharacterGen.Abilities;
 using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Combats;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
 using DnDGen.CharacterGen.Skills.Selectors;
 using DnDGen.CharacterGen.Tables;
@@ -15,7 +16,7 @@ namespace DnDGen.CharacterGen.Feats.Selectors
         public string Feat { get; set; }
         public Frequency Frequency { get; set; }
         public int Power { get; set; }
-        public IEnumerable<RequiredFeatSelection> RequiredFeats { get; set; }
+        public IEnumerable<RequiredFeatDataSelection> RequiredFeats { get; set; }
         public int RequiredBaseAttack { get; set; }
         public Dictionary<string, int> RequiredAbilities { get; set; }
         public IEnumerable<RequiredSkillSelection> RequiredSkills { get; set; }
@@ -26,7 +27,7 @@ namespace DnDGen.CharacterGen.Feats.Selectors
         public AdditionalFeatSelection()
         {
             Feat = string.Empty;
-            RequiredFeats = Enumerable.Empty<RequiredFeatSelection>();
+            RequiredFeats = Enumerable.Empty<RequiredFeatDataSelection>();
             RequiredAbilities = new Dictionary<string, int>();
             RequiredSkills = Enumerable.Empty<RequiredSkillSelection>();
             RequiredCharacterClasses = new Dictionary<string, int>();

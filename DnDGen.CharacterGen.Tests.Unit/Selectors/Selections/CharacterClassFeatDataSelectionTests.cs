@@ -2,15 +2,16 @@
 using DnDGen.CharacterGen.Feats;
 using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Races;
+using DnDGen.CharacterGen.Selectors.Selections;
 using NUnit.Framework;
 using System.Collections.Generic;
 
-namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
+namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
 {
     [TestFixture]
     public class CharacterClassFeatSelectionTests
     {
-        private CharacterClassFeatSelection selection;
+        private CharacterClassFeatDataSelection selection;
         private CharacterClass characterClass;
         private Race race;
         private List<Feat> feats;
@@ -18,7 +19,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         [SetUp]
         public void Setup()
         {
-            selection = new CharacterClassFeatSelection();
+            selection = new CharacterClassFeatDataSelection();
             characterClass = new CharacterClass();
             race = new Race();
             feats = [];
@@ -103,7 +104,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         [Test]
         public void MetWithAllRequiredFeats()
         {
-            selection.RequiredFeats = new[] { new RequiredFeatSelection { Feat = "feat 1" }, new RequiredFeatSelection { Feat = "feat 2" } };
+            selection.RequiredFeats = new[] { new RequiredFeatDataSelection { Feat = "feat 1" }, new RequiredFeatDataSelection { Feat = "feat 2" } };
             feats.Add(new Feat { Name = "feat 1" });
             feats.Add(new Feat { Name = "feat 2" });
 
@@ -114,7 +115,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         [Test]
         public void NotMetWithSomeRequiredFeats()
         {
-            selection.RequiredFeats = new[] { new RequiredFeatSelection { Feat = "feat 1" }, new RequiredFeatSelection { Feat = "feat 2" } };
+            selection.RequiredFeats = new[] { new RequiredFeatDataSelection { Feat = "feat 1" }, new RequiredFeatDataSelection { Feat = "feat 2" } };
             feats.Add(new Feat { Name = "feat 1" });
 
             var requirementsMet = selection.RequirementsMet(characterClass, race, feats);
@@ -124,7 +125,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         [Test]
         public void NotMetWithNoRequiredFeats()
         {
-            selection.RequiredFeats = new[] { new RequiredFeatSelection { Feat = "feat 1" }, new RequiredFeatSelection { Feat = "feat 2" } };
+            selection.RequiredFeats = new[] { new RequiredFeatDataSelection { Feat = "feat 1" }, new RequiredFeatDataSelection { Feat = "feat 2" } };
 
             var requirementsMet = selection.RequirementsMet(characterClass, race, feats);
             Assert.That(requirementsMet, Is.False);
@@ -135,8 +136,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         {
             selection.RequiredFeats = new[]
             {
-                new RequiredFeatSelection { Feat = "feat 1", Focus = "focus 1" },
-                new RequiredFeatSelection { Feat = "feat 2", Focus = "focus 2" }
+                new RequiredFeatDataSelection { Feat = "feat 1", Focus = "focus 1" },
+                new RequiredFeatDataSelection { Feat = "feat 2", Focus = "focus 2" }
             };
 
             feats.Add(new Feat { Name = "feat 1", Foci = new[] { "focus 1", "focus 3" } });
@@ -151,8 +152,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         {
             selection.RequiredFeats = new[]
             {
-                new RequiredFeatSelection { Feat = "feat 1", Focus = "focus 1" },
-                new RequiredFeatSelection { Feat = "feat 2", Focus = "focus 2" }
+                new RequiredFeatDataSelection { Feat = "feat 1", Focus = "focus 1" },
+                new RequiredFeatDataSelection { Feat = "feat 2", Focus = "focus 2" }
             };
 
             feats.Add(new Feat { Name = "feat 1", Foci = new[] { "focus 1", "focus 2" } });
@@ -169,8 +170,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         {
             selection.RequiredFeats = new[]
             {
-                new RequiredFeatSelection { Feat = "feat 1", Focus = "focus 1" },
-                new RequiredFeatSelection { Feat = "feat 2", Focus = "focus 2" }
+                new RequiredFeatDataSelection { Feat = "feat 1", Focus = "focus 1" },
+                new RequiredFeatDataSelection { Feat = "feat 2", Focus = "focus 2" }
             };
 
             feats.Add(new Feat { Name = "feat 1", Foci = new[] { "focus 2" } });
@@ -186,8 +187,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         {
             selection.RequiredFeats = new[]
             {
-                new RequiredFeatSelection { Feat = "feat 1", Focus = "focus 1" },
-                new RequiredFeatSelection { Feat = "feat 2", Focus = "focus 2" }
+                new RequiredFeatDataSelection { Feat = "feat 1", Focus = "focus 1" },
+                new RequiredFeatDataSelection { Feat = "feat 2", Focus = "focus 2" }
             };
 
             feats.Add(new Feat { Name = "feat 1", Foci = new[] { "focus 2" } });
@@ -209,8 +210,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
 
             selection.RequiredFeats = new[]
             {
-                new RequiredFeatSelection { Feat = "feat 1" },
-                new RequiredFeatSelection { Feat = "feat 2", Focus = "focus 2" }
+                new RequiredFeatDataSelection { Feat = "feat 1" },
+                new RequiredFeatDataSelection { Feat = "feat 2", Focus = "focus 2" }
             };
 
             feats.Add(new Feat { Name = "feat 1" });

@@ -4,6 +4,7 @@ using DnDGen.CharacterGen.Combats;
 using DnDGen.CharacterGen.Feats;
 using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Races;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Skills;
 using DnDGen.CharacterGen.Tables;
@@ -318,7 +319,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             characterClass.Name = CharacterClassConstants.Fighter;
             characterClass.Level = 1;
             AddFeatSelections(3);
-            additionalFeatSelections[1].RequiredFeats = new[] { new RequiredFeatSelection { Feat = "other feat" } };
+            additionalFeatSelections[1].RequiredFeats = new[] { new RequiredFeatDataSelection { Feat = "other feat" } };
             fighterBonusFeats.Add(additionalFeatSelections[1].Feat);
             fighterBonusFeats.Add(additionalFeatSelections[2].Feat);
 
@@ -337,7 +338,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             characterClass.Level = 1;
             AddFeatSelections(3);
             fighterBonusFeats.Add(additionalFeatSelections[1].Feat);
-            additionalFeatSelections[1].RequiredFeats = new[] { new RequiredFeatSelection { Feat = "other feat" } };
+            additionalFeatSelections[1].RequiredFeats = new[] { new RequiredFeatDataSelection { Feat = "other feat" } };
 
             mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatSelection>>(fs => fs.Count() == 2)))
                 .Returns((IEnumerable<AdditionalFeatSelection> fs) => fs.Last());
@@ -474,7 +475,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         {
             characterClass.Level = 3;
             AddFeatSelections(3);
-            additionalFeatSelections[1].RequiredFeats = new[] { new RequiredFeatSelection { Feat = additionalFeatSelections[0].Feat } };
+            additionalFeatSelections[1].RequiredFeats = new[] { new RequiredFeatDataSelection { Feat = additionalFeatSelections[0].Feat } };
 
             var index = 0;
             mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<AdditionalFeatSelection>>())).Returns((IEnumerable<AdditionalFeatSelection> fs) => fs.ElementAt(index++ % fs.Count()));

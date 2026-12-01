@@ -4,9 +4,9 @@ using DnDGen.CharacterGen.Races;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace DnDGen.CharacterGen.Feats.Selectors
+namespace DnDGen.CharacterGen.Selectors.Selections
 {
-    internal class CharacterClassFeatSelection
+    internal class CharacterClassFeatDataSelection
     {
         public string Feat { get; set; }
         public string FocusType { get; set; }
@@ -14,17 +14,17 @@ namespace DnDGen.CharacterGen.Feats.Selectors
         public int MaximumLevel { get; set; }
         public int Power { get; set; }
         public Frequency Frequency { get; set; }
-        public IEnumerable<RequiredFeatSelection> RequiredFeats { get; set; }
+        public IEnumerable<RequiredFeatDataSelection> RequiredFeats { get; set; }
         public string FrequencyQuantityAbility { get; set; }
         public string SizeRequirement { get; set; }
         public bool AllowFocusOfAll { get; set; }
 
-        public CharacterClassFeatSelection()
+        public CharacterClassFeatDataSelection()
         {
             Feat = string.Empty;
             FocusType = string.Empty;
             Frequency = new Frequency();
-            RequiredFeats = Enumerable.Empty<RequiredFeatSelection>();
+            RequiredFeats = Enumerable.Empty<RequiredFeatDataSelection>();
             FrequencyQuantityAbility = string.Empty;
             SizeRequirement = string.Empty;
         }

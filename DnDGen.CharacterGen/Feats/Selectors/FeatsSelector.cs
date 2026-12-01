@@ -1,4 +1,5 @@
-﻿using DnDGen.CharacterGen.Selectors;
+﻿using DnDGen.CharacterGen.Selectors.Selections;
+using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Skills.Selectors;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
@@ -108,17 +109,17 @@ namespace DnDGen.CharacterGen.Feats.Selectors
             return additionalFeatSelection;
         }
 
-        public IEnumerable<CharacterClassFeatSelection> SelectClass(string characterClassName)
+        public IEnumerable<CharacterClassFeatDataSelection> SelectClass(string characterClassName)
         {
             var tableName = string.Format(TableNameConstants.Formattable.Collection.CLASSFeatData, characterClassName);
             var featData = collectionsSelector.SelectAllFrom(Config.Name, tableName);
-            var classFeatSelections = new List<CharacterClassFeatSelection>();
+            var classFeatSelections = new List<CharacterClassFeatDataSelection>();
 
             foreach (var dataKVP in featData)
             {
                 var data = dataKVP.Value.ToArray();
 
-                var classFeatSelection = new CharacterClassFeatSelection();
+                var classFeatSelection = new CharacterClassFeatDataSelection();
                 classFeatSelection.Feat = data[DataIndexConstants.CharacterClassFeatData.FeatNameIndex];
                 classFeatSelection.FocusType = data[DataIndexConstants.CharacterClassFeatData.FocusTypeIndex];
                 classFeatSelection.Frequency.Quantity = Convert.ToInt32(data[DataIndexConstants.CharacterClassFeatData.FrequencyQuantityIndex]);
@@ -137,10 +138,10 @@ namespace DnDGen.CharacterGen.Feats.Selectors
             return classFeatSelections;
         }
 
-        private IEnumerable<RequiredFeatSelection> GetRequiredFeats(string feat)
+        private IEnumerable<RequiredFeatDataSelection> GetRequiredFeats(string feat)
         {
             var allRequiredFeats = collectionsSelector.SelectAllFrom(Config.Name, TableNameConstants.Set.Collection.RequiredFeats);
-            var requiredFeats = new List<RequiredFeatSelection>();
+            var requiredFeats = new List<RequiredFeatDataSelection>();
 
             if (allRequiredFeats.ContainsKey(feat) == false)
                 return requiredFeats;
@@ -150,7 +151,7 @@ namespace DnDGen.CharacterGen.Feats.Selectors
             foreach (var requiredFeatData in requiredFeatsData)
             {
                 var splitData = requiredFeatData.Split('/');
-                var requiredFeat = new RequiredFeatSelection();
+                var requiredFeat = new RequiredFeatDataSelection();
                 requiredFeat.Feat = splitData[0];
 
                 if (splitData.Length > 1)
