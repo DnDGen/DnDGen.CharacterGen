@@ -1,876 +1,116 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 
 <collections>
-    <collection>
-        <name>Acrobatic</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Agile</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Alertness</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Animal Affinity</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Athletic</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Augment Summoning</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>4</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Blind-Fight</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Cleave</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Combat Casting</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>4</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Combat Expertise</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>4</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Combat Reflexes</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Crippling Strike</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Deceitful</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Defensive Roll</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>1</entry>
-        <entry>Day</entry>
-    </collection>
-    <collection>
-        <name>Deflect Arrows</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>1</entry>
-        <entry>Round</entry>
-    </collection>
-    <collection>
-        <name>Deft Hands</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Diehard</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Diligent</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Dodge</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>1</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Empower Spell</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Endurance</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>4</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Enlarge Spell</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Eschew Materials</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Exotic Weapon Proficiency</name>
-        <entry>1</entry>
-        <entry>All</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Extend Spell</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Extra Turning</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>4</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Far Shot</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Great Cleave</name>
-        <entry>4</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Greater Spell Focus</name>
-        <entry>0</entry>
-        <entry>Schools of Magic</entry>
-        <entry>1</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Greater Spell Penetration</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Greater Two-Weapon Fighting</name>
-        <entry>11</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Greater Weapon Focus</name>
-        <entry>0</entry>
-        <entry>Weapons with unarmed, grapple, and ray</entry>
-        <entry>1</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Greater Weapon Specialization</name>
-        <entry>0</entry>
-        <entry>Weapons with unarmed and grapple</entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Great Fortitude</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Heavy Armor Proficiency</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Heighten Spell</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Bull Rush</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>4</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Counterspell</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Critical</name>
-        <entry>8</entry>
-        <entry>Weapons with unarmed</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Disarm</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>4</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Evasion</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Familiar</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Feint</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Grapple</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>4</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Initiative</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>4</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Overrun</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>4</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Precise Shot</name>
-        <entry>11</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Shield Bash</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Sunder</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>4</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Trip</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>4</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Turning</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>4</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Two-Weapon Fighting</name>
-        <entry>6</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Improved Unarmed Strike</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Investigator</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Iron Will</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Leadership</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Light Armor Proficiency</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Lightning Reflexes</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Magical Aptitude</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Manyshot</name>
-        <entry>6</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Martial Weapon Proficiency</name>
-        <entry>0</entry>
-        <entry>All</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Maximize Spell</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Medium Armor Proficiency</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Mobility</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>4</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Mounted Archery</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Mounted Combat</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Natural Spell</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Negotiator</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Nimble Fingers</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Opportunist</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Persuasive</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Point Blank Shot</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>1</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Power Attack</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Precise Shot</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Quick Draw</name>
-        <entry>1</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Quicken Spell</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Rapid Reload</name>
-        <entry>0</entry>
-        <entry>Manual Crossbows</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Rapid Shot</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Ride-By Attack</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Run</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
   <collection>
-    <name>Scribe Scroll</name>
-    <entry>0</entry>
-    <entry></entry>
-    <entry>0</entry>
-    <entry>0</entry>
-    <entry></entry>
+    <name>All</name>
+    <entry>0@@2@0@@Acrobatic@@Jump##0|Tumble##0@0@0@0@0@0@0@@False</entry>
+    <entry>0@@2@0@@Agile@@Balance##0|Escape Artist##0@0@0@0@0@0@0@@False</entry>
+    <entry>0@@2@0@@Alertness@@Listen##0|Spot##0@0@0@0@0@0@0@@False</entry>
+    <entry>0@@2@0@@Animal Affinity@@Handle Animal##0|Ride##0@0@0@0@0@0@0@@False</entry>
+    <entry>0@@2@0@@Athletic@@Climb##0|Swim##0@0@0@0@0@0@0@@False</entry>
+    <entry>0@@4@0@@Augment Summoning@Spell Focus#Conjuration@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@2@0@@Blind-Fight@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@2@0@@Cleave@Power Attack#@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@4@0@@Combat Casting@@@0@0@0@0@0@0@Bard#1|Cleric#1|Druid#1|Paladin#4|Ranger#4|Sorcerer#1|Wizard#1@False</entry>
+    <entry>0@@4@0@@Combat Expertise@@@0@0@0@13@0@0@@False</entry>
+    <entry>0@@0@0@@Combat Reflexes@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Crippling Strike@@@0@0@0@0@0@0@Rogue#10@False</entry>
+    <entry>0@@2@0@@Deceitful@@Disguise##0|Forgery##0@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@1@Day@Defensive Roll@@@0@0@0@0@0@0@Rogue#10@False</entry>
+    <entry>0@@0@1@Round@Deflect Arrows@Improved Unarmed Strike#@@0@0@13@0@0@0@@False</entry>
+    <entry>0@@2@0@@Deft Hands@@Sleight of Hand##0|Use Rope##0@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Diehard@Endurance#@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@2@0@@Diligent@@Appraise##0|Decipher Script##0@0@0@0@0@0@0@@False</entry>
+    <entry>0@@1@0@@Dodge@@@0@0@13@0@0@0@@False</entry>
+    <entry>0@@0@0@@Empower Spell@@@0@0@0@0@0@0@Bard#1|Cleric#1|Druid#1|Paladin#4|Ranger#4|Sorcerer#1|Wizard#1@False</entry>
+    <entry>0@@4@0@@Endurance@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Enlarge Spell@@@0@0@0@0@0@0@Bard#1|Cleric#1|Druid#1|Paladin#4|Ranger#4|Sorcerer#1|Wizard#1@False</entry>
+    <entry>0@@0@0@@Eschew Materials@@@0@0@0@0@0@0@Bard#1|Cleric#1|Druid#1|Paladin#4|Ranger#4|Sorcerer#1|Wizard#1@False</entry>
+    <entry>1@All@0@0@@Exotic Weapon Proficiency@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Extend Spell@@@0@0@0@0@0@0@Bard#1|Cleric#1|Druid#1|Paladin#4|Ranger#4|Sorcerer#1|Wizard#1@False</entry>
+    <entry>0@@4@0@@Extra Turning@Turn#@@0@0@0@0@0@0@@True</entry>
+    <entry>0@@0@0@@Far Shot@Point Blank Shot#@@0@0@0@0@0@0@@False</entry>
+    <entry>4@@0@0@@Great Cleave@Cleave#@@0@0@0@0@0@0@@False</entry>
+    <entry>0@Schools of Magic@1@0@@Greater Spell Focus@Spell Focus#@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@2@0@@Greater Spell Penetration@Spell Penetration#@@0@0@0@0@0@0@@False</entry>
+    <entry>11@@0@0@@Greater Two-Weapon Fighting@Improved Two-Weapon Fighting#@@0@0@19@0@0@0@@False</entry>
+    <entry>0@Weapons with unarmed, grapple, and ray@1@0@@Greater Weapon Focus@Weapon Focus#@@0@0@0@0@0@0@Fighter#8@False</entry>
+    <entry>0@Weapons with unarmed and grapple@2@0@@Greater Weapon Specialization@Weapon Specialization#|Greater Weapon Focus#@@0@0@0@0@0@0@Fighter#12@False</entry>
+    <entry>0@@2@0@@Great Fortitude@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Heavy Armor Proficiency@Medium Armor Proficiency#@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Heighten Spell@@@0@0@0@0@0@0@Bard#1|Cleric#1|Druid#1|Paladin#4|Ranger#4|Sorcerer#1|Wizard#1@False</entry>
+    <entry>0@@4@0@@Improved Bull Rush@Power Attack#@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Improved Counterspell@@@0@0@0@0@0@0@Bard#1|Cleric#1|Druid#1|Paladin#4|Ranger#4|Sorcerer#1|Wizard#1@False</entry>
+    <entry>8@Weapons with unarmed@0@0@@Improved Critical@WeaponProficiency#@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@4@0@@Improved Disarm@Combat Expertise#@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Improved Evasion@@@0@0@0@0@0@0@Rogue#10|Monk#9@False</entry>
+    <entry>0@@0@0@@Improved Familiar@@@0@0@0@0@0@0@Sorcerer#1|Wizard#1@False</entry>
+    <entry>0@@0@0@@Improved Feint@Combat Expertise#@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@4@0@@Improved Grapple@Improved Unarmed Strike#@@0@0@13@0@0@0@@False</entry>
+    <entry>0@@4@0@@Improved Initiative@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@4@0@@Improved Overrun@Power Attack#@@0@0@0@0@0@0@@False</entry>
+    <entry>11@@0@0@@Improved Precise Shot@Precise Shot#@@0@0@19@0@0@0@@False</entry>
+    <entry>0@@0@0@@Improved Shield Bash@Shield Proficiency#@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@4@0@@Improved Sunder@Power Attack#@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@4@0@@Improved Trip@Combat Expertise#@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@4@0@@Improved Turning@Turn#@@0@0@0@0@0@0@@False</entry>
+    <entry>6@@0@0@@Improved Two-Weapon Fighting@Two-Weapon Fighting#@@0@0@17@0@0@0@@False</entry>
+    <entry>0@@0@0@@Improved Unarmed Strike@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@2@0@@Investigator@@Gather Information##0|Search##0@0@0@0@0@0@0@@False</entry>
+    <entry>0@@2@0@@Iron Will@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Leadership@@@0@0@0@0@0@0@Barbarian#6|Bard#6|Cleric#6|Druid#6|Fighter#6|Monk#6|Paladin#6|Ranger#6|Rogue#6|Sorcerer#6|Wizard#6@False</entry>
+    <entry>0@@0@0@@Light Armor Proficiency@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@2@0@@Lightning Reflexes@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@2@0@@Magical Aptitude@@Spellcraft##0|Use Magic Device##0@0@0@0@0@0@0@@False</entry>
+    <entry>6@@0@0@@Manyshot@Rapid Shot#@@0@0@17@0@0@0@@False</entry>
+    <entry>0@All@0@0@@Martial Weapon Proficiency@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Maximize Spell@@@0@0@0@0@0@0@Bard#1|Cleric#1|Druid#1|Paladin#4|Ranger#4|Sorcerer#1|Wizard#1@False</entry>
+    <entry>0@@0@0@@Medium Armor Proficiency@Light Armor Proficiency#@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@4@0@@Mobility@Dodge#@@0@0@13@0@0@0@@False</entry>
+    <entry>0@@0@0@@Mounted Archery@Mounted Combat#@Ride##1@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Mounted Combat@@Ride##1@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Natural Spell@Wild Shape#@@0@0@0@0@13@0@@False</entry>
+    <entry>0@@2@0@@Negotiator@@Diplomacy##0|Sense Motive##0@0@0@0@0@0@0@@False</entry>
+    <entry>0@@2@0@@Nimble Fingers@@Disable Device##0|Open Lock##0@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Opportunist@@@0@0@0@0@0@0@Rogue#10@False</entry>
+    <entry>0@@2@0@@Persuasive@@Bluff##0|Intimidate##0@0@0@0@0@0@0@@False</entry>
+    <entry>0@@1@0@@Point Blank Shot@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Power Attack@@@13@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Precise Shot@Point Blank Shot#@@0@0@0@0@0@0@@False</entry>
+    <entry>1@@0@0@@Quick Draw@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Quicken Spell@@@0@0@0@0@0@0@Bard#1|Cleric#1|Druid#1|Paladin#4|Ranger#4|Sorcerer#1|Wizard#1@False</entry>
+    <entry>0@Manual Crossbows@0@0@@Rapid Reload@WeaponProficiency#@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Rapid Shot@Point Blank Shot#@@0@0@13@0@0@0@@False</entry>
+    <entry>0@@0@0@@Ride-By Attack@Mounted Combat#@Ride##1@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Run@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Scribe Scroll@@@0@0@0@0@0@0@Bard#1|Cleric#1|Druid#1|Paladin#4|Ranger#4|Sorcerer#1|Wizard#1@False</entry>
+    <entry>0@@2@0@@Self-Sufficient@@Heal##0|Survival##0@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Shield Proficiency@@@0@0@0@0@0@0@@False</entry>
+    <entry>4@@0@0@@Shot On The Run@Dodge#|Mobility#|Point Blank Shot#@@0@0@13@0@0@0@@False</entry>
+    <entry>0@@0@0@@Silent Spell@@@0@0@0@0@0@0@Bard#1|Cleric#1|Druid#1|Paladin#4|Ranger#4|Sorcerer#1|Wizard#1@False</entry>
+    <entry>0@All@0@0@@Simple Weapon Proficiency@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@Skills@3@0@@Skill Focus@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@Skills@3@0@@Skill Mastery@@@0@0@0@0@0@0@Rogue#10@True</entry>
+    <entry>0@@0@0@@Slippery Mind@@@0@0@0@0@0@0@Rogue#10@False</entry>
+    <entry>0@@0@0@@Snatch Arrows@Improved Unarmed Strike#|Deflect Arrows#@@0@0@15@0@0@0@@False</entry>
+    <entry>0@Schools of Magic@1@0@@Spell Focus@@@0@0@0@0@0@0@Bard#1|Cleric#1|Druid#1|Paladin#4|Ranger#4|Sorcerer#1|Wizard#1@False</entry>
+    <entry>0@@0@0@@Spell Mastery@@@0@0@0@12@0@0@Wizard#1@True</entry>
+    <entry>0@@2@0@@Spell Penetration@@@0@0@0@0@0@0@Bard#1|Cleric#1|Druid#1|Paladin#4|Ranger#4|Sorcerer#1|Wizard#1@False</entry>
+    <entry>0@@0@0@@Spirited Charge@Mounted Combat#|Ride-By Attack#@Ride##1@0@0@0@0@0@0@@False</entry>
+    <entry>4@@0@0@@Spring Attack@Dodge#|Mobility#@@0@0@13@0@0@0@@False</entry>
+    <entry>0@@2@0@@Stealthy@@Hide##0|Move Silently##0@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Still Spell@@@0@0@0@0@0@0@Bard#1|Cleric#1|Druid#1|Paladin#4|Ranger#4|Sorcerer#1|Wizard#1@False</entry>
+    <entry>8@@0@0@@Stunning Fist@Improved Unarmed Strike#@@0@0@13@0@13@0@@False</entry>
+    <entry>0@@3@0@@Toughness@@@0@0@0@0@0@0@@True</entry>
+    <entry>0@@0@0@@Tower Shield Proficiency@Shield Proficiency#@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Track@@@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Trample@Mounted Combat#@Ride##1@0@0@0@0@0@0@@False</entry>
+    <entry>0@@0@0@@Two-Weapon Defense@Two-Weapon Fighting#@@0@0@15@0@0@0@@False</entry>
+    <entry>0@@0@0@@Two-Weapon Fighting@@@0@0@15@0@0@0@@False</entry>
+    <entry>1@@0@0@@Weapon Finesse@@@0@0@0@0@0@0@@False</entry>
+    <entry>1@Weapons with unarmed, grapple, and ray@1@0@@Weapon Focus@WeaponProficiency#@@0@0@0@0@0@0@@False</entry>
+    <entry>0@Weapons with unarmed and grapple@2@0@@Weapon Specialization@Weapon Focus#@@0@0@0@0@0@0@Fighter#4@False</entry>
+    <entry>4@@0@0@@Whirlwind Attack@Combat Expertise#|Dodge#|Spring Attack#|Mobility#@@0@0@13@13@0@0@@False</entry>
+    <entry>0@@0@0@@Widen Spell@@@0@0@0@0@0@0@Bard#1|Cleric#1|Druid#1|Paladin#4|Ranger#4|Sorcerer#1|Wizard#1@False</entry>
   </collection>
-    <collection>
-        <name>Self-Sufficient</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Shield Proficiency</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Shot On The Run</name>
-        <entry>4</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Silent Spell</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Simple Weapon Proficiency</name>
-        <entry>0</entry>
-        <entry>All</entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Skill Focus</name>
-        <entry>0</entry>
-        <entry>Skills</entry>
-        <entry>3</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Skill Mastery</name>
-        <entry>0</entry>
-        <entry>Skills</entry>
-        <entry>3</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Slippery Mind</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Snatch Arrows</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Spell Focus</name>
-        <entry>0</entry>
-        <entry>Schools of Magic</entry>
-        <entry>1</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Spell Mastery</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Spell Penetration</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Spirited Charge</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Spring Attack</name>
-        <entry>4</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Stealthy</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Still Spell</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Stunning Fist</name>
-        <entry>8</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Toughness</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>3</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Tower Shield Proficiency</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Track</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Trample</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Two-Weapon Defense</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Two-Weapon Fighting</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Weapon Finesse</name>
-        <entry>1</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Weapon Focus</name>
-        <entry>1</entry>
-        <entry>Weapons with unarmed, grapple, and ray</entry>
-        <entry>1</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Weapon Specialization</name>
-        <entry>0</entry>
-        <entry>Weapons with unarmed and grapple</entry>
-        <entry>2</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Whirlwind Attack</name>
-        <entry>4</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
-    <collection>
-        <name>Widen Spell</name>
-        <entry>0</entry>
-        <entry></entry>
-        <entry>0</entry>
-        <entry>0</entry>
-        <entry></entry>
-    </collection>
 </collections>

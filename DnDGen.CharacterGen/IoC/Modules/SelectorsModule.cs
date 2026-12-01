@@ -16,6 +16,7 @@ namespace DnDGen.CharacterGen.IoC.Modules
         {
             Kernel.BindDataSelection<CharacterClassFeatDataSelection>();
             Kernel.BindDataSelection<RacialFeatDataSelection>();
+            Kernel.BindDataSelection<AdditionalFeatDataSelection>();
             Kernel.BindDataSelection<SkillDataSelection>();
 
             Bind<ILanguageCollectionsSelector>().To<LanguageCollectionsSelector>();

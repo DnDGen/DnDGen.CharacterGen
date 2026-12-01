@@ -729,9 +729,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             additionalFeatSelections[0].FocusType = GroupConstants.Skills;
             characterClass.Level = 3;
 
-            mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.TakenMultipleTimes))
-                .Returns(new[] { FeatConstants.SkillMastery });
-
             mockFeatFocusGenerator.Setup(g => g.GenerateFrom(FeatConstants.SkillMastery, GroupConstants.Skills, skills, additionalFeatSelections[0].RequiredFeats, preselectedFeats, characterClass))
                 .Returns("skill 1");
             mockFeatFocusGenerator.Setup(g => g.GenerateFrom(FeatConstants.SkillMastery, GroupConstants.Skills, skills, additionalFeatSelections[0].RequiredFeats, It.Is<IEnumerable<Feat>>(fs => fs.Any(f => f.Name == FeatConstants.SkillMastery)), characterClass))
@@ -756,9 +753,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             additionalFeatSelections[0].FocusType = GroupConstants.Skills;
             characterClass.Level = 3;
 
-            mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.TakenMultipleTimes))
-                .Returns(new[] { FeatConstants.SkillMastery });
-
             mockFeatFocusGenerator.Setup(g => g.GenerateFrom(FeatConstants.SkillMastery, GroupConstants.Skills, skills, additionalFeatSelections[0].RequiredFeats, preselectedFeats, characterClass))
                 .Returns("skill 1");
             mockFeatFocusGenerator.Setup(g => g.GenerateFrom(FeatConstants.SkillMastery, GroupConstants.Skills, skills, additionalFeatSelections[0].RequiredFeats, It.Is<IEnumerable<Feat>>(fs => fs.Any(f => f.Name == FeatConstants.SkillMastery)), characterClass))
@@ -780,9 +774,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             additionalFeatSelections[0].Power = 1;
             additionalFeatSelections[0].FocusType = GroupConstants.Skills;
 
-            mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.TakenMultipleTimes))
-                .Returns(new[] { FeatConstants.SkillMastery });
-
             mockFeatFocusGenerator.Setup(g => g.GenerateFrom(FeatConstants.SkillMastery, GroupConstants.Skills, skills, additionalFeatSelections[0].RequiredFeats, preselectedFeats, characterClass))
                 .Returns(FeatConstants.Foci.All);
 
@@ -797,9 +788,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             additionalFeatSelections[0].Feat = FeatConstants.SkillMastery;
             additionalFeatSelections[0].Power = 1;
             additionalFeatSelections[0].FocusType = GroupConstants.Skills;
-
-            mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.TakenMultipleTimes))
-                .Returns(new[] { FeatConstants.SkillMastery });
 
             mockFeatFocusGenerator.Setup(g => g.GenerateFrom(FeatConstants.SkillMastery, GroupConstants.Skills, skills, additionalFeatSelections[0].RequiredFeats, preselectedFeats, characterClass))
                 .Returns(FeatConstants.Foci.All);

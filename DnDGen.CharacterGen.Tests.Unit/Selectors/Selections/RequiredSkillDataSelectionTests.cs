@@ -1,6 +1,7 @@
 ﻿using DnDGen.CharacterGen.Abilities;
 using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
+using DnDGen.CharacterGen.Tables;
 using NUnit.Framework;
 using System.Collections.Generic;
 
@@ -27,6 +28,72 @@ namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
             Assert.That(requiredSkillSelection.Skill, Is.Empty);
             Assert.That(requiredSkillSelection.Focus, Is.Empty);
             Assert.That(requiredSkillSelection.Ranks, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void SectionCountIs3()
+        {
+            Assert.That(requiredSkillSelection.SectionCount, Is.EqualTo(3));
+        }
+
+        [Test]
+        public void SeparatorIsHash()
+        {
+            Assert.That(requiredSkillSelection.Separator, Is.EqualTo('#'));
+        }
+
+        [Test]
+        public void DelimiterIsPipe()
+        {
+            Assert.That(RequiredSkillDataSelection.Delimiter, Is.EqualTo('|'));
+        }
+
+        [TestCase("")]
+        [TestCase("focus 1")]
+        public void Map_FromString_ReturnsSelection(string focus)
+        {
+            var data = new string[requiredSkillSelection.SectionCount];
+            data[DataIndexConstants.RequiredSkillData.SkillIndex] = "skill 1";
+            data[DataIndexConstants.RequiredSkillData.FocusIndex] = focus;
+            data[DataIndexConstants.RequiredSkillData.RanksIndex] = "2";
+
+            var newSelection = RequiredSkillDataSelection.Map(data);
+            Assert.That(newSelection.Skill, Is.EqualTo("skill 1"));
+            Assert.That(newSelection.Focus, Is.EqualTo(focus));
+            Assert.That(newSelection.Ranks, Is.EqualTo(2));
+        }
+
+        [TestCase("")]
+        [TestCase("focus 1")]
+        public void Map_FromSelection_ReturnsString(string focus)
+        {
+            var newSelection = new RequiredSkillDataSelection { Skill = "skill 1", Focus = focus, Ranks = 2 };
+
+            var data = RequiredSkillDataSelection.Map(newSelection);
+            Assert.That(data, Is.EqualTo(new[] { "skill 1", focus, "2" }));
+        }
+
+        [Test]
+        public void MapTo_ReturnsSelection()
+        {
+            var data = new string[requiredSkillSelection.SectionCount];
+            data[DataIndexConstants.RequiredSkillData.SkillIndex] = "skill 1";
+            data[DataIndexConstants.RequiredSkillData.FocusIndex] = "focus 1";
+            data[DataIndexConstants.RequiredSkillData.RanksIndex] = "2";
+
+            var newSelection = requiredSkillSelection.MapTo(data);
+            Assert.That(newSelection.Skill, Is.EqualTo("skill 1"));
+            Assert.That(newSelection.Focus, Is.EqualTo("focus 1"));
+            Assert.That(newSelection.Ranks, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void MapFrom_ReturnsString()
+        {
+            var newSelection = new RequiredSkillDataSelection { Skill = "skill 1", Focus = "focus 1", Ranks = 2 };
+
+            var data = requiredSkillSelection.MapFrom(newSelection);
+            Assert.That(data, Is.EqualTo(new[] { "skill 1", "focus 1", "2" }));
         }
 
         [Test]

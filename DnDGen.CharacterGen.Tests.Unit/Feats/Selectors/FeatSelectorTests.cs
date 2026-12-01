@@ -14,30 +14,20 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
     public class FeatSelectorTests
     {
         private IFeatsSelector featsSelector;
-        private Mock<ICollectionSelector> mockCollectionsSelector;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
         private Mock<ICollectionDataSelector<CharacterClassFeatDataSelection>> mockClassFeatDataSelector;
         private Mock<ICollectionDataSelector<RacialFeatDataSelection>> mockRacialFeatDataSelector;
-        private Dictionary<string, IEnumerable<string>> additionalFeatsData;
+        private Mock<ICollectionDataSelector<AdditionalFeatDataSelection>> mockAdditionalFeatDataSelector;
 
         [SetUp]
         public void Setup()
         {
-            mockCollectionsSelector = new Mock<ICollectionSelector>();
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
             mockClassFeatDataSelector = new Mock<ICollectionDataSelector<CharacterClassFeatDataSelection>>();
             mockRacialFeatDataSelector = new Mock<ICollectionDataSelector<RacialFeatDataSelection>>();
+            mockAdditionalFeatDataSelector = new Mock<ICollectionDataSelector<AdditionalFeatDataSelection>>();
             featsSelector = new FeatsSelector(
-                mockCollectionsSelector.Object,
-                mockAdjustmentsSelector.Object,
                 mockClassFeatDataSelector.Object,
-                mockRacialFeatDataSelector.Object);
-
-            additionalFeatsData = new Dictionary<string, IEnumerable<string>>();
-
-            mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, It.IsAny<string>(), It.IsAny<string>())).Returns(Enumerable.Empty<string>());
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(It.IsAny<string>())).Returns(new Dictionary<string, int>());
-            mockCollectionsSelector.Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Collection.AdditionalFeatData)).Returns(additionalFeatsData);
+                mockRacialFeatDataSelector.Object,
+                mockAdditionalFeatDataSelector.Object);
         }
 
         [Test]
@@ -123,150 +113,39 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats.Selectors
         }
 
         [Test]
-        public void GetAdditionalFeats()
+        public void GetNoAdditionalFeats()
         {
-            additionalFeatsData["additional feat 1"] = BuildAdditionalFeatData(string.Empty, 0, string.Empty, 9266, 42);
-            additionalFeatsData["additional feat 2"] = BuildAdditionalFeatData("focus", 9266, "occasionally", 0, 0);
-
-            var featRequirements = new Dictionary<string, IEnumerable<string>>();
-            featRequirements["additional feat 1"] = new[] { "feat 1", "feat 2/focus" };
-            mockCollectionsSelector.Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Collection.RequiredFeats)).Returns(featRequirements);
-
-            mockCollectionsSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.HasClassRequirements))
-                .Returns(new[] { "additional feat 1" });
-            mockCollectionsSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.HasSkillRequirements))
-                .Returns(new[] { "additional feat 2" });
-            mockCollectionsSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.HasAbilityRequirements))
-                .Returns(new[] { "additional feat 2" });
-
-            var feat1ClassRequirements = new Dictionary<string, int>();
-            feat1ClassRequirements["class 1"] = 3;
-            feat1ClassRequirements["class 3"] = 5;
-
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.FEATClassRequirements, "additional feat 1");
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(tableName)).Returns(feat1ClassRequirements);
-
-            var feat2SkillRankRequirements = new Dictionary<string, int>();
-            feat2SkillRankRequirements["skill 1"] = 0;
-            feat2SkillRankRequirements["skill 2"] = 4;
-
-            tableName = string.Format(TableNameConstants.Formattable.Adjustments.FEATSkillRankRequirements, "additional feat 2");
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(tableName)).Returns(feat2SkillRankRequirements);
-
-            var feat2StatRequirements = new Dictionary<string, int>();
-            feat2StatRequirements["stat 1"] = 13;
-            feat2StatRequirements["stat 2"] = 16;
-
-            tableName = string.Format(TableNameConstants.Formattable.Adjustments.FEATAbilityRequirements, "additional feat 2");
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(tableName)).Returns(feat2StatRequirements);
-
-            mockCollectionsSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.TakenMultipleTimes))
-                .Returns(new[] { "additional feat 2", "additional feat 3" });
+            mockAdditionalFeatDataSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.AdditionalFeatData, GroupConstants.All))
+                .Returns([]);
 
             var additionalFeats = featsSelector.SelectAdditional();
-            Assert.That(additionalFeats.Count(), Is.EqualTo(2));
-
-            var first = additionalFeats.First();
-            var last = additionalFeats.Last();
-
-            Assert.That(first.Feat, Is.EqualTo("additional feat 1"));
-            Assert.That(first.Power, Is.EqualTo(42));
-            Assert.That(first.Frequency.Quantity, Is.EqualTo(0));
-            Assert.That(first.Frequency.TimePeriod, Is.Empty);
-            Assert.That(first.RequiredBaseAttack, Is.EqualTo(9266));
-            Assert.That(first.RequiredCharacterClasses["class 1"], Is.EqualTo(3));
-            Assert.That(first.RequiredCharacterClasses["class 3"], Is.EqualTo(5));
-            Assert.That(first.RequiredCharacterClasses.Count, Is.EqualTo(2));
-            Assert.That(first.CanBeTakenMultipleTimes, Is.False);
-
-            var firstRequirement = first.RequiredFeats.First();
-            var lastRequirement = first.RequiredFeats.Last();
-            Assert.That(firstRequirement.Feat, Is.EqualTo("feat 1"));
-            Assert.That(firstRequirement.Focus, Is.Empty);
-            Assert.That(lastRequirement.Feat, Is.EqualTo("feat 2"));
-            Assert.That(lastRequirement.Focus, Is.EqualTo("focus"));
-            Assert.That(first.RequiredFeats.Count(), Is.EqualTo(2));
-
-            Assert.That(first.RequiredSkills, Is.Empty);
-            Assert.That(first.RequiredAbilities, Is.Empty);
-            Assert.That(first.FocusType, Is.Empty);
-
-            Assert.That(last.Feat, Is.EqualTo("additional feat 2"));
-            Assert.That(last.Power, Is.EqualTo(0));
-            Assert.That(last.Frequency.Quantity, Is.EqualTo(9266));
-            Assert.That(last.Frequency.TimePeriod, Is.EqualTo("occasionally"));
-            Assert.That(last.RequiredBaseAttack, Is.EqualTo(0));
-            Assert.That(last.RequiredCharacterClasses, Is.Empty);
-            Assert.That(last.RequiredFeats, Is.Empty);
-            Assert.That(last.CanBeTakenMultipleTimes, Is.True);
-
-            var requiredSkills = last.RequiredSkills.ToArray();
-            Assert.That(requiredSkills[0].Skill, Is.EqualTo("skill 1"));
-            Assert.That(requiredSkills[0].Ranks, Is.EqualTo(0));
-            Assert.That(requiredSkills[0].Focus, Is.Empty);
-            Assert.That(requiredSkills[1].Skill, Is.EqualTo("skill 2"));
-            Assert.That(requiredSkills[1].Ranks, Is.EqualTo(4));
-            Assert.That(requiredSkills[1].Focus, Is.Empty);
-            Assert.That(requiredSkills.Length, Is.EqualTo(2));
-
-            Assert.That(last.RequiredSkills.Count, Is.EqualTo(2));
-            Assert.That(last.RequiredAbilities["stat 1"], Is.EqualTo(13));
-            Assert.That(last.RequiredAbilities["stat 2"], Is.EqualTo(16));
-            Assert.That(last.RequiredAbilities.Count, Is.EqualTo(2));
-            Assert.That(last.FocusType, Is.EqualTo("focus"));
-        }
-
-        private IEnumerable<string> BuildAdditionalFeatData(string focus, int frequencyQuantity, string frequencyTimePeriod, int baseAttack, int power)
-        {
-            var data = new List<string>(5);
-            while (data.Count < data.Capacity)
-                data.Add(string.Empty);
-
-            data[DataIndexConstants.AdditionalFeatData.BaseAttackRequirementIndex] = baseAttack.ToString();
-            data[DataIndexConstants.AdditionalFeatData.FocusTypeIndex] = focus;
-            data[DataIndexConstants.AdditionalFeatData.FrequencyQuantityIndex] = frequencyQuantity.ToString();
-            data[DataIndexConstants.AdditionalFeatData.FrequencyTimePeriodIndex] = frequencyTimePeriod;
-            data[DataIndexConstants.AdditionalFeatData.PowerIndex] = power.ToString();
-
-            return data;
+            Assert.That(additionalFeats, Is.Empty);
         }
 
         [Test]
-        public void GetAdditionalFeatsWithRequiredSkillWithFocus()
+        public void GetAdditionalFeat()
         {
-            additionalFeatsData["additional feat"] = BuildAdditionalFeatData(string.Empty, 0, string.Empty, 0, 0);
-
-            var featRequirements = new Dictionary<string, IEnumerable<string>>();
-            featRequirements["additional feat"] = Enumerable.Empty<string>();
-            mockCollectionsSelector.Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Collection.RequiredFeats)).Returns(featRequirements);
-
-            mockCollectionsSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.HasSkillRequirements))
-                .Returns(new[] { "additional feat" });
-
-            var skillRankRequirements = new Dictionary<string, int>();
-            skillRankRequirements["skill 1"] = 0;
-            skillRankRequirements["skill 2/focus"] = 4;
-
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.FEATSkillRankRequirements, "additional feat");
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(tableName)).Returns(skillRankRequirements);
+            var additionalFeat = new AdditionalFeatDataSelection { Feat = "additional feat 1" };
+            mockAdditionalFeatDataSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.AdditionalFeatData, GroupConstants.All))
+                .Returns([additionalFeat]);
 
             var additionalFeats = featsSelector.SelectAdditional();
-            var featSelection = additionalFeats.Single();
-            Assert.That(featSelection.Feat, Is.EqualTo("additional feat"));
+            Assert.That(additionalFeats, Is.EqualTo(new[] { additionalFeat }));
+        }
 
-            var requiredSkills = featSelection.RequiredSkills.ToArray();
-            Assert.That(requiredSkills[0].Skill, Is.EqualTo("skill 1"));
-            Assert.That(requiredSkills[0].Ranks, Is.EqualTo(0));
-            Assert.That(requiredSkills[0].Focus, Is.Empty);
-            Assert.That(requiredSkills[1].Skill, Is.EqualTo("skill 2"));
-            Assert.That(requiredSkills[1].Ranks, Is.EqualTo(4));
-            Assert.That(requiredSkills[1].Focus, Is.EqualTo("focus"));
-            Assert.That(requiredSkills.Length, Is.EqualTo(2));
+        [Test]
+        public void GetAdditionalFeats()
+        {
+            var additionalFeat1 = new AdditionalFeatDataSelection { Feat = "additional feat 1" };
+            var additionalFeat2 = new AdditionalFeatDataSelection { Feat = "additional feat 2" };
+            mockAdditionalFeatDataSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.AdditionalFeatData, GroupConstants.All))
+                .Returns([additionalFeat1, additionalFeat2]);
+
+            var additionalFeats = featsSelector.SelectAdditional();
+            Assert.That(additionalFeats, Is.EqualTo(new[] { additionalFeat1, additionalFeat2 }));
         }
     }
 }

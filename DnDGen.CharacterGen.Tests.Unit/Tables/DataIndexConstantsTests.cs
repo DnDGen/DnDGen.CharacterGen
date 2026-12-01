@@ -29,6 +29,21 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
             Assert.That(constant, Is.EqualTo(value));
         }
 
+        [TestCase(DataIndexConstants.RequiredSkillData.SkillIndex, 0)]
+        [TestCase(DataIndexConstants.RequiredSkillData.FocusIndex, 1)]
+        [TestCase(DataIndexConstants.RequiredSkillData.RanksIndex, 2)]
+        public void RequiredSkillDataIndex(int constant, int value)
+        {
+            Assert.That(constant, Is.EqualTo(value));
+        }
+
+        [TestCase(DataIndexConstants.RequiredClassData.CharacterClassIndex, 0)]
+        [TestCase(DataIndexConstants.RequiredClassData.LevelIndex, 1)]
+        public void RequiredClassDataIndex(int constant, int value)
+        {
+            Assert.That(constant, Is.EqualTo(value));
+        }
+
         [TestCase(DataIndexConstants.RacialFeatData.FeatNameIndex, 0)]
         [TestCase(DataIndexConstants.RacialFeatData.SizeRequirementIndex, 1)]
         [TestCase(DataIndexConstants.RacialFeatData.MinimumHitDiceRequirementIndex, 2)]
@@ -51,6 +66,17 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
         [TestCase(DataIndexConstants.AdditionalFeatData.PowerIndex, 2)]
         [TestCase(DataIndexConstants.AdditionalFeatData.FrequencyQuantityIndex, 3)]
         [TestCase(DataIndexConstants.AdditionalFeatData.FrequencyTimePeriodIndex, 4)]
+        [TestCase(DataIndexConstants.AdditionalFeatData.FeatIndex, 5)]
+        [TestCase(DataIndexConstants.AdditionalFeatData.RequiredFeatsIndex, 6)]
+        [TestCase(DataIndexConstants.AdditionalFeatData.RequiredSkillsIndex, 7)]
+        [TestCase(DataIndexConstants.AdditionalFeatData.StrengthIndex, 8)]
+        [TestCase(DataIndexConstants.AdditionalFeatData.ConstitutionIndex, 9)]
+        [TestCase(DataIndexConstants.AdditionalFeatData.DexterityIndex, 10)]
+        [TestCase(DataIndexConstants.AdditionalFeatData.IntelligenceIndex, 11)]
+        [TestCase(DataIndexConstants.AdditionalFeatData.WisdomIndex, 12)]
+        [TestCase(DataIndexConstants.AdditionalFeatData.CharismaIndex, 13)]
+        [TestCase(DataIndexConstants.AdditionalFeatData.RequiredCharacterClassesIndex, 14)]
+        [TestCase(DataIndexConstants.AdditionalFeatData.CanBeTakenMultipleTimesIndex, 15)]
         public void AdditionalFeatDataIndex(int constant, int value)
         {
             Assert.That(constant, Is.EqualTo(value));

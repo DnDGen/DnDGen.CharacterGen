@@ -47,7 +47,6 @@
                 public const string MaximumAgeRolls = "MaximumAgeRolls";
                 public const string MetaraceGroups = "MetaraceGroups";
                 public const string ProhibitedFields = "ProhibitedFields";
-                public const string RequiredFeats = "RequiredFeats";
                 public const string SkillData = "SkillData";
                 public const string SkillGroups = "SkillGroups";
                 public const string SkillSynergy = "SkillSynergy";
@@ -81,9 +80,6 @@
             {
                 public const string RACEAbilityAdjustments = "{0}AbilityAdjustments";
                 public const string AGEAbilityAdjustments = "{0}AbilityAdjustments";
-                public const string FEATClassRequirements = "{0}ClassRequirements";
-                public const string FEATSkillRankRequirements = "{0}SkillRankRequirements";
-                public const string FEATAbilityRequirements = "{0}AbilityRequirements";
                 public const string GENDERHeights = "{0}Heights";
                 public const string GENDERWeights = "{0}Weights";
                 public const string LevelXCLASSSpellsPerDay = "Level{0}{1}SpellsPerDay";

@@ -1,4 +1,4 @@
----
+﻿---
 
 description: "Task list for moving CharacterGen to Infrastructure's data and type-and-amount selectors"
 ---
@@ -286,19 +286,19 @@ deleted requirement tables and groups asserted. `AdditionalFeatsGeneratorTests` 
 
 ### Tests first
 
-- [ ] T049 [P] [US2] Create the nested-selection tests in
+- [X] T049 [P] [US2] Create the nested-selection tests in
   `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/`:
   - `RequiredSkillDataSelectionTests.cs`: `SectionCountIs3`, `Separator` `'#'`, `Map` both ways,
     and `RequirementMet` cases moved from `DnDGen.CharacterGen.Tests.Unit/Skills/Selectors/RequiredSkillSelectionTests.cs`.
   - `RequiredClassDataSelectionTests.cs`: `SectionCountIs2`, `Separator` `'#'`, `Map` both ways.
-- [ ] T050 [P] [US2] Create `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/AdditionalFeatDataSelectionTests.cs`.
+- [X] T050 [P] [US2] Create `DnDGen.CharacterGen.Tests.Unit/Selectors/Selections/AdditionalFeatDataSelectionTests.cs`.
   - Defaults; `SectionCountIs16`.
   - `Map` both ways for every index. Required feats, skills, and classes each as 0, 1, and many.
     Abilities as none, each of the six alone (so a swapped section fails), and two together.
     `CanBeTakenMultipleTimes` true and false.
   - Move every `ImmutableRequirementsMet` and `MutableRequirementsMet` case from
     `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/AdditionalFeatSelectionTests.cs`.
-- [ ] T051 [US2] Rebase the `AdditionalFeatData(...)` base in
+- [X] T051 [US2] Rebase the `AdditionalFeatData(...)` base in
   `DnDGen.CharacterGen.Tests.Integration.Tables/Feats/Data/Additional/AdditionalFeatDataTests.cs`
   to build an `AdditionalFeatDataSelection` and assert `DataHelper.Parse(selection)` appears
   exactly once in the `All` collection, which has 109 entries (R9). Each feat's `TestCase` keeps
@@ -309,10 +309,10 @@ deleted requirement tables and groups asserted. `AdditionalFeatsGeneratorTests` 
   - its abilities, from `Feats/Requirements/Abilities/` (20);
   - its classes, from `Feats/Requirements/Classes/` (27);
   - whether it is in `Taken Multiple Times`, from `FeatGroupsTests.cs`.
-- [ ] T052 [US2] Update `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/FeatSelectorTests.cs`
+- [X] T052 [US2] Update `DnDGen.CharacterGen.Tests.Unit/Feats/Selectors/FeatSelectorTests.cs`
   `SelectAdditional` cases. Update `DnDGen.CharacterGen.Tests.Unit/Feats/AdditionalFeatsGeneratorTests.cs`
   to the new types, and drop its stale `Taken Multiple Times` collection mocks.
-- [ ] T053 [US2] Delete the tests of the folded tables and groups:
+- [X] T053 [US2] Delete the tests of the folded tables and groups:
   - `DnDGen.CharacterGen.Tests.Integration.Tables/Feats/RequiredFeatsTests.cs`;
   - `DnDGen.CharacterGen.Tests.Integration.Tables/Feats/Requirements/` (68 fixtures);
   - the `Has Class Requirements`, `Has Skill Requirements`, `Has Ability Requirements`, and
@@ -320,21 +320,21 @@ deleted requirement tables and groups asserted. `AdditionalFeatsGeneratorTests` 
   - their constant cases in `DnDGen.CharacterGen.Tests.Unit/Tables/GroupConstantsTests.cs` and
     `TableNameConstantsTests.cs` (`RequiredFeats`, `FEATClassRequirements`,
     `FEATAbilityRequirements`, `FEATSkillRankRequirements`).
-- [ ] T054 [P] [US2] Add `AssertNotSingleton<ICollectionDataSelector<AdditionalFeatDataSelection>>()`
+- [X] T054 [P] [US2] Add `AssertNotSingleton<ICollectionDataSelector<AdditionalFeatDataSelection>>()`
   to `SelectorsModuleTests.cs`
-- [ ] T055 [US2] Run T049–T054 and confirm they fail for the expected reason
+- [X] T055 [US2] Run T049–T054 and confirm they fail for the expected reason
 
 ### Implementation
 
-- [ ] T056 [US2] Add the `AdditionalFeatData` indices 5–15, plus `RequiredSkillData` (0–2) and
+- [X] T056 [US2] Add the `AdditionalFeatData` indices 5–15, plus `RequiredSkillData` (0–2) and
   `RequiredClassData` (0–1), to `DataIndexConstants.cs`, with test cases
-- [ ] T057 [US2] Create in `DnDGen.CharacterGen/Selectors/Selections/`:
+- [X] T057 [US2] Create in `DnDGen.CharacterGen/Selectors/Selections/`:
   - `RequiredSkillDataSelection.cs`, moving `RequirementMet` from
     `Skills/Selectors/RequiredSkillSelection.cs`;
   - `RequiredClassDataSelection.cs`;
   - `AdditionalFeatDataSelection.cs`, moving `ImmutableRequirementsMet`,
     `MutableRequirementsMet`, and the private focus helpers.
-- [ ] T058 [US2] Rewrite `DnDGen.CharacterGen/Feats/Tables/Data/Additional/AdditionalFeatData.xml`
+- [X] T058 [US2] Rewrite `DnDGen.CharacterGen/Feats/Tables/Data/Additional/AdditionalFeatData.xml`
   as one collection, `All` (R9), with one 16-section entry per feat. Join the 5 entries, then
   append:
   - `Feat` (the collection name);
@@ -343,28 +343,30 @@ deleted requirement tables and groups asserted. `AdditionalFeatsGeneratorTests` 
   - Strength, Constitution, Dexterity, Intelligence, Wisdom, Charisma (0 when absent);
   - required classes (`Class#Level`, `|`);
   - `True`/`False` for taken multiple times.
-- [ ] T059 [US2] Delete these from the tables and the csproj:
+- [X] T059 [US2] Delete these from the tables and the csproj:
   - `DnDGen.CharacterGen/Feats/Tables/RequiredFeats.xml`;
   - `DnDGen.CharacterGen/Feats/Tables/Requirements/` (68 tables, including the unread
     `Nature SenseSkillRankRequirements`);
   - the four groups in `FeatGroups.xml`.
 
   Remove their `EmbeddedResource` entries from `DnDGen.CharacterGen/DnDGen.CharacterGen.csproj`.
-- [ ] T060 [US2] Remove these constants: `TableNameConstants.Set.Collection.RequiredFeats`,
+- [X] T060 [US2] Remove these constants: `TableNameConstants.Set.Collection.RequiredFeats`,
   `Formattable.Adjustments.FEATClassRequirements`, `FEATAbilityRequirements`, and
   `FEATSkillRankRequirements`; and the four group constants in `GroupConstants`.
-- [ ] T061 [US2] Bind it in `SelectorsModule.cs`. Make `FeatsSelector.SelectAdditional` return the
+- [X] T061 [US2] Bind it in `SelectorsModule.cs`. Make `FeatsSelector.SelectAdditional` return the
   parsed rows; its group lookups, `GetRequiredFeats`, and `GetRequiredSkills` are deleted. Update
   `AdditionalFeatsGenerator`.
-- [ ] T062 [US2] `FeatsSelector` stays until Phase 6b, which deletes it (decided 2026-12-01, R9).
+- [X] T062 [US2] `FeatsSelector` stays until Phase 6b, which deletes it (decided 2026-12-01, R9).
+  Its constructor drops `ICollectionSelector` and `IAdjustmentsSelector`, which nothing in it reads
+  any more.
   `SelectAdditional` reads `SelectFrom(Config.Name, AdditionalFeatData, GroupConstants.All)`, with
   `SelectAdditional` cases for 0, 1, and 2 rows in `FeatSelectorTests.cs`.
-- [ ] T063 [US2] Delete these, and their tests:
+- [X] T063 [US2] Delete these, and their tests:
   - `DnDGen.CharacterGen/Feats/Selectors/AdditionalFeatSelection.cs`;
-  - `RequiredFeatSelection.cs`;
+  - `RequiredFeatSelection.cs` (already gone: replaced in Phase 4, `d143ac22`);
   - `DnDGen.CharacterGen/Skills/Selectors/RequiredSkillSelection.cs`.
-- [ ] T064 [US3] Verify
-- [ ] T065 Commit and stop: "Read additional feat data through ICollectionDataSelector, with every
+- [X] T064 [US3] Verify
+- [X] T065 Commit and stop: "Read additional feat data through ICollectionDataSelector, with every
   requirement folded in". Wait for the maintainer's review.
 
 ## Phase 6b: Consolidate the feat data tables (commit 6b)
@@ -444,7 +446,7 @@ base. Every unit fixture passes with `Mock<ICollectionTypeAndAmountSelector>`.
   - `DnDGen.CharacterGen.Tests.Unit/Races/RaceGeneratorTests.cs`
   - `DnDGen.CharacterGen.Tests.Unit/Skills/SkillsGeneratorTests.cs`
   - `DnDGen.CharacterGen.Tests.Unit/Verifiers/RandomizerVerifierTests.cs`
-  - `FeatSelectorTests.cs`, if it survived T062
+  - `FeatSelectorTests.cs` stays until Phase 6b (T102)
 - [ ] T068 [US2] In `DnDGen.CharacterGen.Tests.Integration.IoC/Modules/SelectorsModuleTests.cs`,
   remove `AssertNotSingleton<IAdjustmentsSelector>()`. Switch
   `DnDGen.CharacterGen.Tests.Integration.IoC/Factories/LeadershipGeneratorFactory.cs` to
@@ -555,7 +557,7 @@ per-tier comparison (`gaps.py`):*
 | Phase 3 | 100.00% (4,025 / 4,025) | 100.00% (1,018 / 1,018): none only by the random tiers |
 | Phase 4 | 100.00% (4,076 / 4,076) | 100.00% (1,132 / 1,132): none only by the random tiers |
 | Phase 5 | 100.00% (4,114 / 4,114) | 100.00% (1,142 / 1,142): none only by the random tiers |
-| Phase 6 | | |
+| Phase 6 | 100.00% (4,145 / 4,145) | 100.00% (1,160 / 1,160): none only by the random tiers |
 | Phase 6b | | |
 | Phase 7 | | |
 

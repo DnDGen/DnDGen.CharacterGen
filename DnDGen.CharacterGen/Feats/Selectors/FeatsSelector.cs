@@ -1,8 +1,6 @@
-﻿using DnDGen.CharacterGen.Selectors.Selections;
-using DnDGen.CharacterGen.Selectors;
+﻿﻿using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -10,21 +8,18 @@ namespace DnDGen.CharacterGen.Feats.Selectors
 {
     internal class FeatsSelector : IFeatsSelector
     {
-        private readonly ICollectionSelector collectionsSelector;
-        private readonly IAdjustmentsSelector adjustmentsSelector;
         private readonly ICollectionDataSelector<CharacterClassFeatDataSelection> classFeatDataSelector;
         private readonly ICollectionDataSelector<RacialFeatDataSelection> racialFeatDataSelector;
+        private readonly ICollectionDataSelector<AdditionalFeatDataSelection> additionalFeatDataSelector;
 
         public FeatsSelector(
-            ICollectionSelector collectionsSelector,
-            IAdjustmentsSelector adjustmentsSelector,
             ICollectionDataSelector<CharacterClassFeatDataSelection> classFeatDataSelector,
-            ICollectionDataSelector<RacialFeatDataSelection> racialFeatDataSelector)
+            ICollectionDataSelector<RacialFeatDataSelection> racialFeatDataSelector,
+            ICollectionDataSelector<AdditionalFeatDataSelection> additionalFeatDataSelector)
         {
-            this.collectionsSelector = collectionsSelector;
-            this.adjustmentsSelector = adjustmentsSelector;
             this.classFeatDataSelector = classFeatDataSelector;
             this.racialFeatDataSelector = racialFeatDataSelector;
+            this.additionalFeatDataSelector = additionalFeatDataSelector;
         }
 
         public IEnumerable<RacialFeatDataSelection> SelectRacial(string race)
@@ -37,55 +32,7 @@ namespace DnDGen.CharacterGen.Feats.Selectors
 
         public IEnumerable<AdditionalFeatDataSelection> SelectAdditional()
         {
-            var featData = collectionsSelector.SelectAllFrom(Config.Name, TableNameConstants.Set.Collection.AdditionalFeatData);
-            var additionalFeatSelections = new List<AdditionalFeatDataSelection>();
-
-            foreach (var dataKVP in featData)
-            {
-                var additionalFeatSelection = SelectAdditional(dataKVP);
-                additionalFeatSelections.Add(additionalFeatSelection);
-            }
-
-            return additionalFeatSelections;
-        }
-
-        private AdditionalFeatDataSelection SelectAdditional(KeyValuePair<string, IEnumerable<string>> dataKVP)
-        {
-            var additionalFeatSelection = new AdditionalFeatDataSelection();
-            additionalFeatSelection.Feat = dataKVP.Key;
-
-            var data = dataKVP.Value.ToArray();
-            additionalFeatSelection.RequiredBaseAttack = Convert.ToInt32(data[DataIndexConstants.AdditionalFeatData.BaseAttackRequirementIndex]);
-            additionalFeatSelection.FocusType = data[DataIndexConstants.AdditionalFeatData.FocusTypeIndex];
-            additionalFeatSelection.Frequency.Quantity = Convert.ToInt32(data[DataIndexConstants.AdditionalFeatData.FrequencyQuantityIndex]);
-            additionalFeatSelection.Frequency.TimePeriod = data[DataIndexConstants.AdditionalFeatData.FrequencyTimePeriodIndex];
-            additionalFeatSelection.Power = Convert.ToInt32(data[DataIndexConstants.AdditionalFeatData.PowerIndex]);
-            additionalFeatSelection.RequiredFeats = GetRequiredFeats(additionalFeatSelection.Feat);
-
-            var featsWithClassRequirements = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.HasClassRequirements);
-            if (featsWithClassRequirements.Contains(dataKVP.Key))
-            {
-                var tableName = string.Format(TableNameConstants.Formattable.Adjustments.FEATClassRequirements, dataKVP.Key);
-                additionalFeatSelection.RequiredCharacterClasses = adjustmentsSelector.SelectAllFrom(tableName);
-            }
-
-            var featsWithSkillRequirements = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.HasSkillRequirements);
-            if (featsWithSkillRequirements.Contains(dataKVP.Key))
-            {
-                additionalFeatSelection.RequiredSkills = GetRequiredSkills(additionalFeatSelection.Feat);
-            }
-
-            var featsWithStatRequirements = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.HasAbilityRequirements);
-            if (featsWithStatRequirements.Contains(dataKVP.Key))
-            {
-                var tableName = string.Format(TableNameConstants.Formattable.Adjustments.FEATAbilityRequirements, dataKVP.Key);
-                additionalFeatSelection.RequiredAbilities = adjustmentsSelector.SelectAllFrom(tableName);
-            }
-
-            var featsTakenMultipleTimes = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.TakenMultipleTimes);
-            additionalFeatSelection.CanBeTakenMultipleTimes = featsTakenMultipleTimes.Contains(additionalFeatSelection.Feat);
-
-            return additionalFeatSelection;
+            return additionalFeatDataSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.AdditionalFeatData, GroupConstants.All);
         }
 
         public IEnumerable<CharacterClassFeatDataSelection> SelectClass(string characterClassName)
@@ -94,53 +41,6 @@ namespace DnDGen.CharacterGen.Feats.Selectors
             var classFeatData = classFeatDataSelector.SelectAllFrom(Config.Name, tableName);
 
             return classFeatData.SelectMany(kvp => kvp.Value);
-        }
-
-        private IEnumerable<RequiredFeatDataSelection> GetRequiredFeats(string feat)
-        {
-            var allRequiredFeats = collectionsSelector.SelectAllFrom(Config.Name, TableNameConstants.Set.Collection.RequiredFeats);
-            var requiredFeats = new List<RequiredFeatDataSelection>();
-
-            if (allRequiredFeats.ContainsKey(feat) == false)
-                return requiredFeats;
-
-            var requiredFeatsData = allRequiredFeats[feat];
-
-            foreach (var requiredFeatData in requiredFeatsData)
-            {
-                var splitData = requiredFeatData.Split('/');
-                var requiredFeat = new RequiredFeatDataSelection();
-                requiredFeat.Feat = splitData[0];
-
-                if (splitData.Length > 1)
-                    requiredFeat.Focus = splitData[1];
-
-                requiredFeats.Add(requiredFeat);
-            }
-
-            return requiredFeats;
-        }
-
-        private IEnumerable<RequiredSkillDataSelection> GetRequiredSkills(string feat)
-        {
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.FEATSkillRankRequirements, feat);
-            var requiredSkillsAndRanks = adjustmentsSelector.SelectAllFrom(tableName);
-            var requiredSkillSelections = new List<RequiredSkillDataSelection>();
-
-            foreach (var kvp in requiredSkillsAndRanks)
-            {
-                var splitData = kvp.Key.Split('/');
-                var requiredSkill = new RequiredSkillDataSelection();
-                requiredSkill.Skill = splitData[0];
-                requiredSkill.Ranks = kvp.Value;
-
-                if (splitData.Length > 1)
-                    requiredSkill.Focus = splitData[1];
-
-                requiredSkillSelections.Add(requiredSkill);
-            }
-
-            return requiredSkillSelections;
         }
     }
 }
