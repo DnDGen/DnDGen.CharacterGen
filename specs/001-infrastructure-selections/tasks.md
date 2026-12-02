@@ -507,9 +507,16 @@ level), and ages (by race).
 
   This measure is independent of the time limit. Duration isn't, because the stressor runs to a
   fixed time budget. `main` is the "before": the current branch already carries the newer RollGen
-  and Infrastructure. The median per-test generator geometric mean is 114.09 versus 133.54 on
-  `main` (-14.6%), outside the plan's ±10% unchanged range; this performance goal needs maintainer
-  review before Phase 8 can be considered fully successful.
+  and Infrastructure. The original three-run branch sample had a median per-test generator geometric
+  mean of 114.09 versus 133.54 in the recorded `main` sample (-14.6%), outside the plan's ±10%
+  unchanged range. A follow-up ran the same short command three times on each exact baseline commit
+  (`966e5e80`) and this branch; each run had 66 passes and one existing time-limit skip. Fresh median
+  generator geometric means were 83.84 for baseline and 129.76 for this branch (+54.8%), so the
+  apparent regression did not reproduce. However, the fresh baseline differs from its earlier
+  recorded figure by -37.2%, and individual generator tests varied by 2.56x–4.34x on baseline and
+  2.68x–5.36x on this branch. The short benchmark is too noisy to attribute these differences or
+  draw a reliable performance conclusion; the original regression concern is unresolved pending a
+  longer or otherwise controlled benchmark.
 - [X] T077 [US1] Confirmed against `0346d8eb`: the only integration/stress test-source change is
   the documented `LeadershipGeneratorTests.cs` exception below. The full diff contains exactly
   those three documented files; the other two changes are package metadata, not test-source changes.
