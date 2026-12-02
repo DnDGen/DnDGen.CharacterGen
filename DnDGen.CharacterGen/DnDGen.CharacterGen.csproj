@@ -281,127 +281,16 @@
     <EmbeddedResource Include="Magics\Tables\Spells\ArcaneSpellFailures.xml" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Adepts\AdeptSpellLevels.xml" />
+    <EmbeddedResource Include="Magics\Tables\Spells\Known\SpellLevels.xml" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Magics\Tables\Spells\Known\Bards\BardKnowsAdditionalSpells.xml" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Bards\BardSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\AirSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\AnimalSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\ChaosSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\ClericSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\DeathSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\DestructionSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\EarthSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\EvilSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\FireSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\GoodSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\HealingSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\KnowledgeSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\LawSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\LuckSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\MagicSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\PlantSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\ProtectionSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\StrengthSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\SunSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\TravelSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\TrickerySpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\WarSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Clerics\WaterSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Druids\DruidSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Paladins\PaladinSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Rangers\RangerSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
     <EmbeddedResource Include="Magics\Tables\Spells\Known\Sorcerers\SorcererKnowsAdditionalSpells.xml" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Sorcerers\SorcererSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Wizards\AbjurationSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Wizards\ConjurationSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Wizards\DivinationSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Wizards\EnchantmentSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Wizards\EvocationSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Wizards\IllusionSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Wizards\NecromancySpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Wizards\TransmutationSpellLevels.xml" />
-  </ItemGroup>
-  <ItemGroup>
     <EmbeddedResource Include="Magics\Tables\Spells\Known\Wizards\WizardKnowsAdditionalSpells.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Magics\Tables\Spells\Known\Wizards\WizardSpellLevels.xml" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Races\Tables\AerialManeuverability.xml" />
@@ -789,5 +678,8 @@
     <PackageReference Include="DnDGen.RollGen" Version="18.0.3" />
     <PackageReference Include="DnDGen.TreasureGen" Version="13.0.2" />
     <PackageReference Include="Ninject" Version="3.3.6" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Magics\Tables\Spells\Known\Clerics\" />
   </ItemGroup>
 </Project>

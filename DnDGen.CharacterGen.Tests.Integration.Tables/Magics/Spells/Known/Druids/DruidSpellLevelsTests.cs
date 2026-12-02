@@ -7,9 +7,9 @@ using System.Linq;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Magics.Spells.Known.Druids
 {
     [TestFixture]
-    public class DruidSpellLevelsTests : CollectionTests
+    public class DruidSpellLevelsTests : SpellLevelCollectionTests
     {
-        protected override string tableName => string.Format(TableNameConstants.Formattable.Collection.CLASSSpellLevels, CharacterClassConstants.Druid);
+        protected override string spellcastingFocus => CharacterClassConstants.Druid;
 
         [Test]
         public override void CollectionNames()

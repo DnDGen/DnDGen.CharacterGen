@@ -537,32 +537,35 @@ level), and ages (by race).
   17.0.0. Add that tables are read through DnDGen.Infrastructure's data and type-and-amount
   selectors, and that the public `RequiredSkillSelection` was removed
   ([contracts/public-api.md](contracts/public-api.md)).
-- [X] T106 Cleanup scan completed after Phase 7b and before release notes. Candidates for the
-  maintainer to decide; nothing was removed:
-  - **Spell-level consolidation:** `TableNameConstants.Formattable.Collection.CLASSSpellLevels`
-    names 38 XML tables under `Magics/Tables/Spells/Known`: 8 base-class tables (Adept, Bard,
-    Cleric, Druid, Paladin, Ranger, Sorcerer, Wizard) plus 30 domain/school tables. `SpellsGenerator`
-    reads all of them through the same collection selector; a keyed table could consolidate this
-    family. The 8 base-class tables were already identified; the remaining 30 share the same shape.
+- [X] T106 Cleanup scan completed after Phase 7b and before release notes. The maintainer approved
+  the spell-level consolidation, excluded-factory deletion, stale setup cleanup, and a final trace of
+  the three GroupConstants. Each approved action is handled in its own commit.
+  - **Spell-level consolidation (completed):** the 38 XML tables under `Magics/Tables/Spells/Known`
+    (8 spellcasting classes, 22 domains, and 8 schools) are now one `SpellLevels.xml` collection
+    table keyed by `focus:level`. It preserves 361 collections and all 2,047 spell entries; the
+    per-focus tables fixtures still assert their original contents, and an aggregate fixture checks
+    the complete key set. `SpellsGenerator` uses the common table for class, specialist, and
+    prohibited-field spell lookups.
   - **Excluded IoC factories:**
     `ArmorGeneratorFactory.cs`, `CollectionsMapperFactory.cs`, `LeadershipGeneratorFactory.cs`,
     `PercentileMapperFactory.cs`, and `WeaponGeneratorFactory.cs` are all explicitly
-    `Compile Remove`d in `DnDGen.CharacterGen.Tests.Integration.IoC.csproj` (lines 27-31).
+    `Compile Remove`d in `DnDGen.CharacterGen.Tests.Integration.IoC.csproj`; the maintainer approved
+    deleting these excluded source files and their project exclusions.
   - **Stale setup:** `SkillsGeneratorTests.Setup` has a catch-all
     `SelectAllFrom(It.IsAny<string>())` mock. `SkillsGenerator` makes no `SelectAllFrom` call; its
-    adjustment reads are `SelectOneFrom`, so this setup appears unused.
-  - **Potentially unused constants:** a source-reference scan found no production references to
-    `GroupConstants.FavoredEnemies`, `ManualCrossbows`, or `NeedsAmmunition` outside their
-    declaration. Tests still use these values, and data-driven production paths may consume the
-    corresponding names without naming the constants, so verify before removal. All 68
-    `TableNameConstants` and 50 `DataIndexConstants` declarations had production references.
-  - **Other per-name table families worth considering:** 16 `*HasSpecialistFields.xml` tables
-    (`CharacterClassGenerator`); 3 `*KnowsAdditionalSpells.xml` tables (`SpellsGenerator`); 30
-    `Level1Power` through `Level30Power` tables (`TreasureLevelSelector`); and 46 each of the
-    goodness/class `*BaseRaces.xml` and `*Metaraces.xml` tables (the formattable selectors in
-    `BaseRaceRandomizerBase` and `ForcableMetaraceBase`). They have corresponding table fixtures;
-    whether consolidation is worth the model/test churn is a maintainer decision. The 3
-    goodness-specific `*CharacterClasses.xml` tables and 4 age-roll tables are smaller candidates.
+    adjustment reads are `SelectOneFrom`, so the setup is stale and approved for removal.
+  - **GroupConstants trace:** `Favored Enemies` is a runtime focus key in `FeatFoci.xml` and
+    `ClassFeatData.xml`, read through the feat-focus data path. `Manual Crossbows` is a
+    `FocusType` in `AdditionalFeatData.xml` and is returned as the generated feat focus. Keep both
+    constants. `Needs Ammunition` has no production-code or table-data reference beyond its
+    declaration and constant test, so it is unused and approved for removal. All 68
+    `TableNameConstants` and 50 `DataIndexConstants` declarations were checked and have production
+    references.
+  - **Other per-name tables:** the remaining candidates from the scan (`HasSpecialistFields`,
+    `KnowsAdditionalSpells`, `LevelNPower`, formattable base-race/metarace and character-class
+    tables, and age-roll tables) use Percentile/BooleanPercentile selectors. Per the maintainer's
+    clarification, these cannot be consolidated through the Collection selector and are not
+    consolidation candidates.
   - **Dead tables/entries:** all 246 XML files are explicitly embedded and the tables-test project
     has 260 C# sources. A basename/fixture cross-check found no confirmed unreferenced resource;
     it does not prove individual rows are consumed, and no specific unreferenced entry was

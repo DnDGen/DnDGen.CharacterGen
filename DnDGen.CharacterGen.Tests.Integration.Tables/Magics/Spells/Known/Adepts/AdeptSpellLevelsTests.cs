@@ -7,9 +7,9 @@ using System.Linq;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Magics.Spells.Known.Adepts
 {
     [TestFixture]
-    public class AdeptSpellLevelsTests : CollectionTests
+    public class AdeptSpellLevelsTests : SpellLevelCollectionTests
     {
-        protected override string tableName => string.Format(TableNameConstants.Formattable.Collection.CLASSSpellLevels, CharacterClassConstants.Adept);
+        protected override string spellcastingFocus => CharacterClassConstants.Adept;
 
         [Test]
         public override void CollectionNames()

@@ -7,9 +7,9 @@ using System.Linq;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Magics.Spells.Known.Clerics
 {
     [TestFixture]
-    public class DeathSpellLevelsTests : CollectionTests
+    public class DeathSpellLevelsTests : SpellLevelCollectionTests
     {
-        protected override string tableName => string.Format(TableNameConstants.Formattable.Collection.CLASSSpellLevels, CharacterClassConstants.Domains.Death);
+        protected override string spellcastingFocus => CharacterClassConstants.Domains.Death;
 
         [Test]
         public override void CollectionNames()

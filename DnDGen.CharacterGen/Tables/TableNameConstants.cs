@@ -59,6 +59,7 @@
                 public const string SkillGroups = "SkillGroups";
                 public const string SkillSynergy = "SkillSynergy";
                 public const string SpecialistFields = "SpecialistFields";
+                public const string SpellLevels = "SpellLevels";
                 public const string WeightRolls = "WeightRolls";
             }
 
@@ -87,7 +88,6 @@
             internal static class Collection
             {
                 public const string CLASSTYPEAgeRolls = "{0}AgeRolls";
-                public const string CLASSSpellLevels = "{0}SpellLevels";
             }
 
             internal static class Percentile

@@ -1,5 +1,6 @@
 ﻿using DnDGen.Infrastructure.Mappers.Collections;
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -12,6 +13,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables
 
         protected Dictionary<string, IEnumerable<string>> table;
         protected Dictionary<int, string> indices;
+        protected virtual string collectionNamePrefix => string.Empty;
 
         [SetUp]
         public void CollectionSetup()
@@ -31,11 +33,16 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables
 
         protected void AssertCollectionNames(IEnumerable<string> names)
         {
-            AssertUnique(names);
-            AssertCollection(table.Keys, names);
+            var expectedNames = names.Select(GetCollectionName).ToArray();
+            var actualNames = table.Keys.Where(name => name.StartsWith(collectionNamePrefix, StringComparison.Ordinal));
+
+            AssertUnique(expectedNames);
+            AssertCollection(actualNames, expectedNames);
         }
 
-        protected IEnumerable<string> GetCollection(string name) => table[name];
+        protected IEnumerable<string> GetCollection(string name) => table[GetCollectionName(name)];
+
+        private string GetCollectionName(string name) => collectionNamePrefix + name;
 
         private void AssertUnique(IEnumerable<string> collection)
         {
@@ -53,8 +60,9 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables
 
         public virtual void AssertCollection(string name, params string[] collection)
         {
-            Assert.That(table.Keys, Contains.Item(name), tableName);
-            AssertCollection(table[name], collection);
+            var collectionName = GetCollectionName(name);
+            Assert.That(table.Keys, Contains.Item(collectionName), tableName);
+            AssertCollection(table[collectionName], collection);
         }
 
         protected void AssertCollection(IEnumerable<string> actual, IEnumerable<string> expected)
@@ -64,10 +72,11 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables
 
         public virtual void AssertOrderedCollection(string name, params string[] expected)
         {
-            Assert.That(table.Keys, Contains.Item(name), tableName);
+            var collectionName = GetCollectionName(name);
+            Assert.That(table.Keys, Contains.Item(collectionName), tableName);
 
             PopulateIndices(expected);
-            var actual = table[name].ToArray();
+            var actual = table[collectionName].ToArray();
 
             foreach (var index in indices.Keys.OrderBy(k => k))
             {
@@ -85,7 +94,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables
         {
             AssertUnique(expected);
             AssertCollection(name, expected);
-            AssertUnique(table[name]);
+            AssertUnique(table[GetCollectionName(name)]);
         }
     }
 }

@@ -151,8 +151,8 @@ namespace DnDGen.CharacterGen.Magics
 
         private IEnumerable<string> GetSpellNames(CharacterClass characterClass, int level)
         {
-            var tableName = string.Format(TableNameConstants.Formattable.Collection.CLASSSpellLevels, characterClass.Name);
-            var spellsOfLevel = collectionsSelector.SelectFrom(Config.Name, tableName, level.ToString());
+            var collectionName = GetSpellLevelCollectionName(characterClass.Name, level);
+            var spellsOfLevel = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SpellLevels, collectionName);
             var forbiddenSpellNames = GetSpellNamesForFields(characterClass.ProhibitedFields);
 
             var spellNames = spellsOfLevel.Except(forbiddenSpellNames);
@@ -326,12 +326,15 @@ namespace DnDGen.CharacterGen.Magics
 
         private IEnumerable<string> GetSpellNamesForFields(IEnumerable<string> fields)
         {
+            var spellCollections = collectionsSelector.SelectAllFrom(Config.Name, TableNameConstants.Set.Collection.SpellLevels);
             var fieldSpellNames = new List<string>();
 
             foreach (var field in fields)
             {
-                var tableName = string.Format(TableNameConstants.Formattable.Collection.CLASSSpellLevels, field);
-                var fieldSpells = collectionsSelector.SelectAllFrom(Config.Name, tableName).Values.SelectMany(v => v);
+                var fieldPrefix = $"{field}:";
+                var fieldSpells = spellCollections
+                    .Where(collection => collection.Key.StartsWith(fieldPrefix, StringComparison.Ordinal))
+                    .SelectMany(collection => collection.Value);
                 fieldSpellNames.AddRange(fieldSpells);
             }
 
@@ -340,10 +343,12 @@ namespace DnDGen.CharacterGen.Magics
 
         private IEnumerable<string> GetSpellNamesForField(string field, int spellLevel)
         {
-            var tableName = string.Format(TableNameConstants.Formattable.Collection.CLASSSpellLevels, field);
-            var spellsOfLevel = collectionsSelector.SelectFrom(Config.Name, tableName, spellLevel.ToString());
+            var collectionName = GetSpellLevelCollectionName(field, spellLevel);
+            var spellsOfLevel = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SpellLevels, collectionName);
 
             return spellsOfLevel;
         }
+
+        private static string GetSpellLevelCollectionName(string field, int spellLevel) => $"{field}:{spellLevel}";
     }
 }

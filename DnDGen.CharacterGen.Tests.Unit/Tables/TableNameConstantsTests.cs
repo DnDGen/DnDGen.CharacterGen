@@ -68,7 +68,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
         [TestCase(TableNameConstants.Set.TrueOrFalse.KilledFollowers, "KilledFollowers")]
         [TestCase(TableNameConstants.Set.TrueOrFalse.Male, "Male")]
         [TestCase(TableNameConstants.Formattable.Collection.CLASSTYPEAgeRolls, "{0}AgeRolls")]
-        [TestCase(TableNameConstants.Formattable.Collection.CLASSSpellLevels, "{0}SpellLevels")]
+        [TestCase(TableNameConstants.Set.Collection.SpellLevels, "SpellLevels")]
         [TestCase(TableNameConstants.Formattable.Percentile.GOODNESSCharacterClasses, "{0}CharacterClasses")]
         [TestCase(TableNameConstants.Formattable.Percentile.GOODNESSCLASSBaseRaces, "{0}{1}BaseRaces")]
         [TestCase(TableNameConstants.Formattable.Percentile.GOODNESSCLASSMetaraces, "{0}{1}Metaraces")]

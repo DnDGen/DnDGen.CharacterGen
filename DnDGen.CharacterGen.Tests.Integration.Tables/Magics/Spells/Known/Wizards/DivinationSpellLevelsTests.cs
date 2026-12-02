@@ -7,9 +7,9 @@ using System.Linq;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Magics.Spells.Known.Wizards
 {
     [TestFixture]
-    public class DivinationSpellLevelsTests : CollectionTests
+    public class DivinationSpellLevelsTests : SpellLevelCollectionTests
     {
-        protected override string tableName => string.Format(TableNameConstants.Formattable.Collection.CLASSSpellLevels, CharacterClassConstants.Schools.Divination);
+        protected override string spellcastingFocus => CharacterClassConstants.Schools.Divination;
 
         [Test]
         public override void CollectionNames()
