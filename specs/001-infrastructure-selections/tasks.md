@@ -495,9 +495,10 @@ level), and ages (by race).
 
 ## Phase 8: Polish: release notes and final checks (commit 8)
 
-- [ ] T075 [US1] Run quickstart Q5. There must be no `IAdjustmentsSelector`, `ISkillSelector`,
-  `*FeatSelection`, or `DataIndexConstants` use outside `Selectors/Selections` and
-  `DataIndexConstants.cs` (SC-001).
+- [X] T075 [US1] Run quickstart Q5. There are no `IAdjustmentsSelector` or `ISkillSelector`
+  references, no hand-rolled `*FeatSelection` type declarations, and no `DataIndexConstants` use
+  outside `Selectors/Selections` and `DataIndexConstants.cs` (SC-001). The broad `FeatSelection`
+  text search also matches ordinary local variable names, so type declarations were checked directly.
 - [ ] T076 [US1] Run this branch's stress tests with the same command used for `main`'s figures:
   the default configuration (the short run), no coverage, and
   `--logger "console;verbosity=detailed"`. Record each test's "Iterations Per Second" under
