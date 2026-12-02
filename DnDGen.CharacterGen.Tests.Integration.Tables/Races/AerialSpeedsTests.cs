@@ -6,7 +6,7 @@ using System.Linq;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Races
 {
     [TestFixture]
-    public class AerialSpeedsTests : TypeAndAmountAdjustmentsTests
+    public class AerialSpeedsTests : TypeAndAmountTests
     {
         protected override string tableName
         {
@@ -110,7 +110,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Races
         [TestCase(RaceConstants.Metaraces.Werewolf_Dire, 0)]
         public void AerialSpeed(string name, int speed)
         {
-            Adjustment(name, speed);
+            AssertAdjustment(name, speed);
         }
     }
 }

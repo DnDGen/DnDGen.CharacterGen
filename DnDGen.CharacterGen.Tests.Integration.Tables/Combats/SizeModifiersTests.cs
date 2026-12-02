@@ -5,7 +5,7 @@ using NUnit.Framework;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Combats
 {
     [TestFixture]
-    public class SizeModifiersTests : TypeAndAmountAdjustmentsTests
+    public class SizeModifiersTests : TypeAndAmountTests
     {
         protected override string tableName
         {
@@ -41,7 +41,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Combats
         [TestCase(RaceConstants.Sizes.Tiny, 2)]
         public void SizeModifier(string size, int adjustment)
         {
-            base.Adjustment(size, adjustment);
+            base.AssertAdjustment(size, adjustment);
         }
     }
 }

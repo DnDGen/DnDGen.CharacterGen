@@ -6,7 +6,7 @@ using NUnit.Framework;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.CharacterClasses
 {
     [TestFixture]
-    public class ProhibitedFieldQuantitiesTests : TypeAndAmountAdjustmentsTests
+    public class ProhibitedFieldQuantitiesTests : TypeAndAmountTests
     {
         protected override string tableName
         {
@@ -85,7 +85,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.CharacterClasses
         [TestCase(CharacterClassConstants.Domains.Water, 0)]
         public void ProhibitedFieldQuantity(string name, int quantity)
         {
-            base.Adjustment(name, quantity);
+            base.AssertAdjustment(name, quantity);
         }
     }
 }

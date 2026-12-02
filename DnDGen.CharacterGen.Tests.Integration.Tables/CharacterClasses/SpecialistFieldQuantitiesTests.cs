@@ -5,7 +5,7 @@ using NUnit.Framework;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.CharacterClasses
 {
     [TestFixture]
-    public class SpecialistFieldQuantitiesTests : TypeAndAmountAdjustmentsTests
+    public class SpecialistFieldQuantitiesTests : TypeAndAmountTests
     {
         protected override string tableName
         {
@@ -37,7 +37,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.CharacterClasses
         [TestCase(CharacterClassConstants.Wizard, 1)]
         public void SpecialistFieldQuantity(string name, int quantity)
         {
-            base.Adjustment(name, quantity);
+            base.AssertAdjustment(name, quantity);
         }
     }
 }

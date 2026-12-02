@@ -5,7 +5,7 @@ using DnDGen.TreasureGen.Items;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Magics.Spells
 {
     [TestFixture]
-    public class ArcaneSpellFailuresTests : TypeAndAmountAdjustmentsTests
+    public class ArcaneSpellFailuresTests : TypeAndAmountTests
     {
         protected override string tableName
         {
@@ -95,7 +95,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Magics.Spells
         [TestCase(ArmorConstants.WingedShield, 15)]
         public void ArcaneSpellFailurePercentage(string name, int percentage)
         {
-            base.Adjustment(name, percentage);
+            base.AssertAdjustment(name, percentage);
         }
     }
 }

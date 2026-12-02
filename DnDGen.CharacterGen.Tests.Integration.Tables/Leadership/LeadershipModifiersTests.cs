@@ -5,7 +5,7 @@ using System;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Leadership
 {
     [TestFixture]
-    public class LeadershipModifiersTests : TypeAndAmountAdjustmentsTests
+    public class LeadershipModifiersTests : TypeAndAmountTests
     {
         protected override string tableName
         {
@@ -45,7 +45,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Leadership
         [TestCase("Has a stronghold, base of operations, guildhouse, or the like", 2)]
         public void LeadershipModifier(string name, int adjustment)
         {
-            Adjustment(name, adjustment);
+            AssertAdjustment(name, adjustment);
         }
     }
 }

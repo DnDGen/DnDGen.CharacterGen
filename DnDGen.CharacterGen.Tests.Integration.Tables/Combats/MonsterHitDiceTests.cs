@@ -5,7 +5,7 @@ using NUnit.Framework;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Combats
 {
     [TestFixture]
-    public class MonsterHitDiceTests : TypeAndAmountAdjustmentsTests
+    public class MonsterHitDiceTests : TypeAndAmountTests
     {
         protected override string tableName
         {
@@ -74,7 +74,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Combats
         [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, 4)]
         public void MonsterHitDice(string monster, int hitDice)
         {
-            base.Adjustment(monster, hitDice);
+            base.AssertAdjustment(monster, hitDice);
         }
     }
 }
