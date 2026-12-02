@@ -1,4 +1,4 @@
-﻿﻿using DnDGen.CharacterGen.Tables;
+﻿using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Models;
 using System;
 

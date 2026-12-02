@@ -486,8 +486,9 @@ level), and ages (by race).
 - Also: the tables tests build on the maintainer's `TypeAndAmountTests` base (renamed in
   `ddac5365`), which gains `AssertTypesAndAmounts`. The cross tests for spells, ability
   adjustments, and ages fold into their fixtures as superset checks of the table's keys, as in
-  Phase 6b. `LeadershipSelector` reads `Followers` once per call: it applies today's banding to
-  the score keys (above the highest, the highest; below the lowest, all 0).
+  Phase 6b. `LeadershipSelector` reads one `Followers` collection per call (revised in review):
+  the score if it is a collection, nothing below `MinimumScore` (1), `MaximumScore` (25) above it.
+  `FollowersTests` pins the table's scores to exactly that range.
 - [X] T110 [US3] Verify
 - [X] T111 Commit and stop: "Consolidate the adjustment families into typed tables". Wait for the
   maintainer's review.
@@ -514,6 +515,8 @@ level), and ages (by race).
   ([contracts/public-api.md](contracts/public-api.md)).
 - [ ] T106 Cleanup scan, after Phase 7b, before the release notes. Look for and list, with evidence,
   for the maintainer to decide:
+  - already found: the 8 `{CLASS}SpellLevels` collection tables, alone in their `Known/<Class>/`
+    folders, could be one table keyed by class (6b shape);
   - already found: the 5 `DnDGen.CharacterGen.Tests.Integration.IoC/Factories/` files, all
     `Compile Remove`d; the stale `SelectAllFrom(It.IsAny<string>())` mock in `SkillsGeneratorTests`;
   - dead constants (`TableNameConstants`, `GroupConstants`, `DataIndexConstants`, and others) with

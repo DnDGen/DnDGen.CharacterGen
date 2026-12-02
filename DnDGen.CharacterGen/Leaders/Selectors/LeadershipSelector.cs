@@ -1,6 +1,5 @@
-﻿﻿using DnDGen.CharacterGen.Tables;
+﻿using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -8,6 +7,9 @@ namespace DnDGen.CharacterGen.Leaders.Selectors
 {
     internal class LeadershipSelector : ILeadershipSelector
     {
+        public const int MinimumScore = 1;
+        public const int MaximumScore = 25;
+
         private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
 
         public LeadershipSelector(ICollectionTypeAndAmountSelector typeAndAmountSelector)
@@ -38,14 +40,20 @@ namespace DnDGen.CharacterGen.Leaders.Selectors
 
         private Dictionary<string, int> GetFollowers(int leadershipScore)
         {
-            var followers = typeAndAmountSelector.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.Followers);
-            var numericScores = followers.Keys.Select(k => Convert.ToInt32(k));
+            var score = leadershipScore.ToString();
 
-            if (leadershipScore < numericScores.Min())
-                return [];
+            if (!typeAndAmountSelector.IsCollection(Config.Name, TableNameConstants.Set.Adjustments.Followers, score))
+            {
+                if (leadershipScore < MinimumScore)
+                    return [];
 
-            var score = Math.Min(leadershipScore, numericScores.Max());
-            return followers[score.ToString()].ToDictionary(f => f.Type, f => f.Amount);
+                if (leadershipScore > MaximumScore)
+                    score = MaximumScore.ToString();
+            }
+
+            return typeAndAmountSelector
+                .SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.Followers, score)
+                .ToDictionary(f => f.Type, f => f.Amount);
         }
     }
 }

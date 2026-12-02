@@ -1,6 +1,8 @@
-﻿using DnDGen.CharacterGen.Tables;
+﻿using DnDGen.CharacterGen.Leaders.Selectors;
+using DnDGen.CharacterGen.Tables;
 using NUnit.Framework;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Leadership
 {
@@ -21,6 +23,16 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Leadership
         public override void CollectionNames()
         {
             AssertCollectionNames(followers.Keys);
+        }
+
+        [Test]
+        public void ScoresRunFromMinimumToMaximum()
+        {
+            var scores = Enumerable
+                .Range(LeadershipSelector.MinimumScore, LeadershipSelector.MaximumScore - LeadershipSelector.MinimumScore + 1)
+                .Select(s => s.ToString());
+
+            Assert.That(table.Keys, Is.EquivalentTo(scores));
         }
 
         [TestCase(1)]
