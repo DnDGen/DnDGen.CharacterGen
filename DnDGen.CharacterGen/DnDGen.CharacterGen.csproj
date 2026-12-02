@@ -5,7 +5,7 @@
     <Company>DnDGen</Company>
     <Product>CharacterGen</Product>
     <Version>17.0.0</Version>
-    <PackageReleaseNotes>.Net 10, GitHub Actions, update package icon</PackageReleaseNotes>
+    <PackageReleaseNotes>.Net 10, GitHub Actions, update package icon. Tables now use DnDGen.Infrastructure data and type-and-amount selectors. Removed the public RequiredSkillSelection.</PackageReleaseNotes>
     <Description>This generates characters and NPCs for the Dungeons and Dragons 3.5 system. One can generate random characters or set various randomizers.</Description>
     <PackageProjectUrl>https://github.com/DnDGen/DnDGen.CharacterGen</PackageProjectUrl>
     <RepositoryUrl>https://github.com/DnDGen/DnDGen.CharacterGen</RepositoryUrl>

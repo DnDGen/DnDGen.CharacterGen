@@ -533,10 +533,9 @@ level), and ages (by race).
     update `NUnit3TestAdapter` from 6.3.1 to 6.4.0. These are dependency updates, not test changes.
   Verify that no other integration or stress test sources changed, so SC-002 holds apart from the
   intentional test-maintenance exception above.
-- [ ] T078 Update `<PackageReleaseNotes>` in `DnDGen.CharacterGen/DnDGen.CharacterGen.csproj` for
-  17.0.0. Add that tables are read through DnDGen.Infrastructure's data and type-and-amount
-  selectors, and that the public `RequiredSkillSelection` was removed
-  ([contracts/public-api.md](contracts/public-api.md)).
+- [X] T078 Updated `<PackageReleaseNotes>` in `DnDGen.CharacterGen/DnDGen.CharacterGen.csproj`
+  for 17.0.0: tables use DnDGen.Infrastructure data and type-and-amount selectors, and the public
+  `RequiredSkillSelection` was removed ([contracts/public-api.md](contracts/public-api.md)).
 - [X] T106 Cleanup scan completed after Phase 7b and before release notes. The maintainer approved
   the spell-level consolidation, excluded-factory deletion, stale setup cleanup, and a final trace of
   the three GroupConstants. Each approved action is handled in its own commit.
@@ -577,8 +576,8 @@ level), and ages (by race).
     rules in addition to selecting, so no selector that only wraps one `Select*From` was identified.
 
   Any agreed removal goes in its own commit, with II.2.c evidence in spec.md's Removals.
-- [ ] T079 Commit and stop: "17.0.0 release notes: Infrastructure selectors". Wait for the
-  maintainer's review before the pull request is opened.
+- [X] T079 Committed as "17.0.0 release notes: Infrastructure selectors"; stop for the
+  maintainer's review before opening the pull request.
 
 ## Dependencies
 
@@ -632,6 +631,7 @@ per-tier comparison (`gaps.py`):*
 | Phase 6b | 100.00% (4,120 / 4,120) | 100.00% (1,062 / 1,062): none only by the random tiers. Totals fell with FeatsSelector and the per-table name formatting removed |
 | Phase 7 | 100.00% (4,126 / 4,126) | 100.00% (1,172 / 1,172): none only by the random tiers |
 | Phase 7b | 100.00% (4,108 / 4,108) | 100.00% (1,192 / 1,192): none only by the random tiers. Fewer lines with AdjustmentsSelector removed |
+| Phase 8 (cleanup and 17.0.0 release notes) | 100.00% (4,114 / 4,114) | 100.00% (1,090 / 1,090): all five tiers passed; all 115 covered source files are in DnDGen.CharacterGen.dll |
 
 ## Performance
 
