@@ -551,9 +551,9 @@ level), and ages (by race).
     and `WeaponGeneratorFactory.cs`, along with their five `Compile Remove` entries. The source files
     had no call sites and were excluded from compilation; rationale is recorded under Removals in
     [spec.md](spec.md).
-  - **Stale setup:** `SkillsGeneratorTests.Setup` has a catch-all
-    `SelectAllFrom(It.IsAny<string>())` mock. `SkillsGenerator` makes no `SelectAllFrom` call; its
-    adjustment reads are `SelectOneFrom`, so the setup is stale and approved for removal.
+  - **Stale setup (completed):** removed the catch-all `SelectAllFrom(It.IsAny<string>())` mock from
+    `SkillsGeneratorTests.Setup`; `SkillsGenerator` has no such call site. The evidence is recorded
+    under Removals in [spec.md](spec.md).
   - **GroupConstants trace:** `Favored Enemies` is a runtime focus key in `FeatFoci.xml` and
     `ClassFeatData.xml`, read through the feat-focus data path. `Manual Crossbows` is a
     `FocusType` in `AdditionalFeatData.xml` and is returned as the generated feat focus. Keep both

@@ -75,9 +75,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, GroupConstants.Untrained)).Returns(crossClassSkills);
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, GroupConstants.All)).Returns(allSkills);
 
-            var emptyAdjustments = new Dictionary<string, int>();
-            mockTypeAndAmountSelector.Setup(s => s.SelectAllFrom(Config.Name, It.IsAny<string>())).Returns(() => TypesAndAmounts.Build(emptyAdjustments));
-
             mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SkillPoints, characterClass.Name)).Returns(() => TypesAndAmounts.Build(classSkillPoints));
             mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SkillPoints, race.BaseRace)).Returns(() => TypesAndAmounts.Build(racialSkillPoints));
             mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace)).Returns(() => TypesAndAmounts.Build(monsterHitDice));
