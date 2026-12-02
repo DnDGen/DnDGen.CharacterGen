@@ -24,6 +24,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
         private Mock<IPercentileSelector> mockPercentileSelector;
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<Dice> mockDice;
         private IRaceGenerator raceGenerator;
         private Alignment alignment;
@@ -51,12 +52,14 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
         {
             mockCollectionsSelector = new Mock<ICollectionSelector>();
             mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockPercentileSelector = new Mock<IPercentileSelector>();
             mockDice = new Mock<Dice>();
             raceGenerator = new RaceGenerator(
                 mockPercentileSelector.Object,
                 mockCollectionsSelector.Object,
                 mockAdjustmentsSelector.Object,
+                mockTypeAndAmountSelector.Object,
                 mockDice.Object);
 
             alignment = new Alignment();
@@ -105,24 +108,24 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.AerialManeuverability, It.IsAny<string>()))
                 .Returns((string assembly, string table, string name) => aerialManeuverability[name]);
 
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.ChallengeRatings, It.IsAny<string>()))
-                .Returns((string table, string name) => challengeRatings[name]);
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.PCChallengeRatingAdjustments, It.IsAny<string>()))
-                .Returns(0);
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.NPCChallengeRatingAdjustments, It.IsAny<string>()))
-                .Returns(-1);
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.AerialSpeeds, It.IsAny<string>()))
-                .Returns((string table, string name) => aerialSpeeds[name]);
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.LandSpeeds, It.IsAny<string>()))
-                .Returns((string table, string name) => landSpeeds[name]);
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.SwimSpeeds, It.IsAny<string>()))
-                .Returns((string table, string name) => swimSpeeds[name]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.ChallengeRatings, It.IsAny<string>()))
+                .Returns((string _, string table, string name) => TypesAndAmounts.Build(challengeRatings[name]));
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.PCChallengeRatingAdjustments, It.IsAny<string>()))
+                .Returns(TypesAndAmounts.Build(0));
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.NPCChallengeRatingAdjustments, It.IsAny<string>()))
+                .Returns(TypesAndAmounts.Build(-1));
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.AerialSpeeds, It.IsAny<string>()))
+                .Returns((string _, string table, string name) => TypesAndAmounts.Build(aerialSpeeds[name]));
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LandSpeeds, It.IsAny<string>()))
+                .Returns((string _, string table, string name) => TypesAndAmounts.Build(landSpeeds[name]));
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SwimSpeeds, It.IsAny<string>()))
+                .Returns((string _, string table, string name) => TypesAndAmounts.Build(swimSpeeds[name]));
 
             var tableName = string.Format(TableNameConstants.Formattable.Adjustments.GENDERHeights, "Male");
             mockAdjustmentsSelector.Setup(s => s.SelectFrom(tableName, It.IsAny<string>())).Returns((string table, string name) => maleHeights[name]);
@@ -946,12 +949,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
         [Test]
         public void SetChallengeRatingAdjustments()
         {
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.PCChallengeRatingAdjustments, racePrototype.BaseRace))
-                .Returns(9266);
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.NPCChallengeRatingAdjustments, racePrototype.BaseRace))
-                .Returns(90210);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.PCChallengeRatingAdjustments, racePrototype.BaseRace))
+                .Returns(TypesAndAmounts.Build(9266));
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.NPCChallengeRatingAdjustments, racePrototype.BaseRace))
+                .Returns(TypesAndAmounts.Build(90210));
 
             var race = raceGenerator.GenerateWith(alignment, characterClass, racePrototype);
             Assert.That(race.PCChallengeRatingAdjustment, Is.EqualTo(9266));

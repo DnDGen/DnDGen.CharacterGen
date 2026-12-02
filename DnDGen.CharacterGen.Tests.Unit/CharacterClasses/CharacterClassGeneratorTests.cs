@@ -21,7 +21,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
         private const string BaseRacePlusOne = "baserace+1";
 
         private Mock<IPercentileSelector> mockPercentileSelector;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private ICharacterClassGenerator characterClassGenerator;
         private Alignment alignment;
@@ -39,9 +39,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
         public void Setup()
         {
             mockPercentileSelector = new Mock<IPercentileSelector>();
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            characterClassGenerator = new CharacterClassGenerator(mockAdjustmentsSelector.Object, mockCollectionsSelector.Object, mockPercentileSelector.Object);
+            characterClassGenerator = new CharacterClassGenerator(mockTypeAndAmountSelector.Object, mockCollectionsSelector.Object, mockPercentileSelector.Object);
 
             alignment = new Alignment();
             classPrototype = new CharacterClassPrototype();
@@ -72,13 +72,13 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.NPCs))
                 .Returns(["npc class 1", "npc class 2"]);
 
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.SpecialistFieldQuantities, It.IsAny<string>()))
-                .Returns((string _, string c) => specialistFieldQuantities[c]);
-            mockAdjustmentsSelector
-                .Setup(p => p.SelectFrom(TableNameConstants.Set.Adjustments.LevelAdjustments, It.IsAny<string>()))
-                .Returns((string table, string name) => levelAdjustments[name]);
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(TableNameConstants.Set.Adjustments.ProhibitedFieldQuantities)).Returns(prohibitedFieldQuantities);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SpecialistFieldQuantities, It.IsAny<string>()))
+                .Returns((string _, string _, string c) => TypesAndAmounts.Build(specialistFieldQuantities[c]));
+            mockTypeAndAmountSelector
+                .Setup(p => p.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, It.IsAny<string>()))
+                .Returns((string _, string table, string name) => TypesAndAmounts.Build(levelAdjustments[name]));
+            mockTypeAndAmountSelector.Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.ProhibitedFieldQuantities)).Returns(() => TypesAndAmounts.Build(prohibitedFieldQuantities));
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SpecialistFields, racePrototype.BaseRace))
                 .Returns(specialistFields);

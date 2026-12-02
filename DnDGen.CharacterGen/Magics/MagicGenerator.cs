@@ -19,18 +19,18 @@ namespace DnDGen.CharacterGen.Magics
         private readonly ISpellsGenerator spellsGenerator;
         private readonly IAnimalGenerator animalGenerator;
         private readonly ICollectionSelector collectionsSelector;
-        private readonly IAdjustmentsSelector adjustmentsSelector;
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
 
         public MagicGenerator(
             ISpellsGenerator spellsGenerator,
             IAnimalGenerator animalGenerator,
             ICollectionSelector collectionsSelector,
-            IAdjustmentsSelector adjustmentsSelector)
+            ICollectionTypeAndAmountSelector typeAndAmountSelector)
         {
             this.spellsGenerator = spellsGenerator;
             this.animalGenerator = animalGenerator;
             this.collectionsSelector = collectionsSelector;
-            this.adjustmentsSelector = adjustmentsSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
         }
 
         public Magic GenerateWith(
@@ -129,7 +129,7 @@ namespace DnDGen.CharacterGen.Magics
 
         private int GetArcaneSpellFailure(Item item)
         {
-            var arcaneSpellFailure = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.ArcaneSpellFailures, item.Name);
+            var arcaneSpellFailure = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.ArcaneSpellFailures, item.Name).Amount;
 
             if (item.Traits.Contains(TraitConstants.SpecialMaterials.Mithral))
                 arcaneSpellFailure -= 10;

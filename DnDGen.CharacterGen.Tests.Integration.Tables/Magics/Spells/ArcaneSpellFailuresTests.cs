@@ -5,7 +5,7 @@ using DnDGen.TreasureGen.Items;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Magics.Spells
 {
     [TestFixture]
-    public class ArcaneSpellFailuresTests : AdjustmentsTests
+    public class ArcaneSpellFailuresTests : TypeAndAmountAdjustmentsTests
     {
         protected override string tableName
         {

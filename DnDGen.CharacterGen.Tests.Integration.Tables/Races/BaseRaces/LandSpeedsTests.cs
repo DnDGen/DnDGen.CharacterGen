@@ -5,7 +5,7 @@ using NUnit.Framework;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Races.BaseRaces
 {
     [TestFixture]
-    public class LandSpeedsTests : AdjustmentsTests
+    public class LandSpeedsTests : TypeAndAmountAdjustmentsTests
     {
         protected override string tableName
         {

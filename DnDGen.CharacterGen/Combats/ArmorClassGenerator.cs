@@ -14,12 +14,12 @@ namespace DnDGen.CharacterGen.Combats
     internal class ArmorClassGenerator : IArmorClassGenerator
     {
         private readonly ICollectionSelector collectionsSelector;
-        private readonly IAdjustmentsSelector adjustmentsSelector;
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
 
-        public ArmorClassGenerator(ICollectionSelector collectionsSelector, IAdjustmentsSelector adjustmentsSelector)
+        public ArmorClassGenerator(ICollectionSelector collectionsSelector, ICollectionTypeAndAmountSelector typeAndAmountSelector)
         {
             this.collectionsSelector = collectionsSelector;
-            this.adjustmentsSelector = adjustmentsSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
         }
 
         public ArmorClass GenerateWith(Equipment equipment, int adjustedDexterityBonus, IEnumerable<Feat> feats, Race race)
@@ -106,7 +106,7 @@ namespace DnDGen.CharacterGen.Combats
 
         private int GetSizeModifier(Race race)
         {
-            var sizeModifiers = adjustmentsSelector.SelectAllFrom(TableNameConstants.Set.Adjustments.SizeModifiers);
+            var sizeModifiers = typeAndAmountSelector.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.SizeModifiers).ToDictionary(kvp => kvp.Key, kvp => kvp.Value.Single().Amount);
             return sizeModifiers[race.Size];
         }
 

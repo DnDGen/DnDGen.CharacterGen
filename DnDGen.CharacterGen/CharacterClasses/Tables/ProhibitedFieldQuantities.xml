@@ -3,122 +3,122 @@
 <collections>
     <collection>
         <name>Abjuration</name>
-        <entry>2</entry>
+        <entry>@2</entry>
     </collection>
     <collection>
         <name>Conjuration</name>
-        <entry>2</entry>
+        <entry>@2</entry>
     </collection>
     <collection>
         <name>Divination</name>
-        <entry>1</entry>
+        <entry>@1</entry>
     </collection>
     <collection>
         <name>Enchantment</name>
-        <entry>2</entry>
+        <entry>@2</entry>
     </collection>
     <collection>
         <name>Evocation</name>
-        <entry>2</entry>
+        <entry>@2</entry>
     </collection>
     <collection>
         <name>Illusion</name>
-        <entry>2</entry>
+        <entry>@2</entry>
     </collection>
     <collection>
         <name>Necromancy</name>
-        <entry>2</entry>
+        <entry>@2</entry>
     </collection>
     <collection>
         <name>Transmutation</name>
-        <entry>2</entry>
+        <entry>@2</entry>
     </collection>
     <collection>
         <name>Air</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Animal</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Chaos</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Death</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Destruction</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Earth</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Evil</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Fire</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Good</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Healing</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Knowledge</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Law</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Luck</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Magic</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Plant</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Protection</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Strength</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Sun</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Travel</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Trickery</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>War</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
     <collection>
         <name>Water</name>
-        <entry>0</entry>
+        <entry>@0</entry>
     </collection>
 </collections>

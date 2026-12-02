@@ -18,20 +18,20 @@ namespace DnDGen.CharacterGen.Combats
         private readonly IArmorClassGenerator armorClassGenerator;
         private readonly IHitPointsGenerator hitPointsGenerator;
         private readonly ISavingThrowsGenerator savingThrowsGenerator;
-        private readonly IAdjustmentsSelector adjustmentsSelector;
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
         private readonly ICollectionSelector collectionsSelector;
 
         public CombatGenerator(
             IArmorClassGenerator armorClassGenerator,
             IHitPointsGenerator hitPointsGenerator,
             ISavingThrowsGenerator savingThrowsGenerator,
-            IAdjustmentsSelector adjustmentsSelector,
+            ICollectionTypeAndAmountSelector typeAndAmountSelector,
             ICollectionSelector collectionsSelector)
         {
             this.armorClassGenerator = armorClassGenerator;
             this.hitPointsGenerator = hitPointsGenerator;
             this.savingThrowsGenerator = savingThrowsGenerator;
-            this.adjustmentsSelector = adjustmentsSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
             this.collectionsSelector = collectionsSelector;
         }
 
@@ -72,15 +72,15 @@ namespace DnDGen.CharacterGen.Combats
 
         private int GetRacialBaseAttackAdjustments(Race race)
         {
-            var baseRaceAdjustment = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.RacialBaseAttackAdjustments, race.BaseRace);
-            var metaraceAdjustment = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.RacialBaseAttackAdjustments, race.Metarace);
+            var baseRaceAdjustment = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.RacialBaseAttackAdjustments, race.BaseRace).Amount;
+            var metaraceAdjustment = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.RacialBaseAttackAdjustments, race.Metarace).Amount;
 
             return baseRaceAdjustment + metaraceAdjustment;
         }
 
         private int GetSizeAdjustments(Race race)
         {
-            var sizeModifier = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.SizeModifiers, race.Size);
+            var sizeModifier = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SizeModifiers, race.Size).Amount;
             return sizeModifier;
         }
 

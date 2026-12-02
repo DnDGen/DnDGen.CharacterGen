@@ -22,7 +22,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
     public class SkillsGeneratorTests
     {
         private ISkillsGenerator skillsGenerator;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private Mock<IPercentileSelector> mockPercentileSelector;
         private CharacterClass characterClass;
@@ -42,11 +42,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         [SetUp]
         public void Setup()
         {
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockCollectionsSelector = new Mock<ICollectionSelector>();
             mockSkillSelector = new Mock<ICollectionDataSelector<SkillDataSelection>>();
             mockPercentileSelector = new Mock<IPercentileSelector>();
-            skillsGenerator = new SkillsGenerator(mockSkillSelector.Object, mockCollectionsSelector.Object, mockAdjustmentsSelector.Object, mockPercentileSelector.Object);
+            skillsGenerator = new SkillsGenerator(mockSkillSelector.Object, mockCollectionsSelector.Object, mockTypeAndAmountSelector.Object, mockPercentileSelector.Object);
             characterClass = new CharacterClass();
             abilities = [];
             classSkills = [];
@@ -76,11 +76,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SkillGroups, GroupConstants.All)).Returns(allSkills);
 
             var emptyAdjustments = new Dictionary<string, int>();
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(It.IsAny<string>())).Returns(emptyAdjustments);
+            mockTypeAndAmountSelector.Setup(s => s.SelectAllFrom(Config.Name, It.IsAny<string>())).Returns(() => TypesAndAmounts.Build(emptyAdjustments));
 
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.SkillPoints, characterClass.Name)).Returns(() => classSkillPoints);
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.SkillPoints, race.BaseRace)).Returns(() => racialSkillPoints);
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace)).Returns(() => monsterHitDice);
+            mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SkillPoints, characterClass.Name)).Returns(() => TypesAndAmounts.Build(classSkillPoints));
+            mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SkillPoints, race.BaseRace)).Returns(() => TypesAndAmounts.Build(racialSkillPoints));
+            mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace)).Returns(() => TypesAndAmounts.Build(monsterHitDice));
 
             var count = 0;
             mockPercentileSelector
@@ -1722,7 +1722,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             characterClass.Name = CharacterClassConstants.Expert;
             classSkillPoints = 0;
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.SkillPoints, CharacterClassConstants.Expert)).Returns(classSkillPoints);
+            mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SkillPoints, CharacterClassConstants.Expert)).Returns(TypesAndAmounts.Build(classSkillPoints));
 
             for (var i = 11; i > 0; i--)
                 allSkills.Add("skill " + i.ToString());
@@ -1750,7 +1750,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             characterClass.Name = CharacterClassConstants.Expert;
             classSkillPoints = 0;
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.SkillPoints, CharacterClassConstants.Expert)).Returns(classSkillPoints);
+            mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SkillPoints, CharacterClassConstants.Expert)).Returns(TypesAndAmounts.Build(classSkillPoints));
 
             for (var i = 11; i > 0; i--)
                 allSkills.Add("skill " + i.ToString());
@@ -1783,7 +1783,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             characterClass.Name = CharacterClassConstants.Expert;
             classSkillPoints = 0;
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.SkillPoints, CharacterClassConstants.Expert)).Returns(classSkillPoints);
+            mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SkillPoints, CharacterClassConstants.Expert)).Returns(TypesAndAmounts.Build(classSkillPoints));
 
             for (var i = 11; i > 0; i--)
                 allSkills.Add("skill " + i.ToString());
@@ -1817,7 +1817,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             characterClass.Name = CharacterClassConstants.Expert;
             classSkillPoints = 0;
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.SkillPoints, CharacterClassConstants.Expert)).Returns(classSkillPoints);
+            mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SkillPoints, CharacterClassConstants.Expert)).Returns(TypesAndAmounts.Build(classSkillPoints));
 
             for (var i = 11; i > 0; i--)
                 allSkills.Add("skill " + i.ToString());
@@ -1855,7 +1855,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             characterClass.Name = CharacterClassConstants.Expert;
             classSkillPoints = 0;
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.SkillPoints, CharacterClassConstants.Expert)).Returns(classSkillPoints);
+            mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SkillPoints, CharacterClassConstants.Expert)).Returns(TypesAndAmounts.Build(classSkillPoints));
 
             for (var i = 11; i > 0; i--)
                 allSkills.Add("skill " + i.ToString());
@@ -1906,7 +1906,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
         {
             characterClass.Name = CharacterClassConstants.Expert;
             classSkillPoints = 0;
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.SkillPoints, CharacterClassConstants.Expert)).Returns(classSkillPoints);
+            mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SkillPoints, CharacterClassConstants.Expert)).Returns(TypesAndAmounts.Build(classSkillPoints));
 
             for (var i = 11; i > 0; i--)
                 allSkills.Add("skill " + i.ToString());

@@ -6,7 +6,7 @@ using System.Linq;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Races
 {
     [TestFixture]
-    public class AerialSpeedsTests : AdjustmentsTests
+    public class AerialSpeedsTests : TypeAndAmountAdjustmentsTests
     {
         protected override string tableName
         {

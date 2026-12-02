@@ -17,12 +17,12 @@ namespace DnDGen.CharacterGen.Verifiers
 {
     internal class RandomizerVerifier : IRandomizerVerifier
     {
-        private readonly IAdjustmentsSelector adjustmentsSelector;
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
         private readonly ICollectionSelector collectionsSelector;
 
-        public RandomizerVerifier(IAdjustmentsSelector adjustmentsSelector, ICollectionSelector collectionsSelector)
+        public RandomizerVerifier(ICollectionTypeAndAmountSelector typeAndAmountSelector, ICollectionSelector collectionsSelector)
         {
-            this.adjustmentsSelector = adjustmentsSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
             this.collectionsSelector = collectionsSelector;
         }
 
@@ -152,8 +152,8 @@ namespace DnDGen.CharacterGen.Verifiers
                 Level = classPrototype.Level,
                 IsNPC = classPrototype.IsNPC
             };
-            testClass.LevelAdjustment += adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.BaseRace);
-            testClass.LevelAdjustment += adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.Metarace);
+            testClass.LevelAdjustment += typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.BaseRace).Amount;
+            testClass.LevelAdjustment += typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.Metarace).Amount;
 
             return testClass.EffectiveLevel <= 30;
         }

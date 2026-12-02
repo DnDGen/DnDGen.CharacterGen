@@ -14,20 +14,20 @@ namespace DnDGen.CharacterGen.Feats
     internal class RacialFeatsGenerator : IRacialFeatsGenerator
     {
         private readonly ICollectionSelector collectionsSelector;
-        private readonly IAdjustmentsSelector adjustmentsSelector;
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
         private readonly ICollectionDataSelector<RacialFeatDataSelection> racialFeatDataSelector;
         private readonly IFeatFocusGenerator featFocusGenerator;
         private readonly Dice dice;
 
         public RacialFeatsGenerator(
             ICollectionSelector collectionsSelector,
-            IAdjustmentsSelector adjustmentsSelector,
+            ICollectionTypeAndAmountSelector typeAndAmountSelector,
             ICollectionDataSelector<RacialFeatDataSelection> racialFeatDataSelector,
             IFeatFocusGenerator featFocusGenerator,
             Dice dice)
         {
             this.collectionsSelector = collectionsSelector;
-            this.adjustmentsSelector = adjustmentsSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
             this.racialFeatDataSelector = racialFeatDataSelector;
             this.featFocusGenerator = featFocusGenerator;
             this.dice = dice;
@@ -93,7 +93,7 @@ namespace DnDGen.CharacterGen.Feats
             if (monsters.Contains(baseRace) == false)
                 return 1;
 
-            var hitDice = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, baseRace);
+            var hitDice = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, baseRace).Amount;
             return hitDice;
         }
     }

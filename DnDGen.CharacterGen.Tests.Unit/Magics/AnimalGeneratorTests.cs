@@ -19,7 +19,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         private const string Animal = "animal";
 
         private Mock<ICollectionSelector> mockCollectionsSelector;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private IAnimalGenerator animalGenerator;
         private CharacterClass characterClass;
         private List<Feat> feats;
@@ -37,8 +37,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         public void Setup()
         {
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
-            animalGenerator = new AnimalGenerator(mockCollectionsSelector.Object, mockAdjustmentsSelector.Object);
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
+            animalGenerator = new AnimalGenerator(mockCollectionsSelector.Object, mockTypeAndAmountSelector.Object);
 
             characterClass = new CharacterClass();
             characterRace = new Race();
@@ -75,10 +75,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, SpellConstants.Sources.Arcane))
                 .Returns(arcaneSpellcasters);
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.LevelAdjustments, It.IsAny<string>()))
-                .Returns((string _, string e) => levelAdjustments[e]);
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(TableNameConstants.Set.Adjustments.LevelAdjustments)).Returns(levelAdjustments);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, It.IsAny<string>()))
+                .Returns((string _, string _, string e) => TypesAndAmounts.Build(levelAdjustments[e]));
+            mockTypeAndAmountSelector.Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments)).Returns(() => TypesAndAmounts.Build(levelAdjustments));
         }
 
         [Test]

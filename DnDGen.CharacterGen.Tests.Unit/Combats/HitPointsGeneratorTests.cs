@@ -17,7 +17,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
     public class HitPointsGeneratorTests
     {
         private Mock<Dice> mockDice;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private IHitPointsGenerator hitPointsGenerator;
 
@@ -31,9 +31,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
         public void Setup()
         {
             mockDice = new Mock<Dice>();
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            hitPointsGenerator = new HitPointsGenerator(mockDice.Object, mockAdjustmentsSelector.Object, mockCollectionsSelector.Object);
+            hitPointsGenerator = new HitPointsGenerator(mockDice.Object, mockTypeAndAmountSelector.Object, mockCollectionsSelector.Object);
 
             characterClass = new CharacterClass();
             race = new Race();
@@ -50,9 +50,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             SetUpRoll(0, 8, 0);
             SetUpRoll(1, 9266, 42);
 
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.ClassHitDice, It.IsAny<string>()))
-                .Returns((string t, string n) => hitDice[n]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.ClassHitDice, It.IsAny<string>()))
+                .Returns((string _, string t, string n) => TypesAndAmounts.Build(hitDice[n]));
         }
 
         private void SetUpRoll(int quantity, int die, params int[] rolls)
@@ -124,11 +124,13 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             var monsterHitDice = new Dictionary<string, int>();
             monsterHitDice["monster"] = 1;
             monsterHitDice["baserace"] = 3;
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(TableNameConstants.Set.Adjustments.MonsterHitDice)).Returns(monsterHitDice);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
+                .Returns((string _, string _, string baseRace) => TypesAndAmounts.Build(monsterHitDice[baseRace]));
 
             var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
             Assert.That(hitPoints, Is.EqualTo(90252));
-            mockAdjustmentsSelector.Verify(s => s.SelectAllFrom(TableNameConstants.Set.Adjustments.MonsterHitDice), Times.Never);
+            mockTypeAndAmountSelector.Verify(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()), Times.Never);
         }
 
         [Test]
@@ -145,9 +147,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             var monsterHitDice = new Dictionary<string, int>();
             monsterHitDice["monster"] = 1;
             monsterHitDice["baserace"] = 3;
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
-                .Returns((string t, string n) => monsterHitDice[n]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
+                .Returns((string _, string t, string n) => TypesAndAmounts.Build(monsterHitDice[n]));
 
             SetUpRoll(3, 8, 600, 1337, 1234);
 
@@ -169,7 +171,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             var monsterHitDice = new Dictionary<string, int>();
             monsterHitDice["monster"] = 1;
             monsterHitDice["baserace"] = 0;
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(TableNameConstants.Set.Adjustments.MonsterHitDice)).Returns(monsterHitDice);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
+                .Returns((string _, string _, string baseRace) => TypesAndAmounts.Build(monsterHitDice[baseRace]));
 
             SetUpRoll(0, 8, 600, 1337, 1234);
 
@@ -192,9 +196,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             var monsterHitDice = new Dictionary<string, int>();
             monsterHitDice["monster"] = 1;
             monsterHitDice["baserace"] = 3;
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
-                .Returns((string t, string n) => monsterHitDice[n]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
+                .Returns((string _, string t, string n) => TypesAndAmounts.Build(monsterHitDice[n]));
 
             SetUpRoll(3, 8, 600, 1337, 1234);
 
@@ -217,9 +221,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             var monsterHitDice = new Dictionary<string, int>();
             monsterHitDice["monster"] = 1;
             monsterHitDice["baserace"] = 3;
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
-                .Returns((string t, string n) => monsterHitDice[n]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
+                .Returns((string _, string t, string n) => TypesAndAmounts.Build(monsterHitDice[n]));
 
             SetUpRoll(3, 8, 600, 1337, 1234);
 
@@ -242,9 +246,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             var monsterHitDice = new Dictionary<string, int>();
             monsterHitDice["monster"] = 1;
             monsterHitDice["baserace"] = 3;
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
-                .Returns((string t, string n) => monsterHitDice[n]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
+                .Returns((string _, string t, string n) => TypesAndAmounts.Build(monsterHitDice[n]));
 
             SetUpRoll(3, 10, 2345, 3456, 4567);
             SetUpRoll(3, 8, 600, 1337, 1234);
@@ -274,9 +278,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             var monsterHitDice = new Dictionary<string, int>();
             monsterHitDice["monster"] = 1;
             monsterHitDice["baserace"] = 3;
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
-                .Returns((string t, string n) => monsterHitDice[n]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
+                .Returns((string _, string t, string n) => TypesAndAmounts.Build(monsterHitDice[n]));
 
             SetUpRoll(3, 12, 5678, 6789, 7890);
             SetUpRoll(3, 10, 2345, 3456, 4567);
@@ -312,9 +316,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
                 ["baserace"] = 3,
                 [RaceConstants.BaseRaces.Mummy] = 5,
             };
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
-                .Returns((string t, string n) => monsterHitDice[n]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
+                .Returns((string _, string t, string n) => TypesAndAmounts.Build(monsterHitDice[n]));
 
             SetUpRoll(5, 12, 5678, 6789);
             SetUpRoll(5, 10, 666, 666);
@@ -415,9 +419,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             var monsterHitDice = new Dictionary<string, int>();
             monsterHitDice["monster"] = 1234;
             monsterHitDice["baserace"] = 3;
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
-                .Returns((string t, string n) => monsterHitDice[n]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
+                .Returns((string _, string t, string n) => TypesAndAmounts.Build(monsterHitDice[n]));
 
             SetUpRoll(3, 8, 1, 2, 4);
 
@@ -446,9 +450,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             var monsterHitDice = new Dictionary<string, int>();
             monsterHitDice["monster"] = 1;
             monsterHitDice["baserace"] = 3;
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
-                .Returns((string t, string n) => monsterHitDice[n]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
+                .Returns((string _, string t, string n) => TypesAndAmounts.Build(monsterHitDice[n]));
 
             var mockRacePartialRoll = new Mock<PartialRoll>();
             mockRacePartialRoll.Setup(r => r.d(12).AsIndividualRolls<int>()).Returns(new[] { 1, 3, 8 });

@@ -17,18 +17,18 @@ namespace DnDGen.CharacterGen.Feats
         private readonly ICollectionSelector collectionsSelector;
         private readonly ICollectionDataSelector<AdditionalFeatDataSelection> additionalFeatDataSelector;
         private readonly IFeatFocusGenerator featFocusGenerator;
-        private readonly IAdjustmentsSelector adjustmentsSelector;
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
 
         public AdditionalFeatsGenerator(
             ICollectionSelector collectionsSelector,
             ICollectionDataSelector<AdditionalFeatDataSelection> additionalFeatDataSelector,
             IFeatFocusGenerator featFocusGenerator,
-            IAdjustmentsSelector adjustmentsSelector)
+            ICollectionTypeAndAmountSelector typeAndAmountSelector)
         {
             this.collectionsSelector = collectionsSelector;
             this.additionalFeatDataSelector = additionalFeatDataSelector;
             this.featFocusGenerator = featFocusGenerator;
-            this.adjustmentsSelector = adjustmentsSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
         }
 
         public IEnumerable<Feat> GenerateWith(
@@ -73,7 +73,7 @@ namespace DnDGen.CharacterGen.Feats
             var monsters = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, GroupConstants.Monsters);
             if (monsters.Contains(race.BaseRace))
             {
-                var monsterHitDice = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace);
+                var monsterHitDice = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace).Amount;
                 numberOfAdditionalFeats += monsterHitDice / 3 + 1;
             }
 

@@ -22,23 +22,23 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
         private List<Feat> feats;
         private int adjustedDexterityBonus;
         private Mock<ICollectionSelector> mockCollectionsSelector;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Race race;
         private Dictionary<string, int> sizeModifiers;
 
         [SetUp]
         public void Setup()
         {
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            armorClassGenerator = new ArmorClassGenerator(mockCollectionsSelector.Object, mockAdjustmentsSelector.Object);
+            armorClassGenerator = new ArmorClassGenerator(mockCollectionsSelector.Object, mockTypeAndAmountSelector.Object);
             equipment = new Equipment();
             feats = new List<Feat>();
             sizeModifiers = new Dictionary<string, int>();
             adjustedDexterityBonus = 0;
             race = new Race();
 
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(TableNameConstants.Set.Adjustments.SizeModifiers)).Returns(sizeModifiers);
+            mockTypeAndAmountSelector.Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.SizeModifiers)).Returns(() => TypesAndAmounts.Build(sizeModifiers));
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ArmorClassModifiers, GroupConstants.Size))
                 .Returns(Enumerable.Empty<string>());

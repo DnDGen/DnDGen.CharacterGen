@@ -5,7 +5,7 @@ using NUnit.Framework;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.CharacterClasses
 {
     [TestFixture]
-    public class SpecialistFieldQuantitiesTests : AdjustmentsTests
+    public class SpecialistFieldQuantitiesTests : TypeAndAmountAdjustmentsTests
     {
         protected override string tableName
         {

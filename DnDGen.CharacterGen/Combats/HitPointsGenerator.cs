@@ -14,13 +14,13 @@ namespace DnDGen.CharacterGen.Combats
     internal class HitPointsGenerator : IHitPointsGenerator
     {
         private readonly Dice dice;
-        private readonly IAdjustmentsSelector adjustmentsSelector;
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
         private readonly ICollectionSelector collectionsSelector;
 
-        public HitPointsGenerator(Dice dice, IAdjustmentsSelector adjustmentsSelector, ICollectionSelector collectionsSelector)
+        public HitPointsGenerator(Dice dice, ICollectionTypeAndAmountSelector typeAndAmountSelector, ICollectionSelector collectionsSelector)
         {
             this.dice = dice;
-            this.adjustmentsSelector = adjustmentsSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
             this.collectionsSelector = collectionsSelector;
         }
 
@@ -45,13 +45,13 @@ namespace DnDGen.CharacterGen.Combats
             if (undead.Contains(race.Metarace))
                 return RollHitPoints(characterClass.Level, 12, constitutionBonus);
 
-            var hitDice = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.ClassHitDice, characterClass.Name);
+            var hitDice = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.ClassHitDice, characterClass.Name).Amount;
             return RollHitPoints(characterClass.Level, hitDice, constitutionBonus);
         }
 
         private int GetAdditionalMonsterHitDice(Race race, int constitutionBonus)
         {
-            var hitDice = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace);
+            var hitDice = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace).Amount;
             if (hitDice == 0)
                 return 0;
 

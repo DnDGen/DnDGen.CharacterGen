@@ -21,14 +21,14 @@ namespace DnDGen.CharacterGen.Leaders
         ICharacterGenerator characterGenerator,
         ILeadershipSelector leadershipSelector,
         IPercentileSelector percentileSelector,
-        IAdjustmentsSelector adjustmentsSelector,
+        ICollectionTypeAndAmountSelector typeAndAmountSelector,
         ICollectionSelector collectionsSelector,
         JustInTimeFactory justInTimeFactrory) : ILeadershipGenerator
     {
         private readonly ICharacterGenerator characterGenerator = characterGenerator;
         private readonly ILeadershipSelector leadershipSelector = leadershipSelector;
         private readonly IPercentileSelector percentileSelector = percentileSelector;
-        private readonly IAdjustmentsSelector adjustmentsSelector = adjustmentsSelector;
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector = typeAndAmountSelector;
         private readonly ICollectionSelector collectionsSelector = collectionsSelector;
         private readonly JustInTimeFactory justInTimeFactrory = justInTimeFactrory;
 
@@ -41,7 +41,7 @@ namespace DnDGen.CharacterGen.Leaders
 
             var leadershipModifiers = new List<string>();
             var reputation = percentileSelector.SelectFrom(Config.Name, TableNameConstants.Set.Percentile.Reputation);
-            var leadershipAdjustments = adjustmentsSelector.SelectAllFrom(TableNameConstants.Set.Adjustments.LeadershipModifiers);
+            var leadershipAdjustments = typeAndAmountSelector.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.LeadershipModifiers).ToDictionary(kvp => kvp.Key, kvp => kvp.Value.Single().Amount);
 
             if (string.IsNullOrEmpty(reputation) == false)
             {

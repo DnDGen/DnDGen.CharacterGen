@@ -426,12 +426,12 @@ rebased base. Every unit fixture that reads them passes with `Mock<ICollectionTy
 
 ### Tests first
 
-- [ ] T066 [US2] Add `AssertTypeAndAmount(name, int)`-style support to
+- [X] T066 [US2] Add `AssertTypeAndAmount(name, int)`-style support to
   `DnDGen.CharacterGen.Tests.Integration.Tables/AdjustmentsTests.cs` for converted tables: the
   collection is exactly `DataHelper.Parse(new TypeAndAmountDataSelection { Type = string.Empty, Roll = amount })`,
   as CreatureGen's `AdjustmentsTests` does. The 16 fixtures assert through it; the family
   fixtures keep the old assertion until 7b. Drop the unused `TrueString` and `FalseString`.
-- [ ] T067 [US2] In each unit fixture that reads the 16 tables, mock
+- [X] T067 [US2] In each unit fixture that reads the 16 tables, mock
   `ICollectionTypeAndAmountSelector`: `SelectFrom(table, name)` setups become
   `SelectOneFrom(Config.Name, table, name)` returning `{ Type = "", AmountAsDouble = n }`, and
   `SelectAllFrom(table)` setups return one-item lists, converted at call time so later changes to a
@@ -441,22 +441,28 @@ rebased base. Every unit fixture that reads them passes with `Mock<ICollectionTy
   `HitPointsGeneratorTests`, `AdditionalFeatsGeneratorTests`, `RacialFeatsGeneratorTests`,
   `LeadershipGeneratorTests`, `AnimalGeneratorTests`, `MagicGeneratorTests`, `RaceGeneratorTests`,
   `SkillsGeneratorTests`, `RandomizerVerifierTests`.
-- [ ] T068 [US2] Update `DnDGen.CharacterGen.Tests.Integration.IoC/Factories/LeadershipGeneratorFactory.cs`
-  for `LeadershipGenerator`'s new dependency.
-- [ ] T069 [US2] Run T066–T068 and confirm they fail for the expected reason
+- [X] T068 [US2] Update `DnDGen.CharacterGen.Tests.Integration.IoC/Factories/LeadershipGeneratorFactory.cs`
+  for `LeadershipGenerator`'s new dependency. Not needed: every file in `Factories/` is excluded
+  from the build (`Compile Remove`) and unchanged since the first commit (T106).
+- Also: the stale `SelectAllFrom(MonsterHitDice)` mocks in `HitPointsGeneratorTests` and
+  `RacialFeatsGeneratorTests` never matched the code's single reads, so those tests ran with 0
+  monster hit dice. They now mock `SelectOneFrom` with the hit dice they meant. The
+  `AerialManeuverabilityTests` reads of `AerialSpeeds` parse the entry, so the 0-speed test isn't
+  vacuous.
+- [X] T069 [US2] Run T066–T068 and confirm they fail for the expected reason
 
 ### Implementation
 
-- [ ] T070 [US2] Rewrite the 16 tables: each `<entry>N</entry>` becomes `<entry>@N</entry>`. The
+- [X] T070 [US2] Rewrite the 16 tables: each `<entry>N</entry>` becomes `<entry>@N</entry>`. The
   script asserts each had exactly one integer per row (R3).
-- [ ] T071 [US2] Switch their readers to `ICollectionTypeAndAmountSelector`:
+- [X] T071 [US2] Switch their readers to `ICollectionTypeAndAmountSelector`:
   `SelectOneFrom(Config.Name, table, name).Amount`, or `SelectAllFrom(Config.Name, table)` with
   `.Single().Amount`. Files: `CharacterClassGenerator`, `ArmorClassGenerator`, `CombatGenerator`,
   `HitPointsGenerator`, `AdditionalFeatsGenerator`, `RacialFeatsGenerator`, `LeadershipGenerator`,
   `AnimalGenerator`, `MagicGenerator`, `RaceGenerator` (its single-table reads only),
   `SkillsGenerator`, `RandomizerVerifier`.
-- [ ] T072 [US3] Verify
-- [ ] T073 Commit and stop: "Read the single adjustment tables through
+- [X] T072 [US3] Verify
+- [X] T073 Commit and stop: "Read the single adjustment tables through
   ICollectionTypeAndAmountSelector". Wait for the maintainer's review.
 
 ## Phase 7b: Consolidate the adjustment families into typed tables (commit 7b)
@@ -500,8 +506,10 @@ level), and ages (by race).
   17.0.0. Add that tables are read through DnDGen.Infrastructure's data and type-and-amount
   selectors, and that the public `RequiredSkillSelection` was removed
   ([contracts/public-api.md](contracts/public-api.md)).
-- [ ] T106 Cleanup scan, after Phase 7, before the release notes. Look for and list, with evidence,
+- [ ] T106 Cleanup scan, after Phase 7b, before the release notes. Look for and list, with evidence,
   for the maintainer to decide:
+  - already found: the 5 `DnDGen.CharacterGen.Tests.Integration.IoC/Factories/` files, all
+    `Compile Remove`d; the stale `SelectAllFrom(It.IsAny<string>())` mock in `SkillsGeneratorTests`;
   - dead constants (`TableNameConstants`, `GroupConstants`, `DataIndexConstants`, and others) with
     no reader outside their own tests;
   - dead tables: embedded tables no code reads, and collections or entries no code reads;
@@ -562,7 +570,7 @@ per-tier comparison (`gaps.py`):*
 | Phase 5 | 100.00% (4,114 / 4,114) | 100.00% (1,142 / 1,142): none only by the random tiers |
 | Phase 6 | 100.00% (4,145 / 4,145) | 100.00% (1,160 / 1,160): none only by the random tiers |
 | Phase 6b | 100.00% (4,120 / 4,120) | 100.00% (1,062 / 1,062): none only by the random tiers. Totals fell with FeatsSelector and the per-table name formatting removed |
-| Phase 7 | | |
+| Phase 7 | 100.00% (4,126 / 4,126) | 100.00% (1,172 / 1,172): none only by the random tiers |
 | Phase 7b | | |
 
 ## Performance

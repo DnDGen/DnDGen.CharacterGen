@@ -19,7 +19,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
     {
         private IRacialFeatsGenerator racialFeatsGenerator;
         private Mock<ICollectionSelector> mockCollectionsSelector;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<ICollectionDataSelector<RacialFeatDataSelection>> mockRacialFeatDataSelector;
         private Mock<IFeatFocusGenerator> mockFeatFocusGenerator;
         private Mock<Dice> mockDice;
@@ -34,11 +34,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         public void Setup()
         {
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockRacialFeatDataSelector = new Mock<ICollectionDataSelector<RacialFeatDataSelection>>();
             mockFeatFocusGenerator = new Mock<IFeatFocusGenerator>();
             mockDice = new Mock<Dice>();
-            racialFeatsGenerator = new RacialFeatsGenerator(mockCollectionsSelector.Object, mockAdjustmentsSelector.Object, mockRacialFeatDataSelector.Object, mockFeatFocusGenerator.Object, mockDice.Object);
+            racialFeatsGenerator = new RacialFeatsGenerator(mockCollectionsSelector.Object, mockTypeAndAmountSelector.Object, mockRacialFeatDataSelector.Object, mockFeatFocusGenerator.Object, mockDice.Object);
 
             race = new Race();
             baseRaceFeats = [];
@@ -193,7 +193,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
 
             var monsterHitDice = new Dictionary<string, int>();
             monsterHitDice[race.BaseRace] = 1;
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(TableNameConstants.Set.Adjustments.MonsterHitDice)).Returns(monsterHitDice);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
+                .Returns((string _, string _, string baseRace) => TypesAndAmounts.Build(monsterHitDice[baseRace]));
 
             var feats = racialFeatsGenerator.GenerateWith(race, skills, stats);
             Assert.That(feats, Is.Empty);
@@ -219,7 +221,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
 
             race.Size = "size";
 
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace)).Returns(2);
+            mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace)).Returns(TypesAndAmounts.Build(2));
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, GroupConstants.Monsters))
                 .Returns(new[] { race.BaseRace });
@@ -244,7 +246,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             var onlyFeat = feats.Single();
 
             Assert.That(onlyFeat.Name, Is.EqualTo("racial feat"));
-            mockAdjustmentsSelector.Verify(s => s.SelectAllFrom(TableNameConstants.Set.Adjustments.MonsterHitDice), Times.Never);
+            mockTypeAndAmountSelector.Verify(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()), Times.Never);
         }
 
         [Test]
@@ -319,7 +321,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             metaraceFeat.Power = 10;
             metaraceFeats.Add(metaraceFeat);
 
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace)).Returns(2);
+            mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace)).Returns(TypesAndAmounts.Build(2));
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, GroupConstants.Monsters))
                 .Returns(new[] { race.BaseRace });
@@ -354,7 +356,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
 
             var monsterHitDice = new Dictionary<string, int>();
             monsterHitDice[race.BaseRace] = 2;
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(TableNameConstants.Set.Adjustments.MonsterHitDice)).Returns(monsterHitDice);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
+                .Returns((string _, string _, string baseRace) => TypesAndAmounts.Build(monsterHitDice[baseRace]));
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, GroupConstants.Monsters))
                 .Returns(new[] { race.BaseRace });

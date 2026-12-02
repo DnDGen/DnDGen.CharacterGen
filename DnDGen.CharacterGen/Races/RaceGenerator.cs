@@ -17,6 +17,7 @@ namespace DnDGen.CharacterGen.Races
         private readonly IPercentileSelector percentileSelector;
         private readonly ICollectionSelector collectionsSelector;
         private readonly IAdjustmentsSelector adjustmentsSelector;
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
         private readonly Dice dice;
 
         private readonly IEnumerable<string> allSizes;
@@ -25,11 +26,13 @@ namespace DnDGen.CharacterGen.Races
         public RaceGenerator(IPercentileSelector percentileSelector,
             ICollectionSelector collectionsSelector,
             IAdjustmentsSelector adjustmentsSelector,
+            ICollectionTypeAndAmountSelector typeAndAmountSelector,
             Dice dice)
         {
             this.percentileSelector = percentileSelector;
             this.collectionsSelector = collectionsSelector;
             this.adjustmentsSelector = adjustmentsSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
             this.dice = dice;
 
             allSizes =
@@ -67,8 +70,8 @@ namespace DnDGen.CharacterGen.Races
             race.AerialSpeed = DetermineAerialSpeed(race);
             race.SwimSpeed = DetermineSwimSpeed(race);
             race.ChallengeRating = DetermineChallengeRating(race);
-            race.PCChallengeRatingAdjustment = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.PCChallengeRatingAdjustments, race.BaseRace);
-            race.NPCChallengeRatingAdjustment = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.NPCChallengeRatingAdjustments, race.BaseRace);
+            race.PCChallengeRatingAdjustment = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.PCChallengeRatingAdjustments, race.BaseRace).Amount;
+            race.NPCChallengeRatingAdjustment = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.NPCChallengeRatingAdjustments, race.BaseRace).Amount;
             race.MaximumAge = DetermineMaximumAge(race);
             race.Age = DetermineAge(race, characterClass);
 
@@ -128,8 +131,8 @@ namespace DnDGen.CharacterGen.Races
 
         private int DetermineChallengeRating(Race race)
         {
-            var baseRaceChallengeRating = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.ChallengeRatings, race.BaseRace);
-            var metaraceChallengeRating = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.ChallengeRatings, race.Metarace);
+            var baseRaceChallengeRating = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.ChallengeRatings, race.BaseRace).Amount;
+            var metaraceChallengeRating = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.ChallengeRatings, race.Metarace).Amount;
 
             return baseRaceChallengeRating + metaraceChallengeRating;
         }
@@ -183,7 +186,7 @@ namespace DnDGen.CharacterGen.Races
         private Measurement DetermineLandSpeed(Race race)
         {
             var measurement = new Measurement("feet per round");
-            measurement.Value = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.LandSpeeds, race.BaseRace);
+            measurement.Value = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LandSpeeds, race.BaseRace).Amount;
 
             return measurement;
         }
@@ -191,8 +194,8 @@ namespace DnDGen.CharacterGen.Races
         private Measurement DetermineAerialSpeed(Race race)
         {
             var measurement = new Measurement("feet per round");
-            var metaraceAerialSpeed = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.AerialSpeeds, race.Metarace);
-            var baseRaceAerialSpeed = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.AerialSpeeds, race.BaseRace);
+            var metaraceAerialSpeed = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.AerialSpeeds, race.Metarace).Amount;
+            var baseRaceAerialSpeed = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.AerialSpeeds, race.BaseRace).Amount;
 
             if (SpeedIsPreset(metaraceAerialSpeed) && metaraceAerialSpeed > baseRaceAerialSpeed)
             {
@@ -234,7 +237,7 @@ namespace DnDGen.CharacterGen.Races
         private Measurement DetermineSwimSpeed(Race race)
         {
             var measurement = new Measurement("feet per round");
-            measurement.Value = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.SwimSpeeds, race.BaseRace);
+            measurement.Value = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SwimSpeeds, race.BaseRace).Amount;
 
             return measurement;
         }

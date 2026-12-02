@@ -6,7 +6,7 @@ using NUnit.Framework;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.CharacterClasses
 {
     [TestFixture]
-    public class ProhibitedFieldQuantitiesTests : AdjustmentsTests
+    public class ProhibitedFieldQuantitiesTests : TypeAndAmountAdjustmentsTests
     {
         protected override string tableName
         {

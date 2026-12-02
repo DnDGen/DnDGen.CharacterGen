@@ -5,7 +5,7 @@ using NUnit.Framework;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Combats
 {
     [TestFixture]
-    public class MonsterHitDiceTests : AdjustmentsTests
+    public class MonsterHitDiceTests : TypeAndAmountAdjustmentsTests
     {
         protected override string tableName
         {

@@ -18,7 +18,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
     public class CombatGeneratorTests
     {
         private Mock<ISavingThrowsGenerator> mockSavingThrowsGenerator;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private Mock<IArmorClassGenerator> mockArmorClassGenerator;
         private Mock<IHitPointsGenerator> mockHitPointsGenerator;
@@ -40,13 +40,13 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             mockArmorClassGenerator = new Mock<IArmorClassGenerator>();
             mockHitPointsGenerator = new Mock<IHitPointsGenerator>();
             mockSavingThrowsGenerator = new Mock<ISavingThrowsGenerator>();
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockCollectionsSelector = new Mock<ICollectionSelector>();
             combatGenerator = new CombatGenerator(
                 mockArmorClassGenerator.Object,
                 mockHitPointsGenerator.Object,
                 mockSavingThrowsGenerator.Object,
-                mockAdjustmentsSelector.Object,
+                mockTypeAndAmountSelector.Object,
                 mockCollectionsSelector.Object);
 
             characterClass = new CharacterClass();
@@ -72,9 +72,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             racialBaseAttackAdjustments[string.Empty] = 0;
             sizeModifiers[race.Size] = 0;
 
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.SizeModifiers, It.IsAny<string>()))
-                .Returns((string table, string name) => sizeModifiers[name]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SizeModifiers, It.IsAny<string>()))
+                .Returns((string _, string table, string name) => TypesAndAmounts.Build(sizeModifiers[name]));
             mockCollectionsSelector
                 .Setup(s => s.FindCollectionOf(
                     Config.Name,
@@ -86,9 +86,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
                 .Returns(() => baseAttackType);
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.Initiative)).Returns(initiativeFeats);
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, FeatConstants.AttackBonus)).Returns(attackBonusFeats);
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.RacialBaseAttackAdjustments, It.IsAny<string>()))
-                .Returns((string table, string name) => racialBaseAttackAdjustments[name]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.RacialBaseAttackAdjustments, It.IsAny<string>()))
+                .Returns((string _, string table, string name) => TypesAndAmounts.Build(racialBaseAttackAdjustments[name]));
         }
 
         [Test]

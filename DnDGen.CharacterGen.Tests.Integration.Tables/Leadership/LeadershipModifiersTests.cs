@@ -5,7 +5,7 @@ using System;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Leadership
 {
     [TestFixture]
-    public class LeadershipModifiersTests : AdjustmentsTests
+    public class LeadershipModifiersTests : TypeAndAmountAdjustmentsTests
     {
         protected override string tableName
         {

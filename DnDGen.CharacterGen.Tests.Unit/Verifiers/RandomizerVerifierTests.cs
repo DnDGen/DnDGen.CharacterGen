@@ -29,7 +29,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         private Mock<ILevelRandomizer> mockLevelRandomizer;
         private Mock<RaceRandomizer> mockBaseRaceRandomizer;
         private Mock<RaceRandomizer> mockMetaraceRandomizer;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private Mock<ISetLevelRandomizer> mockSetLevelRandomizer;
         private Mock<ISetClassNameRandomizer> mockSetClassNameRandomizer;
@@ -48,9 +48,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         [SetUp]
         public void Setup()
         {
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            verifier = new RandomizerVerifier(mockAdjustmentsSelector.Object, mockCollectionsSelector.Object);
+            verifier = new RandomizerVerifier(mockTypeAndAmountSelector.Object, mockCollectionsSelector.Object);
             mockAlignmentRandomizer = new Mock<IAlignmentRandomizer>();
             mockClassNameRandomizer = new Mock<IClassNameRandomizer>();
             mockSetClassNameRandomizer = new Mock<ISetClassNameRandomizer>();
@@ -101,10 +101,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
             adjustments[race.BaseRace] = 0;
             adjustments[race.Metarace] = 0;
 
-            mockAdjustmentsSelector
-                .Setup(p => p.SelectFrom(TableNameConstants.Set.Adjustments.LevelAdjustments, It.IsAny<string>()))
-                .Returns((string table, string name) => adjustments[name]);
-            mockAdjustmentsSelector.Setup(p => p.SelectAllFrom(TableNameConstants.Set.Adjustments.LevelAdjustments)).Returns(adjustments);
+            mockTypeAndAmountSelector
+                .Setup(p => p.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, It.IsAny<string>()))
+                .Returns((string _, string table, string name) => TypesAndAmounts.Build(adjustments[name]));
+            mockTypeAndAmountSelector.Setup(p => p.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments)).Returns(() => TypesAndAmounts.Build(adjustments));
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.NPCs)).Returns(npcs);
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, alignment.Full)).Returns(classNames);
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, alignment.Full)).Returns(baseRaces);
@@ -654,8 +654,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
 
             var verified = verifier.VerifyCharacterClassCompatibility(alignment, characterClass, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
             Assert.That(verified, Is.True);
-            mockAdjustmentsSelector.Verify(s => s.SelectFrom(TableNameConstants.Set.Adjustments.LevelAdjustments, RaceConstants.Metaraces.None), Times.Once);
-            mockAdjustmentsSelector.Verify(s => s.SelectFrom(TableNameConstants.Set.Adjustments.LevelAdjustments, race.Metarace), Times.Never);
+            mockTypeAndAmountSelector.Verify(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, RaceConstants.Metaraces.None), Times.Once);
+            mockTypeAndAmountSelector.Verify(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, race.Metarace), Times.Never);
         }
 
         [Test]

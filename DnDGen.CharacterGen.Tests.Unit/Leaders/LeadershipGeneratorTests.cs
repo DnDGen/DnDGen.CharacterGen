@@ -26,7 +26,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Leaders
         private Mock<ICharacterGenerator> mockCharacterGenerator;
         private Mock<ILeadershipSelector> mockLeadershipSelector;
         private Mock<IPercentileSelector> mockPercentileSelector;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<ISetLevelRandomizer> mockSetLevelRandomizer;
         private Mock<ISetAlignmentRandomizer> mockSetAlignmentRandomizer;
         private Mock<IClassNameRandomizer> mockAnyPlayerClassNameRandomizer;
@@ -47,7 +47,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Leaders
             mockCharacterGenerator = new Mock<ICharacterGenerator>();
             mockLeadershipSelector = new Mock<ILeadershipSelector>();
             mockPercentileSelector = new Mock<IPercentileSelector>();
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.LeadershipModifiers))
+                .Returns([]);
             mockSetLevelRandomizer = new Mock<ISetLevelRandomizer>();
             mockSetAlignmentRandomizer = new Mock<ISetAlignmentRandomizer>();
             mockAnyPlayerClassNameRandomizer = new Mock<IClassNameRandomizer>();
@@ -61,7 +64,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Leaders
                 mockCharacterGenerator.Object,
                 mockLeadershipSelector.Object,
                 mockPercentileSelector.Object,
-                mockAdjustmentsSelector.Object,
+                mockTypeAndAmountSelector.Object,
                 mockCollectionsSelector.Object,
                 mockJustInTimeFactory.Object);
 
@@ -115,7 +118,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Leaders
             {
                 ["reputable"] = 0
             };
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(TableNameConstants.Set.Adjustments.LeadershipModifiers)).Returns(reputationAjustments);
+            mockTypeAndAmountSelector.Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.LeadershipModifiers)).Returns(() => TypesAndAmounts.Build(reputationAjustments));
 
             var leadership = leadershipGenerator.GenerateLeadership(9266, 90210, string.Empty);
             Assert.That(leadership.LeadershipModifiers, Contains.Item("reputable"));
@@ -130,7 +133,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Leaders
             {
                 ["reputable"] = 42
             };
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(TableNameConstants.Set.Adjustments.LeadershipModifiers)).Returns(reputationAjustments);
+            mockTypeAndAmountSelector.Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.LeadershipModifiers)).Returns(() => TypesAndAmounts.Build(reputationAjustments));
 
             var leadership = leadershipGenerator.GenerateLeadership(9266, 90210, string.Empty);
             Assert.That(leadership.LeadershipModifiers, Contains.Item("reputable"));
@@ -147,7 +150,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Leaders
             {
                 ["reputable"] = -42
             };
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(TableNameConstants.Set.Adjustments.LeadershipModifiers)).Returns(reputationAjustments);
+            mockTypeAndAmountSelector.Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.LeadershipModifiers)).Returns(() => TypesAndAmounts.Build(reputationAjustments));
 
             var leadership = leadershipGenerator.GenerateLeadership(9266, 90210, string.Empty);
             Assert.That(leadership.LeadershipModifiers, Contains.Item("reputable"));
@@ -204,7 +207,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Leaders
                 ["murders"] = -5
             };
 
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(TableNameConstants.Set.Adjustments.LeadershipModifiers)).Returns(leadershipAdjustments);
+            mockTypeAndAmountSelector.Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.LeadershipModifiers)).Returns(() => TypesAndAmounts.Build(leadershipAdjustments));
             mockLeadershipSelector.Setup(s => s.SelectFollowerQuantitiesFor(99518)).Returns(followerQuantities);
 
             var leadership = leadershipGenerator.GenerateLeadership(9266, 90210, string.Empty);

@@ -19,18 +19,18 @@ namespace DnDGen.CharacterGen.Skills
     {
         private readonly ICollectionDataSelector<SkillDataSelection> skillSelector;
         private readonly ICollectionSelector collectionsSelector;
-        private readonly IAdjustmentsSelector adjustmentsSelector;
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
         private readonly IPercentileSelector percentileSelector;
 
         public SkillsGenerator(
             ICollectionDataSelector<SkillDataSelection> skillSelector,
             ICollectionSelector collectionsSelector,
-            IAdjustmentsSelector adjustmentsSelector,
+            ICollectionTypeAndAmountSelector typeAndAmountSelector,
             IPercentileSelector percentileSelector)
         {
             this.skillSelector = skillSelector;
             this.collectionsSelector = collectionsSelector;
-            this.adjustmentsSelector = adjustmentsSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
             this.percentileSelector = percentileSelector;
         }
 
@@ -101,7 +101,7 @@ namespace DnDGen.CharacterGen.Skills
 
         private IEnumerable<Skill> AddMonsterSkillRanks(Race race, Dictionary<string, Ability> abilities, IEnumerable<Skill> skills)
         {
-            var monsterHitDice = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace);
+            var monsterHitDice = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace).Amount;
 
             if (monsterHitDice == 0)
                 return skills;
@@ -245,7 +245,7 @@ namespace DnDGen.CharacterGen.Skills
 
         private int GetTotalSkillPoints(string source, int levels, Ability intelligence, Race race)
         {
-            var points = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.SkillPoints, source);
+            var points = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SkillPoints, source).Amount;
             var perLevel = points + intelligence.Bonus;
             var multiplier = levels + 3;
 

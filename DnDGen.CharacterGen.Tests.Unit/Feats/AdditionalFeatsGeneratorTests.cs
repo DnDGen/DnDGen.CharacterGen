@@ -21,7 +21,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private Mock<ICollectionDataSelector<AdditionalFeatDataSelection>> mockAdditionalFeatDataSelector;
         private Mock<IFeatFocusGenerator> mockFeatFocusGenerator;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private IAdditionalFeatsGenerator additionalFeatsGenerator;
         private CharacterClass characterClass;
         private Race race;
@@ -40,8 +40,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             mockCollectionsSelector = new Mock<ICollectionSelector>();
             mockAdditionalFeatDataSelector = new Mock<ICollectionDataSelector<AdditionalFeatDataSelection>>();
             mockFeatFocusGenerator = new Mock<IFeatFocusGenerator>();
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
-            additionalFeatsGenerator = new AdditionalFeatsGenerator(mockCollectionsSelector.Object, mockAdditionalFeatDataSelector.Object, mockFeatFocusGenerator.Object, mockAdjustmentsSelector.Object);
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
+            additionalFeatsGenerator = new AdditionalFeatsGenerator(mockCollectionsSelector.Object, mockAdditionalFeatDataSelector.Object, mockFeatFocusGenerator.Object, mockTypeAndAmountSelector.Object);
             characterClass = new CharacterClass();
             race = new Race();
             stats = [];
@@ -813,7 +813,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             race.BaseRace = monsters[0];
             AddFeatSelections(monsterFeatQuantity + 10);
 
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace)).Returns(monsterHitDie);
+            mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace)).Returns(TypesAndAmounts.Build(monsterHitDie));
 
             var feats = additionalFeatsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack, preselectedFeats);
             Assert.That(feats.Count(), Is.EqualTo(monsterFeatQuantity + 1));
@@ -825,7 +825,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             race.BaseRace = "not a monster";
             AddFeatSelections(10);
 
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace)).Returns(10);
+            mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace)).Returns(TypesAndAmounts.Build(10));
 
             var feats = additionalFeatsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack, preselectedFeats);
             Assert.That(feats.Count(), Is.EqualTo(1));

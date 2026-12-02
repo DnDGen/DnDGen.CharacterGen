@@ -14,12 +14,12 @@ namespace DnDGen.CharacterGen.Magics
     internal class AnimalGenerator : IAnimalGenerator
     {
         private readonly ICollectionSelector collectionsSelector;
-        private readonly IAdjustmentsSelector adjustmentsSelector;
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
 
-        public AnimalGenerator(ICollectionSelector collectionsSelector, IAdjustmentsSelector adjustmentsSelector)
+        public AnimalGenerator(ICollectionSelector collectionsSelector, ICollectionTypeAndAmountSelector typeAndAmountSelector)
         {
             this.collectionsSelector = collectionsSelector;
-            this.adjustmentsSelector = adjustmentsSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
         }
 
         public string GenerateFrom(Alignment alignment, CharacterClass characterClass, Race race, IEnumerable<Feat> feats)
@@ -39,7 +39,7 @@ namespace DnDGen.CharacterGen.Magics
 
         private CharacterClass GetEffectiveCharacterClass(CharacterClass characterClass)
         {
-            var minimumLevel = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.LevelAdjustments, characterClass.Name);
+            var minimumLevel = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, characterClass.Name).Amount;
             var effectiveCharacterClass = new CharacterClass
             {
                 Name = characterClass.Name,
@@ -66,7 +66,7 @@ namespace DnDGen.CharacterGen.Magics
             var animalsForSize = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.AnimalGroups, race.Size);
             var filteredAnimals = animals.Intersect(animalsForSize);
 
-            var minimumLevels = adjustmentsSelector.SelectAllFrom(TableNameConstants.Set.Adjustments.LevelAdjustments);
+            var minimumLevels = typeAndAmountSelector.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments).ToDictionary(kvp => kvp.Key, kvp => kvp.Value.Single().Amount);
             filteredAnimals = filteredAnimals.Where(a => characterClass.Level > minimumLevels[a]);
 
             var arcaneSpellcasters = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, SpellConstants.Sources.Arcane);

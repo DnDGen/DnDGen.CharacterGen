@@ -1,5 +1,7 @@
 ﻿using DnDGen.CharacterGen.Tables;
 using DnDGen.CharacterGen.Races;
+using DnDGen.Infrastructure.Helpers;
+using DnDGen.Infrastructure.Models;
 using NUnit.Framework;
 using System.Linq;
 
@@ -43,7 +45,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Races
             var aerialSpeeds = GetTable(TableNameConstants.Set.Adjustments.AerialSpeeds);
             var aerialManeuverabilities = GetTable(TableNameConstants.Set.Collection.AerialManeuverability);
 
-            var racesWithNoAerialSpeed = aerialSpeeds.Where(s => s.Value.Single() == "0").Select(s => s.Key);
+            var racesWithNoAerialSpeed = aerialSpeeds.Where(s => DataHelper.Parse<TypeAndAmountDataSelection>(s.Value.Single()).Roll == "0").Select(s => s.Key);
 
             Assert.That(racesWithNoAerialSpeed, Is.SubsetOf(aerialManeuverabilities.Keys));
 
@@ -60,7 +62,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Races
             var aerialSpeeds = GetTable(TableNameConstants.Set.Adjustments.AerialSpeeds);
             var aerialManeuverabilities = GetTable(TableNameConstants.Set.Collection.AerialManeuverability);
 
-            var racesWithAerialSpeed = aerialSpeeds.Where(s => s.Value.Single() != "0").Select(s => s.Key);
+            var racesWithAerialSpeed = aerialSpeeds.Where(s => DataHelper.Parse<TypeAndAmountDataSelection>(s.Value.Single()).Roll != "0").Select(s => s.Key);
 
             Assert.That(racesWithAerialSpeed, Is.SubsetOf(aerialManeuverabilities.Keys));
 

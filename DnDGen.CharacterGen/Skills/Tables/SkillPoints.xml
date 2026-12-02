@@ -3,270 +3,270 @@
 <collections>
   <collection>
     <name>Adept</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Aquatic Elf</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Aristocrat</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Azer</name>
-    <entry>8</entry>
+    <entry>@8</entry>
   </collection>
   <collection>
     <name>Barbarian</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Bard</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Blue Slaad</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Bugbear</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Centaur</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Cleric</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Cloud Giant</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Commoner</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Death Slaad</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Derro</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Doppelganger</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Druid</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Expert</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Fighter</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Fire Giant</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Frost Giant</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Gargoyle</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Githyanki</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Githzerai</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Gnoll</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Goblin</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Gray Slaad</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Green Slaad</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Grimlock</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Harpy</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Hill Giant</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Hobgoblin</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Hound Archon</name>
-    <entry>8</entry>
+    <entry>@8</entry>
   </collection>
   <collection>
     <name>Janni</name>
-    <entry>8</entry>
+    <entry>@8</entry>
   </collection>
   <collection>
     <name>Kapoacinth</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Kobold</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Kuo-toa</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Lizardfolk</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Locathah</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Merfolk</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Merrow</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Mind Flayer</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Monk</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Minotaur</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
 	<collection>
 		<name>Mummy</name>
-		<entry>4</entry>
+		<entry>@4</entry>
 	</collection>
   <collection>
     <name>Ogre</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Ogre Mage</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Orc</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Paladin</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Pixie</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Rakshasa</name>
-    <entry>8</entry>
+    <entry>@8</entry>
   </collection>
   <collection>
     <name>Ranger</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Red Slaad</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Rogue</name>
-    <entry>8</entry>
+    <entry>@8</entry>
   </collection>
   <collection>
     <name>Sahuagin</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Satyr</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Scorpionfolk</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Scrag</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Sorcerer</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Stone Giant</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Storm Giant</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Troglodyte</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Troll</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Warrior</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Wizard</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Yuan-ti Abomination</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Yuan-ti Halfblood</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Yuan-ti Pureblood</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
 </collections>
