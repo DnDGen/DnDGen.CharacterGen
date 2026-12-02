@@ -554,13 +554,13 @@ level), and ages (by race).
   - **Stale setup (completed):** removed the catch-all `SelectAllFrom(It.IsAny<string>())` mock from
     `SkillsGeneratorTests.Setup`; `SkillsGenerator` has no such call site. The evidence is recorded
     under Removals in [spec.md](spec.md).
-  - **GroupConstants trace:** `Favored Enemies` is a runtime focus key in `FeatFoci.xml` and
-    `ClassFeatData.xml`, read through the feat-focus data path. `Manual Crossbows` is a
-    `FocusType` in `AdditionalFeatData.xml` and is returned as the generated feat focus. Keep both
-    constants. `Needs Ammunition` has no production-code or table-data reference beyond its
-    declaration and constant test, so it is unused and approved for removal. All 68
-    `TableNameConstants` and 50 `DataIndexConstants` declarations were checked and have production
-    references.
+  - **GroupConstants trace (completed):** `Favored Enemies` is a runtime focus key in `FeatFoci.xml`
+    and `ClassFeatData.xml`, consumed through `FeatFocusGenerator`; keep it. `Manual Crossbows` is a
+    `FocusType` in `AdditionalFeatData.xml`; `FeatFocusGenerator` returns literal focus types that
+    are not FeatFoci collection keys, so keep it. `Needs Ammunition` has no production-code or table
+    data reference beyond its declaration and test, and no active original purpose could be found
+    in repository history; removed the constant and its test case. All 68 `TableNameConstants` and
+    50 `DataIndexConstants` declarations were checked and have production references.
   - **Other per-name tables:** the remaining candidates from the scan (`HasSpecialistFields`,
     `KnowsAdditionalSpells`, `LevelNPower`, formattable base-race/metarace and character-class
     tables, and age-roll tables) use Percentile/BooleanPercentile selectors. Per the maintainer's

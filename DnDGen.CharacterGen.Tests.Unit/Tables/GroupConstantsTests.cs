@@ -26,7 +26,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
         [TestCase(GroupConstants.ManualCrossbows, "Manual Crossbows")]
         [TestCase(GroupConstants.Monsters, "Monsters")]
         [TestCase(GroupConstants.NaturalArmor, "Natural Armor")]
-        [TestCase(GroupConstants.NeedsAmmunition, "Needs Ammunition")]
         [TestCase(GroupConstants.NPCs, "NPCs")]
         [TestCase(GroupConstants.PhysicalCombat, "Physical Combat")]
         [TestCase(GroupConstants.Players, "Players")]

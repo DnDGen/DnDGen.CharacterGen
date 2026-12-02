@@ -22,7 +22,6 @@
         public const string ManualCrossbows = "Manual Crossbows";
         public const string Monsters = "Monsters";
         public const string NaturalArmor = "Natural Armor";
-        public const string NeedsAmmunition = "Needs Ammunition";
         public const string NPCs = "NPCs";
         public const string PhysicalCombat = "Physical Combat";
         public const string Players = "Players";
