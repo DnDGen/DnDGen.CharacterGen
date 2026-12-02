@@ -180,6 +180,28 @@
   main gain, racial deduplication, is in the tables most likely to go when CharacterGen consumes
   CreatureGen.
 
+## R10: Adjustment families become typed tables (Clarifications, 2026-12-02)
+
+- **Decision**: Commit 7 converts the 16 single `Set.Adjustments` tables to `@N`. Commit 7b turns
+  each of the 7 formattable families (490 tables) into one table keyed by the formattable part,
+  with the old collection name as `TypeAndAmountDataSelection.Type`, and converts `CohortLevels`.
+- **Findings** (one integer per entry throughout):
+
+  | Family | Tables | Formattable part | Collections | Entry |
+  |---|---|---|---|---|
+  | `{0}AbilityAdjustments` (race and age share the format) | 89 | 85 races (`""` for no metarace), 4 ages | the 6 abilities | −6 to 28 |
+  | `{0}Heights` | 2 | Male, Female | 71 base races | inches |
+  | `{0}Weights` | 2 | Male, Female | 71 base races | pounds |
+  | `Level{0}{1}SpellsPerDay` | 160 | level 1–20, 8 casting classes | spell levels `"0"`–`"9"` (6 tables empty) | 0–6 |
+  | `Level{0}{1}KnownSpells` | 160 | as above | as above (6 empty) | 0–9 |
+  | `Level{0}FollowerQuantities` | 6 | follower level 1–6 | leadership scores `"1"`–`"25"` | 0–135 |
+  | `{0}Ages` | 71 | base race | the 4 age categories | years |
+
+  - Heights and weights are keyed by gender today; the natural key is the race, typed by gender.
+  - The spell tables have two formattable parts (level and class); 7b settles the key.
+- **Why split by table, not by step**: converting all 507 to `@N` and then merging the 490 would
+  rewrite those tables, their readers, and their fixtures twice.
+
 ## R6: Commit order (Clarifications Q2)
 
 - **Decision**: Smallest first, adjustments last. Each commit is green and is reviewed before the

@@ -117,13 +117,16 @@ passes quickstart Q1–Q4.
    - Code: the three feat generators read through `ICollectionDataSelector<T>.SelectFrom`;
      `IFeatsSelector`, `FeatsSelector`, `FeatSelectorTests`, and the formatted table names are
      deleted.
-7. **Adjustments: `ICollectionTypeAndAmountSelector`.**
-   - Tables: the 507 remaining tables become `@N` by script; the `AdjustmentsTests` base asserts
-     `TypeAndAmountDataSelection` as CreatureGen's does.
-   - Code: every reader moves over (19 source files, including `AbilityAdjustmentsSelector`,
-     `LeadershipSelector`, and `RandomizerVerifier`); the 32
-     `Mock<IAdjustmentsSelector>` fixtures move to `Mock<ICollectionTypeAndAmountSelector>`;
-     `IAdjustmentsSelector`, `AdjustmentsSelector`, and their tests are deleted.
+7. **Adjustments, the 16 single tables: `ICollectionTypeAndAmountSelector` (R10).**
+   - Tables: the 16 `Set.Adjustments` tables (all but `CohortLevels`) become `@N` by script; the
+     `AdjustmentsTests` base asserts `TypeAndAmountDataSelection` for them, as CreatureGen's does.
+   - Code: their readers (12 source files) and unit fixtures move over.
+7b. **Consolidate the adjustment families into typed tables (R10).**
+   - Tables: the 490 formattable tables become one table per family, keyed by the formattable
+     part, with the old collection name as each entry's `Type`. `CohortLevels` becomes `@N`.
+   - Code: `AbilityAdjustmentsSelector`, `SpellsGenerator`, `LeadershipSelector`, and
+     `RaceGenerator`'s family reads move over; `IAdjustmentsSelector`, `AdjustmentsSelector`, and
+     their tests are deleted.
 8. **17.0.0 release notes.** `<PackageReleaseNotes>` adds the Infrastructure selectors and the
    removed `RequiredSkillSelection`.
 

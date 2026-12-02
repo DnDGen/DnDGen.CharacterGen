@@ -84,6 +84,15 @@ III.1.b (replace outdated patterns with the agreed ones).
   `SelectFrom(Config.Name, table, key)`, so the generators take the data selectors directly, and
   `IFeatsSelector`, `FeatsSelector`, and their tests are deleted (commit 6b).
 
+### Session 2026-12-02
+
+- Q: Should the formattable adjustment families be consolidated like the feat tables? → A: Yes.
+  Each family's collection name is really a type, so each family becomes one typed table keyed by
+  its formattable part (R10). It is its own commit, 7b, after commit 7 converts the 16 single
+  tables to `@N`: split by table, so no table, reader, or fixture is rewritten twice.
+  `CohortLevels` moves to 7b, because `LeadershipSelector` reads it and the follower tables through
+  one method.
+
 ### Removals (II.2.c)
 
 II.2.c lets something that can never run be removed only after showing three things: why it can't

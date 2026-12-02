@@ -415,79 +415,70 @@ selectors.
 - [X] T105 Commit and stop: "Consolidate the feat data tables, and read them without
   FeatsSelector". Wait for the maintainer's review.
 
-## Phase 7: Adjustments: `ICollectionTypeAndAmountSelector` (commit 7)
+## Phase 7: Adjustments, the 16 single tables: `ICollectionTypeAndAmountSelector` (commit 7)
 
-**Goal**: The 507 name-to-number tables are `@N` rows read through
-`ICollectionTypeAndAmountSelector`, and `IAdjustmentsSelector` is gone.
+**Goal**: The 16 single adjustment tables (`TableNameConstants.Set.Adjustments`, less
+`CohortLevels`) are `@N` rows read through `ICollectionTypeAndAmountSelector` (split decided
+2026-12-02, R10). The 7 formattable families and `CohortLevels` are Phase 7b.
 
-**Independent test**: All 507 `AdjustmentsTests` fixtures pass, untouched, through the rebased
-base. Every unit fixture passes with `Mock<ICollectionTypeAndAmountSelector>`.
+**Independent test**: The 16 tables' `AdjustmentsTests` fixtures pass, untouched, through the
+rebased base. Every unit fixture that reads them passes with `Mock<ICollectionTypeAndAmountSelector>`.
 
 ### Tests first
 
-- [ ] T066 [US2] Rebase `Adjustment(string name, int adjustment)` in
-  `DnDGen.CharacterGen.Tests.Integration.Tables/AdjustmentsTests.cs` to assert the one entry
-  `DataHelper.Parse(new TypeAndAmountDataSelection { Type = string.Empty, Roll = adjustment.ToString() })`,
-  as CreatureGen's `AdjustmentsTests` does. Fixtures don't change.
-- [ ] T067 [US2] Replace `Mock<IAdjustmentsSelector>` with `Mock<ICollectionTypeAndAmountSelector>`
-  in each fixture below. `SelectFrom(table, name)` setups become
-  `SelectOneFrom(Config.Name, table, name)` returning
-  `new TypeAndAmountDataSelection { AmountAsDouble = n }`. `SelectAllFrom(table)` setups return
-  `Dictionary<string, IEnumerable<TypeAndAmountDataSelection>>`.
-  - `DnDGen.CharacterGen.Tests.Unit/Abilities/Selectors/AbilityAdjustmentsSelectorTests.cs`
-  - `DnDGen.CharacterGen.Tests.Unit/CharacterClasses/CharacterClassGeneratorTests.cs`
-  - `DnDGen.CharacterGen.Tests.Unit/Combats/ArmorClassGeneratorTests.cs`
-  - `DnDGen.CharacterGen.Tests.Unit/Combats/CombatGeneratorTests.cs`
-  - `DnDGen.CharacterGen.Tests.Unit/Combats/HitPointsGeneratorTests.cs`
-  - `DnDGen.CharacterGen.Tests.Unit/Feats/AdditionalFeatsGeneratorTests.cs`
-  - `DnDGen.CharacterGen.Tests.Unit/Feats/RacialFeatsGeneratorTests.cs`
-  - `DnDGen.CharacterGen.Tests.Unit/Leaders/LeadershipGeneratorTests.cs`
-  - `DnDGen.CharacterGen.Tests.Unit/Leaders/Selectors/LeadershipSelectorTests.cs`
-  - `DnDGen.CharacterGen.Tests.Unit/Magics/AnimalGeneratorTests.cs`
-  - `DnDGen.CharacterGen.Tests.Unit/Magics/MagicGeneratorTests.cs`
-  - `DnDGen.CharacterGen.Tests.Unit/Magics/SpellsGeneratorTests.cs`
-  - `DnDGen.CharacterGen.Tests.Unit/Races/RaceGeneratorTests.cs`
-  - `DnDGen.CharacterGen.Tests.Unit/Skills/SkillsGeneratorTests.cs`
-  - `DnDGen.CharacterGen.Tests.Unit/Verifiers/RandomizerVerifierTests.cs`
-  - `FeatSelectorTests.cs` stays until Phase 6b (T102)
-- [ ] T068 [US2] In `DnDGen.CharacterGen.Tests.Integration.IoC/Modules/SelectorsModuleTests.cs`,
-  remove `AssertNotSingleton<IAdjustmentsSelector>()`. Switch
-  `DnDGen.CharacterGen.Tests.Integration.IoC/Factories/LeadershipGeneratorFactory.cs` to
-  `ICollectionTypeAndAmountSelector`.
+- [ ] T066 [US2] Add `AssertTypeAndAmount(name, int)`-style support to
+  `DnDGen.CharacterGen.Tests.Integration.Tables/AdjustmentsTests.cs` for converted tables: the
+  collection is exactly `DataHelper.Parse(new TypeAndAmountDataSelection { Type = string.Empty, Roll = amount })`,
+  as CreatureGen's `AdjustmentsTests` does. The 16 fixtures assert through it; the family
+  fixtures keep the old assertion until 7b. Drop the unused `TrueString` and `FalseString`.
+- [ ] T067 [US2] In each unit fixture that reads the 16 tables, mock
+  `ICollectionTypeAndAmountSelector`: `SelectFrom(table, name)` setups become
+  `SelectOneFrom(Config.Name, table, name)` returning `{ Type = "", AmountAsDouble = n }`, and
+  `SelectAllFrom(table)` setups return one-item lists, converted at call time so later changes to a
+  test's dictionary still count. A fixture that relied on an unmatched read returning 0 gets an
+  explicit catch-all in `Setup`. One shared helper in the unit project builds the selections.
+  Fixtures: `CharacterClassGeneratorTests`, `ArmorClassGeneratorTests`, `CombatGeneratorTests`,
+  `HitPointsGeneratorTests`, `AdditionalFeatsGeneratorTests`, `RacialFeatsGeneratorTests`,
+  `LeadershipGeneratorTests`, `AnimalGeneratorTests`, `MagicGeneratorTests`, `RaceGeneratorTests`,
+  `SkillsGeneratorTests`, `RandomizerVerifierTests`.
+- [ ] T068 [US2] Update `DnDGen.CharacterGen.Tests.Integration.IoC/Factories/LeadershipGeneratorFactory.cs`
+  for `LeadershipGenerator`'s new dependency.
 - [ ] T069 [US2] Run T066–T068 and confirm they fail for the expected reason
 
 ### Implementation
 
-- [ ] T070 [US2] Rewrite the 507 adjustment tables (the families in spec row 1): each
-  `<entry>N</entry>` becomes `<entry>@N</entry>`. The script asserts each table had exactly one
-  integer per row before rewriting (research R3).
-- [ ] T071 [US2] Switch every reader to `ICollectionTypeAndAmountSelector`:
+- [ ] T070 [US2] Rewrite the 16 tables: each `<entry>N</entry>` becomes `<entry>@N</entry>`. The
+  script asserts each had exactly one integer per row (R3).
+- [ ] T071 [US2] Switch their readers to `ICollectionTypeAndAmountSelector`:
   `SelectOneFrom(Config.Name, table, name).Amount`, or `SelectAllFrom(Config.Name, table)` with
-  `.Single().Amount`. Files:
-  - `DnDGen.CharacterGen/Abilities/Selectors/AbilityAdjustmentsSelector.cs`
-  - `DnDGen.CharacterGen/CharacterClasses/CharacterClassGenerator.cs`
-  - `DnDGen.CharacterGen/Combats/ArmorClassGenerator.cs`
-  - `DnDGen.CharacterGen/Combats/CombatGenerator.cs`
-  - `DnDGen.CharacterGen/Combats/HitPointsGenerator.cs`
-  - `DnDGen.CharacterGen/Feats/AdditionalFeatsGenerator.cs`
-  - `DnDGen.CharacterGen/Feats/RacialFeatsGenerator.cs`
-  - `DnDGen.CharacterGen/Leaders/LeadershipGenerator.cs`
-  - `DnDGen.CharacterGen/Leaders/Selectors/LeadershipSelector.cs` (score banding unchanged)
-  - `DnDGen.CharacterGen/Magics/AnimalGenerator.cs`
-  - `DnDGen.CharacterGen/Magics/MagicGenerator.cs`
-  - `DnDGen.CharacterGen/Magics/SpellsGenerator.cs`
-  - `DnDGen.CharacterGen/Races/RaceGenerator.cs`
-  - `DnDGen.CharacterGen/Skills/SkillsGenerator.cs`
-  - `DnDGen.CharacterGen/Verifiers/RandomizerVerifier.cs`
-  - `FeatsSelector.cs`, if it survived
-- [ ] T072 [US2] Delete these, and remove the `IAdjustmentsSelector` binding from
-  `SelectorsModule.cs`:
-  - `DnDGen.CharacterGen/Selectors/AdjustmentsSelector.cs`
-  - `DnDGen.CharacterGen/Selectors/IAdjustmentsSelector.cs`
-  - `DnDGen.CharacterGen.Tests.Unit/Selectors/AdjustmentsSelectorTests.cs`
-- [ ] T073 [US3] Verify
-- [ ] T074 Commit and stop: "Read adjustments through ICollectionTypeAndAmountSelector". Wait for
-  the maintainer's review.
+  `.Single().Amount`. Files: `CharacterClassGenerator`, `ArmorClassGenerator`, `CombatGenerator`,
+  `HitPointsGenerator`, `AdditionalFeatsGenerator`, `RacialFeatsGenerator`, `LeadershipGenerator`,
+  `AnimalGenerator`, `MagicGenerator`, `RaceGenerator` (its single-table reads only),
+  `SkillsGenerator`, `RandomizerVerifier`.
+- [ ] T072 [US3] Verify
+- [ ] T073 Commit and stop: "Read the single adjustment tables through
+  ICollectionTypeAndAmountSelector". Wait for the maintainer's review.
+
+## Phase 7b: Consolidate the adjustment families into typed tables (commit 7b)
+
+**Goal**: The 490 formattable adjustment tables become one typed table per family, keyed by
+the formattable part, with the old collection name as each entry's `Type` (R10). `CohortLevels`
+converts with `LeadershipSelector`. `IAdjustmentsSelector` and `AdjustmentsSelector` are deleted.
+
+Families (R10): ability adjustments (by race or age), heights and weights (by race, typed by
+gender), spells per day and known spells (by class and level), follower quantities (by follower
+level), and ages (by race).
+
+- [ ] T107 [US2] Settle each family's key and type, notably the class-and-level key for the spell
+  tables (CreatureGen's precedent first), and get the test list approved.
+- [ ] T108 [US2] Tests first: one fixture per new table with a `[OneTimeSetUp]` dictionary, as
+  Phase 6b; unit fixtures for `AbilityAdjustmentsSelector`, `SpellsGenerator`, `RaceGenerator`
+  (heights, weights, ages), `LeadershipSelector`; remove the `IAdjustmentsSelector` IoC case.
+- [ ] T109 [US2] Merge the tables by script, switch the readers, delete the formattable names,
+  `IAdjustmentsSelector`, `AdjustmentsSelector`, `AdjustmentsSelectorTests`, and the binding.
+- [ ] T110 [US3] Verify
+- [ ] T111 Commit and stop: "Consolidate the adjustment families into typed tables". Wait for the
+  maintainer's review.
 
 ## Phase 8: Polish: release notes and final checks (commit 8)
 
@@ -572,6 +563,7 @@ per-tier comparison (`gaps.py`):*
 | Phase 6 | 100.00% (4,145 / 4,145) | 100.00% (1,160 / 1,160): none only by the random tiers |
 | Phase 6b | 100.00% (4,120 / 4,120) | 100.00% (1,062 / 1,062): none only by the random tiers. Totals fell with FeatsSelector and the per-table name formatting removed |
 | Phase 7 | | |
+| Phase 7b | | |
 
 ## Performance
 
