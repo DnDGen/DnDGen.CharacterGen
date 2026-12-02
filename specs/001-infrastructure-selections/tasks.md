@@ -530,19 +530,43 @@ level), and ages (by race).
   17.0.0. Add that tables are read through DnDGen.Infrastructure's data and type-and-amount
   selectors, and that the public `RequiredSkillSelection` was removed
   ([contracts/public-api.md](contracts/public-api.md)).
-- [ ] T106 Cleanup scan, after Phase 7b, before the release notes. Look for and list, with evidence,
-  for the maintainer to decide:
-  - already found: the 8 `{CLASS}SpellLevels` collection tables, alone in their `Known/<Class>/`
-    folders, could be one table keyed by class (6b shape);
-  - already found: the 5 `DnDGen.CharacterGen.Tests.Integration.IoC/Factories/` files, all
-    `Compile Remove`d; the stale `SelectAllFrom(It.IsAny<string>())` mock in `SkillsGeneratorTests`;
-  - dead constants (`TableNameConstants`, `GroupConstants`, `DataIndexConstants`, and others) with
-    no reader outside their own tests;
-  - dead tables: embedded tables no code reads, and collections or entries no code reads;
-  - consolidation opportunities like Phase 6b's: families of per-name tables that could be one
-    keyed table, and selectors that only wrap one `Select*From`.
+- [X] T106 Cleanup scan completed after Phase 7b and before release notes. Candidates for the
+  maintainer to decide; nothing was removed:
+  - **Spell-level consolidation:** `TableNameConstants.Formattable.Collection.CLASSSpellLevels`
+    names 38 XML tables under `Magics/Tables/Spells/Known`: 8 base-class tables (Adept, Bard,
+    Cleric, Druid, Paladin, Ranger, Sorcerer, Wizard) plus 30 domain/school tables. `SpellsGenerator`
+    reads all of them through the same collection selector; a keyed table could consolidate this
+    family. The 8 base-class tables were already identified; the remaining 30 share the same shape.
+  - **Excluded IoC factories:**
+    `ArmorGeneratorFactory.cs`, `CollectionsMapperFactory.cs`, `LeadershipGeneratorFactory.cs`,
+    `PercentileMapperFactory.cs`, and `WeaponGeneratorFactory.cs` are all explicitly
+    `Compile Remove`d in `DnDGen.CharacterGen.Tests.Integration.IoC.csproj` (lines 27-31).
+  - **Stale setup:** `SkillsGeneratorTests.Setup` has a catch-all
+    `SelectAllFrom(It.IsAny<string>())` mock. `SkillsGenerator` makes no `SelectAllFrom` call; its
+    adjustment reads are `SelectOneFrom`, so this setup appears unused.
+  - **Potentially unused constants:** a source-reference scan found no production references to
+    `GroupConstants.FavoredEnemies`, `ManualCrossbows`, or `NeedsAmmunition` outside their
+    declaration. Tests still use these values, and data-driven production paths may consume the
+    corresponding names without naming the constants, so verify before removal. All 68
+    `TableNameConstants` and 50 `DataIndexConstants` declarations had production references.
+  - **Other per-name table families worth considering:** 16 `*HasSpecialistFields.xml` tables
+    (`CharacterClassGenerator`); 3 `*KnowsAdditionalSpells.xml` tables (`SpellsGenerator`); 30
+    `Level1Power` through `Level30Power` tables (`TreasureLevelSelector`); and 46 each of the
+    goodness/class `*BaseRaces.xml` and `*Metaraces.xml` tables (the formattable selectors in
+    `BaseRaceRandomizerBase` and `ForcableMetaraceBase`). They have corresponding table fixtures;
+    whether consolidation is worth the model/test churn is a maintainer decision. The 3
+    goodness-specific `*CharacterClasses.xml` tables and 4 age-roll tables are smaller candidates.
+  - **Dead tables/entries:** all 246 XML files are explicitly embedded and the tables-test project
+    has 260 C# sources. A basename/fixture cross-check found no confirmed unreferenced resource;
+    it does not prove individual rows are consumed, and no specific unreferenced entry was
+    established. `Self-TaughtAgeRolls.xml` is a basename-search exception because its fixture is named
+    `SelfTaughtAgeRollsTests`, but the matching fixture exists. No row-level removals are proposed
+    without a reader/test trace.
+  - **Pass-through selectors:** reviewed `AbilityAdjustmentsSelector`, `LanguageCollectionsSelector`,
+    `LeadershipSelector`, and `TreasureLevelSelector`; each composes, transforms, or applies domain
+    rules in addition to selecting, so no selector that only wraps one `Select*From` was identified.
 
-  Agreed removals go in their own commit, with II.2.c evidence in spec.md's Removals.
+  Any agreed removal goes in its own commit, with II.2.c evidence in spec.md's Removals.
 - [ ] T079 Commit and stop: "17.0.0 release notes: Infrastructure selectors". Wait for the
   maintainer's review before the pull request is opened.
 
