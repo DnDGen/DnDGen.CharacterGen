@@ -510,10 +510,9 @@ level), and ages (by race).
   and Infrastructure. The median per-test generator geometric mean is 114.09 versus 133.54 on
   `main` (-14.6%), outside the plan's ±10% unchanged range; this performance goal needs maintainer
   review before Phase 8 can be considered fully successful.
-- [ ] T077 [US1] Confirm the integration and stress test sources are unchanged since `0346d8eb`,
-  apart from the documented `LeadershipGeneratorTests.cs` exception below. Check the full diff with
-  `git diff 0346d8eb -- DnDGen.CharacterGen.Tests.Integration DnDGen.CharacterGen.Tests.Integration.Stress`;
-  the two test-project file changes listed below are package metadata, not test-source changes.
+- [X] T077 [US1] Confirmed against `0346d8eb`: the only integration/stress test-source change is
+  the documented `LeadershipGeneratorTests.cs` exception below. The full diff contains exactly
+  those three documented files; the other two changes are package metadata, not test-source changes.
   - **Intentional test exception** (`219e817c`):
     `DnDGen.CharacterGen.Tests.Integration/Leaders/LeadershipGeneratorTests.cs` adds
     `[Repeat(100)]` to the three follower-generation cases to make random flakiness easier to expose.
