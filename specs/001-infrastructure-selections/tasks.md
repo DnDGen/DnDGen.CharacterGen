@@ -506,9 +506,23 @@ level), and ages (by race).
   This measure is independent of the time limit. Duration isn't, because the stressor runs to a
   fixed time budget. `main` is the "before": the current branch already carries the newer RollGen
   and Infrastructure.
-- [ ] T077 [US1] Confirm every integration and stress test file is unchanged since `0346d8eb`
-  (`git diff 0346d8eb -- DnDGen.CharacterGen.Tests.Integration DnDGen.CharacterGen.Tests.Integration.Stress`),
-  so SC-002 holds as written
+- [ ] T077 [US1] Confirm the integration and stress test sources are unchanged since `0346d8eb`,
+  apart from the documented `LeadershipGeneratorTests.cs` exception below. Check the full diff with
+  `git diff 0346d8eb -- DnDGen.CharacterGen.Tests.Integration DnDGen.CharacterGen.Tests.Integration.Stress`;
+  the two test-project file changes listed below are package metadata, not test-source changes.
+  - **Intentional test exception** (`219e817c`):
+    `DnDGen.CharacterGen.Tests.Integration/Leaders/LeadershipGeneratorTests.cs` adds
+    `[Repeat(100)]` to the three follower-generation cases to make random flakiness easier to expose.
+    `SomeFollowersHappen` now calls `GenerateLeadership(14, 2, ...)` and requires level 3 followers;
+    `FollowersHappen` asserts levels 3-6 are zero, while `SomeFollowersHappen` requires levels 1-3
+    and excludes level 6. These expectations distinguish the outcomes represented in `Followers.xml`;
+    they are not a production behavior change.
+  - **Package-update exceptions** (`4244eb10`):
+    `DnDGen.CharacterGen.Tests.Integration/DnDGen.CharacterGen.Tests.Integration.csproj` and
+    `DnDGen.CharacterGen.Tests.Integration.Stress/DnDGen.CharacterGen.Tests.Integration.Stress.csproj`
+    update `NUnit3TestAdapter` from 6.3.1 to 6.4.0. These are dependency updates, not test changes.
+  Verify that no other integration or stress test sources changed, so SC-002 holds apart from the
+  intentional test-maintenance exception above.
 - [ ] T078 Update `<PackageReleaseNotes>` in `DnDGen.CharacterGen/DnDGen.CharacterGen.csproj` for
   17.0.0. Add that tables are read through DnDGen.Infrastructure's data and type-and-amount
   selectors, and that the public `RequiredSkillSelection` was removed
