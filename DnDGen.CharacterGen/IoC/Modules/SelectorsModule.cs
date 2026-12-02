@@ -19,7 +19,6 @@ namespace DnDGen.CharacterGen.IoC.Modules
             Kernel.BindDataSelection<SkillDataSelection>();
 
             Bind<ILanguageCollectionsSelector>().To<LanguageCollectionsSelector>();
-            Bind<IAdjustmentsSelector>().To<AdjustmentsSelector>();
             Bind<IAbilityAdjustmentsSelector>().To<AbilityAdjustmentsSelector>();
             Bind<ILeadershipSelector>().To<LeadershipSelector>();
             Bind<ITreasureLevelSelector>().To<TreasureLevelSelector>();

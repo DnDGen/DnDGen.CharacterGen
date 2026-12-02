@@ -475,15 +475,21 @@ Families (R10): ability adjustments (by race or age), heights and weights (by ra
 gender), spells per day and known spells (by class and level), follower quantities (by follower
 level), and ages (by race).
 
-- [ ] T107 [US2] Settle each family's key and type, notably the class-and-level key for the spell
-  tables (CreatureGen's precedent first), and get the test list approved.
-- [ ] T108 [US2] Tests first: one fixture per new table with a `[OneTimeSetUp]` dictionary, as
+- [X] T107 [US2] Settle each family's key and type (R10): 7 tables, `AbilityAdjustments`,
+  `Heights`, `Weights`, `SpellsPerDay`, `KnownSpells` (`"{Class}:{Level}"`), `Followers` (by
+  leadership score, with `Cohort` folded in), and `Ages`.
+- [X] T108 [US2] Tests first: one fixture per new table with a `[OneTimeSetUp]` dictionary, as
   Phase 6b; unit fixtures for `AbilityAdjustmentsSelector`, `SpellsGenerator`, `RaceGenerator`
   (heights, weights, ages), `LeadershipSelector`; remove the `IAdjustmentsSelector` IoC case.
-- [ ] T109 [US2] Merge the tables by script, switch the readers, delete the formattable names,
+- [X] T109 [US2] Merge the tables by script, switch the readers, delete the formattable names,
   `IAdjustmentsSelector`, `AdjustmentsSelector`, `AdjustmentsSelectorTests`, and the binding.
-- [ ] T110 [US3] Verify
-- [ ] T111 Commit and stop: "Consolidate the adjustment families into typed tables". Wait for the
+- Also: the tables tests build on the maintainer's `TypeAndAmountTests` base (renamed in
+  `ddac5365`), which gains `AssertTypesAndAmounts`. The cross tests for spells, ability
+  adjustments, and ages fold into their fixtures as superset checks of the table's keys, as in
+  Phase 6b. `LeadershipSelector` reads `Followers` once per call: it applies today's banding to
+  the score keys (above the highest, the highest; below the lowest, all 0).
+- [X] T110 [US3] Verify
+- [X] T111 Commit and stop: "Consolidate the adjustment families into typed tables". Wait for the
   maintainer's review.
 
 ## Phase 8: Polish: release notes and final checks (commit 8)
@@ -571,7 +577,7 @@ per-tier comparison (`gaps.py`):*
 | Phase 6 | 100.00% (4,145 / 4,145) | 100.00% (1,160 / 1,160): none only by the random tiers |
 | Phase 6b | 100.00% (4,120 / 4,120) | 100.00% (1,062 / 1,062): none only by the random tiers. Totals fell with FeatsSelector and the per-table name formatting removed |
 | Phase 7 | 100.00% (4,126 / 4,126) | 100.00% (1,172 / 1,172): none only by the random tiers |
-| Phase 7b | | |
+| Phase 7b | 100.00% (4,108 / 4,108) | 100.00% (1,192 / 1,192): none only by the random tiers. Fewer lines with AdjustmentsSelector removed |
 
 ## Performance
 

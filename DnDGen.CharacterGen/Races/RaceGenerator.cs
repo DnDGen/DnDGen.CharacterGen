@@ -16,7 +16,6 @@ namespace DnDGen.CharacterGen.Races
     {
         private readonly IPercentileSelector percentileSelector;
         private readonly ICollectionSelector collectionsSelector;
-        private readonly IAdjustmentsSelector adjustmentsSelector;
         private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
         private readonly Dice dice;
 
@@ -25,13 +24,11 @@ namespace DnDGen.CharacterGen.Races
 
         public RaceGenerator(IPercentileSelector percentileSelector,
             ICollectionSelector collectionsSelector,
-            IAdjustmentsSelector adjustmentsSelector,
             ICollectionTypeAndAmountSelector typeAndAmountSelector,
             Dice dice)
         {
             this.percentileSelector = percentileSelector;
             this.collectionsSelector = collectionsSelector;
-            this.adjustmentsSelector = adjustmentsSelector;
             this.typeAndAmountSelector = typeAndAmountSelector;
             this.dice = dice;
 
@@ -75,15 +72,19 @@ namespace DnDGen.CharacterGen.Races
             race.MaximumAge = DetermineMaximumAge(race);
             race.Age = DetermineAge(race, characterClass);
 
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.GENDERHeights, race.Gender);
-            var baseHeight = adjustmentsSelector.SelectFrom(tableName, race.BaseRace);
+            var baseHeight = typeAndAmountSelector
+                .SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.Heights, race.BaseRace)
+                .Single(h => h.Type == race.Gender)
+                .Amount;
             var heightModifier = RollModifier(race, TableNameConstants.Set.Collection.HeightRolls);
 
             race.Height.Value = baseHeight + heightModifier;
             race.Height.Description = GetHeightDescription(race, heightModifier);
 
-            tableName = string.Format(TableNameConstants.Formattable.Adjustments.GENDERWeights, race.Gender);
-            var baseWeight = adjustmentsSelector.SelectFrom(tableName, race.BaseRace);
+            var baseWeight = typeAndAmountSelector
+                .SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.Weights, race.BaseRace)
+                .Single(w => w.Type == race.Gender)
+                .Amount;
             var weightModifier = RollModifier(race, TableNameConstants.Set.Collection.WeightRolls);
 
             race.Weight.Value = baseWeight + heightModifier * weightModifier;
@@ -287,8 +288,7 @@ namespace DnDGen.CharacterGen.Races
             if (undead.Contains(race.Metarace))
                 return RaceConstants.Ages.Ageless;
 
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.RACEAges, race.BaseRace);
-            var ages = adjustmentsSelector.SelectAllFrom(tableName);
+            var ages = GetAges(race.BaseRace);
 
             var oldestAgeGroup = GetOldestAgeGroup(ages);
             return ages[oldestAgeGroup] + dice.Roll(maximumAgeRoll).AsSum();
@@ -301,8 +301,7 @@ namespace DnDGen.CharacterGen.Races
 
         private int GetAgeInYears(Race race, CharacterClass characterClass)
         {
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.RACEAges, race.BaseRace);
-            var adultAge = adjustmentsSelector.SelectFrom(tableName, RaceConstants.Ages.Adulthood);
+            var adultAge = GetAges(race.BaseRace)[RaceConstants.Ages.Adulthood];
             var additionalAge = GetAdditionalAge(race.BaseRace, characterClass);
             var ageInYears = adultAge + additionalAge;
 
@@ -328,8 +327,7 @@ namespace DnDGen.CharacterGen.Races
 
         private string GetAgeDescription(Race race, int ageInYears)
         {
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.RACEAges, race.BaseRace);
-            var ages = adjustmentsSelector.SelectAllFrom(tableName);
+            var ages = GetAges(race.BaseRace);
 
             if (ageInYears >= ages[RaceConstants.Ages.Venerable] && ages[RaceConstants.Ages.Venerable] != RaceConstants.Ages.Ageless)
                 return RaceConstants.Ages.Venerable;
@@ -377,6 +375,13 @@ namespace DnDGen.CharacterGen.Races
             }
 
             return prototypes;
+        }
+
+        private Dictionary<string, int> GetAges(string baseRace)
+        {
+            return typeAndAmountSelector
+                .SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.Ages, baseRace)
+                .ToDictionary(a => a.Type, a => a.Amount);
         }
     }
 }

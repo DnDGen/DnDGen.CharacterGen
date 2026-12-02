@@ -6,13 +6,17 @@
         {
             internal static class Adjustments
             {
+                public const string AbilityAdjustments = "AbilityAdjustments";
                 public const string AerialSpeeds = "AerialSpeeds";
+                public const string Ages = "Ages";
                 public const string ArcaneSpellFailures = "ArcaneSpellFailures";
                 public const string ChallengeRatings = "ChallengeRatings";
                 public const string PCChallengeRatingAdjustments = "PCChallengeRatingAdjustments";
                 public const string NPCChallengeRatingAdjustments = "NPCChallengeRatingAdjustments";
                 public const string ClassHitDice = "ClassHitDice";
-                public const string CohortLevels = "CohortLevels";
+                public const string Followers = "Followers";
+                public const string Heights = "Heights";
+                public const string KnownSpells = "KnownSpells";
                 public const string LandSpeeds = "LandSpeeds";
                 public const string LeadershipModifiers = "LeadershipModifiers";
                 public const string LevelAdjustments = "LevelAdjustments";
@@ -22,7 +26,9 @@
                 public const string SizeModifiers = "SizeModifiers";
                 public const string SkillPoints = "SkillPoints";
                 public const string SpecialistFieldQuantities = "SpecialistFieldQuantities";
+                public const string SpellsPerDay = "SpellsPerDay";
                 public const string SwimSpeeds = "SwimSpeeds";
+                public const string Weights = "Weights";
             }
 
             internal static class Collection
@@ -78,18 +84,6 @@
 
         internal static class Formattable
         {
-            internal static class Adjustments
-            {
-                public const string RACEAbilityAdjustments = "{0}AbilityAdjustments";
-                public const string AGEAbilityAdjustments = "{0}AbilityAdjustments";
-                public const string GENDERHeights = "{0}Heights";
-                public const string GENDERWeights = "{0}Weights";
-                public const string LevelXCLASSSpellsPerDay = "Level{0}{1}SpellsPerDay";
-                public const string LevelXCLASSKnownSpells = "Level{0}{1}KnownSpells";
-                public const string LevelXFollowerQuantities = "Level{0}FollowerQuantities";
-                public const string RACEAges = "{0}Ages";
-            }
-
             internal static class Collection
             {
                 public const string CLASSTYPEAgeRolls = "{0}AgeRolls";

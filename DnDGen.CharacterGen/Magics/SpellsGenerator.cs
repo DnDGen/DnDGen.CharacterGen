@@ -1,6 +1,5 @@
 ﻿using DnDGen.CharacterGen.Abilities;
 using DnDGen.CharacterGen.CharacterClasses;
-using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
@@ -13,13 +12,13 @@ namespace DnDGen.CharacterGen.Magics
     internal class SpellsGenerator : ISpellsGenerator
     {
         private readonly ICollectionSelector collectionsSelector;
-        private readonly IAdjustmentsSelector adjustmentsSelector;
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
         private readonly IPercentileSelector percentileSelector;
 
-        public SpellsGenerator(ICollectionSelector collectionsSelector, IAdjustmentsSelector adjustmentsSelector, IPercentileSelector percentileSelector)
+        public SpellsGenerator(ICollectionSelector collectionsSelector, ICollectionTypeAndAmountSelector typeAndAmountSelector, IPercentileSelector percentileSelector)
         {
             this.collectionsSelector = collectionsSelector;
-            this.adjustmentsSelector = adjustmentsSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
             this.percentileSelector = percentileSelector;
         }
 
@@ -37,8 +36,9 @@ namespace DnDGen.CharacterGen.Magics
         private IEnumerable<SpellQuantity> GetSpellsPerDay(CharacterClass characterClass, Dictionary<string, Ability> abilities)
         {
             var levelForSpells = Math.Min(characterClass.Level, 20);
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.LevelXCLASSSpellsPerDay, levelForSpells, characterClass.Name);
-            var spellsForClass = adjustmentsSelector.SelectAllFrom(tableName);
+            var spellsForClass = typeAndAmountSelector
+                .SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.SpellsPerDay, $"{characterClass.Name}:{levelForSpells}")
+                .ToDictionary(s => s.Type, s => s.Amount);
 
             var spellAbility = collectionsSelector
                 .SelectFrom(Config.Name, TableNameConstants.Set.Collection.AbilityGroups, characterClass.Name + GroupConstants.Spellcasters)
@@ -97,8 +97,9 @@ namespace DnDGen.CharacterGen.Magics
         private IEnumerable<Spell> GetAllKnownSpells(CharacterClass characterClass, Dictionary<string, Ability> abilities)
         {
             var levelForSpells = Math.Min(characterClass.Level, 20);
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.LevelXCLASSKnownSpells, levelForSpells, characterClass.Name);
-            var knownSpellQuantitiesForClass = adjustmentsSelector.SelectAllFrom(tableName);
+            var knownSpellQuantitiesForClass = typeAndAmountSelector
+                .SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.KnownSpells, $"{characterClass.Name}:{levelForSpells}")
+                .ToDictionary(s => s.Type, s => s.Amount);
 
             var spellAbility = collectionsSelector
                 .SelectFrom(Config.Name, TableNameConstants.Set.Collection.AbilityGroups, characterClass.Name + GroupConstants.Spellcasters)
@@ -173,8 +174,9 @@ namespace DnDGen.CharacterGen.Magics
         private IEnumerable<SpellQuantity> GetKnownSpellQuantities(CharacterClass characterClass, Dictionary<string, Ability> abilities)
         {
             var levelForSpells = Math.Min(characterClass.Level, 20);
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.LevelXCLASSKnownSpells, levelForSpells, characterClass.Name);
-            var spellsForClass = adjustmentsSelector.SelectAllFrom(tableName);
+            var spellsForClass = typeAndAmountSelector
+                .SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.KnownSpells, $"{characterClass.Name}:{levelForSpells}")
+                .ToDictionary(s => s.Type, s => s.Amount);
 
             var spellAbility = collectionsSelector
                 .SelectFrom(Config.Name, TableNameConstants.Set.Collection.AbilityGroups, characterClass.Name + GroupConstants.Spellcasters)

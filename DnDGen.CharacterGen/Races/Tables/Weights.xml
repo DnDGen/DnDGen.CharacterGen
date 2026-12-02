@@ -1,0 +1,359 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<collections>
+  <collection>
+    <name>Aasimar</name>
+    <entry>Male@110</entry>
+    <entry>Female@90</entry>
+  </collection>
+  <collection>
+    <name>Aquatic Elf</name>
+    <entry>Male@85</entry>
+    <entry>Female@80</entry>
+  </collection>
+  <collection>
+    <name>Azer</name>
+    <entry>Male@130</entry>
+    <entry>Female@100</entry>
+  </collection>
+  <collection>
+    <name>Blue Slaad</name>
+    <entry>Male@900</entry>
+    <entry>Female@900</entry>
+  </collection>
+  <collection>
+    <name>Bugbear</name>
+    <entry>Male@250</entry>
+    <entry>Female@250</entry>
+  </collection>
+  <collection>
+    <name>Centaur</name>
+    <entry>Male@400</entry>
+    <entry>Female@365</entry>
+  </collection>
+  <collection>
+    <name>Cloud Giant</name>
+    <entry>Male@4300</entry>
+    <entry>Female@4200</entry>
+  </collection>
+  <collection>
+    <name>Death Slaad</name>
+    <entry>Male@120</entry>
+    <entry>Female@85</entry>
+  </collection>
+  <collection>
+    <name>Deep Dwarf</name>
+    <entry>Male@130</entry>
+    <entry>Female@100</entry>
+  </collection>
+  <collection>
+    <name>Deep Halfling</name>
+    <entry>Male@30</entry>
+    <entry>Female@25</entry>
+  </collection>
+  <collection>
+    <name>Derro</name>
+    <entry>Male@130</entry>
+    <entry>Female@100</entry>
+  </collection>
+  <collection>
+    <name>Doppelganger</name>
+    <entry>Male@120</entry>
+    <entry>Female@120</entry>
+  </collection>
+  <collection>
+    <name>Drow</name>
+    <entry>Male@85</entry>
+    <entry>Female@80</entry>
+  </collection>
+  <collection>
+    <name>Duergar Dwarf</name>
+    <entry>Male@130</entry>
+    <entry>Female@100</entry>
+  </collection>
+  <collection>
+    <name>Fire Giant</name>
+    <entry>Male@6300</entry>
+    <entry>Female@6200</entry>
+  </collection>
+  <collection>
+    <name>Forest Gnome</name>
+    <entry>Male@40</entry>
+    <entry>Female@35</entry>
+  </collection>
+  <collection>
+    <name>Frost Giant</name>
+    <entry>Male@2100</entry>
+    <entry>Female@2000</entry>
+  </collection>
+  <collection>
+    <name>Gargoyle</name>
+    <entry>Male@300</entry>
+    <entry>Female@220</entry>
+  </collection>
+  <collection>
+    <name>Githyanki</name>
+    <entry>Male@140</entry>
+    <entry>Female@130</entry>
+  </collection>
+  <collection>
+    <name>Githzerai</name>
+    <entry>Male@140</entry>
+    <entry>Female@130</entry>
+  </collection>
+  <collection>
+    <name>Gnoll</name>
+    <entry>Male@170</entry>
+    <entry>Female@150</entry>
+  </collection>
+  <collection>
+    <name>Goblin</name>
+    <entry>Male@30</entry>
+    <entry>Female@25</entry>
+  </collection>
+  <collection>
+    <name>Gray Elf</name>
+    <entry>Male@85</entry>
+    <entry>Female@80</entry>
+  </collection>
+  <collection>
+    <name>Gray Slaad</name>
+    <entry>Male@120</entry>
+    <entry>Female@85</entry>
+  </collection>
+  <collection>
+    <name>Green Slaad</name>
+    <entry>Male@900</entry>
+    <entry>Female@900</entry>
+  </collection>
+  <collection>
+    <name>Grimlock</name>
+    <entry>Male@120</entry>
+    <entry>Female@85</entry>
+  </collection>
+  <collection>
+    <name>Half-Elf</name>
+    <entry>Male@100</entry>
+    <entry>Female@80</entry>
+  </collection>
+  <collection>
+    <name>Half-Orc</name>
+    <entry>Male@150</entry>
+    <entry>Female@110</entry>
+  </collection>
+  <collection>
+    <name>Harpy</name>
+    <entry>Male@65</entry>
+    <entry>Female@50</entry>
+  </collection>
+  <collection>
+    <name>High Elf</name>
+    <entry>Male@85</entry>
+    <entry>Female@80</entry>
+  </collection>
+  <collection>
+    <name>Hill Dwarf</name>
+    <entry>Male@130</entry>
+    <entry>Female@100</entry>
+  </collection>
+  <collection>
+    <name>Hill Giant</name>
+    <entry>Male@400</entry>
+    <entry>Female@300</entry>
+  </collection>
+  <collection>
+    <name>Hobgoblin</name>
+    <entry>Male@165</entry>
+    <entry>Female@145</entry>
+  </collection>
+  <collection>
+    <name>Hound Archon</name>
+    <entry>Male@180</entry>
+    <entry>Female@150</entry>
+  </collection>
+  <collection>
+    <name>Human</name>
+    <entry>Male@120</entry>
+    <entry>Female@85</entry>
+  </collection>
+  <collection>
+    <name>Janni</name>
+    <entry>Male@120</entry>
+    <entry>Female@85</entry>
+  </collection>
+  <collection>
+    <name>Kapoacinth</name>
+    <entry>Male@300</entry>
+    <entry>Female@220</entry>
+  </collection>
+  <collection>
+    <name>Kobold</name>
+    <entry>Male@25</entry>
+    <entry>Female@20</entry>
+  </collection>
+  <collection>
+    <name>Kuo-toa</name>
+    <entry>Male@85</entry>
+    <entry>Female@90</entry>
+  </collection>
+  <collection>
+    <name>Lightfoot Halfling</name>
+    <entry>Male@30</entry>
+    <entry>Female@25</entry>
+  </collection>
+  <collection>
+    <name>Lizardfolk</name>
+    <entry>Male@150</entry>
+    <entry>Female@130</entry>
+  </collection>
+  <collection>
+    <name>Locathah</name>
+    <entry>Male@120</entry>
+    <entry>Female@120</entry>
+  </collection>
+  <collection>
+    <name>Merfolk</name>
+    <entry>Male@40</entry>
+    <entry>Female@35</entry>
+  </collection>
+  <collection>
+    <name>Merrow</name>
+    <entry>Male@620</entry>
+    <entry>Female@600</entry>
+  </collection>
+  <collection>
+    <name>Mind Flayer</name>
+    <entry>Male@110</entry>
+    <entry>Female@105</entry>
+  </collection>
+  <collection>
+    <name>Minotaur</name>
+    <entry>Male@500</entry>
+    <entry>Female@400</entry>
+  </collection>
+  <collection>
+    <name>Mountain Dwarf</name>
+    <entry>Male@130</entry>
+    <entry>Female@100</entry>
+  </collection>
+  <collection>
+    <name>Mummy</name>
+    <entry>Male@100</entry>
+    <entry>Female@100</entry>
+  </collection>
+  <collection>
+    <name>Ogre</name>
+    <entry>Male@620</entry>
+    <entry>Female@600</entry>
+  </collection>
+  <collection>
+    <name>Ogre Mage</name>
+    <entry>Male@620</entry>
+    <entry>Female@600</entry>
+  </collection>
+  <collection>
+    <name>Orc</name>
+    <entry>Male@160</entry>
+    <entry>Female@120</entry>
+  </collection>
+  <collection>
+    <name>Pixie</name>
+    <entry>Male@6</entry>
+    <entry>Female@4</entry>
+  </collection>
+  <collection>
+    <name>Rakshasa</name>
+    <entry>Male@120</entry>
+    <entry>Female@85</entry>
+  </collection>
+  <collection>
+    <name>Red Slaad</name>
+    <entry>Male@550</entry>
+    <entry>Female@550</entry>
+  </collection>
+  <collection>
+    <name>Rock Gnome</name>
+    <entry>Male@40</entry>
+    <entry>Female@35</entry>
+  </collection>
+  <collection>
+    <name>Sahuagin</name>
+    <entry>Male@120</entry>
+    <entry>Female@85</entry>
+  </collection>
+  <collection>
+    <name>Satyr</name>
+    <entry>Male@170</entry>
+    <entry>Female@130</entry>
+  </collection>
+  <collection>
+    <name>Scorpionfolk</name>
+    <entry>Male@240</entry>
+    <entry>Female@260</entry>
+  </collection>
+  <collection>
+    <name>Scrag</name>
+    <entry>Male@440</entry>
+    <entry>Female@450</entry>
+  </collection>
+  <collection>
+    <name>Stone Giant</name>
+    <entry>Male@800</entry>
+    <entry>Female@700</entry>
+  </collection>
+  <collection>
+    <name>Storm Giant</name>
+    <entry>Male@11300</entry>
+    <entry>Female@11200</entry>
+  </collection>
+  <collection>
+    <name>Svirfneblin</name>
+    <entry>Male@40</entry>
+    <entry>Female@35</entry>
+  </collection>
+  <collection>
+    <name>Tallfellow Halfling</name>
+    <entry>Male@30</entry>
+    <entry>Female@25</entry>
+  </collection>
+  <collection>
+    <name>Tiefling</name>
+    <entry>Male@110</entry>
+    <entry>Female@90</entry>
+  </collection>
+  <collection>
+    <name>Troglodyte</name>
+    <entry>Male@120</entry>
+    <entry>Female@120</entry>
+  </collection>
+  <collection>
+    <name>Troll</name>
+    <entry>Male@440</entry>
+    <entry>Female@450</entry>
+  </collection>
+  <collection>
+    <name>Wild Elf</name>
+    <entry>Male@85</entry>
+    <entry>Female@80</entry>
+  </collection>
+  <collection>
+    <name>Wood Elf</name>
+    <entry>Male@85</entry>
+    <entry>Female@80</entry>
+  </collection>
+  <collection>
+    <name>Yuan-ti Abomination</name>
+    <entry>Male@196</entry>
+    <entry>Female@196</entry>
+  </collection>
+  <collection>
+    <name>Yuan-ti Halfblood</name>
+    <entry>Male@120</entry>
+    <entry>Female@85</entry>
+  </collection>
+  <collection>
+    <name>Yuan-ti Pureblood</name>
+    <entry>Male@120</entry>
+    <entry>Female@85</entry>
+  </collection>
+</collections>

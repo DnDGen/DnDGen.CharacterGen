@@ -16,7 +16,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
     [TestFixture]
     public class SpellsGeneratorTests
     {
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private Mock<IPercentileSelector> mockPercentileSelector;
         private ISpellsGenerator spellsGenerator;
@@ -31,10 +31,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         [SetUp]
         public void Setup()
         {
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockCollectionsSelector = new Mock<ICollectionSelector>();
             mockPercentileSelector = new Mock<IPercentileSelector>();
-            spellsGenerator = new SpellsGenerator(mockCollectionsSelector.Object, mockAdjustmentsSelector.Object, mockPercentileSelector.Object);
+            spellsGenerator = new SpellsGenerator(mockCollectionsSelector.Object, mockTypeAndAmountSelector.Object, mockPercentileSelector.Object);
             characterClass = new CharacterClass();
             spellcasters = [];
             abilities = [];
@@ -71,11 +71,13 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.AbilityGroups, characterClass.Name + GroupConstants.Spellcasters))
                 .Returns(["stat"]);
 
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.LevelXCLASSSpellsPerDay, characterClass.Level, characterClass.Name);
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(tableName)).Returns(spellsPerDayForClass);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.SpellsPerDay, $"{characterClass.Name}:{characterClass.Level}"))
+                .Returns(() => TypesAndAmounts.BuildTypes(spellsPerDayForClass));
 
-            tableName = string.Format(TableNameConstants.Formattable.Adjustments.LevelXCLASSKnownSpells, characterClass.Level, characterClass.Name);
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(tableName)).Returns(spellsKnownForClass);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.KnownSpells, $"{characterClass.Name}:{characterClass.Level}"))
+                .Returns(() => TypesAndAmounts.BuildTypes(spellsKnownForClass));
 
             SetUpDomain(characterClass.Name);
             SetUpDomain("domain 1");
@@ -162,8 +164,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             level20SpellsPerDay["2"] = 600;
             level20SpellsPerDay["3"] = 1337;
 
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.LevelXCLASSSpellsPerDay, 20, characterClass.Name);
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(tableName)).Returns(level20SpellsPerDay);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.SpellsPerDay, $"{characterClass.Name}:{20}"))
+                .Returns(() => TypesAndAmounts.BuildTypes(level20SpellsPerDay));
 
             var spellsPerDay = spellsGenerator.GeneratePerDay(characterClass, abilities).ToArray();
             Assert.That(spellsPerDay[0].Level, Is.EqualTo(0));
@@ -457,8 +460,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
                 }
             }
 
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.LevelXCLASSKnownSpells, 20, characterClass.Name);
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(tableName)).Returns(level20KnownSpells);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.KnownSpells, $"{characterClass.Name}:{20}"))
+                .Returns(() => TypesAndAmounts.BuildTypes(level20KnownSpells));
 
             var knownSpells = spellsGenerator.GenerateKnown(characterClass, abilities);
             Assert.That(knownSpells.Count(s => s.Sources[characterClass.Name] == 0), Is.EqualTo(90));

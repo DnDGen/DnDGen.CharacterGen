@@ -13,6 +13,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
         [TestCase(GroupConstants.ArmorCheckPenalty, "Armor Check Penalty")]
         [TestCase(GroupConstants.AverageBaseAttack, "Average Base Attack")]
         [TestCase(GroupConstants.CharacterClasses, "Character Classes")]
+        [TestCase(GroupConstants.Cohort, "Cohort")]
         [TestCase(GroupConstants.Deflection, "Deflection")]
         [TestCase(GroupConstants.DodgeBonus, "Dodge Bonus")]
         [TestCase(GroupConstants.FighterBonusFeats, "Fighter Bonus Feats")]

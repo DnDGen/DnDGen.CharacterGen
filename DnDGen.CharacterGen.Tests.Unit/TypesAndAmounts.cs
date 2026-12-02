@@ -16,6 +16,18 @@ namespace DnDGen.CharacterGen.Tests.Unit
             };
         }
 
+        public static TypeAndAmountDataSelection Build(string type, int amount)
+        {
+            var selection = Build(amount);
+            selection.Type = type;
+            return selection;
+        }
+
+        public static IEnumerable<TypeAndAmountDataSelection> BuildTypes(Dictionary<string, int> typesAndAmounts)
+        {
+            return typesAndAmounts.Select(kvp => Build(kvp.Key, kvp.Value)).ToArray();
+        }
+
         public static Dictionary<string, IEnumerable<TypeAndAmountDataSelection>> Build(Dictionary<string, int> amounts)
         {
             return amounts.ToDictionary(kvp => kvp.Key, kvp => (IEnumerable<TypeAndAmountDataSelection>)[Build(kvp.Value)]);

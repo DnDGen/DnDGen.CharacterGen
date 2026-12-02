@@ -1,0 +1,501 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<collections>
+  <collection>
+    <name>Aasimar</name>
+    <entry>Adulthood@15</entry>
+    <entry>Middle Age@45</entry>
+    <entry>Old@68</entry>
+    <entry>Venerable@90</entry>
+  </collection>
+  <collection>
+    <name>Aquatic Elf</name>
+    <entry>Adulthood@110</entry>
+    <entry>Middle Age@175</entry>
+    <entry>Old@263</entry>
+    <entry>Venerable@350</entry>
+  </collection>
+  <collection>
+    <name>Azer</name>
+    <entry>Adulthood@40</entry>
+    <entry>Middle Age@125</entry>
+    <entry>Old@188</entry>
+    <entry>Venerable@250</entry>
+  </collection>
+  <collection>
+    <name>Blue Slaad</name>
+    <entry>Adulthood@1</entry>
+    <entry>Middle Age@-1</entry>
+    <entry>Old@-1</entry>
+    <entry>Venerable@-1</entry>
+  </collection>
+  <collection>
+    <name>Bugbear</name>
+    <entry>Adulthood@11</entry>
+    <entry>Middle Age@30</entry>
+    <entry>Old@45</entry>
+    <entry>Venerable@60</entry>
+  </collection>
+  <collection>
+    <name>Centaur</name>
+    <entry>Adulthood@13</entry>
+    <entry>Middle Age@55</entry>
+    <entry>Old@75</entry>
+    <entry>Venerable@90</entry>
+  </collection>
+  <collection>
+    <name>Cloud Giant</name>
+    <entry>Adulthood@40</entry>
+    <entry>Middle Age@120</entry>
+    <entry>Old@260</entry>
+    <entry>Venerable@300</entry>
+  </collection>
+  <collection>
+    <name>Death Slaad</name>
+    <entry>Adulthood@100</entry>
+    <entry>Middle Age@-1</entry>
+    <entry>Old@-1</entry>
+    <entry>Venerable@-1</entry>
+  </collection>
+  <collection>
+    <name>Deep Dwarf</name>
+    <entry>Adulthood@40</entry>
+    <entry>Middle Age@125</entry>
+    <entry>Old@188</entry>
+    <entry>Venerable@250</entry>
+  </collection>
+  <collection>
+    <name>Deep Halfling</name>
+    <entry>Adulthood@20</entry>
+    <entry>Middle Age@50</entry>
+    <entry>Old@75</entry>
+    <entry>Venerable@100</entry>
+  </collection>
+  <collection>
+    <name>Derro</name>
+    <entry>Adulthood@40</entry>
+    <entry>Middle Age@125</entry>
+    <entry>Old@188</entry>
+    <entry>Venerable@250</entry>
+  </collection>
+  <collection>
+    <name>Doppelganger</name>
+    <entry>Adulthood@15</entry>
+    <entry>Middle Age@35</entry>
+    <entry>Old@53</entry>
+    <entry>Venerable@70</entry>
+  </collection>
+  <collection>
+    <name>Drow</name>
+    <entry>Adulthood@110</entry>
+    <entry>Middle Age@175</entry>
+    <entry>Old@263</entry>
+    <entry>Venerable@350</entry>
+  </collection>
+  <collection>
+    <name>Duergar Dwarf</name>
+    <entry>Adulthood@40</entry>
+    <entry>Middle Age@125</entry>
+    <entry>Old@188</entry>
+    <entry>Venerable@250</entry>
+  </collection>
+  <collection>
+    <name>Fire Giant</name>
+    <entry>Adulthood@35</entry>
+    <entry>Middle Age@105</entry>
+    <entry>Old@228</entry>
+    <entry>Venerable@263</entry>
+  </collection>
+  <collection>
+    <name>Forest Gnome</name>
+    <entry>Adulthood@40</entry>
+    <entry>Middle Age@100</entry>
+    <entry>Old@150</entry>
+    <entry>Venerable@200</entry>
+  </collection>
+  <collection>
+    <name>Frost Giant</name>
+    <entry>Adulthood@25</entry>
+    <entry>Middle Age@75</entry>
+    <entry>Old@163</entry>
+    <entry>Venerable@188</entry>
+  </collection>
+  <collection>
+    <name>Gargoyle</name>
+    <entry>Adulthood@14</entry>
+    <entry>Middle Age@500</entry>
+    <entry>Old@1000</entry>
+    <entry>Venerable@1500</entry>
+  </collection>
+  <collection>
+    <name>Githyanki</name>
+    <entry>Adulthood@20</entry>
+    <entry>Middle Age@50</entry>
+    <entry>Old@75</entry>
+    <entry>Venerable@100</entry>
+  </collection>
+  <collection>
+    <name>Githzerai</name>
+    <entry>Adulthood@20</entry>
+    <entry>Middle Age@50</entry>
+    <entry>Old@75</entry>
+    <entry>Venerable@100</entry>
+  </collection>
+  <collection>
+    <name>Gnoll</name>
+    <entry>Adulthood@12</entry>
+    <entry>Middle Age@40</entry>
+    <entry>Old@60</entry>
+    <entry>Venerable@80</entry>
+  </collection>
+  <collection>
+    <name>Goblin</name>
+    <entry>Adulthood@12</entry>
+    <entry>Middle Age@20</entry>
+    <entry>Old@30</entry>
+    <entry>Venerable@40</entry>
+  </collection>
+  <collection>
+    <name>Gray Elf</name>
+    <entry>Adulthood@110</entry>
+    <entry>Middle Age@175</entry>
+    <entry>Old@263</entry>
+    <entry>Venerable@350</entry>
+  </collection>
+  <collection>
+    <name>Gray Slaad</name>
+    <entry>Adulthood@100</entry>
+    <entry>Middle Age@-1</entry>
+    <entry>Old@-1</entry>
+    <entry>Venerable@-1</entry>
+  </collection>
+  <collection>
+    <name>Green Slaad</name>
+    <entry>Adulthood@1</entry>
+    <entry>Middle Age@-1</entry>
+    <entry>Old@-1</entry>
+    <entry>Venerable@-1</entry>
+  </collection>
+  <collection>
+    <name>Grimlock</name>
+    <entry>Adulthood@15</entry>
+    <entry>Middle Age@35</entry>
+    <entry>Old@53</entry>
+    <entry>Venerable@70</entry>
+  </collection>
+  <collection>
+    <name>Half-Elf</name>
+    <entry>Adulthood@20</entry>
+    <entry>Middle Age@62</entry>
+    <entry>Old@93</entry>
+    <entry>Venerable@125</entry>
+  </collection>
+  <collection>
+    <name>Half-Orc</name>
+    <entry>Adulthood@14</entry>
+    <entry>Middle Age@30</entry>
+    <entry>Old@45</entry>
+    <entry>Venerable@60</entry>
+  </collection>
+  <collection>
+    <name>Harpy</name>
+    <entry>Adulthood@15</entry>
+    <entry>Middle Age@25</entry>
+    <entry>Old@50</entry>
+    <entry>Venerable@80</entry>
+  </collection>
+  <collection>
+    <name>High Elf</name>
+    <entry>Adulthood@110</entry>
+    <entry>Middle Age@175</entry>
+    <entry>Old@263</entry>
+    <entry>Venerable@350</entry>
+  </collection>
+  <collection>
+    <name>Hill Dwarf</name>
+    <entry>Adulthood@40</entry>
+    <entry>Middle Age@125</entry>
+    <entry>Old@188</entry>
+    <entry>Venerable@250</entry>
+  </collection>
+  <collection>
+    <name>Hill Giant</name>
+    <entry>Adulthood@20</entry>
+    <entry>Middle Age@60</entry>
+    <entry>Old@130</entry>
+    <entry>Venerable@150</entry>
+  </collection>
+  <collection>
+    <name>Hobgoblin</name>
+    <entry>Adulthood@14</entry>
+    <entry>Middle Age@30</entry>
+    <entry>Old@45</entry>
+    <entry>Venerable@60</entry>
+  </collection>
+  <collection>
+    <name>Hound Archon</name>
+    <entry>Adulthood@14</entry>
+    <entry>Middle Age@72</entry>
+    <entry>Old@144</entry>
+    <entry>Venerable@216</entry>
+  </collection>
+  <collection>
+    <name>Human</name>
+    <entry>Adulthood@15</entry>
+    <entry>Middle Age@35</entry>
+    <entry>Old@53</entry>
+    <entry>Venerable@70</entry>
+  </collection>
+  <collection>
+    <name>Janni</name>
+    <entry>Adulthood@15</entry>
+    <entry>Middle Age@35</entry>
+    <entry>Old@53</entry>
+    <entry>Venerable@70</entry>
+  </collection>
+  <collection>
+    <name>Kapoacinth</name>
+    <entry>Adulthood@14</entry>
+    <entry>Middle Age@500</entry>
+    <entry>Old@1000</entry>
+    <entry>Venerable@1500</entry>
+  </collection>
+  <collection>
+    <name>Kobold</name>
+    <entry>Adulthood@12</entry>
+    <entry>Middle Age@20</entry>
+    <entry>Old@30</entry>
+    <entry>Venerable@40</entry>
+  </collection>
+  <collection>
+    <name>Kuo-toa</name>
+    <entry>Adulthood@10</entry>
+    <entry>Middle Age@20</entry>
+    <entry>Old@40</entry>
+    <entry>Venerable@50</entry>
+  </collection>
+  <collection>
+    <name>Lightfoot Halfling</name>
+    <entry>Adulthood@20</entry>
+    <entry>Middle Age@50</entry>
+    <entry>Old@75</entry>
+    <entry>Venerable@100</entry>
+  </collection>
+  <collection>
+    <name>Lizardfolk</name>
+    <entry>Adulthood@10</entry>
+    <entry>Middle Age@30</entry>
+    <entry>Old@50</entry>
+    <entry>Venerable@65</entry>
+  </collection>
+  <collection>
+    <name>Locathah</name>
+    <entry>Adulthood@15</entry>
+    <entry>Middle Age@35</entry>
+    <entry>Old@53</entry>
+    <entry>Venerable@70</entry>
+  </collection>
+  <collection>
+    <name>Merfolk</name>
+    <entry>Adulthood@20</entry>
+    <entry>Middle Age@62</entry>
+    <entry>Old@93</entry>
+    <entry>Venerable@125</entry>
+  </collection>
+  <collection>
+    <name>Merrow</name>
+    <entry>Adulthood@30</entry>
+    <entry>Middle Age@60</entry>
+    <entry>Old@80</entry>
+    <entry>Venerable@120</entry>
+  </collection>
+  <collection>
+    <name>Mind Flayer</name>
+    <entry>Adulthood@18</entry>
+    <entry>Middle Age@50</entry>
+    <entry>Old@80</entry>
+    <entry>Venerable@115</entry>
+  </collection>
+  <collection>
+    <name>Minotaur</name>
+    <entry>Adulthood@12</entry>
+    <entry>Middle Age@30</entry>
+    <entry>Old@45</entry>
+    <entry>Venerable@60</entry>
+  </collection>
+  <collection>
+    <name>Mountain Dwarf</name>
+    <entry>Adulthood@40</entry>
+    <entry>Middle Age@125</entry>
+    <entry>Old@188</entry>
+    <entry>Venerable@250</entry>
+  </collection>
+  <collection>
+    <name>Mummy</name>
+    <entry>Adulthood@100</entry>
+    <entry>Middle Age@-1</entry>
+    <entry>Old@-1</entry>
+    <entry>Venerable@-1</entry>
+  </collection>
+  <collection>
+    <name>Ogre Mage</name>
+    <entry>Adulthood@30</entry>
+    <entry>Middle Age@60</entry>
+    <entry>Old@80</entry>
+    <entry>Venerable@120</entry>
+  </collection>
+  <collection>
+    <name>Ogre</name>
+    <entry>Adulthood@30</entry>
+    <entry>Middle Age@60</entry>
+    <entry>Old@80</entry>
+    <entry>Venerable@120</entry>
+  </collection>
+  <collection>
+    <name>Orc</name>
+    <entry>Adulthood@12</entry>
+    <entry>Middle Age@20</entry>
+    <entry>Old@30</entry>
+    <entry>Venerable@40</entry>
+  </collection>
+  <collection>
+    <name>Pixie</name>
+    <entry>Adulthood@2</entry>
+    <entry>Middle Age@-1</entry>
+    <entry>Old@-1</entry>
+    <entry>Venerable@-1</entry>
+  </collection>
+  <collection>
+    <name>Rakshasa</name>
+    <entry>Adulthood@15</entry>
+    <entry>Middle Age@35</entry>
+    <entry>Old@53</entry>
+    <entry>Venerable@70</entry>
+  </collection>
+  <collection>
+    <name>Red Slaad</name>
+    <entry>Adulthood@1</entry>
+    <entry>Middle Age@-1</entry>
+    <entry>Old@-1</entry>
+    <entry>Venerable@-1</entry>
+  </collection>
+  <collection>
+    <name>Rock Gnome</name>
+    <entry>Adulthood@40</entry>
+    <entry>Middle Age@100</entry>
+    <entry>Old@150</entry>
+    <entry>Venerable@200</entry>
+  </collection>
+  <collection>
+    <name>Sahuagin</name>
+    <entry>Adulthood@15</entry>
+    <entry>Middle Age@40</entry>
+    <entry>Old@60</entry>
+    <entry>Venerable@75</entry>
+  </collection>
+  <collection>
+    <name>Satyr</name>
+    <entry>Adulthood@30</entry>
+    <entry>Middle Age@100</entry>
+    <entry>Old@150</entry>
+    <entry>Venerable@200</entry>
+  </collection>
+  <collection>
+    <name>Scorpionfolk</name>
+    <entry>Adulthood@14</entry>
+    <entry>Middle Age@35</entry>
+    <entry>Old@55</entry>
+    <entry>Venerable@75</entry>
+  </collection>
+  <collection>
+    <name>Scrag</name>
+    <entry>Adulthood@10</entry>
+    <entry>Middle Age@40</entry>
+    <entry>Old@60</entry>
+    <entry>Venerable@80</entry>
+  </collection>
+  <collection>
+    <name>Stone Giant</name>
+    <entry>Adulthood@80</entry>
+    <entry>Middle Age@240</entry>
+    <entry>Old@460</entry>
+    <entry>Venerable@600</entry>
+  </collection>
+  <collection>
+    <name>Storm Giant</name>
+    <entry>Adulthood@60</entry>
+    <entry>Middle Age@180</entry>
+    <entry>Old@390</entry>
+    <entry>Venerable@450</entry>
+  </collection>
+  <collection>
+    <name>Svirfneblin</name>
+    <entry>Adulthood@40</entry>
+    <entry>Middle Age@100</entry>
+    <entry>Old@150</entry>
+    <entry>Venerable@200</entry>
+  </collection>
+  <collection>
+    <name>Tallfellow Halfling</name>
+    <entry>Adulthood@20</entry>
+    <entry>Middle Age@50</entry>
+    <entry>Old@75</entry>
+    <entry>Venerable@100</entry>
+  </collection>
+  <collection>
+    <name>Tiefling</name>
+    <entry>Adulthood@15</entry>
+    <entry>Middle Age@45</entry>
+    <entry>Old@68</entry>
+    <entry>Venerable@90</entry>
+  </collection>
+  <collection>
+    <name>Troglodyte</name>
+    <entry>Adulthood@12</entry>
+    <entry>Middle Age@20</entry>
+    <entry>Old@30</entry>
+    <entry>Venerable@40</entry>
+  </collection>
+  <collection>
+    <name>Troll</name>
+    <entry>Adulthood@10</entry>
+    <entry>Middle Age@40</entry>
+    <entry>Old@60</entry>
+    <entry>Venerable@80</entry>
+  </collection>
+  <collection>
+    <name>Wild Elf</name>
+    <entry>Adulthood@110</entry>
+    <entry>Middle Age@175</entry>
+    <entry>Old@263</entry>
+    <entry>Venerable@350</entry>
+  </collection>
+  <collection>
+    <name>Wood Elf</name>
+    <entry>Adulthood@110</entry>
+    <entry>Middle Age@175</entry>
+    <entry>Old@263</entry>
+    <entry>Venerable@350</entry>
+  </collection>
+  <collection>
+    <name>Yuan-ti Abomination</name>
+    <entry>Adulthood@15</entry>
+    <entry>Middle Age@40</entry>
+    <entry>Old@60</entry>
+    <entry>Venerable@75</entry>
+  </collection>
+  <collection>
+    <name>Yuan-ti Halfblood</name>
+    <entry>Adulthood@15</entry>
+    <entry>Middle Age@40</entry>
+    <entry>Old@60</entry>
+    <entry>Venerable@75</entry>
+  </collection>
+  <collection>
+    <name>Yuan-ti Pureblood</name>
+    <entry>Adulthood@15</entry>
+    <entry>Middle Age@40</entry>
+    <entry>Old@60</entry>
+    <entry>Venerable@75</entry>
+  </collection>
+</collections>

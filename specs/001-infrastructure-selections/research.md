@@ -199,6 +199,23 @@
 
   - Heights and weights are keyed by gender today; the natural key is the race, typed by gender.
   - The spell tables have two formattable parts (level and class); 7b settles the key.
+- **7b shapes (decided 2026-12-02, T107)**: the key replaces the formattable part, and the old
+  collection name becomes `Type`.
+
+  | Table | Key | Entries | Replaces |
+  |---|---|---|---|
+  | `AbilityAdjustments` | race (85, `""` for no metarace) and age category (4) | `Strength@2` … | 89 `{RACE}`/`{AGE}AbilityAdjustments` |
+  | `Heights`, `Weights` | base race (71) | `Male@n`, `Female@n` | the 4 gendered tables (CreatureGen's shape) |
+  | `SpellsPerDay`, `KnownSpells` | `"{Class}:{Level}"` (CreatureGen's key) | spell level `0@3` … | 320 `Level{X}{CLASS}…` tables |
+  | `Followers` | leadership score `"1"`–`"25"` | `Cohort@n`, follower levels `1@n`–`6@n` | 6 `Level{X}FollowerQuantities` and `CohortLevels` |
+  | `Ages` | base race (71) | `Adulthood@15` … | 71 `{RACE}Ages` |
+
+  - Race and age ability adjustments share one table, as their files share one name format
+    today; their keys never collide.
+  - `Followers` is keyed by score, so `LeadershipSelector` reads one collection per score instead
+    of six tables, and `CohortLevels` (the same 25 scores, the same banding) joins as `Cohort`.
+  - CreatureGen also folds height and weight rolls into `Heights` and `Weights`;
+    CharacterGen keeps `HeightRolls` and `WeightRolls` separate for now (T106).
 - **Why split by table, not by step**: converting all 507 to `@N` and then merging the 490 would
   rewrite those tables, their readers, and their fixtures twice.
 

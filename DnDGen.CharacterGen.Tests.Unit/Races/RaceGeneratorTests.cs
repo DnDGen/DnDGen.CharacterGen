@@ -23,7 +23,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
 
         private Mock<IPercentileSelector> mockPercentileSelector;
         private Mock<ICollectionSelector> mockCollectionsSelector;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
         private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<Dice> mockDice;
         private IRaceGenerator raceGenerator;
@@ -51,14 +50,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
         public void Setup()
         {
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
             mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockPercentileSelector = new Mock<IPercentileSelector>();
             mockDice = new Mock<Dice>();
             raceGenerator = new RaceGenerator(
                 mockPercentileSelector.Object,
                 mockCollectionsSelector.Object,
-                mockAdjustmentsSelector.Object,
                 mockTypeAndAmountSelector.Object,
                 mockDice.Object);
 
@@ -127,17 +124,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
                 .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SwimSpeeds, It.IsAny<string>()))
                 .Returns((string _, string table, string name) => TypesAndAmounts.Build(swimSpeeds[name]));
 
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.GENDERHeights, "Male");
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(tableName, It.IsAny<string>())).Returns((string table, string name) => maleHeights[name]);
-
-            tableName = string.Format(TableNameConstants.Formattable.Adjustments.GENDERHeights, "Female");
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(tableName, It.IsAny<string>())).Returns((string table, string name) => femaleHeights[name]);
-
-            tableName = string.Format(TableNameConstants.Formattable.Adjustments.GENDERWeights, "Male");
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(tableName, It.IsAny<string>())).Returns((string table, string name) => maleWeights[name]);
-
-            tableName = string.Format(TableNameConstants.Formattable.Adjustments.GENDERWeights, "Female");
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(tableName, It.IsAny<string>())).Returns((string table, string name) => femaleWeights[name]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.Heights, It.IsAny<string>()))
+                .Returns((string _, string _, string name) => [TypesAndAmounts.Build("Male", maleHeights[name]), TypesAndAmounts.Build("Female", femaleHeights[name])]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.Weights, It.IsAny<string>()))
+                .Returns((string _, string _, string name) => [TypesAndAmounts.Build("Male", maleWeights[name]), TypesAndAmounts.Build("Female", femaleWeights[name])]);
         }
 
         private void SetUpRoll(string roll, int result, int min = 0, int max = int.MaxValue)
@@ -180,9 +172,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
             maleWeights[baseRace] = 22;
             femaleWeights[baseRace] = 2;
 
-            tableName = string.Format(TableNameConstants.Formattable.Adjustments.RACEAges, baseRace);
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(tableName)).Returns(ages);
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(tableName, It.IsAny<string>())).Returns((string table, string name) => ages[name]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.Ages, baseRace))
+                .Returns(() => TypesAndAmounts.BuildTypes(ages));
 
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.HeightRolls, baseRace)).Returns(new[] { "10d4" });
             SetUpRoll("10d4", 104);

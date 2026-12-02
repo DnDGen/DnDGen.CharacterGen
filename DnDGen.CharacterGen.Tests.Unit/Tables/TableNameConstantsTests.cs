@@ -6,13 +6,17 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
     [TestFixture]
     public class TableNameConstantsTests
     {
+        [TestCase(TableNameConstants.Set.Adjustments.AbilityAdjustments, "AbilityAdjustments")]
         [TestCase(TableNameConstants.Set.Adjustments.AerialSpeeds, "AerialSpeeds")]
+        [TestCase(TableNameConstants.Set.Adjustments.Ages, "Ages")]
         [TestCase(TableNameConstants.Set.Adjustments.ArcaneSpellFailures, "ArcaneSpellFailures")]
         [TestCase(TableNameConstants.Set.Adjustments.ChallengeRatings, "ChallengeRatings")]
         [TestCase(TableNameConstants.Set.Adjustments.PCChallengeRatingAdjustments, "PCChallengeRatingAdjustments")]
         [TestCase(TableNameConstants.Set.Adjustments.NPCChallengeRatingAdjustments, "NPCChallengeRatingAdjustments")]
         [TestCase(TableNameConstants.Set.Adjustments.ClassHitDice, "ClassHitDice")]
-        [TestCase(TableNameConstants.Set.Adjustments.CohortLevels, "CohortLevels")]
+        [TestCase(TableNameConstants.Set.Adjustments.Followers, "Followers")]
+        [TestCase(TableNameConstants.Set.Adjustments.Heights, "Heights")]
+        [TestCase(TableNameConstants.Set.Adjustments.KnownSpells, "KnownSpells")]
         [TestCase(TableNameConstants.Set.Adjustments.LandSpeeds, "LandSpeeds")]
         [TestCase(TableNameConstants.Set.Adjustments.LeadershipModifiers, "LeadershipModifiers")]
         [TestCase(TableNameConstants.Set.Adjustments.LevelAdjustments, "LevelAdjustments")]
@@ -22,7 +26,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
         [TestCase(TableNameConstants.Set.Adjustments.SizeModifiers, "SizeModifiers")]
         [TestCase(TableNameConstants.Set.Adjustments.SkillPoints, "SkillPoints")]
         [TestCase(TableNameConstants.Set.Adjustments.SpecialistFieldQuantities, "SpecialistFieldQuantities")]
+        [TestCase(TableNameConstants.Set.Adjustments.SpellsPerDay, "SpellsPerDay")]
         [TestCase(TableNameConstants.Set.Adjustments.SwimSpeeds, "SwimSpeeds")]
+        [TestCase(TableNameConstants.Set.Adjustments.Weights, "Weights")]
         [TestCase(TableNameConstants.Set.Collection.AbilityGroups, "AbilityGroups")]
         [TestCase(TableNameConstants.Set.Collection.AbilityPriorities, "AbilityPriorities")]
         [TestCase(TableNameConstants.Set.Collection.AdditionalFeatData, "AdditionalFeatData")]
@@ -61,12 +67,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
         [TestCase(TableNameConstants.Set.TrueOrFalse.KilledCohort, "KilledCohort")]
         [TestCase(TableNameConstants.Set.TrueOrFalse.KilledFollowers, "KilledFollowers")]
         [TestCase(TableNameConstants.Set.TrueOrFalse.Male, "Male")]
-        [TestCase(TableNameConstants.Formattable.Adjustments.GENDERHeights, "{0}Heights")]
-        [TestCase(TableNameConstants.Formattable.Adjustments.GENDERWeights, "{0}Weights")]
-        [TestCase(TableNameConstants.Formattable.Adjustments.LevelXCLASSSpellsPerDay, "Level{0}{1}SpellsPerDay")]
-        [TestCase(TableNameConstants.Formattable.Adjustments.LevelXCLASSKnownSpells, "Level{0}{1}KnownSpells")]
-        [TestCase(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, "Level{0}FollowerQuantities")]
-        [TestCase(TableNameConstants.Formattable.Adjustments.RACEAges, "{0}Ages")]
         [TestCase(TableNameConstants.Formattable.Collection.CLASSTYPEAgeRolls, "{0}AgeRolls")]
         [TestCase(TableNameConstants.Formattable.Collection.CLASSSpellLevels, "{0}SpellLevels")]
         [TestCase(TableNameConstants.Formattable.Percentile.GOODNESSCharacterClasses, "{0}CharacterClasses")]
@@ -84,18 +84,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
         {
             var tableName = TableNameConstants.Formattable.Percentile.LevelXPower(9266);
             Assert.That(tableName, Is.EqualTo("Level9266Power"));
-        }
-
-        [Test]
-        public void AgeAbilityAdjustmentsTable()
-        {
-            Assert.That(TableNameConstants.Formattable.Adjustments.AGEAbilityAdjustments, Is.EqualTo("{0}AbilityAdjustments"));
-        }
-
-        [Test]
-        public void RaceAbilityAdjustmentsTable()
-        {
-            Assert.That(TableNameConstants.Formattable.Adjustments.RACEAbilityAdjustments, Is.EqualTo("{0}AbilityAdjustments"));
         }
     }
 }

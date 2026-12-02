@@ -1,6 +1,5 @@
 ﻿using DnDGen.CharacterGen.Abilities.Selectors;
 using DnDGen.CharacterGen.Races;
-using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using Moq;
@@ -15,7 +14,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Abilities.Selectors
     {
         private IAbilityAdjustmentsSelector selector;
         private Race race;
-        private Mock<IAdjustmentsSelector> mockInnerSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Dictionary<string, Dictionary<string, int>> allAdjustments;
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private List<string> abilityNames;
@@ -23,9 +22,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Abilities.Selectors
         [SetUp]
         public void Setup()
         {
-            mockInnerSelector = new Mock<IAdjustmentsSelector>();
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            selector = new AbilityAdjustmentsSelector(mockInnerSelector.Object, mockCollectionsSelector.Object);
+            selector = new AbilityAdjustmentsSelector(mockTypeAndAmountSelector.Object, mockCollectionsSelector.Object);
             race = new Race();
             allAdjustments = new Dictionary<string, Dictionary<string, int>>();
             abilityNames = new List<string>();
@@ -41,14 +40,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Abilities.Selectors
             abilityNames.Add("first ability");
             abilityNames.Add("second ability");
 
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.AGEAbilityAdjustments, race.Age.Description);
-            mockInnerSelector.Setup(s => s.SelectAllFrom(tableName)).Returns(allAdjustments[race.Age.Description]);
-
-            tableName = string.Format(TableNameConstants.Formattable.Adjustments.RACEAbilityAdjustments, race.BaseRace);
-            mockInnerSelector.Setup(s => s.SelectAllFrom(tableName)).Returns(allAdjustments[race.BaseRace]);
-
-            tableName = string.Format(TableNameConstants.Formattable.Adjustments.RACEAbilityAdjustments, race.Metarace);
-            mockInnerSelector.Setup(s => s.SelectAllFrom(tableName)).Returns(allAdjustments[race.Metarace]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.AbilityAdjustments, It.IsAny<string>()))
+                .Returns((string _, string _, string key) => TypesAndAmounts.BuildTypes(allAdjustments[key]));
 
             foreach (var ability in abilityNames)
             {

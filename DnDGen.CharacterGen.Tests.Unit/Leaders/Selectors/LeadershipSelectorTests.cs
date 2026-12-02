@@ -1,9 +1,10 @@
 ﻿using DnDGen.CharacterGen.Leaders.Selectors;
-using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Tables;
+using DnDGen.Infrastructure.Selectors.Collections;
 using Moq;
 using NUnit.Framework;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace DnDGen.CharacterGen.Tests.Unit.Leaders.Selectors
 {
@@ -11,53 +12,24 @@ namespace DnDGen.CharacterGen.Tests.Unit.Leaders.Selectors
     public class LeadershipSelectorTests
     {
         private ILeadershipSelector leadershipSelector;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
 
         [SetUp]
         public void Setup()
         {
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
-            leadershipSelector = new LeadershipSelector(mockAdjustmentsSelector.Object);
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
+            leadershipSelector = new LeadershipSelector(mockTypeAndAmountSelector.Object);
 
-            var cohortLevels = new Dictionary<string, int>();
-            cohortLevels["2"] = 1;
-            cohortLevels["3"] = 2;
-            cohortLevels["4"] = 3;
+            var followers = new Dictionary<string, Dictionary<string, int>>
+            {
+                ["2"] = new() { [GroupConstants.Cohort] = 1, ["1"] = 0, ["2"] = 0, ["3"] = 0, ["4"] = 0, ["5"] = 0, ["6"] = 0 },
+                ["3"] = new() { [GroupConstants.Cohort] = 2, ["1"] = 3, ["2"] = 2, ["3"] = 1, ["4"] = 0, ["5"] = 0, ["6"] = 0 },
+                ["4"] = new() { [GroupConstants.Cohort] = 3, ["1"] = 4, ["2"] = 3, ["3"] = 3, ["4"] = 2, ["5"] = 2, ["6"] = 1 },
+            };
 
-            var followerLevels = new Dictionary<string, Dictionary<string, int>>();
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 1)] = new Dictionary<string, int>();
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 2)] = new Dictionary<string, int>();
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 3)] = new Dictionary<string, int>();
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 4)] = new Dictionary<string, int>();
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 5)] = new Dictionary<string, int>();
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 6)] = new Dictionary<string, int>();
-
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 1)]["2"] = 0;
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 1)]["3"] = 3;
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 1)]["4"] = 4;
-
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 2)]["2"] = 0;
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 2)]["3"] = 2;
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 2)]["4"] = 3;
-
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 3)]["2"] = 0;
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 3)]["3"] = 1;
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 3)]["4"] = 3;
-
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 4)]["2"] = 0;
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 4)]["3"] = 0;
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 4)]["4"] = 2;
-
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 5)]["2"] = 0;
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 5)]["3"] = 0;
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 5)]["4"] = 2;
-
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 6)]["2"] = 0;
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 6)]["3"] = 0;
-            followerLevels[string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, 6)]["4"] = 1;
-
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(It.IsAny<string>())).Returns((string s) => followerLevels[s]);
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(TableNameConstants.Set.Adjustments.CohortLevels)).Returns(cohortLevels);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.Followers))
+                .Returns(() => followers.ToDictionary(kvp => kvp.Key, kvp => TypesAndAmounts.BuildTypes(kvp.Value)));
         }
 
         [TestCase(2, 1)]

@@ -19,12 +19,6 @@ namespace DnDGen.CharacterGen.Tests.Integration.IoC.Modules
         }
 
         [Test]
-        public void LevelAdjustmentsSelectorsAreNotGeneratedAsSingletons()
-        {
-            AssertNotSingleton<IAdjustmentsSelector>();
-        }
-
-        [Test]
         public void StatAdjustmentsSelectorsAreNotGeneratedAsSingletons()
         {
             AssertNotSingleton<IAbilityAdjustmentsSelector>();
