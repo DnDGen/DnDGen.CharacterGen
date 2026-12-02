@@ -4,7 +4,6 @@ using DnDGen.Infrastructure.Selectors.Collections;
 using Moq;
 using NUnit.Framework;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace DnDGen.CharacterGen.Tests.Unit.Leaders.Selectors
 {
@@ -33,18 +32,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Leaders.Selectors
             mockTypeAndAmountSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.Followers, It.IsAny<string>()))
                 .Returns((string _, string _, string score) => TypesAndAmounts.BuildTypes(followers[score]));
-        }
-
-        [Test]
-        public void MinimumScoreIs1()
-        {
-            Assert.That(LeadershipSelector.MinimumScore, Is.EqualTo(1));
-        }
-
-        [Test]
-        public void MaximumScoreIs25()
-        {
-            Assert.That(LeadershipSelector.MaximumScore, Is.EqualTo(25));
         }
 
         [TestCase(LeadershipSelector.MinimumScore, 1)]
