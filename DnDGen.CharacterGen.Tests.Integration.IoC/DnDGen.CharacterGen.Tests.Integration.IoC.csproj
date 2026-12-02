@@ -24,10 +24,6 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Remove="Factories\ArmorGeneratorFactory.cs" />
-    <Compile Remove="Factories\CollectionsMapperFactory.cs" />
-    <Compile Remove="Factories\LeadershipGeneratorFactory.cs" />
-    <Compile Remove="Factories\PercentileMapperFactory.cs" />
-    <Compile Remove="Factories\WeaponGeneratorFactory.cs" />
+    <Folder Include="Factories\" />
   </ItemGroup>
 </Project>

@@ -546,11 +546,11 @@ level), and ages (by race).
     per-focus tables fixtures still assert their original contents, and an aggregate fixture checks
     the complete key set. `SpellsGenerator` uses the common table for class, specialist, and
     prohibited-field spell lookups.
-  - **Excluded IoC factories:**
-    `ArmorGeneratorFactory.cs`, `CollectionsMapperFactory.cs`, `LeadershipGeneratorFactory.cs`,
-    `PercentileMapperFactory.cs`, and `WeaponGeneratorFactory.cs` are all explicitly
-    `Compile Remove`d in `DnDGen.CharacterGen.Tests.Integration.IoC.csproj`; the maintainer approved
-    deleting these excluded source files and their project exclusions.
+  - **Excluded IoC factories (completed):** deleted `ArmorGeneratorFactory.cs`,
+    `CollectionsMapperFactory.cs`, `LeadershipGeneratorFactory.cs`, `PercentileMapperFactory.cs`,
+    and `WeaponGeneratorFactory.cs`, along with their five `Compile Remove` entries. The source files
+    had no call sites and were excluded from compilation; rationale is recorded under Removals in
+    [spec.md](spec.md).
   - **Stale setup:** `SkillsGeneratorTests.Setup` has a catch-all
     `SelectAllFrom(It.IsAny<string>())` mock. `SkillsGenerator` makes no `SelectAllFrom` call; its
     adjustment reads are `SelectOneFrom`, so the setup is stale and approved for removal.
