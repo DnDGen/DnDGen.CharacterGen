@@ -1,7 +1,6 @@
 ﻿using DnDGen.CharacterGen.Abilities;
 using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Magics;
-using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Models;
 using DnDGen.Infrastructure.Selectors.Collections;
@@ -26,7 +25,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         private List<string> spellcasters;
         private Dictionary<string, int> spellsPerDayForClass;
         private Dictionary<string, int> spellsKnownForClass;
-        private Dictionary<string, Dictionary<string, List<string>>> spells;
         private Dictionary<string, List<TypeAndAmountDataSelection>> spellLevelSelections;
         private List<string> divineCasters;
 
@@ -42,7 +40,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             abilities = [];
             spellsPerDayForClass = [];
             spellsKnownForClass = [];
-            spells = [];
             spellLevelSelections = [];
             divineCasters = [];
 
@@ -75,7 +72,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
                 .Returns(["stat"]);
             mockTypeAndAmountSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SpellLevels, It.IsAny<string>()))
-                .Returns((string _, string _, string key) => spellLevelSelections.TryGetValue(key, out var collection) ? collection : []);
+                .Returns((string _, string _, string key) => spellLevelSelections[key]);
 
             mockTypeAndAmountSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.SpellsPerDay, $"{characterClass.Name}:{characterClass.Level}"))
@@ -84,10 +81,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             mockTypeAndAmountSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.KnownSpells, $"{characterClass.Name}:{characterClass.Level}"))
                 .Returns(() => TypesAndAmounts.BuildTypes(spellsKnownForClass));
-
-            SetUpDomain(characterClass.Name);
-            SetUpDomain("domain 1");
-            SetUpDomain("domain 2");
 
             AddSpell("spell 1", characterClass.Name, 0);
             AddSpell("spell 2", characterClass.Name, 0);
@@ -105,28 +98,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
 
         private void AddSpell(string spell, string source, int level)
         {
-            if (!spells.ContainsKey(source))
-                SetUpDomain(source);
+            if (!spellLevelSelections.ContainsKey(source))
+                spellLevelSelections[source] = [];
 
-            var levelKey = level.ToString();
-            if (!spells[source].ContainsKey(levelKey))
-                spells[source][levelKey] = [];
-
-            spells[source][levelKey].Add(spell);
             spellLevelSelections[source].Add(TypesAndAmounts.Build(spell, level));
-        }
-
-        private void SetUpDomain(string domain)
-        {
-            spells[domain] = new Dictionary<string, List<string>> {
-                { "0", [] },
-                { "1", [] },
-                { "2", [] },
-                { "3", [] },
-                { "4", [] },
-                { "5", [] },
-            };
-            spellLevelSelections[domain] = [];
         }
 
         [Test]
@@ -158,11 +133,13 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             characterClass.Level = 9266;
             abilities["stat"].Value = 16;
 
-            var level20SpellsPerDay = new Dictionary<string, int>();
-            level20SpellsPerDay["0"] = 90210;
-            level20SpellsPerDay["1"] = 42;
-            level20SpellsPerDay["2"] = 600;
-            level20SpellsPerDay["3"] = 1337;
+            var level20SpellsPerDay = new Dictionary<string, int>
+            {
+                ["0"] = 90210,
+                ["1"] = 42,
+                ["2"] = 600,
+                ["3"] = 1337
+            };
 
             mockTypeAndAmountSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.SpellsPerDay, $"{characterClass.Name}:{20}"))
@@ -313,7 +290,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         public void GeneratePerDay_IfTotalSpellsPerDayIs0AndHasDomainSpell_DoNotRemoveSpellLevel()
         {
             spellsPerDayForClass["1"] = 0;
-            characterClass.SpecialistFields = new[] { "specialist" };
+            characterClass.SpecialistFields = ["specialist"];
 
             var spellsPerDay = spellsGenerator.GeneratePerDay(characterClass, abilities);
             Assert.That(spellsPerDay.Count, Is.EqualTo(2));
@@ -347,7 +324,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         [Test]
         public void GeneratePerDay_AllSpellLevelsPerDayExcept0GetDomainSpellIfClassHasSpecialistFields()
         {
-            characterClass.SpecialistFields = new[] { "specialist" };
+            characterClass.SpecialistFields = ["specialist"];
             spellsPerDayForClass["0"] = 10;
             spellsPerDayForClass["1"] = 9;
             spellsPerDayForClass["2"] = 8;
@@ -364,7 +341,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             var cantrips = spellsPerDay.First(s => s.Level == 0);
             Assert.That(cantrips.HasDomainSpell, Is.False);
 
-            var nonCantrips = spellsPerDay.Except(new[] { cantrips });
+            var nonCantrips = spellsPerDay.Except([cantrips]);
             foreach (var nonCantrip in nonCantrips)
                 Assert.That(nonCantrip.HasDomainSpell, Is.True);
         }
@@ -372,7 +349,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         [Test]
         public void GeneratePerDay_AllSpellLevelsPerDayExcept0GetDomainSpellIfClassHasMultipleSpecialistFields()
         {
-            characterClass.SpecialistFields = new[] { "specialist", "also specialist" };
+            characterClass.SpecialistFields = ["specialist", "also specialist"];
             spellsPerDayForClass["0"] = 10;
             spellsPerDayForClass["1"] = 9;
             spellsPerDayForClass["2"] = 8;
@@ -389,7 +366,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             var cantrips = spellsPerDay.First(s => s.Level == 0);
             Assert.That(cantrips.HasDomainSpell, Is.False);
 
-            var nonCantrips = spellsPerDay.Except(new[] { cantrips });
+            var nonCantrips = spellsPerDay.Except([cantrips]);
             foreach (var nonCantrip in nonCantrips)
                 Assert.That(nonCantrip.HasDomainSpell, Is.True, nonCantrip.Level.ToString());
         }
@@ -508,7 +485,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             divineCasters.Add(characterClass.Name);
 
             characterClass.SpecialistFields = ["special domain"];
-            SetUpDomain("special domain");
             AddSpell("spell 5", "special domain", 1);
             AddSpell("other special domain spell", "special domain", 1);
             AddSpell("too high domain spell", "special domain", 2);
@@ -533,8 +509,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             divineCasters.Add(characterClass.Name);
 
             characterClass.SpecialistFields = ["special domain", "other domain"];
-            SetUpDomain("special domain");
-            SetUpDomain("other domain");
             AddSpell("spell 5", "special domain", 1);
             AddSpell("other special domain spell", "special domain", 1);
             AddSpell("too high domain spell", "special domain", 3);
@@ -567,7 +541,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             divineCasters.Add(characterClass.Name);
 
             characterClass.SpecialistFields = ["special domain"];
-            SetUpDomain("special domain");
             AddSpell("spell 5", "special domain", 1);
             AddSpell("spell 3", "special domain", 1);
             AddSpell("other special domain spell", "special domain", 2);
@@ -590,8 +563,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             divineCasters.Add(characterClass.Name);
 
             characterClass.SpecialistFields = ["special domain", "other domain"];
-            SetUpDomain("special domain");
-            SetUpDomain("other domain");
             AddSpell("spell 5", "special domain", 1);
             AddSpell("other special domain spell", "special domain", 1);
             AddSpell("too high domain spell", "special domain", 2);
@@ -620,7 +591,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             divineCasters.Add(characterClass.Name);
 
             characterClass.ProhibitedFields = ["prohibited field"];
-            SetUpDomain("prohibited field");
             AddSpell("spell 3", "prohibited field", 1);
             AddSpell("other forbidden spell", "prohibited field", 1);
 
@@ -674,7 +644,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             divineCasters.Add(characterClass.Name);
 
             characterClass.SpecialistFields = ["special domain"];
-            SetUpDomain("special domain");
             AddSpell("domain spell", "special domain", 1);
             AddSpell("too high spell", "special domain", 2);
 
@@ -693,7 +662,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             divineCasters.Add(characterClass.Name);
 
             characterClass.SpecialistFields = ["special domain"];
-            SetUpDomain("special domain");
             AddSpell("spell 5", "special domain", 1);
             AddSpell("other special domain spell", "special domain", 2);
 
@@ -731,7 +699,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             divineCasters.Add(characterClass.Name);
 
             characterClass.SpecialistFields = ["special domain"];
-            SetUpDomain("special domain");
             AddSpell("spell 5", "special domain", 1);
             AddSpell("other special domain spell", "special domain", 2);
 
@@ -817,7 +784,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         public void GenerateKnown_GetRandomKnownSpecialistSpells()
         {
             characterClass.SpecialistFields = ["special domain"];
-            SetUpDomain("special domain");
             AddSpell("spell 5", characterClass.Name, 1);
             AddSpell("spell 5", "special domain", 1);
             AddSpell("other special domain spell", "special domain", 2);
@@ -834,21 +800,19 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         public void GenerateKnown_SpecialistGetsNoExtraSpecialistCantrip()
         {
             characterClass.SpecialistFields = ["special domain"];
-            SetUpDomain("special domain");
             AddSpell("special cantrip", characterClass.Name, 0);
             AddSpell("special cantrip", "special domain", 0);
             spellsKnownForClass["0"] = 1;
             spellsKnownForClass.Remove("1");
 
             var spellsKnown = spellsGenerator.GenerateKnown(characterClass, abilities).ToList();
-            Assert.That(spellsKnown.Select(s => s.Summary), Is.EqualTo(new[] { "spell 1 (class name/0)" }));
+            Assert.That(spellsKnown.Select(s => s.Summary), Is.EqualTo(["spell 1 (class name/0)"]));
         }
 
         [Test]
         public void GenerateKnown_GetRandomKnownNonSpecialistSpellIfAllSpecialistSpellsAreKnown()
         {
             characterClass.SpecialistFields = ["special domain"];
-            SetUpDomain("special domain");
             AddSpell("spell 5", characterClass.Name, 1);
             AddSpell("spell 3", "special domain", 1);
             AddSpell("other special domain spell", "special domain", 2);
@@ -865,7 +829,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         public void GenerateKnown_RandomKnownSpellsAreNotProhibitedSpells()
         {
             characterClass.ProhibitedFields = ["bad domain"];
-            SetUpDomain("bad domain");
             AddSpell("spell 3", "bad domain", 1);
 
             var spellsKnown = spellsGenerator.GenerateKnown(characterClass, abilities).ToList();
@@ -879,9 +842,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         public void GenerateKnown_RandomKnownSpellsAreNotAnyProhibitedSpells()
         {
             characterClass.ProhibitedFields = ["bad domain", "domain 3"];
-            SetUpDomain("bad domain");
             AddSpell("spell 3", "bad domain", 1);
-            SetUpDomain("domain 3");
             AddSpell("spell 1", "domain 3", 1);
 
             var spellsKnown = spellsGenerator.GenerateKnown(characterClass, abilities).ToList();
@@ -894,7 +855,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         public void GenerateKnown_RandomKnownSpellsAreSpecialistSpellsEvenIfQuantityForLevelIs0()
         {
             characterClass.SpecialistFields = ["special domain"];
-            SetUpDomain("special domain");
             AddSpell("spell 5", "special domain", 1);
             AddSpell("other special domain spell", "special domain", 2);
 
@@ -961,10 +921,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
 
             var knownSpells = new List<Spell>
             {
-                new() { Name = spells[characterClass.Name]["0"][0], Sources = { ["source"] = 0 } },
-                new() { Name = spells[characterClass.Name]["0"][1], Sources = { ["source"] = 0 } },
+                new() { Name = spellLevelSelections[characterClass.Name].First(s => s.Amount == 0).Type, Sources = { ["source"] = 0 } },
+                new() { Name = spellLevelSelections[characterClass.Name].Where(s => s.Amount == 0).Skip(1).First().Type, Sources = { ["source"] = 0 } },
                 new() { Name = "other cantrip", Sources = { ["source"] = 0 } },
-                new() { Name = spells[characterClass.Name]["1"][0], Sources = { ["source"] = 1 } },
+                new() { Name = spellLevelSelections[characterClass.Name].First(s => s.Amount == 1).Type, Sources = { ["source"] = 1 } },
                 new() { Name = "other spell", Sources = { ["source"] = 1 } }
             };
 
@@ -983,10 +943,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         {
             var knownSpells = new List<Spell>
             {
-                new() { Name = spells[characterClass.Name]["0"][0], Sources = { ["source"] = 0 } },
-                new() { Name = spells[characterClass.Name]["0"][1], Sources = { ["source"] = 0 } },
+                new() { Name = spellLevelSelections[characterClass.Name].First(s => s.Amount == 0).Type, Sources = { ["source"] = 0 } },
+                new() { Name = spellLevelSelections[characterClass.Name].Where(s => s.Amount == 0).Skip(1).First().Type, Sources = { ["source"] = 0 } },
                 new() { Name = "other cantrip", Sources = { ["source"] = 0 } },
-                new() { Name = spells[characterClass.Name]["1"][0], Sources = { ["source"] = 1 } },
+                new() { Name = spellLevelSelections[characterClass.Name].First(s => s.Amount == 1).Type, Sources = { ["source"] = 1 } },
                 new() { Name = "other spell", Sources = { ["source"] = 1 } }
             };
 
@@ -1011,11 +971,13 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
 
             var knownSpells = new List<Spell>
             {
-                new() { Name = spells[characterClass.Name]["0"][0], Sources = { [characterClass.Name] = 0 } },
+                new() { Name = spellLevelSelections[characterClass.Name].First(s => s.Amount == 0).Type, Sources = { [characterClass.Name] = 0 } },
                 new() { Name = "wrong spell", Sources = { ["my other source"] = 0 } },
-                new() { Name = spells[characterClass.Name]["0"][1], Sources = { [characterClass.Name] = 0, ["domain 2"] = 0 } },
+                new() {
+                    Name = spellLevelSelections[characterClass.Name].Where(s => s.Amount == 0).Skip(1).First().Type,
+                    Sources = { [characterClass.Name] = 0, ["domain 2"] = 0 } },
                 new() { Name = "other cantrip", Sources = { [characterClass.Name] = 0 } },
-                new() { Name = spells[characterClass.Name]["1"][0], Sources = { [characterClass.Name] = 1 } },
+                new() { Name = spellLevelSelections[characterClass.Name].First(s => s.Amount == 1).Type, Sources = { [characterClass.Name] = 1 } },
                 new() { Name = "other spell", Sources = { ["domain 2"] = 1 } }
             };
 
@@ -1042,13 +1004,15 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
 
             var knownSpells = new List<Spell>
             {
-                new() { Name = spells[characterClass.Name]["0"][0], Sources = { [characterClass.Name] = 0 } },
+                new() { Name = spellLevelSelections[characterClass.Name].First(s => s.Amount == 0).Type, Sources = { [characterClass.Name] = 0 } },
                 new() { Name = "wrong spell", Sources = { ["my other source"] = 0 } },
-                new() { Name = spells[characterClass.Name]["0"][1], Sources = { [characterClass.Name] = 0, ["domain 2"] = 0 }  },
+                new() {
+                    Name = spellLevelSelections[characterClass.Name].Where(s => s.Amount == 0).Skip(1).First().Type,
+                    Sources = { [characterClass.Name] = 0, ["domain 2"] = 0 } },
                 new() { Name = "other cantrip", Sources = { [characterClass.Name] = 0 } },
-                new() { Name = spells[characterClass.Name]["1"][0], Sources = { [characterClass.Name] = 1 } },
+                new() { Name = spellLevelSelections[characterClass.Name].First(s => s.Amount == 1).Type, Sources = { [characterClass.Name] = 1 } },
                 new() { Name = "domain 1 spell", Sources = { ["domain 1"] = 1 } },
-                new() { Name = spells[characterClass.Name]["1"][1],Sources = { [characterClass.Name] = 1 } },
+                new() { Name = spellLevelSelections[characterClass.Name].Where(s => s.Amount == 1).Skip(1).First().Type, Sources = { [characterClass.Name] = 1 } },
                 new() { Name = "domain 2 spell", Sources = { ["domain 2"] = 1 }  },
             };
 
@@ -1071,11 +1035,13 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         {
             var knownSpells = new List<Spell>
             {
-                new() { Name = spells[characterClass.Name]["0"][0], Sources = { ["my source"] = 0 } },
+                new() { Name = spellLevelSelections[characterClass.Name].First(s => s.Amount == 0).Type, Sources = { ["my source"] = 0 } },
                 new() { Name = "wrong spell", Sources = { ["my other source"] = 0 } },
-                new() { Name = spells[characterClass.Name]["0"][1], Sources = { ["my source"] = 0, ["domain 2"] = 0 }  },
+                new() {
+                    Name = spellLevelSelections[characterClass.Name].Where(s => s.Amount == 0).Skip(1).First().Type,
+                    Sources = { ["my source"] = 0, ["domain 2"] = 0 } },
                 new() { Name = "other cantrip", Sources = { ["my source"] = 0 } },
-                new() { Name = spells[characterClass.Name]["1"][0], Sources = { ["my source"] = 1 } },
+                new() { Name = spellLevelSelections[characterClass.Name].First(s => s.Amount == 1).Type, Sources = { ["my source"] = 1 } },
                 new() { Name = "other spell", Sources = { ["my source"] = 1 } }
             };
 

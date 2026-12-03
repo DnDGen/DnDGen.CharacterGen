@@ -166,10 +166,15 @@ namespace DnDGen.CharacterGen.Magics
         private Dictionary<int, IEnumerable<string>> GetSpellsByLevel(string source)
         {
             var spells = typeAndAmountSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SpellLevels, source);
-
-            return spells
+            var spellsByLevel = spells
                 .GroupBy(spell => spell.Amount)
                 .ToDictionary(group => group.Key, group => group.Select(spell => spell.Type));
+
+            foreach (var key in Enumerable.Range(0, 10))
+                if (!spellsByLevel.ContainsKey(key))
+                    spellsByLevel[key] = [];
+
+            return spellsByLevel;
         }
 
         private static Spell BuildSpell(string name, int level, string source)
