@@ -724,3 +724,85 @@ Its single-run figures are an additional reference, not a controlled comparison 
 | Randomizer | `StressVeryHighLevel` | 82,096.38 | 687,407.23 | 36,500.29 |
 | **Randomizer** | **Geometric mean (52 tests)** | **6,854.40** | **6,370.52** | **2,682.79** |
 | **All** | **Geometric mean (66 tests)** | **3,722.24** | **3,610.11** | **1,445.26** |
+
+### Local branch: ten-run follow-up
+
+Ten sequential short runs of commit `3735bcac` used the default Debug configuration without coverage
+on the local machine. Every run passed 66 tests and skipped the same time-limited test. Values are
+iterations per second, with each median calculated as the average of the fifth and sixth sorted
+results; geometric means are calculated across the per-test medians. These runs were not paired
+with fresh `main` runs, so differences from the earlier samples are not a controlled comparison.
+For example, `StressAquatic` ranged from 52.61 to 147.36 iterations per second across the ten runs.
+
+| Category | Stress test | Local branch (median of 10) |
+|---|---|---|
+| Generator | `StressAquatic` | 127.14 |
+| Generator | `StressCharacter` | 163.47 |
+| Generator | `StressCohort` | 194.44 |
+| Generator | `StressFollower` | 248.48 |
+| Generator | `StressLeadership` | 27,707.69 |
+| Generator | `StressMonster` | 145.87 |
+| Generator | `StressNPC` | 298.23 |
+| Generator | `StressNPCCohort` | 220.95 |
+| Generator | `StressNPCFollower` | 391.34 |
+| Generator | `StressSpellcaster` | 163.66 |
+| **Generator** | **Geometric mean (10 tests)** | **333.71** |
+| Verifier | `StressAlignmentVerification` | 17,003.17 |
+| Verifier | `StressClassVerification` | 28,490.32 |
+| Verifier | `StressRaceVerification` | 265,508.21 |
+| Verifier | `StressRandomizerVerification` | 12,664.15 |
+| **Verifier** | **Geometric mean (4 tests)** | **35,724.84** |
+| Randomizer | `StressAnyAlignment` | 138,233.95 |
+| Randomizer | `StressAnyBaseRace` | 1,626.75 |
+| Randomizer | `StressAnyLevel` | 1,513,459.79 |
+| Randomizer | `StressAnyMetarace` | 1,547.99 |
+| Randomizer | `StressAnyNPCClassName` | 2,644.77 |
+| Randomizer | `StressAnyPlayerClassName` | 1,348.32 |
+| Randomizer | `StressArcaneSpellcasterClassName` | 2,334.52 |
+| Randomizer | `StressAverageAbilities` | 11,844.58 |
+| Randomizer | `StressBestOfFourAbilities` | 46,041.88 |
+| Randomizer | `StressChaoticAlignment` | 75,879.84 |
+| Randomizer | `StressDivineSpellcasterClassName` | 2,452.86 |
+| Randomizer | `StressEvilAlignment` | 65,641.79 |
+| Randomizer | `StressForcedAnyMetarace` | 762.12 |
+| Randomizer | `StressForcedGeneticMetarace` | 679.59 |
+| Randomizer | `StressForcedUndeadMetarace` | 779.88 |
+| Randomizer | `StressGeneticMetarace` | 1,822.35 |
+| Randomizer | `StressGoodAbilities` | 26,195.73 |
+| Randomizer | `StressGoodAlignment` | 84,438.60 |
+| Randomizer | `StressHeroicAbilities` | 39,169.83 |
+| Randomizer | `StressHighLevel` | 1,358,454.70 |
+| Randomizer | `StressLawfulAlignment` | 88,052.92 |
+| Randomizer | `StressLowLevel` | 1,672,475.44 |
+| Randomizer | `StressLycanthropeMetarace` | 1,623.55 |
+| Randomizer | `StressMediumLevel` | 1,362,726.25 |
+| Randomizer | `StressMonsterBaseRace` | 741.46 |
+| Randomizer | `StressNPCSetBaseRace` | 2,951.16 |
+| Randomizer | `StressNeutralAlignment` | 95,188.54 |
+| Randomizer | `StressNoMetarace` | 1,774.75 |
+| Randomizer | `StressNonChaoticAlignment` | 110,533.06 |
+| Randomizer | `StressNonEvilAlignment` | 108,472.52 |
+| Randomizer | `StressNonGoodAlignment` | 89,769.38 |
+| Randomizer | `StressNonLawfulAlignment` | 108,824.55 |
+| Randomizer | `StressNonMonsterBaseRace` | 1,558.15 |
+| Randomizer | `StressNonNeutralAlignment` | 81,971.17 |
+| Randomizer | `StressNonSpellcasterClassName` | 2,139.05 |
+| Randomizer | `StressNonStandardBaseRace` | 1,229.35 |
+| Randomizer | `StressOnesAsSixesAbilities` | 95,024.03 |
+| Randomizer | `StressPhysicalCombatClassName` | 2,396.47 |
+| Randomizer | `StressPoorAbilities` | 113,734.02 |
+| Randomizer | `StressSetAbilities` | 212,702.70 |
+| Randomizer | `StressSetAlignment` | 2,447,020.80 |
+| Randomizer | `StressSetBaseRace` | 1,503.50 |
+| Randomizer | `StressSetClassName` | 1,436.07 |
+| Randomizer | `StressSetLevel` | 13,265,909.23 |
+| Randomizer | `StressSetMetarace` | 801.33 |
+| Randomizer | `StressSetNPCClassName` | 2,356.87 |
+| Randomizer | `StressSpellcasterClassName` | 1,847.69 |
+| Randomizer | `StressStandardBaseRace` | 1,385.86 |
+| Randomizer | `StressStealthClassName` | 2,231.79 |
+| Randomizer | `StressTwoTenSidedDiceAbilities` | 131,587.36 |
+| Randomizer | `StressUndeadMetarace` | 1,576.76 |
+| Randomizer | `StressVeryHighLevel` | 1,394,594.65 |
+| **Randomizer** | **Geometric mean (52 tests)** | **17,133.75** |
+| **All** | **Geometric mean (66 tests)** | **9,863.44** |
