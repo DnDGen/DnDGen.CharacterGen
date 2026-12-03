@@ -540,11 +540,11 @@ level), and ages (by race).
   the spell-level consolidation, excluded-factory deletion, stale setup cleanup, and a final trace of
   the three GroupConstants. Each approved action is handled in its own commit.
   - **Spell-level consolidation (completed):** the 38 XML tables under `Magics/Tables/Spells/Known`
-    (8 spellcasting classes, 22 domains, and 8 schools) are now one `SpellLevels.xml` collection
-    table keyed by `focus:level`. It preserves 361 collections and all 2,047 spell entries; the
-    per-focus tables fixtures still assert their original contents, and an aggregate fixture checks
-    the complete key set. `SpellsGenerator` uses the common table for class, specialist, and
-    prohibited-field spell lookups.
+    (8 spellcasting classes, 22 domains, and 8 schools) are one `SpellLevels.xml` TypeAndAmount
+    collection table keyed by source (class, domain, or school), with each row storing the spell as
+    `Type` and its level as `Amount`. It preserves all 2,047 spell entries. One table-test fixture
+    asserts all 38 source collections and their complete expected rows. `SpellsGenerator` reads
+    source rows once and groups by level for class, specialist, and prohibited-field spell lookups.
   - **Excluded IoC factories (completed):** deleted `ArmorGeneratorFactory.cs`,
     `CollectionsMapperFactory.cs`, `LeadershipGeneratorFactory.cs`, `PercentileMapperFactory.cs`,
     and `WeaponGeneratorFactory.cs`, along with their five `Compile Remove` entries. The source files
@@ -632,6 +632,7 @@ per-tier comparison (`gaps.py`):*
 | Phase 7 | 100.00% (4,126 / 4,126) | 100.00% (1,172 / 1,172): none only by the random tiers |
 | Phase 7b | 100.00% (4,108 / 4,108) | 100.00% (1,192 / 1,192): none only by the random tiers. Fewer lines with AdjustmentsSelector removed |
 | Phase 8 (cleanup and 17.0.0 release notes) | 100.00% (4,114 / 4,114) | 100.00% (1,090 / 1,090): all five tiers passed; all 115 covered source files are in DnDGen.CharacterGen.dll |
+| Phase 8 SpellLevels follow-up | 100.00% (4,126 / 4,126) | 100.00% (1,208 / 1,208): all five tiers passed; all 115 covered source files are in DnDGen.CharacterGen.dll |
 
 ## Performance
 

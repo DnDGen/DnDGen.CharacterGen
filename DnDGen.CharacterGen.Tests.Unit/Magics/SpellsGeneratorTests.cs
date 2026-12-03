@@ -3,6 +3,7 @@ using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Magics;
 using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Tables;
+using DnDGen.Infrastructure.Models;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
 using Moq;
@@ -26,7 +27,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         private Dictionary<string, int> spellsPerDayForClass;
         private Dictionary<string, int> spellsKnownForClass;
         private Dictionary<string, Dictionary<string, List<string>>> spells;
-        private Dictionary<string, List<string>> spellLevelCollections;
+        private Dictionary<string, List<TypeAndAmountDataSelection>> spellLevelSelections;
         private List<string> divineCasters;
 
         [SetUp]
@@ -42,7 +43,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             spellsPerDayForClass = [];
             spellsKnownForClass = [];
             spells = [];
-            spellLevelCollections = [];
+            spellLevelSelections = [];
             divineCasters = [];
 
             characterClass.Name = "class name";
@@ -72,12 +73,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.AbilityGroups, characterClass.Name + GroupConstants.Spellcasters))
                 .Returns(["stat"]);
-            mockCollectionsSelector
+            mockTypeAndAmountSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SpellLevels, It.IsAny<string>()))
-                .Returns((string _, string _, string key) => spellLevelCollections[key]);
-            mockCollectionsSelector
-                .Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Collection.SpellLevels))
-                .Returns(() => spellLevelCollections.ToDictionary(collection => collection.Key, collection => collection.Value.AsEnumerable()));
+                .Returns((string _, string _, string key) => spellLevelSelections.TryGetValue(key, out var collection) ? collection : []);
 
             mockTypeAndAmountSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.SpellsPerDay, $"{characterClass.Name}:{characterClass.Level}"))
@@ -115,11 +113,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
                 spells[source][levelKey] = [];
 
             spells[source][levelKey].Add(spell);
-            var collectionName = $"{source}:{levelKey}";
-            if (!spellLevelCollections.ContainsKey(collectionName))
-                spellLevelCollections[collectionName] = [];
-
-            spellLevelCollections[collectionName].Add(spell);
+            spellLevelSelections[source].Add(TypesAndAmounts.Build(spell, level));
         }
 
         private void SetUpDomain(string domain)
@@ -132,9 +126,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
                 { "4", [] },
                 { "5", [] },
             };
-
-            foreach (var level in spells[domain].Keys)
-                spellLevelCollections[$"{domain}:{level}"] = [];
+            spellLevelSelections[domain] = [];
         }
 
         [Test]
