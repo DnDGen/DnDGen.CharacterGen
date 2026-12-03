@@ -2,7 +2,7 @@
 
 Generates a random, equipped character for Dungeons and Dragons 3.X
 
-[![Release](https://github.com/DnDGen/DnDGen.CharacterGen/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/DnDGen/DnDGen.CharacterGen/actions/workflows/release.yml)
+[![Build Status](https://github.com/DnDGen/DnDGen.CharacterGen/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/DnDGen/DnDGen.CharacterGen/actions/workflows/release.yml)
 
 ### Use
 
