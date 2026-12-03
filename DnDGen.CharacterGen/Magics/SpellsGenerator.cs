@@ -113,7 +113,7 @@ namespace DnDGen.CharacterGen.Magics
 
             foreach (var spellLevel in spellLevels)
             {
-                var spellNames = GetSpellNamesForLevel(classSpells, spellLevel);
+                var spellNames = classSpells[spellLevel];
 
                 foreach (var spellName in spellNames)
                 {
@@ -130,7 +130,7 @@ namespace DnDGen.CharacterGen.Magics
 
                 foreach (var field in characterClass.SpecialistFields)
                 {
-                    var specialistSpellNames = GetSpellNamesForLevel(specialistSpells[field], spellLevel);
+                    var specialistSpellNames = specialistSpells[field][spellLevel];
 
                     foreach (var spellName in specialistSpellNames)
                     {
@@ -225,7 +225,7 @@ namespace DnDGen.CharacterGen.Magics
             Dictionary<int, IEnumerable<string>> classSpells,
             Dictionary<string, Dictionary<int, IEnumerable<string>>> specialistSpells)
         {
-            var spellNamesForLevel = GetSpellNamesForLevel(classSpells, spellQuantity.Level);
+            var spellNamesForLevel = classSpells[spellQuantity.Level];
             var knownSpellsForLevel = new HashSet<Spell>();
 
             if (spellQuantity.Quantity >= spellNamesForLevel.Count())
@@ -251,7 +251,7 @@ namespace DnDGen.CharacterGen.Magics
 
             foreach (var field in characterClass.SpecialistFields)
             {
-                var specialistSpellNamesForLevel = GetSpellNamesForLevel(specialistSpells[field], spellQuantity.Level);
+                var specialistSpellNamesForLevel = specialistSpells[field][spellQuantity.Level];
                 var knownSpecialistSpellNames = specialistSpellNamesForLevel.Intersect(knownSpellNamesForLevel);
 
                 foreach (var spellName in knownSpecialistSpellNames)
@@ -352,13 +352,6 @@ namespace DnDGen.CharacterGen.Magics
             }
 
             return fieldsSpellNames;
-        }
-
-        private static IEnumerable<string> GetSpellNamesForLevel(Dictionary<int, IEnumerable<string>> spellsByLevel, int spellLevel)
-        {
-            return spellsByLevel.TryGetValue(spellLevel, out var spellNames)
-                ? spellNames
-                : Enumerable.Empty<string>();
         }
     }
 }

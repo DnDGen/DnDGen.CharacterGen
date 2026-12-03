@@ -679,7 +679,4 @@
     <PackageReference Include="DnDGen.TreasureGen" Version="13.0.2" />
     <PackageReference Include="Ninject" Version="3.3.6" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Magics\Tables\Spells\Known\Clerics\" />
-  </ItemGroup>
 </Project>
