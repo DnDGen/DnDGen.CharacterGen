@@ -9,17 +9,14 @@ namespace DnDGen.CharacterGen.IoC
 {
     public class CharacterGenModuleLoader
     {
-        public void LoadModules(IKernel kernel)
+        public static void LoadModules(IKernel kernel)
         {
             //Dependencies
             var rollGenLoader = new RollGenModuleLoader();
             rollGenLoader.LoadModules(kernel);
 
-            var infrastructureLoader = new InfrastructureModuleLoader();
-            infrastructureLoader.LoadModules(kernel);
-
-            var treasureGenLoader = new TreasureGenModuleLoader();
-            treasureGenLoader.LoadModules(kernel);
+            InfrastructureModuleLoader.LoadModules(kernel);
+            TreasureGenModuleLoader.LoadModules(kernel);
 
             //CharacterGen
             var modules = kernel.GetModules();

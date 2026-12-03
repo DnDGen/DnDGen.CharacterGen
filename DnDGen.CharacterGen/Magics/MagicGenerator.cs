@@ -19,18 +19,18 @@ namespace DnDGen.CharacterGen.Magics
         private readonly ISpellsGenerator spellsGenerator;
         private readonly IAnimalGenerator animalGenerator;
         private readonly ICollectionSelector collectionsSelector;
-        private readonly IAdjustmentsSelector adjustmentsSelector;
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
 
         public MagicGenerator(
             ISpellsGenerator spellsGenerator,
             IAnimalGenerator animalGenerator,
             ICollectionSelector collectionsSelector,
-            IAdjustmentsSelector adjustmentsSelector)
+            ICollectionTypeAndAmountSelector typeAndAmountSelector)
         {
             this.spellsGenerator = spellsGenerator;
             this.animalGenerator = animalGenerator;
             this.collectionsSelector = collectionsSelector;
-            this.adjustmentsSelector = adjustmentsSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
         }
 
         public Magic GenerateWith(
@@ -72,8 +72,7 @@ namespace DnDGen.CharacterGen.Magics
                 rakshasaMagic = MakeSpells(rakshasaMagic, adjustedClass, abilities);
 
                 magic.SpellsPerDay = magic.SpellsPerDay.Union(rakshasaMagic.SpellsPerDay);
-                magic.KnownSpells = CombineSpellLists(magic.KnownSpells, rakshasaMagic.KnownSpells, true);
-                magic.PreparedSpells = CombineSpellLists(magic.PreparedSpells, rakshasaMagic.PreparedSpells, false);
+                magic.KnownSpells = CombineSpellLists(magic.KnownSpells, rakshasaMagic.KnownSpells);
             }
 
             magic.Animal = animalGenerator.GenerateFrom(alignment, characterClass, race, feats);
@@ -96,7 +95,7 @@ namespace DnDGen.CharacterGen.Magics
             return magic;
         }
 
-        private IEnumerable<Spell> CombineSpellLists(IEnumerable<Spell> first, IEnumerable<Spell> second, bool deduplicate)
+        private IEnumerable<Spell> CombineSpellLists(IEnumerable<Spell> first, IEnumerable<Spell> second)
         {
             var adjustedSecond = second;
 
@@ -109,10 +108,6 @@ namespace DnDGen.CharacterGen.Magics
                 spell.Sources = spell.Sources
                     .Union(secondSpell.Sources)
                     .ToDictionary(s => s.Key, s => s.Value);
-                secondSpell.Sources = spell.Sources;
-
-                if (!deduplicate)
-                    continue;
 
                 adjustedSecond = adjustedSecond.Where(s => s.Name != spell.Name);
             }
@@ -134,7 +129,7 @@ namespace DnDGen.CharacterGen.Magics
 
         private int GetArcaneSpellFailure(Item item)
         {
-            var arcaneSpellFailure = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.ArcaneSpellFailures, item.Name);
+            var arcaneSpellFailure = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.ArcaneSpellFailures, item.Name).Amount;
 
             if (item.Traits.Contains(TraitConstants.SpecialMaterials.Mithral))
                 arcaneSpellFailure -= 10;

@@ -1,6 +1,5 @@
 ﻿using DnDGen.CharacterGen.Abilities;
 using DnDGen.CharacterGen.CharacterClasses;
-using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
@@ -10,18 +9,13 @@ using System.Linq;
 
 namespace DnDGen.CharacterGen.Magics
 {
-    internal class SpellsGenerator : ISpellsGenerator
+    internal class SpellsGenerator(
+        ICollectionSelector collectionsSelector,
+        ICollectionTypeAndAmountSelector typeAndAmountSelector,
+        IPercentileSelector percentileSelector) : ISpellsGenerator
     {
-        private readonly ICollectionSelector collectionsSelector;
-        private readonly IAdjustmentsSelector adjustmentsSelector;
-        private readonly IPercentileSelector percentileSelector;
-
-        public SpellsGenerator(ICollectionSelector collectionsSelector, IAdjustmentsSelector adjustmentsSelector, IPercentileSelector percentileSelector)
-        {
-            this.collectionsSelector = collectionsSelector;
-            this.adjustmentsSelector = adjustmentsSelector;
-            this.percentileSelector = percentileSelector;
-        }
+        public const int MinimumSpellLevel = 0;
+        public const int MaximumSpellLevel = 9;
 
         public IEnumerable<SpellQuantity> GeneratePerDay(CharacterClass characterClass, Dictionary<string, Ability> abilities)
         {
@@ -34,11 +28,12 @@ namespace DnDGen.CharacterGen.Magics
             return spellsPerDay.Where(s => s.Quantity > 0 || s.HasDomainSpell);
         }
 
-        private IEnumerable<SpellQuantity> GetSpellsPerDay(CharacterClass characterClass, Dictionary<string, Ability> abilities)
+        private List<SpellQuantity> GetSpellsPerDay(CharacterClass characterClass, Dictionary<string, Ability> abilities)
         {
             var levelForSpells = Math.Min(characterClass.Level, 20);
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.LevelXCLASSSpellsPerDay, levelForSpells, characterClass.Name);
-            var spellsForClass = adjustmentsSelector.SelectAllFrom(tableName);
+            var spellsForClass = typeAndAmountSelector
+                .SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.SpellsPerDay, $"{characterClass.Name}:{levelForSpells}")
+                .ToDictionary(s => s.Type, s => s.Amount);
 
             var spellAbility = collectionsSelector
                 .SelectFrom(Config.Name, TableNameConstants.Set.Collection.AbilityGroups, characterClass.Name + GroupConstants.Spellcasters)
@@ -84,21 +79,24 @@ namespace DnDGen.CharacterGen.Magics
                 return GetAllKnownSpells(characterClass, abilities);
 
             var quantities = GetKnownSpellQuantities(characterClass, abilities);
+            var classSpells = GetSpellsByLevel(characterClass);
+            var specialistSpells = characterClass.SpecialistFields.ToDictionary(field => field, GetSpellsByLevel);
 
             foreach (var spellQuantity in quantities)
             {
-                var levelSpells = GetRandomKnownSpellsForLevel(spellQuantity, characterClass);
+                var levelSpells = GetRandomKnownSpellsForLevel(spellQuantity, characterClass, classSpells, specialistSpells);
                 spells.AddRange(levelSpells);
             }
 
             return spells;
         }
 
-        private IEnumerable<Spell> GetAllKnownSpells(CharacterClass characterClass, Dictionary<string, Ability> abilities)
+        private List<Spell> GetAllKnownSpells(CharacterClass characterClass, Dictionary<string, Ability> abilities)
         {
             var levelForSpells = Math.Min(characterClass.Level, 20);
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.LevelXCLASSKnownSpells, levelForSpells, characterClass.Name);
-            var knownSpellQuantitiesForClass = adjustmentsSelector.SelectAllFrom(tableName);
+            var knownSpellQuantitiesForClass = typeAndAmountSelector
+                .SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.KnownSpells, $"{characterClass.Name}:{levelForSpells}")
+                .ToDictionary(s => s.Type, s => s.Amount);
 
             var spellAbility = collectionsSelector
                 .SelectFrom(Config.Name, TableNameConstants.Set.Collection.AbilityGroups, characterClass.Name + GroupConstants.Spellcasters)
@@ -108,10 +106,17 @@ namespace DnDGen.CharacterGen.Magics
                 .Select(k => Convert.ToInt32(k))
                 .Where(l => l <= maxSpellLevel);
             var spells = new List<Spell>();
+            var classSpells = GetSpellsByLevel(characterClass);
+
+            var specialistSpells = new Dictionary<string, Dictionary<int, IEnumerable<string>>>();
+            foreach (var field in characterClass.SpecialistFields)
+            {
+                specialistSpells[field] = GetSpellsByLevel(field);
+            }
 
             foreach (var spellLevel in spellLevels)
             {
-                var spellNames = GetSpellNames(characterClass, spellLevel);
+                var spellNames = classSpells[spellLevel];
 
                 foreach (var spellName in spellNames)
                 {
@@ -128,7 +133,7 @@ namespace DnDGen.CharacterGen.Magics
 
                 foreach (var field in characterClass.SpecialistFields)
                 {
-                    var specialistSpellNames = GetSpellNamesForField(field, spellLevel);
+                    var specialistSpellNames = specialistSpells[field][spellLevel];
 
                     foreach (var spellName in specialistSpellNames)
                     {
@@ -148,18 +153,34 @@ namespace DnDGen.CharacterGen.Magics
             return spells;
         }
 
-        private IEnumerable<string> GetSpellNames(CharacterClass characterClass, int level)
+        private Dictionary<int, IEnumerable<string>> GetSpellsByLevel(CharacterClass characterClass)
         {
-            var tableName = string.Format(TableNameConstants.Formattable.Collection.CLASSSpellLevels, characterClass.Name);
-            var spellsOfLevel = collectionsSelector.SelectFrom(Config.Name, tableName, level.ToString());
+            var classSpells = GetSpellsByLevel(characterClass.Name);
             var forbiddenSpellNames = GetSpellNamesForFields(characterClass.ProhibitedFields);
 
-            var spellNames = spellsOfLevel.Except(forbiddenSpellNames);
+            foreach (var key in classSpells.Keys)
+            {
+                classSpells[key] = classSpells[key].Except(forbiddenSpellNames);
+            }
 
-            return spellNames;
+            return classSpells;
         }
 
-        private Spell BuildSpell(string name, int level, string source)
+        private Dictionary<int, IEnumerable<string>> GetSpellsByLevel(string source)
+        {
+            var spells = typeAndAmountSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SpellLevels, source);
+            var spellsByLevel = spells
+                .GroupBy(spell => spell.Amount)
+                .ToDictionary(group => group.Key, group => group.Select(spell => spell.Type));
+
+            foreach (var key in Enumerable.Range(MinimumSpellLevel, MaximumSpellLevel - MinimumSpellLevel + 1))
+                if (!spellsByLevel.ContainsKey(key))
+                    spellsByLevel[key] = [];
+
+            return spellsByLevel;
+        }
+
+        private static Spell BuildSpell(string name, int level, string source)
         {
             var spell = new Spell
             {
@@ -170,11 +191,12 @@ namespace DnDGen.CharacterGen.Magics
             return spell;
         }
 
-        private IEnumerable<SpellQuantity> GetKnownSpellQuantities(CharacterClass characterClass, Dictionary<string, Ability> abilities)
+        private List<SpellQuantity> GetKnownSpellQuantities(CharacterClass characterClass, Dictionary<string, Ability> abilities)
         {
             var levelForSpells = Math.Min(characterClass.Level, 20);
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.LevelXCLASSKnownSpells, levelForSpells, characterClass.Name);
-            var spellsForClass = adjustmentsSelector.SelectAllFrom(tableName);
+            var spellsForClass = typeAndAmountSelector
+                .SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.KnownSpells, $"{characterClass.Name}:{levelForSpells}")
+                .ToDictionary(s => s.Type, s => s.Amount);
 
             var spellAbility = collectionsSelector
                 .SelectFrom(Config.Name, TableNameConstants.Set.Collection.AbilityGroups, characterClass.Name + GroupConstants.Spellcasters)
@@ -205,9 +227,13 @@ namespace DnDGen.CharacterGen.Magics
             return spellQuantities;
         }
 
-        private IEnumerable<Spell> GetRandomKnownSpellsForLevel(SpellQuantity spellQuantity, CharacterClass characterClass)
+        private HashSet<Spell> GetRandomKnownSpellsForLevel(
+            SpellQuantity spellQuantity,
+            CharacterClass characterClass,
+            Dictionary<int, IEnumerable<string>> classSpells,
+            Dictionary<string, Dictionary<int, IEnumerable<string>>> specialistSpells)
         {
-            var spellNamesForLevel = GetSpellNames(characterClass, spellQuantity.Level);
+            var spellNamesForLevel = classSpells[spellQuantity.Level];
             var knownSpellsForLevel = new HashSet<Spell>();
 
             if (spellQuantity.Quantity >= spellNamesForLevel.Count())
@@ -233,7 +259,7 @@ namespace DnDGen.CharacterGen.Magics
 
             foreach (var field in characterClass.SpecialistFields)
             {
-                var specialistSpellNamesForLevel = GetSpellNamesForField(field, spellQuantity.Level);
+                var specialistSpellNamesForLevel = specialistSpells[field][spellQuantity.Level];
                 var knownSpecialistSpellNames = specialistSpellNamesForLevel.Intersect(knownSpellNamesForLevel);
 
                 foreach (var spellName in knownSpecialistSpellNames)
@@ -288,7 +314,7 @@ namespace DnDGen.CharacterGen.Magics
             return spells;
         }
 
-        private IEnumerable<Spell> GetPreparedSpellsForLevel(SpellQuantity spellQuantity, IEnumerable<Spell> knownSpells, CharacterClass characterClass)
+        private List<Spell> GetPreparedSpellsForLevel(SpellQuantity spellQuantity, IEnumerable<Spell> knownSpells, CharacterClass characterClass)
         {
             var preparedSpells = new List<Spell>();
             var knownSpellsForLevel = knownSpells.Where(s => s.Sources.ContainsKey(spellQuantity.Source) && s.Sources[spellQuantity.Source] == spellQuantity.Level);
@@ -310,7 +336,7 @@ namespace DnDGen.CharacterGen.Magics
             return preparedSpells;
         }
 
-        private IEnumerable<Spell> GetSpecialistSpellsForLevel(IEnumerable<string> fields, int level, IEnumerable<Spell> knownSpells)
+        private static IEnumerable<Spell> GetSpecialistSpellsForLevel(IEnumerable<string> fields, int level, IEnumerable<Spell> knownSpells)
         {
             var specialistSpellsForLevel = Enumerable.Empty<Spell>();
             foreach (var field in fields)
@@ -322,26 +348,18 @@ namespace DnDGen.CharacterGen.Magics
             return specialistSpellsForLevel;
         }
 
-        private IEnumerable<string> GetSpellNamesForFields(IEnumerable<string> fields)
+        private List<string> GetSpellNamesForFields(IEnumerable<string> fields)
         {
-            var fieldSpellNames = new List<string>();
+            var fieldsSpellNames = new List<string>();
 
             foreach (var field in fields)
             {
-                var tableName = string.Format(TableNameConstants.Formattable.Collection.CLASSSpellLevels, field);
-                var fieldSpells = collectionsSelector.SelectAllFrom(Config.Name, tableName).Values.SelectMany(v => v);
-                fieldSpellNames.AddRange(fieldSpells);
+                var fieldSpells = typeAndAmountSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SpellLevels, field);
+                var fieldSpellNames = fieldSpells.Select(s => s.Type);
+                fieldsSpellNames.AddRange(fieldSpellNames);
             }
 
-            return fieldSpellNames;
-        }
-
-        private IEnumerable<string> GetSpellNamesForField(string field, int spellLevel)
-        {
-            var tableName = string.Format(TableNameConstants.Formattable.Collection.CLASSSpellLevels, field);
-            var spellsOfLevel = collectionsSelector.SelectFrom(Config.Name, tableName, spellLevel.ToString());
-
-            return spellsOfLevel;
+            return fieldsSpellNames;
         }
     }
 }

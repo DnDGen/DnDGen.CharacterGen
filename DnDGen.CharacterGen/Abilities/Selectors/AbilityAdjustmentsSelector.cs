@@ -1,19 +1,19 @@
 ﻿using DnDGen.CharacterGen.Races;
-using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace DnDGen.CharacterGen.Abilities.Selectors
 {
     internal class AbilityAdjustmentsSelector : IAbilityAdjustmentsSelector
     {
-        private readonly IAdjustmentsSelector innerSelector;
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
         private readonly ICollectionSelector collectionsSelector;
 
-        public AbilityAdjustmentsSelector(IAdjustmentsSelector innerSelector, ICollectionSelector collectionsSelector)
+        public AbilityAdjustmentsSelector(ICollectionTypeAndAmountSelector typeAndAmountSelector, ICollectionSelector collectionsSelector)
         {
-            this.innerSelector = innerSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
             this.collectionsSelector = collectionsSelector;
         }
 
@@ -22,14 +22,9 @@ namespace DnDGen.CharacterGen.Abilities.Selectors
             var adjustments = new Dictionary<string, int>();
             var abilities = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.AbilityGroups, GroupConstants.All);
 
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.AGEAbilityAdjustments, race.Age.Description);
-            var agingEffects = innerSelector.SelectAllFrom(tableName);
-
-            tableName = string.Format(TableNameConstants.Formattable.Adjustments.RACEAbilityAdjustments, race.BaseRace);
-            var baseRaceAdjustments = innerSelector.SelectAllFrom(tableName);
-
-            tableName = string.Format(TableNameConstants.Formattable.Adjustments.RACEAbilityAdjustments, race.Metarace);
-            var metaraceAdjustments = innerSelector.SelectAllFrom(tableName);
+            var agingEffects = GetAdjustments(race.Age.Description);
+            var baseRaceAdjustments = GetAdjustments(race.BaseRace);
+            var metaraceAdjustments = GetAdjustments(race.Metarace);
 
             foreach (var ability in abilities)
             {
@@ -39,6 +34,13 @@ namespace DnDGen.CharacterGen.Abilities.Selectors
             }
 
             return adjustments;
+        }
+
+        private Dictionary<string, int> GetAdjustments(string name)
+        {
+            return typeAndAmountSelector
+                .SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.AbilityAdjustments, name)
+                .ToDictionary(a => a.Type, a => a.Amount);
         }
     }
 }

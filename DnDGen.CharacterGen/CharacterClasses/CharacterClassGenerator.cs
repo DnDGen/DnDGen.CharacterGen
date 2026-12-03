@@ -13,13 +13,13 @@ namespace DnDGen.CharacterGen.CharacterClasses
 {
     internal class CharacterClassGenerator : ICharacterClassGenerator
     {
-        private readonly IAdjustmentsSelector adjustmentsSelector;
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
         private readonly ICollectionSelector collectionsSelector;
         private readonly IPercentileSelector percentileSelector;
 
-        public CharacterClassGenerator(IAdjustmentsSelector adjustmentsSelector, ICollectionSelector collectionsSelector, IPercentileSelector percentileSelector)
+        public CharacterClassGenerator(ICollectionTypeAndAmountSelector typeAndAmountSelector, ICollectionSelector collectionsSelector, IPercentileSelector percentileSelector)
         {
-            this.adjustmentsSelector = adjustmentsSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
             this.percentileSelector = percentileSelector;
             this.collectionsSelector = collectionsSelector;
         }
@@ -47,8 +47,8 @@ namespace DnDGen.CharacterGen.CharacterClasses
                 IsNPC = classPrototype.IsNPC
             };
 
-            characterClass.LevelAdjustment += adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.BaseRace);
-            characterClass.LevelAdjustment += adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.Metarace);
+            characterClass.LevelAdjustment += typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.BaseRace).Amount;
+            characterClass.LevelAdjustment += typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.Metarace).Amount;
 
             var tableName = string.Format(TableNameConstants.Formattable.TrueOrFalse.CLASSHasSpecialistFields, characterClass.Name);
             var isSpecialist = percentileSelector.SelectFrom<bool>(Config.Name, tableName);
@@ -73,7 +73,7 @@ namespace DnDGen.CharacterGen.CharacterClasses
                 .Intersect(allMetaraceSpecialistFields)
                 .Intersect(alignmentFields);
 
-            var specialistFieldQuantity = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.SpecialistFieldQuantities, characterClass.Name);
+            var specialistFieldQuantity = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SpecialistFieldQuantities, characterClass.Name).Amount;
             return PopulateFields(specialistFieldQuantity, possibleSpecialistFields);
         }
 
@@ -102,7 +102,7 @@ namespace DnDGen.CharacterGen.CharacterClasses
 
             var allProhibitedFields = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ProhibitedFields, characterClass.Name);
             var possibleProhibitedFields = allProhibitedFields.Except(characterClass.SpecialistFields);
-            var prohibitedFieldQuantities = adjustmentsSelector.SelectAllFrom(TableNameConstants.Set.Adjustments.ProhibitedFieldQuantities);
+            var prohibitedFieldQuantities = typeAndAmountSelector.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.ProhibitedFieldQuantities).ToDictionary(kvp => kvp.Key, kvp => kvp.Value.Single().Amount);
 
             var prohibitedFieldQuantity = characterClass.SpecialistFields.Sum(f => prohibitedFieldQuantities[f]);
             var prohibitedFields = PopulateFields(prohibitedFieldQuantity, possibleProhibitedFields);

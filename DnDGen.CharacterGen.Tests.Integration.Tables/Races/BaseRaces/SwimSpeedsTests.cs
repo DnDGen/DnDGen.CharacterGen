@@ -5,7 +5,7 @@ using NUnit.Framework;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Races.BaseRaces
 {
     [TestFixture]
-    public class SwimSpeedsTests : AdjustmentsTests
+    public class SwimSpeedsTests : TypeAndAmountTests
     {
         protected override string tableName
         {
@@ -92,7 +92,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Races.BaseRaces
         [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, 0)]
         public void SwimSpeed(string name, int speed)
         {
-            base.Adjustment(name, speed);
+            base.AssertAdjustment(name, speed);
         }
     }
 }

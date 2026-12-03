@@ -6,7 +6,7 @@ using System.Linq;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Combats
 {
     [TestFixture]
-    public class RacialBaseAttackAdjustmentsTests : AdjustmentsTests
+    public class RacialBaseAttackAdjustmentsTests : TypeAndAmountTests
     {
         protected override string tableName
         {
@@ -110,7 +110,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Combats
         [TestCase(RaceConstants.Metaraces.Werewolf_Dire, 4)]
         public void RacialBaseAttackAdjustment(string name, int adjustment)
         {
-            base.Adjustment(name, adjustment);
+            base.AssertAdjustment(name, adjustment);
         }
     }
 }

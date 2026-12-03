@@ -2,26 +2,27 @@
 using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Feats;
 using DnDGen.CharacterGen.Races;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
+using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using Moq;
 using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
-using DnDGen.CharacterGen.Feats.Selectors;
 
 namespace DnDGen.CharacterGen.Tests.Unit.Feats
 {
     [TestFixture]
     public class ClassFeatsGeneratorTests
     {
-        private Mock<IFeatsSelector> mockFeatsSelector;
+        private Mock<ICollectionDataSelector<CharacterClassFeatDataSelection>> mockClassFeatDataSelector;
         private Mock<IFeatFocusGenerator> mockFeatFocusGenerator;
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private IClassFeatsGenerator classFeatsGenerator;
         private CharacterClass characterClass;
         private Dictionary<string, Ability> stats;
-        private Dictionary<string, List<CharacterClassFeatSelection>> classFeatSelections;
+        private Dictionary<string, List<CharacterClassFeatDataSelection>> classFeatSelections;
         private List<Feat> racialFeats;
         private List<Skill> skills;
         private Race race;
@@ -29,19 +30,21 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [SetUp]
         public void Setup()
         {
-            mockFeatsSelector = new Mock<IFeatsSelector>();
+            mockClassFeatDataSelector = new Mock<ICollectionDataSelector<CharacterClassFeatDataSelection>>();
             mockFeatFocusGenerator = new Mock<IFeatFocusGenerator>();
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            classFeatsGenerator = new ClassFeatsGenerator(mockFeatsSelector.Object, mockFeatFocusGenerator.Object, mockCollectionsSelector.Object);
+            classFeatsGenerator = new ClassFeatsGenerator(mockClassFeatDataSelector.Object, mockFeatFocusGenerator.Object, mockCollectionsSelector.Object);
             characterClass = new CharacterClass();
             stats = new Dictionary<string, Ability>();
             stats[AbilityConstants.Intelligence] = new Ability(AbilityConstants.Intelligence);
-            classFeatSelections = new Dictionary<string, List<CharacterClassFeatSelection>>();
+            classFeatSelections = new Dictionary<string, List<CharacterClassFeatDataSelection>>();
             racialFeats = new List<Feat>();
             skills = new List<Skill>();
             race = new Race();
 
-            mockFeatsSelector.Setup(s => s.SelectClass(It.IsAny<string>())).Returns(Enumerable.Empty<CharacterClassFeatSelection>());
+            mockClassFeatDataSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassFeatData, It.IsAny<string>()))
+                .Returns([]);
             mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<Feat>>())).Returns((IEnumerable<Feat> c) => c.First());
 
             characterClass.Name = "class name";
@@ -137,11 +140,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
 
         private void AddClassFeat(string className, string feat, string focusType = "", int minimumLevel = 1, int maximumLevel = 0, int frequencyQuantity = 0, string frequencyPeriod = "", int power = 0, params string[] requiredFeatNames)
         {
-            var selection = new CharacterClassFeatSelection();
+            var selection = new CharacterClassFeatDataSelection();
             selection.Feat = feat;
             selection.FocusType = focusType;
             selection.MinimumLevel = minimumLevel;
-            selection.RequiredFeats = requiredFeatNames.Select(f => new RequiredFeatSelection { Feat = f });
+            selection.RequiredFeats = requiredFeatNames.Select(f => new RequiredFeatDataSelection { Feat = f });
             selection.Frequency.Quantity = frequencyQuantity;
             selection.Frequency.TimePeriod = frequencyPeriod;
             selection.MaximumLevel = maximumLevel;
@@ -150,8 +153,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
 
             if (classFeatSelections.ContainsKey(className) == false)
             {
-                classFeatSelections[className] = new List<CharacterClassFeatSelection>();
-                mockFeatsSelector.Setup(s => s.SelectClass(className)).Returns(classFeatSelections[className]);
+                classFeatSelections[className] = new List<CharacterClassFeatDataSelection>();
+                mockClassFeatDataSelector
+                    .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassFeatData, className))
+                    .Returns(classFeatSelections[className]);
             }
 
             classFeatSelections[className].Add(selection);
@@ -209,7 +214,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             Assert.That(first.Foci.Single(), Is.EqualTo("focus"));
             Assert.That(last.Name, Is.EqualTo(classFeatSelections[characterClass.Name][1].Feat));
             Assert.That(last.Foci, Is.Empty);
-            mockFeatFocusGenerator.Verify(g => g.GenerateAllowingFocusOfAllFrom(It.IsAny<string>(), It.IsAny<string>(), skills, It.IsAny<IEnumerable<RequiredFeatSelection>>(), It.IsAny<IEnumerable<Feat>>(), It.IsAny<CharacterClass>()), Times.Exactly(2));
+            mockFeatFocusGenerator.Verify(g => g.GenerateAllowingFocusOfAllFrom(It.IsAny<string>(), It.IsAny<string>(), skills, It.IsAny<IEnumerable<RequiredFeatDataSelection>>(), It.IsAny<IEnumerable<Feat>>(), It.IsAny<CharacterClass>()), Times.Exactly(2));
             mockFeatFocusGenerator.Verify(g => g.GenerateAllowingFocusOfAllFrom("feat1", "focus type", skills, classFeatSelections[characterClass.Name][0].RequiredFeats, It.IsAny<IEnumerable<Feat>>(), characterClass), Times.Once);
             mockFeatFocusGenerator.Verify(g => g.GenerateAllowingFocusOfAllFrom("feat2", string.Empty, skills, classFeatSelections[characterClass.Name][1].RequiredFeats, It.IsAny<IEnumerable<Feat>>(), characterClass), Times.Once);
         }
@@ -323,7 +328,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
                 .Returns((IEnumerable<Feat> fs) => fs.ElementAt(indices[i]))
                 .Callback(() => i++);
 
-            mockFeatFocusGenerator.SetupSequence(g => g.GenerateAllowingFocusOfAllFrom(FeatConstants.FavoredEnemy, "focus type", skills, It.IsAny<IEnumerable<RequiredFeatSelection>>(), It.IsAny<IEnumerable<Feat>>(), characterClass))
+            mockFeatFocusGenerator.SetupSequence(g => g.GenerateAllowingFocusOfAllFrom(FeatConstants.FavoredEnemy, "focus type", skills, It.IsAny<IEnumerable<RequiredFeatDataSelection>>(), It.IsAny<IEnumerable<Feat>>(), characterClass))
                 .Returns("focus 1").Returns("focus 2").Returns("focus 3").Returns("focus 4").Returns("focus 5");
 
             var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
@@ -354,7 +359,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
                 .Returns((IEnumerable<Feat> fs) => fs.ElementAt(indices[i]))
                 .Callback(() => i++);
 
-            mockFeatFocusGenerator.SetupSequence(g => g.GenerateAllowingFocusOfAllFrom(FeatConstants.FavoredEnemy, "focus type", skills, It.IsAny<IEnumerable<RequiredFeatSelection>>(), It.IsAny<IEnumerable<Feat>>(), characterClass))
+            mockFeatFocusGenerator.SetupSequence(g => g.GenerateAllowingFocusOfAllFrom(FeatConstants.FavoredEnemy, "focus type", skills, It.IsAny<IEnumerable<RequiredFeatDataSelection>>(), It.IsAny<IEnumerable<Feat>>(), characterClass))
                 .Returns("focus 1").Returns("focus 2").Returns("focus 3").Returns("focus 4").Returns("focus 5");
 
             var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);

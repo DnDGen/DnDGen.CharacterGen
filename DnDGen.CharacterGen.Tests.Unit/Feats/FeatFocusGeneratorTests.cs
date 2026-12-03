@@ -1,7 +1,7 @@
 ﻿using DnDGen.CharacterGen.Abilities;
 using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Feats;
-using DnDGen.CharacterGen.Feats.Selectors;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
@@ -18,7 +18,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
     {
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private IFeatFocusGenerator featFocusGenerator;
-        private List<RequiredFeatSelection> requiredFeats;
+        private List<RequiredFeatDataSelection> requiredFeats;
         private List<Feat> otherFeats;
         private CharacterClass characterClass;
         private List<Skill> skills;
@@ -30,7 +30,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         {
             mockCollectionsSelector = new Mock<ICollectionSelector>();
             featFocusGenerator = new FeatFocusGenerator(mockCollectionsSelector.Object);
-            requiredFeats = new List<RequiredFeatSelection>();
+            requiredFeats = new List<RequiredFeatDataSelection>();
             otherFeats = new List<Feat>();
             characterClass = new CharacterClass();
             skills = new List<Skill>();
@@ -126,7 +126,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void FeatsWithoutFociButWithRequirementsThatHaveFociDoNotUseSameFocus()
         {
-            requiredFeats.Add(new RequiredFeatSelection { Feat = "feat1" });
+            requiredFeats.Add(new RequiredFeatDataSelection { Feat = "feat1" });
             otherFeats.Add(new Feat());
             otherFeats[0].Name = "feat1";
             otherFeats[0].Foci = new[] { "focus" };
@@ -140,7 +140,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void FeatsWithFociAndRequirementsThatHaveFociUseFocus()
         {
-            requiredFeats.Add(new RequiredFeatSelection { Feat = "feat1" });
+            requiredFeats.Add(new RequiredFeatDataSelection { Feat = "feat1" });
             otherFeats.Add(new Feat());
             otherFeats[0].Name = "feat1";
             otherFeats[0].Foci = new[] { "focus" };
@@ -154,7 +154,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void IfFeatRequirementHasMultipleFoci_PickRandomlyAmongThem()
         {
-            requiredFeats.Add(new RequiredFeatSelection { Feat = "feat1" });
+            requiredFeats.Add(new RequiredFeatDataSelection { Feat = "feat1" });
             otherFeats.Add(new Feat());
             otherFeats[0].Name = "feat1";
             otherFeats[0].Foci = new[] { "focus", "other focus" };
@@ -181,7 +181,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void IfFeatRequirementHasAllAsFoci_ExplodeIt()
         {
-            requiredFeats.Add(new RequiredFeatSelection { Feat = "feat1" });
+            requiredFeats.Add(new RequiredFeatDataSelection { Feat = "feat1" });
             otherFeats.Add(new Feat());
             otherFeats[0].Name = "feat1";
             otherFeats[0].Foci = new[] { FeatConstants.Foci.All };
@@ -196,7 +196,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void IfWeaponFamiliarityAndAllMartialOnRequirement_AddInFamiliarityTypes()
         {
-            requiredFeats.Add(new RequiredFeatSelection { Feat = FeatConstants.MartialWeaponProficiency });
+            requiredFeats.Add(new RequiredFeatDataSelection { Feat = FeatConstants.MartialWeaponProficiency });
             otherFeats.Add(new Feat());
             otherFeats.Add(new Feat());
 
@@ -217,7 +217,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void ProficiencyFulfillsProficiencyRequirement()
         {
-            requiredFeats.Add(new RequiredFeatSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency });
+            requiredFeats.Add(new RequiredFeatDataSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency });
             otherFeats.Add(new Feat());
             otherFeats[0].Name = "proficiency2";
             otherFeats[0].Foci = new[] { "school 2" };
@@ -234,7 +234,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void ProficiencyWithAllFulfillsProficiencyRequirement()
         {
-            requiredFeats.Add(new RequiredFeatSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency });
+            requiredFeats.Add(new RequiredFeatDataSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency });
             otherFeats.Add(new Feat());
             otherFeats[0].Name = "proficiency2";
             otherFeats[0].Foci = new[] { FeatConstants.Foci.All };
@@ -308,6 +308,20 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
 
             var focus = featFocusGenerator.GenerateFrom("featToFill", "focus type", skills);
             Assert.That(focus, Is.EqualTo("skill 2"));
+        }
+
+        [Test]
+        public void IfAvailableFociFromSkillsContainSkillsWithFoci_UseSkillAndFocus()
+        {
+            focusTypes["focus type"] = new[] { "skill 1/focus 1", "skill 1/focus 2" };
+            featSkillFoci.Add("skill 1/focus 1");
+            featSkillFoci.Add("skill 1/focus 2");
+
+            var stat = new Ability("stat");
+            skills.Add(new Skill("skill 1", stat, 1, "focus 2"));
+
+            var focus = featFocusGenerator.GenerateFrom("featToFill", "focus type", skills);
+            Assert.That(focus, Is.EqualTo("skill 1/focus 2"));
         }
 
         [Test]
@@ -388,6 +402,31 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         }
 
         [Test]
+        public void RacialFeatAllowingFocusOfAll_GeneratesFocus_WhenFocusTypeIsNotAll()
+        {
+            focusTypes["focus type"] = new[] { "focus 1" };
+            var focus = featFocusGenerator.GenerateAllowingFocusOfAllFrom("feat", "focus type", skills);
+            Assert.That(focus, Is.EqualTo("focus 1"));
+        }
+
+        [Test]
+        public void ClassFeatAllowingFocusOfAll_ReturnsAll_WhenFocusTypeIsAll()
+        {
+            focusTypes["feat"] = new[] { "focus 1" };
+            var focus = featFocusGenerator.GenerateAllowingFocusOfAllFrom("feat", FeatConstants.Foci.All, skills, requiredFeats, otherFeats, characterClass);
+            Assert.That(focus, Is.EqualTo(FeatConstants.Foci.All));
+        }
+
+        [Test]
+        public void ClassFeatAllowingFocusOfAll_GeneratesFocus_WhenFocusTypeIsNotAll()
+        {
+            otherFeats.Add(new Feat { Name = "feat", Foci = ["focus 1"] });
+            focusTypes["focus type"] = new[] { "focus 1", "focus 2" };
+            var focus = featFocusGenerator.GenerateAllowingFocusOfAllFrom("feat", "focus type", skills, requiredFeats, otherFeats, characterClass);
+            Assert.That(focus, Is.EqualTo("focus 2"));
+        }
+
+        [Test]
         public void CannotBeProficientInAllFromSkills()
         {
             focusTypes["feat"] = new[] { "focus" };
@@ -406,7 +445,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void CanAlwaysFocusInUnarmedStrikeWhenProficiencyIsRequirement()
         {
-            requiredFeats.Add(new RequiredFeatSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency });
+            requiredFeats.Add(new RequiredFeatDataSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency });
             focusTypes[FeatConstants.Foci.WeaponsWithUnarmed] = new[] { "weapon", FeatConstants.Foci.UnarmedStrike };
             focusTypes[FeatConstants.Foci.Weapons] = new[] { "weapon" };
 
@@ -420,7 +459,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void CanAlwaysFocusInGrappleWhenProficiencyIsRequirement()
         {
-            requiredFeats.Add(new RequiredFeatSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency });
+            requiredFeats.Add(new RequiredFeatDataSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency });
             focusTypes[FeatConstants.Foci.WeaponsWithUnarmedAndGrapple] = new[] { "weapon", FeatConstants.Foci.Grapple };
             focusTypes[FeatConstants.Foci.Weapons] = new[] { "weapon" };
 
@@ -434,7 +473,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void CanFocusInRayWhenProficiencyIsRequirementAndSpellcaster()
         {
-            requiredFeats.Add(new RequiredFeatSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency });
+            requiredFeats.Add(new RequiredFeatDataSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency });
             focusTypes[FeatConstants.Foci.WeaponsWithUnarmedAndGrappleAndRay] = new[] { "weapon", FeatConstants.Foci.Ray };
             focusTypes[FeatConstants.Foci.Weapons] = new[] { "weapon" };
 
@@ -451,7 +490,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void CannotFocusInRayWhenProficiencyIsRequirementAndNotSpellcaster()
         {
-            requiredFeats.Add(new RequiredFeatSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency });
+            requiredFeats.Add(new RequiredFeatDataSelection { Feat = ItemTypeConstants.Weapon + GroupConstants.Proficiency });
             focusTypes[FeatConstants.Foci.WeaponsWithUnarmedAndGrappleAndRay] = new[] { "weapon", FeatConstants.Foci.Ray };
             focusTypes[FeatConstants.Foci.Weapons] = new[] { "weapon" };
 
@@ -528,7 +567,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void FeatWithRequiredFeatThatHasWeaponFocusHonorsOnlyThatWeaponFocus()
         {
-            requiredFeats.Add(new RequiredFeatSelection { Feat = "feat1" });
+            requiredFeats.Add(new RequiredFeatDataSelection { Feat = "feat1" });
 
             otherFeats.Add(new Feat());
             otherFeats.Add(new Feat());

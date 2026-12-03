@@ -2,8 +2,8 @@
 using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Combats;
 using DnDGen.CharacterGen.Feats;
-using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Races;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Skills;
 using DnDGen.CharacterGen.Tables;
@@ -19,15 +19,15 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
     public class AdditionalFeatsGeneratorTests
     {
         private Mock<ICollectionSelector> mockCollectionsSelector;
-        private Mock<IFeatsSelector> mockFeatsSelector;
+        private Mock<ICollectionDataSelector<AdditionalFeatDataSelection>> mockAdditionalFeatDataSelector;
         private Mock<IFeatFocusGenerator> mockFeatFocusGenerator;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private IAdditionalFeatsGenerator additionalFeatsGenerator;
         private CharacterClass characterClass;
         private Race race;
         private Dictionary<string, Ability> stats;
         private List<Skill> skills;
-        private List<AdditionalFeatSelection> additionalFeatSelections;
+        private List<AdditionalFeatDataSelection> additionalFeatSelections;
         private BaseAttack baseAttack;
         private List<Feat> preselectedFeats;
         private List<string> fighterBonusFeats;
@@ -38,15 +38,15 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         public void Setup()
         {
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            mockFeatsSelector = new Mock<IFeatsSelector>();
+            mockAdditionalFeatDataSelector = new Mock<ICollectionDataSelector<AdditionalFeatDataSelection>>();
             mockFeatFocusGenerator = new Mock<IFeatFocusGenerator>();
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
-            additionalFeatsGenerator = new AdditionalFeatsGenerator(mockCollectionsSelector.Object, mockFeatsSelector.Object, mockFeatFocusGenerator.Object, mockAdjustmentsSelector.Object);
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
+            additionalFeatsGenerator = new AdditionalFeatsGenerator(mockCollectionsSelector.Object, mockAdditionalFeatDataSelector.Object, mockFeatFocusGenerator.Object, mockTypeAndAmountSelector.Object);
             characterClass = new CharacterClass();
             race = new Race();
             stats = [];
             skills = [];
-            additionalFeatSelections = new List<AdditionalFeatSelection>();
+            additionalFeatSelections = new List<AdditionalFeatDataSelection>();
             baseAttack = new BaseAttack();
             stats[AbilityConstants.Intelligence] = new Ability(AbilityConstants.Intelligence);
             preselectedFeats = new List<Feat>();
@@ -56,14 +56,16 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
 
             monsters.Add("monster");
 
-            mockFeatsSelector.Setup(s => s.SelectAdditional()).Returns(additionalFeatSelections);
+            mockAdditionalFeatDataSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.AdditionalFeatData, GroupConstants.All))
+                .Returns(additionalFeatSelections);
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.FighterBonusFeats))
                 .Returns(fighterBonusFeats);
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.WizardBonusFeats)).Returns(wizardBonusFeats);
             mockCollectionsSelector
-                .Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<AdditionalFeatSelection>>()))
-                .Returns((IEnumerable<AdditionalFeatSelection> fs) => fs.First());
+                .Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<AdditionalFeatDataSelection>>()))
+                .Returns((IEnumerable<AdditionalFeatDataSelection> fs) => fs.First());
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, GroupConstants.Monsters)).Returns(monsters);
         }
 
@@ -105,7 +107,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         {
             for (var i = 0; i < quantity; i++)
             {
-                var selection = new AdditionalFeatSelection();
+                var selection = new AdditionalFeatDataSelection();
                 selection.Feat = $"feat{i + 1}";
 
                 additionalFeatSelections.Add(selection);
@@ -150,10 +152,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             characterClass.Level = 3;
             AddFeatSelections(3);
 
-            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatSelection>>(fs => fs.Count() == 3)))
-                .Returns((IEnumerable<AdditionalFeatSelection> fs) => fs.Last());
-            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatSelection>>(fs => fs.Count() == 2)))
-                .Returns((IEnumerable<AdditionalFeatSelection> fs) => fs.First());
+            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatDataSelection>>(fs => fs.Count() == 3)))
+                .Returns((IEnumerable<AdditionalFeatDataSelection> fs) => fs.Last());
+            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatDataSelection>>(fs => fs.Count() == 2)))
+                .Returns((IEnumerable<AdditionalFeatDataSelection> fs) => fs.First());
 
             var feats = additionalFeatsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack, preselectedFeats);
             var featNames = feats.Select(f => f.Name);
@@ -170,10 +172,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             characterClass.Level = 1;
             AddFeatSelections(3);
 
-            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatSelection>>(fs => fs.Count() == 3)))
-                .Returns((IEnumerable<AdditionalFeatSelection> fs) => fs.Last());
-            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatSelection>>(fs => fs.Count() == 2)))
-                .Returns((IEnumerable<AdditionalFeatSelection> fs) => fs.First());
+            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatDataSelection>>(fs => fs.Count() == 3)))
+                .Returns((IEnumerable<AdditionalFeatDataSelection> fs) => fs.Last());
+            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatDataSelection>>(fs => fs.Count() == 2)))
+                .Returns((IEnumerable<AdditionalFeatDataSelection> fs) => fs.First());
 
             var feats = additionalFeatsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack, preselectedFeats);
             var featNames = feats.Select(f => f.Name);
@@ -296,12 +298,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             foreach (var selection in additionalFeatSelections)
                 fighterBonusFeats.Add(selection.Feat);
 
-            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatSelection>>(fs => fs.Count() == 4)))
-                .Returns((IEnumerable<AdditionalFeatSelection> fs) => fs.Last());
-            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatSelection>>(fs => fs.Count() == 3)))
-                .Returns((IEnumerable<AdditionalFeatSelection> fs) => fs.First());
-            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatSelection>>(fs => fs.Count() == 2)))
-                .Returns((IEnumerable<AdditionalFeatSelection> fs) => fs.Last());
+            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatDataSelection>>(fs => fs.Count() == 4)))
+                .Returns((IEnumerable<AdditionalFeatDataSelection> fs) => fs.Last());
+            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatDataSelection>>(fs => fs.Count() == 3)))
+                .Returns((IEnumerable<AdditionalFeatDataSelection> fs) => fs.First());
+            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatDataSelection>>(fs => fs.Count() == 2)))
+                .Returns((IEnumerable<AdditionalFeatDataSelection> fs) => fs.Last());
 
             var feats = additionalFeatsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack, preselectedFeats);
             var featNames = feats.Select(f => f.Name);
@@ -318,7 +320,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             characterClass.Name = CharacterClassConstants.Fighter;
             characterClass.Level = 1;
             AddFeatSelections(3);
-            additionalFeatSelections[1].RequiredFeats = new[] { new RequiredFeatSelection { Feat = "other feat" } };
+            additionalFeatSelections[1].RequiredFeats = new[] { new RequiredFeatDataSelection { Feat = "other feat" } };
             fighterBonusFeats.Add(additionalFeatSelections[1].Feat);
             fighterBonusFeats.Add(additionalFeatSelections[2].Feat);
 
@@ -337,10 +339,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             characterClass.Level = 1;
             AddFeatSelections(3);
             fighterBonusFeats.Add(additionalFeatSelections[1].Feat);
-            additionalFeatSelections[1].RequiredFeats = new[] { new RequiredFeatSelection { Feat = "other feat" } };
+            additionalFeatSelections[1].RequiredFeats = new[] { new RequiredFeatDataSelection { Feat = "other feat" } };
 
-            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatSelection>>(fs => fs.Count() == 2)))
-                .Returns((IEnumerable<AdditionalFeatSelection> fs) => fs.Last());
+            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatDataSelection>>(fs => fs.Count() == 2)))
+                .Returns((IEnumerable<AdditionalFeatDataSelection> fs) => fs.Last());
 
             var feats = additionalFeatsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack, preselectedFeats);
             var featNames = feats.Select(f => f.Name);
@@ -452,10 +454,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             foreach (var selection in additionalFeatSelections)
                 wizardBonusFeats.Add(selection.Feat);
 
-            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<AdditionalFeatSelection>>()))
-                .Returns((IEnumerable<AdditionalFeatSelection> fs) => fs.Last());
-            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatSelection>>(fs => fs.Count() == 3)))
-                .Returns((IEnumerable<AdditionalFeatSelection> fs) => fs.First());
+            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<AdditionalFeatDataSelection>>()))
+                .Returns((IEnumerable<AdditionalFeatDataSelection> fs) => fs.Last());
+            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<AdditionalFeatDataSelection>>(fs => fs.Count() == 3)))
+                .Returns((IEnumerable<AdditionalFeatDataSelection> fs) => fs.First());
 
             var feats = additionalFeatsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack, preselectedFeats);
             var featNames = feats.Select(f => f.Name);
@@ -474,10 +476,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         {
             characterClass.Level = 3;
             AddFeatSelections(3);
-            additionalFeatSelections[1].RequiredFeats = new[] { new RequiredFeatSelection { Feat = additionalFeatSelections[0].Feat } };
+            additionalFeatSelections[1].RequiredFeats = new[] { new RequiredFeatDataSelection { Feat = additionalFeatSelections[0].Feat } };
 
             var index = 0;
-            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<AdditionalFeatSelection>>())).Returns((IEnumerable<AdditionalFeatSelection> fs) => fs.ElementAt(index++ % fs.Count()));
+            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<AdditionalFeatDataSelection>>())).Returns((IEnumerable<AdditionalFeatDataSelection> fs) => fs.ElementAt(index++ % fs.Count()));
 
             var feats = additionalFeatsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack, preselectedFeats);
             var featNames = feats.Select(f => f.Name);
@@ -530,7 +532,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
                 .Returns("focus 2");
 
             var index = 0;
-            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<AdditionalFeatSelection>>()))
+            mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<AdditionalFeatDataSelection>>()))
                 .Returns(() => additionalFeatSelections[index])
                 .Callback(() => index++);
 
@@ -728,9 +730,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             additionalFeatSelections[0].FocusType = GroupConstants.Skills;
             characterClass.Level = 3;
 
-            mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.TakenMultipleTimes))
-                .Returns(new[] { FeatConstants.SkillMastery });
-
             mockFeatFocusGenerator.Setup(g => g.GenerateFrom(FeatConstants.SkillMastery, GroupConstants.Skills, skills, additionalFeatSelections[0].RequiredFeats, preselectedFeats, characterClass))
                 .Returns("skill 1");
             mockFeatFocusGenerator.Setup(g => g.GenerateFrom(FeatConstants.SkillMastery, GroupConstants.Skills, skills, additionalFeatSelections[0].RequiredFeats, It.Is<IEnumerable<Feat>>(fs => fs.Any(f => f.Name == FeatConstants.SkillMastery)), characterClass))
@@ -755,9 +754,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             additionalFeatSelections[0].FocusType = GroupConstants.Skills;
             characterClass.Level = 3;
 
-            mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.TakenMultipleTimes))
-                .Returns(new[] { FeatConstants.SkillMastery });
-
             mockFeatFocusGenerator.Setup(g => g.GenerateFrom(FeatConstants.SkillMastery, GroupConstants.Skills, skills, additionalFeatSelections[0].RequiredFeats, preselectedFeats, characterClass))
                 .Returns("skill 1");
             mockFeatFocusGenerator.Setup(g => g.GenerateFrom(FeatConstants.SkillMastery, GroupConstants.Skills, skills, additionalFeatSelections[0].RequiredFeats, It.Is<IEnumerable<Feat>>(fs => fs.Any(f => f.Name == FeatConstants.SkillMastery)), characterClass))
@@ -779,9 +775,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             additionalFeatSelections[0].Power = 1;
             additionalFeatSelections[0].FocusType = GroupConstants.Skills;
 
-            mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.TakenMultipleTimes))
-                .Returns(new[] { FeatConstants.SkillMastery });
-
             mockFeatFocusGenerator.Setup(g => g.GenerateFrom(FeatConstants.SkillMastery, GroupConstants.Skills, skills, additionalFeatSelections[0].RequiredFeats, preselectedFeats, characterClass))
                 .Returns(FeatConstants.Foci.All);
 
@@ -796,9 +789,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             additionalFeatSelections[0].Feat = FeatConstants.SkillMastery;
             additionalFeatSelections[0].Power = 1;
             additionalFeatSelections[0].FocusType = GroupConstants.Skills;
-
-            mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatGroups, GroupConstants.TakenMultipleTimes))
-                .Returns(new[] { FeatConstants.SkillMastery });
 
             mockFeatFocusGenerator.Setup(g => g.GenerateFrom(FeatConstants.SkillMastery, GroupConstants.Skills, skills, additionalFeatSelections[0].RequiredFeats, preselectedFeats, characterClass))
                 .Returns(FeatConstants.Foci.All);
@@ -823,7 +813,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             race.BaseRace = monsters[0];
             AddFeatSelections(monsterFeatQuantity + 10);
 
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace)).Returns(monsterHitDie);
+            mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace)).Returns(TypesAndAmounts.Build(monsterHitDie));
 
             var feats = additionalFeatsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack, preselectedFeats);
             Assert.That(feats.Count(), Is.EqualTo(monsterFeatQuantity + 1));
@@ -835,7 +825,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             race.BaseRace = "not a monster";
             AddFeatSelections(10);
 
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace)).Returns(10);
+            mockTypeAndAmountSelector.Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace)).Returns(TypesAndAmounts.Build(10));
 
             var feats = additionalFeatsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack, preselectedFeats);
             Assert.That(feats.Count(), Is.EqualTo(1));
@@ -844,7 +834,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void AllDataFromFeatSelectionIsCopiedToFeat()
         {
-            var selection = new AdditionalFeatSelection();
+            var selection = new AdditionalFeatDataSelection();
             selection.Feat = "additional feat";
             selection.FocusType = "focus type";
             selection.Frequency.Quantity = 9266;

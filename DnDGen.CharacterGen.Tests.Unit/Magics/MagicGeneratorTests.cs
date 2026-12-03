@@ -22,7 +22,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         private Mock<ISpellsGenerator> mockSpellsGenerator;
         private Mock<IAnimalGenerator> mockAnimalGenerator;
         private Mock<ICollectionSelector> mockCollectionsSelector;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private IMagicGenerator magicGenerator;
         private CharacterClass characterClass;
         private List<Feat> feats;
@@ -39,8 +39,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             mockSpellsGenerator = new Mock<ISpellsGenerator>();
             mockAnimalGenerator = new Mock<IAnimalGenerator>();
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
-            magicGenerator = new MagicGenerator(mockSpellsGenerator.Object, mockAnimalGenerator.Object, mockCollectionsSelector.Object, mockAdjustmentsSelector.Object);
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
+            magicGenerator = new MagicGenerator(mockSpellsGenerator.Object, mockAnimalGenerator.Object, mockCollectionsSelector.Object, mockTypeAndAmountSelector.Object);
             characterClass = new CharacterClass();
             feats = new List<Feat>();
             alignment = new Alignment();
@@ -54,9 +54,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             classesThatPrepareSpells.Add(characterClass.Name);
             classesThatPrepareSpells.Add("other class");
 
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.ArcaneSpellFailures, It.IsAny<string>()))
-                .Returns((string table, string name) => arcaneSpellFailures[name]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.ArcaneSpellFailures, It.IsAny<string>()))
+                .Returns((string _, string table, string name) => TypesAndAmounts.Build(arcaneSpellFailures[name]));
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.PreparesSpells))
                 .Returns(classesThatPrepareSpells);
@@ -215,6 +215,45 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             Assert.That(magic.SpellsPerDay, Is.EquivalentTo(rakshasaSpellsPerDay.Union(spellsPerDay)));
             Assert.That(magic.KnownSpells, Is.EquivalentTo(rakshasaKnownSpells.Union(knownSpells)));
             Assert.That(magic.PreparedSpells, Is.EquivalentTo(preparedSpells));
+        }
+
+        [Test]
+        public void RakshasaKnownSpellsInBothListsMergeSourcesAndAppearOnce()
+        {
+            race.BaseRace = RaceConstants.BaseRaces.Rakshasa;
+            characterClass.Level = 2;
+
+            var spellsPerDay = new List<SpellQuantity> { new() { Level = 1, Quantity = 1, Source = characterClass.Name } };
+            var knownSpells = new List<Spell>
+            {
+                new() { Name = "spell 1", Sources = { [characterClass.Name] = 1 } },
+                new() { Name = "spell 2", Sources = { [characterClass.Name] = 1 } },
+            };
+
+            mockSpellsGenerator.Setup(g => g.GeneratePerDay(characterClass, stats)).Returns(spellsPerDay);
+            mockSpellsGenerator.Setup(g => g.GenerateKnown(characterClass, stats)).Returns(knownSpells);
+
+            var rakshasaSpellsPerDay = new List<SpellQuantity> { new() { Level = 1, Quantity = 1, Source = CharacterClassConstants.Sorcerer } };
+            var rakshasaKnownSpells = new List<Spell>
+            {
+                new() { Name = "spell 1", Sources = { [CharacterClassConstants.Sorcerer] = 2 } },
+                new() { Name = "spell 3", Sources = { [CharacterClassConstants.Sorcerer] = 1 } },
+            };
+
+            mockSpellsGenerator
+                .Setup(g => g.GeneratePerDay(It.Is<CharacterClass>(c => c.Name == CharacterClassConstants.Sorcerer && c.Level == 7), stats))
+                .Returns(rakshasaSpellsPerDay);
+            mockSpellsGenerator
+                .Setup(g => g.GenerateKnown(It.Is<CharacterClass>(c => c.Name == CharacterClassConstants.Sorcerer && c.Level == 7), stats))
+                .Returns(rakshasaKnownSpells);
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.KnownSpells.Select(s => s.Name), Is.EquivalentTo(new[] { "spell 1", "spell 2", "spell 3" }));
+
+            var spellSources = magic.KnownSpells.ToDictionary(s => s.Name, s => s.Sources);
+            Assert.That(spellSources["spell 1"], Is.EquivalentTo(new Dictionary<string, int> { [characterClass.Name] = 1, [CharacterClassConstants.Sorcerer] = 2 }));
+            Assert.That(spellSources["spell 2"], Is.EquivalentTo(new Dictionary<string, int> { [characterClass.Name] = 1 }));
+            Assert.That(spellSources["spell 3"], Is.EquivalentTo(new Dictionary<string, int> { [CharacterClassConstants.Sorcerer] = 1 }));
         }
 
         [Test]

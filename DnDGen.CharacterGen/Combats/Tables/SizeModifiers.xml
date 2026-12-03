@@ -3,30 +3,30 @@
 <collections>
   <collection>
     <name>Colossal</name>
-    <entry>-8</entry>
+    <entry>@-8</entry>
   </collection>
   <collection>
     <name>Gargantuan</name>
-    <entry>-4</entry>
+    <entry>@-4</entry>
   </collection>
   <collection>
     <name>Huge</name>
-    <entry>-2</entry>
+    <entry>@-2</entry>
   </collection>
   <collection>
     <name>Large</name>
-    <entry>-1</entry>
+    <entry>@-1</entry>
   </collection>
   <collection>
     <name>Medium</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Small</name>
-    <entry>1</entry>
+    <entry>@1</entry>
   </collection>
   <collection>
     <name>Tiny</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
 </collections>

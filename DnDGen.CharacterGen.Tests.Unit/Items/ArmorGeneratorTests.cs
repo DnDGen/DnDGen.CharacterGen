@@ -657,7 +657,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Items
         [Test]
         public void GenerateShieldFrom_GenerateNoShield_WhenNotProficient()
         {
-            additionalFeats.Remove(additionalFeats[0]);
+            additionalFeats.RemoveAll(f => f.Name == FeatConstants.ShieldProficiency);
             var shield = armorGenerator.GenerateShieldFrom(feats, characterClass, race);
             Assert.That(shield, Is.Null);
         }

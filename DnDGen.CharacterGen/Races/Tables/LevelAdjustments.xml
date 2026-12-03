@@ -3,794 +3,794 @@
 <collections>
   <collection>
     <name></name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Aasimar</name>
-    <entry>1</entry>
+    <entry>@1</entry>
   </collection>
   <collection>
     <name>Air Mephit</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Ape</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Aquatic Elf</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Azer</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Badger</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Bat</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Bison</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Black Bear</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Blue Slaad</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Boar</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Brown Bear</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Bugbear</name>
-    <entry>1</entry>
+    <entry>@1</entry>
   </collection>
   <collection>
     <name>Camel</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Cat</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Celestial Bat</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Celestial Cat</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Celestial Hawk</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Celestial Lizard</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Celestial Owl</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Celestial Rat</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Celestial Raven</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Celestial Tiny Viper Snake</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Celestial Toad</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Celestial Weasel</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Centaur</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Cheetah</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Cloud Giant</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Constrictor Snake</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Death Slaad</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Deinonychus</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Derro</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Deep Halfling</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Deep Dwarf</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Dire Ape</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Dire Badger</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Dire Bat</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Dire Bear</name>
-    <entry>12</entry>
+    <entry>@12</entry>
   </collection>
   <collection>
     <name>Dire Boar</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Dire Lion</name>
-    <entry>9</entry>
+    <entry>@9</entry>
   </collection>
   <collection>
     <name>Dire Tiger</name>
-    <entry>15</entry>
+    <entry>@15</entry>
   </collection>
   <collection>
     <name>Dire Weasel</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Dire Wolf</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Dire Wolverine</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Dire Rat</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Dog</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Doppelganger</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Drow</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Duergar Dwarf</name>
-    <entry>1</entry>
+    <entry>@1</entry>
   </collection>
   <collection>
     <name>Dust Mephit</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Eagle</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Earth Mephit</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Elephant</name>
-    <entry>12</entry>
+    <entry>@12</entry>
   </collection>
   <collection>
     <name>Fiendish Bat</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Fiendish Cat</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Fiendish Hawk</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Fiendish Lizard</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Fiendish Owl</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Fiendish Rat</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Fiendish Raven</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Fiendish Tiny Viper Snake</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Fiendish Toad</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Fiendish Weasel</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Fire Giant</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Fire Mephit</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Forest Gnome</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Formian Worker</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Frost Giant</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Gargoyle</name>
-    <entry>5</entry>
+    <entry>@5</entry>
   </collection>
   <collection>
     <name>Ghost</name>
-    <entry>5</entry>
+    <entry>@5</entry>
   </collection>
   <collection>
     <name>Giant Constrictor Snake</name>
-    <entry>9</entry>
+    <entry>@9</entry>
   </collection>
   <collection>
     <name>Githyanki</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Githzerai</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Gnoll</name>
-    <entry>1</entry>
+    <entry>@1</entry>
   </collection>
   <collection>
     <name>Goblin</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Gray Elf</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Gray Slaad</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Green Slaad</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Grimlock</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Half-Celestial</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Half-Dragon</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Half-Elf</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Half-Fiend</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Half-Orc</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Harpy</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Hawk</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Heavy Horse</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Heavy Warhorse</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>High Elf</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Hill Dwarf</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Hill Giant</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Hobgoblin</name>
-    <entry>1</entry>
+    <entry>@1</entry>
   </collection>
   <collection>
     <name>Homonculus</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Hound Archon</name>
-    <entry>5</entry>
+    <entry>@5</entry>
   </collection>
   <collection>
     <name>Huge Viper Snake</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Human</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Ice Mephit</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Imp</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Janni</name>
-    <entry>5</entry>
+    <entry>@5</entry>
   </collection>
   <collection>
     <name>Kapoacinth</name>
-    <entry>5</entry>
+    <entry>@5</entry>
   </collection>
   <collection>
     <name>Kobold</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Kuo-toa</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Large Viper Snake</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Leopard</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Lich</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Light Horse</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Lightfoot Halfling</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Lion</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Lizard</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Lizardfolk</name>
-    <entry>1</entry>
+    <entry>@1</entry>
   </collection>
   <collection>
     <name>Locathah</name>
-    <entry>1</entry>
+    <entry>@1</entry>
   </collection>
   <collection>
     <name>Magma Mephit</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Medium Viper Snake</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Megaraptor</name>
-    <entry>9</entry>
+    <entry>@9</entry>
   </collection>
   <collection>
     <name>Merfolk</name>
-    <entry>1</entry>
+    <entry>@1</entry>
   </collection>
   <collection>
     <name>Merrow</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Mind Flayer</name>
-    <entry>7</entry>
+    <entry>@7</entry>
   </collection>
   <collection>
     <name>Minotaur</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Monitor Lizard</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Mountain Dwarf</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
 	<collection>
 		<name>Mummy</name>
-		<entry>0</entry>
+		<entry>@0</entry>
 	</collection>
   <collection>
     <name>Ogre Mage</name>
-    <entry>7</entry>
+    <entry>@7</entry>
   </collection>
   <collection>
     <name>Ogre</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Ooze Mephit</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Orc</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Owl</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Pixie</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Polar Bear</name>
-    <entry>9</entry>
+    <entry>@9</entry>
   </collection>
   <collection>
     <name>Pony</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Pseudodragon</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Quasit</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Rakshasa</name>
-    <entry>7</entry>
+    <entry>@7</entry>
   </collection>
   <collection>
     <name>Rat</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Raven</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Red Slaad</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Rhinoceras</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Riding Dog</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Rock Gnome</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Sahuagin</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Salt Mephit</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Satyr</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Scorpionfolk</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Scrag</name>
-    <entry>5</entry>
+    <entry>@5</entry>
   </collection>
   <collection>
     <name>Shocker Lizard</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Small Air Elemental</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Small Earth Elemental</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Small Fire Elemental</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Small Water Elemental</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Small Viper Snake</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Steam Mephit</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Stirge</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Stone Giant</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Storm Giant</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Svirfneblin</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Tallfellow Halfling</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Tiefling</name>
-    <entry>1</entry>
+    <entry>@1</entry>
   </collection>
   <collection>
     <name>Tiger</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Tiny Viper Snake</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Toad</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Triceratops</name>
-    <entry>15</entry>
+    <entry>@15</entry>
   </collection>
   <collection>
     <name>Troglodyte</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
   <collection>
     <name>Troll</name>
-    <entry>5</entry>
+    <entry>@5</entry>
   </collection>
   <collection>
     <name>Tyrannosaurus</name>
-    <entry>15</entry>
+    <entry>@15</entry>
   </collection>
   <collection>
     <name>Vampire</name>
-    <entry>8</entry>
+    <entry>@8</entry>
   </collection>
   <collection>
     <name>Water Mephit</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Warpony</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Weasel</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Werebear</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Wereboar</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
 	<collection>
 		<name>Dire Wereboar</name>
-		<entry>3</entry>
+		<entry>@3</entry>
 	</collection>
   <collection>
     <name>Wererat</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Weretiger</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Werewolf</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
 	<collection>
 		<name>Dire Werewolf</name>
-		<entry>3</entry>
+		<entry>@3</entry>
 	</collection>
   <collection>
     <name>Wild Elf</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Wolf</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Wolverine</name>
-    <entry>3</entry>
+    <entry>@3</entry>
   </collection>
   <collection>
     <name>Wood Elf</name>
-    <entry>0</entry>
+    <entry>@0</entry>
   </collection>
   <collection>
     <name>Yuan-ti Abomination</name>
-    <entry>7</entry>
+    <entry>@7</entry>
   </collection>
   <collection>
     <name>Yuan-ti Halfblood</name>
-    <entry>5</entry>
+    <entry>@5</entry>
   </collection>
   <collection>
     <name>Yuan-ti Pureblood</name>
-    <entry>2</entry>
+    <entry>@2</entry>
   </collection>
 	<collection>
 		<name>Adept</name>
-		<entry>2</entry>
+		<entry>@2</entry>
 	</collection>
 	<collection>
 		<name>Aristocrat</name>
-		<entry>100</entry>
+		<entry>@100</entry>
 	</collection>
 	<collection>
 		<name>Barbarian</name>
-		<entry>100</entry>
+		<entry>@100</entry>
 	</collection>
 	<collection>
 		<name>Bard</name>
-		<entry>100</entry>
+		<entry>@100</entry>
 	</collection>
 	<collection>
 		<name>Cleric</name>
-		<entry>100</entry>
+		<entry>@100</entry>
 	</collection>
 	<collection>
 		<name>Commoner</name>
-		<entry>100</entry>
+		<entry>@100</entry>
 	</collection>
 	<collection>
 		<name>Druid</name>
-		<entry>1</entry>
+		<entry>@1</entry>
 	</collection>
 	<collection>
 		<name>Expert</name>
-		<entry>100</entry>
+		<entry>@100</entry>
 	</collection>
 	<collection>
 		<name>Fighter</name>
-		<entry>100</entry>
+		<entry>@100</entry>
 	</collection>
 	<collection>
 		<name>Monk</name>
-		<entry>100</entry>
+		<entry>@100</entry>
 	</collection>
 	<collection>
 		<name>Paladin</name>
-		<entry>5</entry>
+		<entry>@5</entry>
 	</collection>
 	<collection>
 		<name>Ranger</name>
-		<entry>4</entry>
+		<entry>@4</entry>
 	</collection>
 	<collection>
 		<name>Rogue</name>
-		<entry>100</entry>
+		<entry>@100</entry>
 	</collection>
 	<collection>
 		<name>Sorcerer</name>
-		<entry>1</entry>
+		<entry>@1</entry>
 	</collection>
 	<collection>
 		<name>Warrior</name>
-		<entry>100</entry>
+		<entry>@100</entry>
 	</collection>
 	<collection>
 		<name>Wizard</name>
-		<entry>1</entry>
+		<entry>@1</entry>
 	</collection>
 </collections>

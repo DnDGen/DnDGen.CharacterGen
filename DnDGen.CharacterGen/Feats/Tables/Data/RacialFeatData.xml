@@ -1,0 +1,1381 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<collections>
+  <collection>
+    <name>Aasimar</name>
+    <entry>Resistance@@0@5@Acid@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Electricity@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Cold@1@Round@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Spot@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Daylight@1@Day@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Aquatic Elf</name>
+    <entry>Martial Weapon Proficiency@@0@0@Longsword@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Rapier@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Longbow@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Shortbow@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Sleep@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Enchantment@0@@0@@0@@</entry>
+    <entry>Superior Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Gills@@0@0@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Search@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Spot@0@@0@@0@@</entry>
+    <entry>Passive Secret Door Search@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Azer</name>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Heat@@0@1@@0@@0@@0@@</entry>
+    <entry>Spell Resistance@@0@13@Add class levels to power@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Fire@0@@0@@0@@</entry>
+    <entry>Vulnerability to Effect@@0@0@Cold@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Reflex@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@6@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Blue Slaad</name>
+    <entry>Save Bonus@@0@6@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@6@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@6@Reflex@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@9@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Hold person@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Passwall@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Telekinesis@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Chaos hammer@1@Day@0@@0@@</entry>
+    <entry>Slaad Fever@@0@0@@0@@0@@0@@</entry>
+    <entry>Summon Slaad@@0@0@@1@Day@0@@0@@</entry>
+    <entry>Fast Healing@@0@5@@1@Turn@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Sonic@0@@0@@0@@</entry>
+    <entry>Resistance@@0@5@Acid@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Cold@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Electricity@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Fire@1@Round@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Bugbear</name>
+    <entry>Save Bonus@@0@1@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@1@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Reflex@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Move Silently@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@3@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Centaur</name>
+    <entry>Save Bonus@@0@1@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Reflex@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@3@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Cloud Giant</name>
+    <entry>Save Bonus@@0@10@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@7@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Reflex@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@12@@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
+    <entry>Light Armor Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Medium Armor Proficiency@@0@0@@0@@0@@0@@Light Armor Proficiency#</entry>
+    <entry>Shield Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Rock Catching@@0@0@@0@@0@@0@@</entry>
+    <entry>Rock Throwing@@0@0@@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+    <entry>Simple Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Fog cloud@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Levitate@3@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Obscuring mist@3@Day@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Death Slaad</name>
+    <entry>Save Bonus@@0@9@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@9@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@9@Reflex@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@12@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Identify@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Chaos hammer@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Animate objects@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Circle of death@3@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Cloak of chaos@3@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Deeper darkness@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Detect magic@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Dispel law@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Fear@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Finger of death@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Fireball@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Fly@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Implosion@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Invisibility@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Magic circle against law@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Power word blind@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@See invisibility@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Shatter@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Word of chaos@3@Day@0@@0@@</entry>
+    <entry>Stun@@0@0@@3@Day@0@@0@@</entry>
+    <entry>Telepathy@@0@100@@0@@0@@0@@</entry>
+    <entry>Summon Slaad@@0@0@@2@Day@0@@0@@</entry>
+    <entry>Fast Healing@@0@5@@1@Turn@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Sonic@0@@0@@0@@</entry>
+    <entry>Resistance@@0@5@Acid@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Cold@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Electricity@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Fire@1@Round@0@@0@@</entry>
+    <entry>Change Shape@@0@0@@0@@0@@0@@</entry>
+    <entry>Damage Reduction@@0@10@Must be lawful to overcome@1@Hit@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Survival (when tracking)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Use Rope (when using to bind someone or something)@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Deep Dwarf</name>
+    <entry>Skill Bonus@@0@2@Appraise (Stone or metal items)@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Goblinoids@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Orcs@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Spells and spell-like effects@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Poison@0@@0@@0@@</entry>
+    <entry>Dodge Bonus@@0@4@Giants@0@@0@@0@@</entry>
+    <entry>Stability@@0@0@@0@@0@@0@@</entry>
+    <entry>Weapon Familiarity@@0@0@Dwarven urgrosh@0@@0@@0@@</entry>
+    <entry>Weapon Familiarity@@0@0@Dwarven waraxe@0@@0@@0@@</entry>
+    <entry>Stonecunning@@0@0@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@90@@0@@0@@0@@</entry>
+    <entry>Light Sensitivity@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Deep Halfling</name>
+    <entry>Skill Bonus@@0@2@Appraise (Stone or metal items)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Thrown weapons and slings@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Fear@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@1@All@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Stonecunning@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Derro</name>
+    <entry>Skill Bonus@@0@4@Hide@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Move Silently@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Darkness@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Ghost sound@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Daze@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Sound burst@1@Day@0@@0@@</entry>
+    <entry>Madness@@0@0@@0@@0@@0@@</entry>
+    <entry>Poison Use@@0@0@@0@@0@@0@@</entry>
+    <entry>Sneak Attack@@0@1@@0@@0@@0@@</entry>
+    <entry>Vulnerability to Sunlight@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Doppelganger</name>
+    <entry>Skill Bonus@@0@4@Bluff@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Disguise@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Bluff (when reading minds)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Disguise (when reading minds)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@10@Disguise (when using Change Shape)@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Detect thoughts@0@Constant@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Sleep@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Charm@0@@0@@0@@</entry>
+    <entry>Change Shape@@0@0@@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@4@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Drow</name>
+    <entry>Martial Weapon Proficiency@@0@0@Hand crossbow@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Rapier@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Short sword@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Sleep@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Enchantment@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@120@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Search@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Spot@0@@0@@0@@</entry>
+    <entry>Passive Secret Door Search@@0@0@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Will (spells and spell-like abilities)@0@@0@@0@@</entry>
+    <entry>Spell Resistance@@0@11@Add class level to strength@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Dancing lights@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Darkness@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Faerie fire@1@Day@0@@0@@</entry>
+    <entry>Light Blindness@@0@0@@0@@0@@0@@</entry>
+    <entry>Poison@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Duergar Dwarf</name>
+    <entry>Skill Bonus@@0@2@Appraise (Stone or metal items)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Move Silently@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@1@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@1@Spot@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Goblinoids@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Orcs@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Spells and spell-like effects@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Poison@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Phantasms@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Paralysis@0@@0@@0@@</entry>
+    <entry>Dodge Bonus@@0@4@Giants@0@@0@@0@@</entry>
+    <entry>Stability@@0@0@@0@@0@@0@@</entry>
+    <entry>Light Sensitivity@@0@0@@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Enlarge person@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Invisibility@1@Day@0@@0@@</entry>
+    <entry>Stonecunning@@0@0@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@120@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Fire Giant</name>
+    <entry>Save Bonus@@0@9@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@7@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Reflex@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@8@@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Fire@0@@0@@0@@</entry>
+    <entry>Vulnerability to Effect@@0@0@Cold@0@@0@@0@@</entry>
+    <entry>Light Armor Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Medium Armor Proficiency@@0@0@@0@@0@@0@@Light Armor Proficiency#</entry>
+    <entry>Shield Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Rock Catching@@0@0@@0@@0@@0@@</entry>
+    <entry>Rock Throwing@@0@0@@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+    <entry>Simple Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Forest Gnome</name>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Goblinoids@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Kobold@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Orc@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Reptilian humanoids@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Illusion@0@@0@@0@@</entry>
+    <entry>Weapon Familiarity@@0@0@Gnome hooked hammer@0@@0@@0@@</entry>
+    <entry>Improved Spell@@0@1@Illusion@0@@0@@0@@</entry>
+    <entry>Dodge Bonus@@0@4@Giant@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Dancing lights@1@Day@0@Charisma@10@@</entry>
+    <entry>Spell-Like Ability@@0@0@Ghost sound@1@Day@0@Charisma@10@@</entry>
+    <entry>Spell-Like Ability@@0@0@Prestidigitation@1@Day@0@Charisma@10@@</entry>
+    <entry>Spell-Like Ability@@0@0@Speak with animals (Forest animals)@0@Constant@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Pass without trace@0@Constant@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Hide@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Hide (in wooded areas)@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Frost Giant</name>
+    <entry>Save Bonus@@0@9@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Reflex@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@9@@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Cold@0@@0@@0@@</entry>
+    <entry>Vulnerability to Effect@@0@0@Fire@0@@0@@0@@</entry>
+    <entry>Light Armor Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Medium Armor Proficiency@@0@0@@0@@0@@0@@Light Armor Proficiency#</entry>
+    <entry>Shield Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Rock Catching@@0@0@@0@@0@@0@@</entry>
+    <entry>Rock Throwing@@0@0@@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+    <entry>Simple Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Gargoyle</name>
+    <entry>Save Bonus@@0@1@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Reflex@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@4@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Damage Reduction@@0@10@Must be magic to overcome@1@Hit@0@@0@@</entry>
+    <entry>Freeze@@0@0@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Hide@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Spot@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Hide (when concealed against a background of stone)@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Githyanki</name>
+    <entry>Spell Resistance@@0@5@Add class levels to power@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Githzerai</name>
+    <entry>Spell Resistance@@0@5@Add class levels to power@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Inertial Armor@@0@4@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Gnoll</name>
+    <entry>Natural Armor@@0@1@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Goblin</name>
+    <entry>Skill Bonus@@0@4@Move Silently@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Ride@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Gray Elf</name>
+    <entry>Martial Weapon Proficiency@@0@0@Longsword@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Rapier@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Longbow@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Shortbow@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Sleep@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Enchantment@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Search@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Spot@0@@0@@0@@</entry>
+    <entry>Passive Secret Door Search@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Gray Slaad</name>
+    <entry>Save Bonus@@0@7@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@7@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@7@Reflex@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@11@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Chaos hammer@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Animate objects@3@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Deeper darkness@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Detect magic@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Dispel law@3@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Fly@3@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Identify@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Invisibility@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Lightning bolt@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Magic circle against law@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Power word stun@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@See invisibility@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Shatter@0@At Will@0@@0@@</entry>
+    <entry>Summon Slaad@@0@0@@2@Day@0@@0@@</entry>
+    <entry>Fast Healing@@0@5@@1@Turn@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Sonic@0@@0@@0@@</entry>
+    <entry>Resistance@@0@5@Acid@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Cold@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Electricity@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Fire@1@Round@0@@0@@</entry>
+    <entry>Change Shape@@0@0@@0@@0@@0@@</entry>
+    <entry>Damage Reduction@@0@10@Must be lawful to overcome@1@Hit@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Survival (when tracking)@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Green Slaad</name>
+    <entry>Save Bonus@@0@6@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@6@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@6@Reflex@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@13@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Chaos hammer@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Deeper darkness@3@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Detect magic@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Detect thoughts@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Dispel law@3@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Fear@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Fireball@3@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Protection from law@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@See invisibility@0@At Will@0@@0@@</entry>
+    <entry>Summon Slaad@@0@0@@2@Day@0@@0@@</entry>
+    <entry>Fast Healing@@0@5@@1@Turn@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Sonic@0@@0@@0@@</entry>
+    <entry>Resistance@@0@5@Acid@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Cold@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Electricity@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Fire@1@Round@0@@0@@</entry>
+    <entry>Change Shape@@0@0@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Survival (when tracking)@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Grimlock</name>
+    <entry>Skill Bonus@@0@10@Hide (In mountains or underground)@0@@0@@0@@</entry>
+    <entry>Blindsight@@0@40@@0@@0@@0@@</entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@4@@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Gaze attacks, visual effects, illusions, and other attack forms that rely on sight@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Reflex@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Battleaxe@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Half-Elf</name>
+    <entry>Skill Bonus@@0@1@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@1@Search@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@1@Spot@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Diplomacy@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Gather Information@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Sleep@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Enchantment@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Elven Blood@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Half-Orc</name>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Orc Blood@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Harpy</name>
+    <entry>Captivating Song@@0@0@Will save DC 13 + CHA negates@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Will@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Bluff@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Listen@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@1@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>High Elf</name>
+    <entry>Martial Weapon Proficiency@@0@0@Longsword@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Rapier@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Longbow@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Shortbow@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Sleep@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Enchantment@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Search@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Spot@0@@0@@0@@</entry>
+    <entry>Passive Secret Door Search@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Hill Dwarf</name>
+    <entry>Skill Bonus@@0@2@Appraise (Stone or metal items)@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Goblinoids@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Orcs@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Spells and spell-like effects@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Poison@0@@0@@0@@</entry>
+    <entry>Dodge Bonus@@0@4@Giants@0@@0@@0@@</entry>
+    <entry>Stability@@0@0@@0@@0@@0@@</entry>
+    <entry>Weapon Familiarity@@0@0@Dwarven urgrosh@0@@0@@0@@</entry>
+    <entry>Weapon Familiarity@@0@0@Dwarven waraxe@0@@0@@0@@</entry>
+    <entry>Stonecunning@@0@0@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Hill Giant</name>
+    <entry>Save Bonus@@0@8@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Reflex@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@9@@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Light Armor Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Medium Armor Proficiency@@0@0@@0@@0@@0@@Light Armor Proficiency#</entry>
+    <entry>Shield Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Rock Catching@@0@0@@0@@0@@0@@</entry>
+    <entry>Rock Throwing@@0@0@@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+    <entry>Simple Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Hobgoblin</name>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Move Silently@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Hound Archon</name>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@9@@0@@0@@0@@</entry>
+    <entry>Aura of Menace@@0@0@Will DC 15 + CHA@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Bite (1d8)@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Slam (1d4)@0@@0@@0@@</entry>
+    <entry>Change Shape@@0@0@@0@@0@@0@@</entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
+    <entry>Damage Reduction@@0@10@Must be evil to overcome@1@Hit@0@@0@@</entry>
+    <entry>Spell Resistance@@0@16@Add class levels to power@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Against poison@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Will@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Electricity@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Petrification@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Magic circle against evil@0@Constant@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Tongues@0@Constant@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Greater teleport@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Aid@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Continual flame@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Detect evil@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Message@0@At Will@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Human</name>
+  </collection>
+  <collection>
+    <name>Janni</name>
+    <entry>Telepathy@@0@100@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@1@@0@@0@@0@@</entry>
+    <entry>Change Size@@0@0@@2@Day@0@@0@@</entry>
+    <entry>Resistance@@0@0@Fire@10@Hit@0@@0@@</entry>
+    <entry>Elemental Endurance@@0@0@@0@@0@@0@@</entry>
+    <entry>Improved Initiative@@0@4@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Will@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Create food and water@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Ethereal jaunt@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Invisibility (self only)@3@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Speak with animals@3@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Plane shift@0@At Will@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Kapoacinth</name>
+    <entry>Save Bonus@@0@1@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Reflex@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@4@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Damage Reduction@@0@10@Must be magic to overcome@1@Hit@0@@0@@</entry>
+    <entry>Freeze@@0@0@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Hide@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Spot@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Hide (when concealed against a background of stone)@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Kobold</name>
+    <entry>Skill Bonus@@0@2@Search@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@1@@0@@0@@0@@</entry>
+    <entry>Light Sensitivity@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Kuo-toa</name>
+    <entry>Natural Armor@@0@6@@0@@0@@0@@</entry>
+    <entry>Adhesive@@0@0@@0@@0@@0@@</entry>
+    <entry>Slippery@@0@0@@0@@0@@0@@</entry>
+    <entry>Lightning Bolt@@0@0@@0@@0@@0@@</entry>
+    <entry>Keen Sight@@0@0@@0@@0@@0@@</entry>
+    <entry>Amphibious@@0@0@@0@@0@@0@@</entry>
+    <entry>Light Blindness@@0@0@@0@@0@@0@@</entry>
+    <entry>Resistance@@0@10@Electricity@1@Round@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Escape Artist@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Search@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Spot@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Swim@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@0@Swim (can always take 10)@0@@0@@0@@</entry>
+    <entry>Run@@0@0@Can use while swimming in a straight line@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Lightfoot Halfling</name>
+    <entry>Skill Bonus@@0@2@Jump@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Move Silently@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Climb@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Thrown weapons and slings@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Fear@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@1@All@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Lizardfolk</name>
+    <entry>Simple Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+    <entry>Shield Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@5@@0@@0@@0@@</entry>
+    <entry>Hold Breath@@0@0@@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Claw (x2)@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Bite@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Locathah</name>
+    <entry>Simple Weapon Proficiency@@0@0@Longspear@0@@0@@0@@</entry>
+    <entry>Simple Weapon Proficiency@@0@0@Light crossbow@0@@0@@0@@</entry>
+    <entry>Weapon Focus@@0@0@Longspear@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@3@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Swim@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@0@Swim (can always take 10)@0@@0@@0@@</entry>
+    <entry>Run@@0@0@Can use while swimming in a straight line@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Merfolk</name>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Amphibious@@0@0@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Swim@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@0@Swim (can always take 10)@0@@0@@0@@</entry>
+    <entry>Run@@0@0@Can use while swimming in a straight line@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Merrow</name>
+    <entry>Simple Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+    <entry>Light Armor Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Medium Armor Proficiency@@0@0@@0@@0@@0@@Light Armor Proficiency#</entry>
+    <entry>Shield Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@5@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@1@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@1@Will@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Mind Flayer</name>
+    <entry>Natural Armor@@0@3@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@6@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Reflex@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Bluff@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@6@Concentration@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Hide@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Intimidate@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Move Silently@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Sense Motive@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Spot@0@@0@@0@@</entry>
+    <entry>Mind Blast@@0@0@@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Tentacles (x4)@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Charm monster@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Detect thoughts@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Levitate@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Plane shift@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Suggestion@0@At Will@0@@0@@</entry>
+    <entry>Improved Grab@@0@0@@0@@0@@0@@</entry>
+    <entry>Extract@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Minotaur</name>
+    <entry>Simple Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Greataxe@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@5@@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Gore@0@@0@@0@@</entry>
+    <entry>Powerful Charge@@0@0@@0@@0@@0@@</entry>
+    <entry>Natural Cunning@@0@0@@0@@0@@0@@</entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Search@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Spot@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Listen@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Will@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Mountain Dwarf</name>
+    <entry>Skill Bonus@@0@2@Appraise (Stone or metal items)@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Goblinoids@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Orcs@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Spells and spell-like effects@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Poison@0@@0@@0@@</entry>
+    <entry>Dodge Bonus@@0@4@Giants@0@@0@@0@@</entry>
+    <entry>Stability@@0@0@@0@@0@@0@@</entry>
+    <entry>Weapon Familiarity@@0@0@Dwarven urgrosh@0@@0@@0@@</entry>
+    <entry>Weapon Familiarity@@0@0@Dwarven waraxe@0@@0@@0@@</entry>
+    <entry>Stonecunning@@0@0@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Mummy</name>
+    <entry>Natural Armor@@0@10@@0@@0@@0@@</entry>
+    <entry>Despair@@0@0@Save DC is 14 + CHA@0@@0@@0@@</entry>
+    <entry>Mummy Rot@@0@0@Save DC is 14 + CHA@0@@0@@0@@</entry>
+    <entry>Vulnerability to Effect@@0@0@Fire@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Damage Reduction@@0@5@Nothing overcomes@1@Hit@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Ogre Mage</name>
+    <entry>Spell-Like Ability@@0@0@Darkness@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Invisibility@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Charm person@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Cone of cold@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Gaseous form@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Sleep@1@Day@0@@0@@</entry>
+    <entry>Flight@@0@0@@0@@0@@0@@</entry>
+    <entry>Change Shape@@0@0@@0@@0@@0@@</entry>
+    <entry>Regeneration@@0@0@@5@Round@0@@0@@</entry>
+    <entry>Spell Resistance@@0@19@@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@5@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@1@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@1@Will@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Ogre</name>
+    <entry>Simple Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+    <entry>Light Armor Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Medium Armor Proficiency@@0@0@@0@@0@@0@@Light Armor Proficiency#</entry>
+    <entry>Shield Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@5@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@1@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@1@Will@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Orc</name>
+    <entry>Light Sensitivity@@0@0@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Pixie</name>
+    <entry>Dodge@@0@0@@0@@0@@0@@</entry>
+    <entry>Spell Resistance@@0@15@Add class levels to power@0@@0@@0@@</entry>
+    <entry>Damage Reduction@@0@10@Must be cold iron to overcome@1@Hit@0@@0@@</entry>
+    <entry>Weapon Finesse@@0@0@@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@1@@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Search@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Spot@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Lesser confusion@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Dancing lights@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Detect chaos@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Detect law@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Detect good@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Detect evil@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Detect thoughts@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Dispel magic@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Entangle@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Permanent image@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Greater invisibility@0@Constant@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Rakshasa</name>
+    <entry>Change Shape@@0@0@@0@@0@@0@@</entry>
+    <entry>Damage Reduction@@0@15@Must be both good and piercing to overcome@1@Hit@0@@0@@</entry>
+    <entry>Natural Armor@@0@9@@0@@0@@0@@</entry>
+    <entry>Spell Resistance@@0@27@Add class levels to power@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Bite (1d6)@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Claw (1d4) x2@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Reflex@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Bluff@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Disguise@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@10@Disguise (when using Change Shape)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Bluff (when using Detect Thoughts)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Disguise (when using Detect Thoughts)@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Detect thoughts@0@Constant@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Red Slaad</name>
+    <entry>Save Bonus@@0@5@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Reflex@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@8@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Stunning Croak@@0@0@@0@@0@@0@@</entry>
+    <entry>Summon Slaad@@0@0@@1@Day@0@@0@@</entry>
+    <entry>Fast Healing@@0@5@@1@Turn@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Sonic@0@@0@@0@@</entry>
+    <entry>Resistance@@0@5@Acid@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Cold@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Electricity@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Fire@1@Round@0@@0@@</entry>
+    <entry>Implant@@0@0@@0@@0@@0@@</entry>
+    <entry>Pounce@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Rock Gnome</name>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Goblinoids@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Kobold@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Illusion@0@@0@@0@@</entry>
+    <entry>Weapon Familiarity@@0@0@Gnome hooked hammer@0@@0@@0@@</entry>
+    <entry>Improved Spell@@0@1@Illusion@0@@0@@0@@</entry>
+    <entry>Dodge Bonus@@0@4@Giant@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Dancing lights@1@Day@0@Charisma@10@@</entry>
+    <entry>Spell-Like Ability@@0@0@Ghost sound@1@Day@0@Charisma@10@@</entry>
+    <entry>Spell-Like Ability@@0@0@Prestidigitation@1@Day@0@Charisma@10@@</entry>
+    <entry>Spell-Like Ability@@0@0@Speak with animals (burrowing animals only), duration 1 minute@1@Day@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Sahuagin</name>
+    <entry>Blindsense@@0@30@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Blood Frenzy@@0@0@@1@Day@0@@0@@</entry>
+    <entry>Natural Armor@@0@5@@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Bite (1d4-1)@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Talon (1d4) x2@0@@0@@0@@</entry>
+    <entry>Rake@@0@0@@0@@0@@0@@</entry>
+    <entry>Run@@0@0@Can use while swimming in a straight line@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Listen (when underwater)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Hide (when underwater)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Handle Animal (when working with sharks)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Profession/Hunter (within 50 miles of its home)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Spot (when underwater)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Survival (within 50 miles of its home)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Swim@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@0@Swim (can always take 10)@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Will@0@@0@@0@@</entry>
+    <entry>Speak with Sharks@@0@150@@0@@0@@0@@</entry>
+    <entry>Water Dependent@@0@0@@0@@0@@0@@</entry>
+    <entry>Light Blindness@@0@0@@0@@0@@0@@</entry>
+    <entry>Freshwater Sensitivity@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Satyr</name>
+    <entry>Alertness@@0@2@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Damage Reduction@@0@5@Must be cold iron to overcome@1@Hit@0@@0@@</entry>
+    <entry>Natural Armor@@0@4@@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Head butt (1d6)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Hide@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Move Silently@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Perform@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Spot@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@1@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Will@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Scorpionfolk</name>
+    <entry>Poison@@0@0@DC 17, initial damage is 1d4 Dex, secondary is 1d4 Dex@0@@0@@0@@</entry>
+    <entry>Resistance@@0@5@Fire@1@Round@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@6@@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Sting (1d8)@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Claw (1d6) x2@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@8@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@8@Will@0@@0@@0@@</entry>
+    <entry>Trample@@0@0@@0@@0@@0@@Mounted Combat#</entry>
+    <entry>Spell-Like Ability@@0@0@Major image@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Mirror image@2@Day@0@@0@@</entry>
+    <entry>Spell Resistance@@0@18@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Scrag</name>
+    <entry>Natural Armor@@0@9@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Regeneration@@0@5@Only if mostly immersed in water@1@Round@0@@0@@</entry>
+    <entry>Rend@@0@0@If both claws hit, does additional 2d6 + (1.5 x Strength Bonus) damage@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Will@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Claw (1d6) x2@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Bite (1d6)@0@@0@@0@@</entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Stone Giant</name>
+    <entry>Skill Bonus@@0@8@Hide (in rocky terrain)@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@9@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Reflex@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@11@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Light Armor Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Medium Armor Proficiency@@0@0@@0@@0@@0@@Light Armor Proficiency#</entry>
+    <entry>Shield Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Rock Catching@@0@0@@0@@0@@0@@</entry>
+    <entry>Rock Throwing@@0@0@@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+    <entry>Simple Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Storm Giant</name>
+    <entry>Immune to Effect@@0@0@Electricity@0@@0@@0@@</entry>
+    <entry>Water Breathing@@0@0@@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Freedom of movement@0@Constant@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Levitate@2@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Control weather@2@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Chain lightning@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Call lightning@1@Day@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Swim@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@11@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@8@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@6@Reflex@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@12@@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Light Armor Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Medium Armor Proficiency@@0@0@@0@@0@@0@@Light Armor Proficiency#</entry>
+    <entry>Shield Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Rock Catching@@0@0@@0@@0@@0@@</entry>
+    <entry>Rock Throwing@@0@0@@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+    <entry>Simple Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Svirfneblin</name>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@120@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Hide@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Hide (Underground)@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Goblinoids@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Kobold@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@All@0@@0@@0@@</entry>
+    <entry>Weapon Familiarity@@0@0@Gnome hooked hammer@0@@0@@0@@</entry>
+    <entry>Improved Spell@@0@1@Illusion@0@@0@@0@@</entry>
+    <entry>Dodge Bonus@@0@4@@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Blindness/deafness@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Blur@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Disguise self@1@Day@0@@0@@</entry>
+    <entry>Stonecunning@@0@2@@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Nondetection@0@Constant@0@@0@@</entry>
+    <entry>Spell Resistance@@0@11@also increases by class levels@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Tallfellow Halfling</name>
+    <entry>Skill Bonus@@0@2@Search@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Spot@0@@0@@0@@</entry>
+    <entry>Passive Secret Door Search@@0@0@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Attack Bonus@@0@1@Thrown weapons and slings@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Fear@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@1@All@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Tiefling</name>
+    <entry>Resistance@@0@5@Fire@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Electricity@1@Round@0@@0@@</entry>
+    <entry>Resistance@@0@5@Cold@1@Round@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Bluff@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Hide@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Darkness@1@Day@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Troglodyte</name>
+    <entry>Natural Armor@@0@6@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@90@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Fortitude@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Hide@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Hide (Rocky area or underground)@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Claw (x2)@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Bite@0@@0@@0@@</entry>
+    <entry>Stench@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Troll</name>
+    <entry>Natural Armor@@0@9@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Regeneration@@0@5@@1@Round@0@@0@@</entry>
+    <entry>Rend@@0@0@If both claws hit, does additional 2d6 + (1.5 x Strength Bonus) damage@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Will@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Claw (1d6) x2@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Bite (1d6)@0@@0@@0@@</entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Wild Elf</name>
+    <entry>Martial Weapon Proficiency@@0@0@Longsword@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Rapier@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Longbow@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Shortbow@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Sleep@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Enchantment@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Search@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Spot@0@@0@@0@@</entry>
+    <entry>Passive Secret Door Search@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Wood Elf</name>
+    <entry>Martial Weapon Proficiency@@0@0@Longsword@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Rapier@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Longbow@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@Shortbow@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Sleep@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Enchantment@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Search@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Spot@0@@0@@0@@</entry>
+    <entry>Passive Secret Door Search@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Yuan-ti Abomination</name>
+    <entry>Natural Armor@@0@10@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Alertness@@0@2@@0@@0@@0@@</entry>
+    <entry>Blind-Fight@@0@0@@0@@0@@0@@</entry>
+    <entry>Alternate Form@@0@0@@0@@0@@0@@</entry>
+    <entry>Aversion@@0@0@@0@@0@@0@@</entry>
+    <entry>Chameleon Power@@0@0@@0@@0@@0@@</entry>
+    <entry>Improved Grab@@0@0@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@6@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@6@Will@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Constrict (1d6+6)@0@@0@@0@@</entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
+    <entry>Poison@@0@0@Injury. Fortitude DC 17, initial damage 1d6 Con, secondary 1d6 Con@0@@0@@0@@</entry>
+    <entry>Produce Acid@@0@0@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@0@Climb (can always take 10)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@10@Hide (when using Chameleon Power)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Swim@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@0@Swim (can always take 10)@0@@0@@0@@</entry>
+    <entry>Spell Resistance@@0@18@Add class levels to power@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Animal trance@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Baleful polymorph@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Detect poison@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Deeper darkness@3@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Entangle@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Fear@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Neutralize poison@3@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Suggestion@3@Day@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Yuan-ti Halfblood</name>
+    <entry>Natural Armor@@0@4@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Alertness@@0@2@@0@@0@@0@@</entry>
+    <entry>Blind-Fight@@0@0@@0@@0@@0@@</entry>
+    <entry>Alternate Form@@0@0@@0@@0@@0@@</entry>
+    <entry>Chameleon Power@@0@0@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Will@0@@0@@0@@</entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
+    <entry>Poison@@0@0@Injury. Fortitude DC 14, initial damage 1d6 Con, secondary 1d6 Con@0@@0@@0@@</entry>
+    <entry>Produce Acid@@0@0@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@10@Hide (when using Chameleon Power)@0@@0@@0@@</entry>
+    <entry>Spell Resistance@@0@16@Add class levels to power@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Animal trance@3@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Detect poison@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Cause fear@3@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Deeper darkness@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Entangle@3@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Neutralize poison@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Suggestion@1@Day@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Yuan-ti Pureblood</name>
+    <entry>Natural Armor@@0@1@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Alertness@@0@2@@0@@0@@0@@</entry>
+    <entry>Blind-Fight@@0@0@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@1@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Will@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@5@Disguise (when impersonating a human)@0@@0@@0@@</entry>
+    <entry>Spell Resistance@@0@14@Add class levels to power@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Animal trance@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Cause fear@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Detect poison@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Charm person@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Darkness@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Entangle@1@Day@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Dire Wereboar</name>
+    <entry>Natural Armor@@0@2@@0@@0@@0@@</entry>
+    <entry>Empathy@@0@4@Dire Boar@0@@0@@0@@</entry>
+    <entry>Lycanthropy@@0@0@Dire Wereboar@0@@0@@0@@</entry>
+    <entry>Alternate Form@@0@0@Dire Boar@0@@0@@0@@</entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
+    <entry>Ferocity@@0@0@@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Will@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@3@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@3@Spot@0@@0@@0@@</entry>
+    <entry>Alertness@@0@2@@0@@0@@0@@</entry>
+    <entry>Endurance@@0@4@@0@@0@@0@@</entry>
+    <entry>Iron Will@@0@2@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Dire Werewolf</name>
+    <entry>Natural Armor@@0@2@@0@@0@@0@@</entry>
+    <entry>Empathy@@0@4@Dire Wolf@0@@0@@0@@</entry>
+    <entry>Lycanthropy@@0@0@Dire Werewolf@0@@0@@0@@</entry>
+    <entry>Alternate Form@@0@0@Dire Wolf@0@@0@@0@@</entry>
+    <entry>Trip@@0@0@@0@@0@@0@@</entry>
+    <entry>Iron Will@@0@2@@0@@0@@0@@</entry>
+    <entry>Track@@0@0@@0@@0@@0@@</entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Reflex@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Spot@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Hide@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Move Silently@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Survival (when tracking by scent)@0@@0@@0@@</entry>
+    <entry>Alertness@@0@2@@0@@0@@0@@</entry>
+    <entry>Run@@0@0@@0@@0@@0@@</entry>
+    <entry>Weapon Focus@@0@0@Bite@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name></name>
+  </collection>
+  <collection>
+    <name>Ghost</name>
+    <entry>Ghost Special Attack@@0@0@Ghost Special Attack@0@@0@@0@1d3@</entry>
+    <entry>Corrupting Gaze@@0@0@@0@@0@@0@@Ghost Special Attack#Corrupting Gaze</entry>
+    <entry>Corrupting Touch@@0@0@@0@@0@@0@@Ghost Special Attack#Corrupting Touch</entry>
+    <entry>Draining Touch@@0@0@@0@@0@@0@@Ghost Special Attack#Draining Touch</entry>
+    <entry>Frightful Moan@@0@0@@0@@0@@0@@Ghost Special Attack#Frightful Moan</entry>
+    <entry>Horrific Appearance@@0@0@@0@@0@@0@@Ghost Special Attack#Horrific Appearance</entry>
+    <entry>Malevolence@@0@0@@1@Round@0@@0@@Ghost Special Attack#Malevolence</entry>
+    <entry>Telekinesis@@0@0@@0@@0@@0@@Ghost Special Attack#Telekinesis</entry>
+    <entry>Manifestation@@0@0@@0@@0@@0@@</entry>
+    <entry>Rejuvenation@@0@0@@0@@0@@0@@</entry>
+    <entry>Turn Resistance@@0@4@@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Spot@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Hide@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Search@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Half-Celestial</name>
+    <entry>Natural Armor@@0@1@@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Daylight@0@At Will@0@@0@@</entry>
+    <entry>Spell-Like Ability@@1@0@Protection from evil@3@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Smite Evil@@0@0@@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@1@0@Bless@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@3@0@Aid@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@3@0@Detect evil@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@5@0@Cure serious wounds@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@5@0@Neutralize poison@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@7@0@Holy smite@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@7@0@Remove disease@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@9@0@Dispel evil@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@11@0@Holy word@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@13@0@Holy aura@3@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@13@0@Hallow@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@15@0@Mass charm monster@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@17@0@Summon monster IX (Celestials only)@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@19@0@Resurrection@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Immune to Effect@@0@0@Disease@0@@0@@0@@</entry>
+    <entry>Resistance@@0@10@Acid@0@@0@@0@@</entry>
+    <entry>Resistance@@0@10@Cold@0@@0@@0@@</entry>
+    <entry>Resistance@@0@10@Electricity@0@@0@@0@@</entry>
+    <entry>Damage Reduction@@1@5@Must be magical to overcome@1@Hit@11@@0@@</entry>
+    <entry>Damage Reduction@@12@10@Must be magical to overcome@1@Hit@0@@0@@</entry>
+    <entry>Spell Resistance@@0@10@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Fortitude (Poison)@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Half-Dragon</name>
+    <entry>Natural Armor@@0@4@@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Claw (x2)@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Bite@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Sleep@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Paralysis@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Half-Fiend</name>
+    <entry>Natural Armor@@0@1@@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Bite@0@@0@@0@@</entry>
+    <entry>Natural Weapon@@0@0@Claw (x2)@0@@0@@0@@</entry>
+    <entry>Smite Good@@0@0@@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@1@0@Darkness@3@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@3@0@Desecrate@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@5@0@Unholy blight@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@7@0@Poison@3@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@9@0@Contagion@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@11@0@Blasphemy@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@13@0@Unholy aura@3@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@13@0@Unhallow@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@15@0@Horrid wilting@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@17@0@Summon monster IX (Fiends only)@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Spell-Like Ability@@19@0@Destruction@1@Day@0@Wisdom,Intelligence@8@@</entry>
+    <entry>Immune to Effect@@0@0@Poison@0@@0@@0@@</entry>
+    <entry>Resistance@@0@10@Acid@0@@0@@0@@</entry>
+    <entry>Resistance@@0@10@Cold@0@@0@@0@@</entry>
+    <entry>Resistance@@0@10@Electricity@0@@0@@0@@</entry>
+    <entry>Resistance@@0@10@Fire@0@@0@@0@@</entry>
+    <entry>Damage Reduction@@1@5@Must be magical to overcome@1@Hit@11@@0@@</entry>
+    <entry>Damage Reduction@@12@10@Must be magical to overcome@1@Hit@0@@0@@</entry>
+    <entry>Spell Resistance@@0@10@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Lich</name>
+    <entry>Armor Bonus@@0@5@@0@@0@@0@@</entry>
+    <entry>Fear Aura@@0@0@@0@@0@@0@@</entry>
+    <entry>Paralyzing Touch@@0@0@@0@@0@@0@@</entry>
+    <entry>Turn Resistance@@0@4@@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Cold@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Electricity@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Polymorph@0@@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Mind-affecting attacks@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Hide@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Move Silently@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Search@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Sense Motive@0@@0@@0@@</entry>
+    <entry>Damage Reduction@@0@15@Must be magical and bludgeoning to overcome@1@Hit@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Spot@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Listen@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Vampire</name>
+    <entry>Armor Bonus@@0@6@@0@@0@@0@@</entry>
+    <entry>Slam@Large@0@0@1d8@0@@0@@0@@</entry>
+    <entry>Slam@Medium@0@0@1d6@0@@0@@0@@</entry>
+    <entry>Alternate Form@@0@0@Bat, dire bat, wolf, or dire wolf@0@@0@@0@@</entry>
+    <entry>Slam@Small@0@0@1d4@0@@0@@0@@</entry>
+    <entry>Blood Drain@@0@0@@0@@0@@0@@</entry>
+    <entry>Children of the Night@@0@0@@0@@0@@0@@</entry>
+    <entry>Dominate@@0@0@@0@@0@@0@@</entry>
+    <entry>Create Spawn@@0@0@@0@@0@@0@@</entry>
+    <entry>Energy Drain@@0@0@@1@Round@0@@0@@</entry>
+    <entry>Damage Reduction@@0@10@Must be magical and silver to overcome@1@Hit@0@@0@@</entry>
+    <entry>Fast Healing@@0@0@@0@@0@@0@@</entry>
+    <entry>Gaseous Form@@0@0@@0@@0@@0@@</entry>
+    <entry>Resistance@@0@10@Cold@0@@0@@0@@</entry>
+    <entry>Resistance@@0@10@Electricity@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Spider climb@0@Constant@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Bluff@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Hide@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Move Silently@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Search@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Spot@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@8@Sense Motive@0@@0@@0@@</entry>
+    <entry>Alertness@@0@2@@0@@0@@0@@</entry>
+    <entry>Combat Reflexes@@0@0@@0@@0@@0@@</entry>
+    <entry>Dodge@@0@1@@0@@0@Dexterity@13@@</entry>
+    <entry>Turn Resistance@@0@4@@0@@0@@0@@</entry>
+    <entry>Improved Initiative@@0@4@@0@@0@@0@@</entry>
+    <entry>Lightning Reflexes@@0@2@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Werebear</name>
+    <entry>Natural Armor@@0@2@@0@@0@@0@@</entry>
+    <entry>Empathy@@0@4@Bears and dire bears@0@@0@@0@@</entry>
+    <entry>Lycanthropy@@0@0@Werebear@0@@0@@0@@</entry>
+    <entry>Alternate Form@@0@0@Brown Bear@0@@0@@0@@</entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
+    <entry>Track@@0@0@@0@@0@@0@@</entry>
+    <entry>Improved Grab@@0@0@@0@@0@@0@@</entry>
+    <entry>Iron Will@@0@2@@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Reflex@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Will@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@2@Spot@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Swim@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Wereboar</name>
+    <entry>Natural Armor@@0@2@@0@@0@@0@@</entry>
+    <entry>Empathy@@0@4@Boar@0@@0@@0@@</entry>
+    <entry>Lycanthropy@@0@0@Wereboar@0@@0@@0@@</entry>
+    <entry>Alternate Form@@0@0@Boar@0@@0@@0@@</entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
+    <entry>Ferocity@@0@0@@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Reflex@0@@0@@0@@</entry>
+    <entry>Iron Will@@0@2@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Wererat</name>
+    <entry>Natural Armor@@0@2@@0@@0@@0@@</entry>
+    <entry>Empathy@@0@4@Rat@0@@0@@0@@</entry>
+    <entry>Lycanthropy@@0@0@Wererat@0@@0@@0@@</entry>
+    <entry>Alternate Form@@0@0@Rat@0@@0@@0@@</entry>
+    <entry>Iron Will@@0@2@@0@@0@@0@@</entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@All@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@1@Hide@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@1@Move Silently@0@@0@@0@@</entry>
+    <entry>Alertness@@0@2@@0@@0@@0@@</entry>
+    <entry>Disease@@0@0@Filth fever@0@@0@@0@@</entry>
+    <entry>Weapon Finesse@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Weretiger</name>
+    <entry>Natural Armor@@0@2@@0@@0@@0@@</entry>
+    <entry>Empathy@@0@4@Tiger@0@@0@@0@@</entry>
+    <entry>Lycanthropy@@0@0@Weretiger@0@@0@@0@@</entry>
+    <entry>Alternate Form@@0@0@Tiger@0@@0@@0@@</entry>
+    <entry>Iron Will@@0@2@@0@@0@@0@@</entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@2@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@5@Reflex@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Hide@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Hide (Tall grass or heavy undergrowth)@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Move Silently@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Balance@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@1@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@1@Spot@0@@0@@0@@</entry>
+    <entry>Alertness@@0@2@@0@@0@@0@@</entry>
+    <entry>Improved Grab@@0@0@@0@@0@@0@@</entry>
+    <entry>Pounce@@0@0@@0@@0@@0@@</entry>
+    <entry>Rake@@0@0@@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Werewolf</name>
+    <entry>Natural Armor@@0@2@@0@@0@@0@@</entry>
+    <entry>Empathy@@0@4@Wolf@0@@0@@0@@</entry>
+    <entry>Lycanthropy@@0@0@Werewolf@0@@0@@0@@</entry>
+    <entry>Alternate Form@@0@0@Wolf@0@@0@@0@@</entry>
+    <entry>Trip@@0@0@@0@@0@@0@@</entry>
+    <entry>Iron Will@@0@2@@0@@0@@0@@</entry>
+    <entry>Track@@0@0@@0@@0@@0@@</entry>
+    <entry>Scent@@0@0@@0@@0@@0@@</entry>
+    <entry>Low-Light Vision@@0@0@@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@3@Reflex@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@1@Spot@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@1@Listen@0@@0@@0@@</entry>
+    <entry>Skill Bonus@@0@4@Survival (when tracking by scent)@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Black</name>
+    <entry>Natural Weapon@@0@0@Breath (60 ft line of acid) (see Half-Dragon monster listing)@1@Day@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Acid@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Blue</name>
+    <entry>Natural Weapon@@0@0@Breath (60 ft line of lightning) (see Half-Dragon monster listing)@1@Day@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Electricity@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Brass</name>
+    <entry>Natural Weapon@@0@0@Breath (60 ft line of fire) (see Half-Dragon monster listing)@1@Day@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Fire@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Bronze</name>
+    <entry>Natural Weapon@@0@0@Breath (60 ft line of lightning) (see Half-Dragon monster listing)@1@Day@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Electricity@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Copper</name>
+    <entry>Natural Weapon@@0@0@Breath (60 ft line of acid) (see Half-Dragon monster listing)@1@Day@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Acid@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Gold</name>
+    <entry>Natural Weapon@@0@0@Breath (30 ft cone of fire) (see Half-Dragon monster listing)@1@Day@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Fire@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Green</name>
+    <entry>Natural Weapon@@0@0@Breath (30 ft cone of acid gas) (see Half-Dragon monster listing)@1@Day@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Acid@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Red</name>
+    <entry>Natural Weapon@@0@0@Breath (30 ft cone of fire) (see Half-Dragon monster listing)@1@Day@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Fire@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>Silver</name>
+    <entry>Natural Weapon@@0@0@Breath (30 ft cone of cold) (see Half-Dragon monster listing)@1@Day@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Cold@0@@0@@0@@</entry>
+  </collection>
+  <collection>
+    <name>White</name>
+    <entry>Natural Weapon@@0@0@Breath (30 ft cone of cold) (see Half-Dragon monster listing)@1@Day@0@@0@@</entry>
+    <entry>Immune to Effect@@0@0@Cold@0@@0@@0@@</entry>
+  </collection>
+</collections>

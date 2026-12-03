@@ -1,0 +1,470 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<collections>
+  <collection>
+    <name>Adept</name>
+    <entry>Simple Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Aristocrat</name>
+    <entry>Simple Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+    <entry>Martial Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+    <entry>Medium Armor Proficiency@1@@0@0@@0@@@True@Light Armor Proficiency#</entry>
+    <entry>Light Armor Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Heavy Armor Proficiency@1@@0@0@@0@@@True@Medium Armor Proficiency#</entry>
+    <entry>Shield Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Tower Shield Proficiency@1@@0@0@@0@@@True@Shield Proficiency#</entry>
+  </collection>
+  <collection>
+    <name>Barbarian</name>
+    <entry>Simple Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+    <entry>Martial Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+    <entry>Medium Armor Proficiency@1@@0@0@@0@@@True@Light Armor Proficiency#</entry>
+    <entry>Light Armor Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Shield Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Fast Movement@1@@0@0@@0@@@True@</entry>
+    <entry>Illiteracy@1@@0@0@@0@@@True@</entry>
+    <entry>Rage@1@@0@1@Day@3@@@True@</entry>
+    <entry>Rage@4@@0@2@Day@7@@@True@</entry>
+    <entry>Rage@8@@0@3@Day@11@@@True@</entry>
+    <entry>Rage@12@@0@4@Day@15@@@True@</entry>
+    <entry>Rage@16@@0@5@Day@19@@@True@</entry>
+    <entry>Rage@20@@0@6@Day@0@@@True@</entry>
+    <entry>Uncanny Dodge@2@@0@0@@0@@@True@</entry>
+    <entry>Trap Sense@3@@1@0@@5@@@True@</entry>
+    <entry>Trap Sense@6@@2@0@@8@@@True@</entry>
+    <entry>Trap Sense@9@@3@0@@11@@@True@</entry>
+    <entry>Trap Sense@12@@4@0@@14@@@True@</entry>
+    <entry>Trap Sense@15@@5@0@@17@@@True@</entry>
+    <entry>Trap Sense@18@@6@0@@0@@@True@</entry>
+    <entry>Improved Uncanny Dodge@5@@0@0@@0@@@True@</entry>
+    <entry>Damage Reduction@7@Nothing overcomes@1@1@Hit@9@@@True@</entry>
+    <entry>Damage Reduction@10@Nothing overcomes@2@1@Hit@12@@@True@</entry>
+    <entry>Damage Reduction@13@Nothing overcomes@3@1@Hit@15@@@True@</entry>
+    <entry>Damage Reduction@16@Nothing overcomes@4@1@Hit@18@@@True@</entry>
+    <entry>Damage Reduction@19@Nothing overcomes@5@1@Hit@0@@@True@</entry>
+    <entry>Greater Rage@11@@0@0@@0@@@True@</entry>
+    <entry>Indomitable Will@14@@0@0@@0@@@True@</entry>
+    <entry>Tireless Rage@17@@0@0@@0@@@True@</entry>
+    <entry>Mighty Rage@20@@0@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Bard</name>
+    <entry>Simple Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+    <entry>Martial Weapon Proficiency@1@Longsword@0@0@@0@@@True@</entry>
+    <entry>Martial Weapon Proficiency@1@Rapier@0@0@@0@@@True@</entry>
+    <entry>Martial Weapon Proficiency@1@Sap@0@0@@0@@@True@</entry>
+    <entry>Martial Weapon Proficiency@1@Short sword@0@0@@0@@@True@</entry>
+    <entry>Martial Weapon Proficiency@1@Shortbow@0@0@@0@@@True@</entry>
+    <entry>Exotic Weapon Proficiency@1@Whip@0@0@@0@@@True@</entry>
+    <entry>Light Armor Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Shield Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Bardic Music@1@@0@1@Day@1@@@True@</entry>
+    <entry>Bardic Music@2@@0@2@Day@2@@@True@</entry>
+    <entry>Bardic Music@3@@0@3@Day@3@@@True@</entry>
+    <entry>Bardic Music@4@@0@4@Day@4@@@True@</entry>
+    <entry>Bardic Music@5@@0@5@Day@5@@@True@</entry>
+    <entry>Bardic Music@6@@0@6@Day@6@@@True@</entry>
+    <entry>Bardic Music@7@@0@7@Day@7@@@True@</entry>
+    <entry>Bardic Music@8@@0@8@Day@8@@@True@</entry>
+    <entry>Bardic Music@9@@0@9@Day@9@@@True@</entry>
+    <entry>Bardic Music@10@@0@10@Day@10@@@True@</entry>
+    <entry>Bardic Music@11@@0@11@Day@11@@@True@</entry>
+    <entry>Bardic Music@12@@0@12@Day@12@@@True@</entry>
+    <entry>Bardic Music@13@@0@13@Day@13@@@True@</entry>
+    <entry>Bardic Music@14@@0@14@Day@14@@@True@</entry>
+    <entry>Bardic Music@15@@0@15@Day@15@@@True@</entry>
+    <entry>Bardic Music@16@@0@16@Day@16@@@True@</entry>
+    <entry>Bardic Music@17@@0@17@Day@17@@@True@</entry>
+    <entry>Bardic Music@18@@0@18@Day@18@@@True@</entry>
+    <entry>Bardic Music@19@@0@19@Day@19@@@True@</entry>
+    <entry>Bardic Music@20@@0@20@Day@0@@@True@</entry>
+    <entry>Bardic Knowledge@1@@0@0@@0@@@True@</entry>
+    <entry>Countersong@1@@0@0@@0@@@True@</entry>
+    <entry>Fascinate@1@@0@0@@0@@@True@</entry>
+    <entry>Inspire Courage@1@@1@0@@7@@@True@</entry>
+    <entry>Inspire Courage@8@@2@0@@13@@@True@</entry>
+    <entry>Inspire Courage@14@@3@0@@19@@@True@</entry>
+    <entry>Inspire Courage@20@@4@0@@0@@@True@</entry>
+    <entry>Inspire Competence@3@@0@0@@0@@@True@</entry>
+    <entry>Suggestion@6@@0@0@@0@@@True@</entry>
+    <entry>Inspire Greatness@9@@0@0@@0@@@True@</entry>
+    <entry>Song of Freedom@12@@0@0@@0@@@True@</entry>
+    <entry>Inspire Heroics@15@@0@0@@0@@@True@</entry>
+    <entry>Mass Suggestion@18@@0@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Cleric</name>
+    <entry>Simple Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+    <entry>Light Armor Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Medium Armor Proficiency@1@@0@0@@0@@@True@Light Armor Proficiency#</entry>
+    <entry>Heavy Armor Proficiency@1@@0@0@@0@@@True@Medium Armor Proficiency#</entry>
+    <entry>Shield Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Turn@1@Undead@0@3@Day@0@Charisma@@True@</entry>
+  </collection>
+  <collection>
+    <name>Commoner</name>
+    <entry>Simple Weapon Proficiency@1@All@0@0@@0@@@False@</entry>
+  </collection>
+  <collection>
+    <name>Druid</name>
+    <entry>Simple Weapon Proficiency@1@Quarterstaff@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Dagger@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Club@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Dart@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Sling@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Shortspear@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Longspear@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Sickle@0@0@@0@@@True@</entry>
+    <entry>Martial Weapon Proficiency@1@Scimitar@0@0@@0@@@True@</entry>
+    <entry>Light Armor Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Medium Armor Proficiency@1@@0@0@@0@@@True@Light Armor Proficiency#</entry>
+    <entry>Shield Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Nature Sense@1@@2@0@@0@@@True@</entry>
+    <entry>Timeless Body@15@@0@0@@0@@@True@</entry>
+    <entry>Wild Empathy@1@@0@0@@0@@@True@</entry>
+    <entry>Wild Shape@5@@0@1@Day@5@@@True@</entry>
+    <entry>Wild Shape@6@@0@2@Day@6@@@True@</entry>
+    <entry>Wild Shape@7@@0@3@Day@9@@@True@</entry>
+    <entry>Wild Shape@10@@0@4@Day@13@@@True@</entry>
+    <entry>Wild Shape@14@@0@5@Day@17@@@True@</entry>
+    <entry>Wild Shape@18@@0@6@Day@0@@@True@</entry>
+    <entry>Wild Shape@11@Tiny@0@0@@0@@@True@</entry>
+    <entry>Wild Shape@8@Large@0@0@@0@@@True@</entry>
+    <entry>Wild Shape@15@Huge@0@0@@0@@@True@</entry>
+    <entry>Wild Shape@12@Plant@0@0@@0@@@True@</entry>
+    <entry>Wild Shape@16@Elemental@0@1@Day@17@@@True@</entry>
+    <entry>Wild Shape@18@Elemental@0@2@Day@19@@@True@</entry>
+    <entry>Wild Shape@20@Elemental@0@3@Day@0@@@True@</entry>
+    <entry>Wild Shape@20@Huge Elemental@0@0@@0@@@True@</entry>
+    <entry>A Thousand Faces@13@@0@0@@0@@@True@</entry>
+    <entry>Resist Nature's Lure@4@@4@0@@0@@@True@</entry>
+    <entry>Woodland Stride@2@@0@0@@0@@@True@</entry>
+    <entry>Trackless Step@3@@0@0@@0@@@True@</entry>
+    <entry>Venom Immunity@9@@0@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Expert</name>
+    <entry>Simple Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+    <entry>Light Armor Proficiency@1@@0@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Fighter</name>
+    <entry>Simple Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+    <entry>Martial Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+    <entry>Medium Armor Proficiency@1@@0@0@@0@@@True@Light Armor Proficiency#</entry>
+    <entry>Light Armor Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Heavy Armor Proficiency@1@@0@0@@0@@@True@Medium Armor Proficiency#</entry>
+    <entry>Shield Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Tower Shield Proficiency@1@@0@0@@0@@@True@Shield Proficiency#</entry>
+  </collection>
+  <collection>
+    <name>Monk</name>
+    <entry>Abundant Step@12@@0@1@Day@0@@@True@</entry>
+    <entry>Armor Bonus@5@@1@0@@9@@@True@</entry>
+    <entry>Armor Bonus@10@@2@0@@14@@@True@</entry>
+    <entry>Armor Bonus@15@@3@0@@19@@@True@</entry>
+    <entry>Armor Bonus@20@@4@0@@0@@@True@</entry>
+    <entry>Armor Bonus@1@Add Wisdom bonus to AC if unarmored and unencumbered@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Club@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Dagger@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Heavy crossbow@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Light crossbow@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Sling@0@0@@0@@@True@</entry>
+    <entry>Martial Weapon Proficiency@1@Handaxe@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Javelin@0@0@@0@@@True@</entry>
+    <entry>Exotic Weapon Proficiency@1@Kama@0@0@@0@@@True@</entry>
+    <entry>Exotic Weapon Proficiency@1@Nunchaku@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Quarterstaff@0@0@@0@@@True@</entry>
+    <entry>Exotic Weapon Proficiency@1@Shuriken@0@0@@0@@@True@</entry>
+    <entry>Exotic Weapon Proficiency@1@Siangham@0@0@@0@@@True@</entry>
+    <entry>Flurry of Blows@1@@0@0@@0@@@True@</entry>
+    <entry>Greater Flurry@11@@0@0@@0@@@True@</entry>
+    <entry>Monk Unarmed Strike@1@1d4@0@0@@3@@Small@True@</entry>
+    <entry>Monk Unarmed Strike@4@1d6@0@0@@7@@Small@True@</entry>
+    <entry>Monk Unarmed Strike@8@1d8@0@0@@11@@Small@True@</entry>
+    <entry>Monk Unarmed Strike@12@1d10@0@0@@15@@Small@True@</entry>
+    <entry>Monk Unarmed Strike@16@2d6@0@0@@19@@Small@True@</entry>
+    <entry>Monk Unarmed Strike@20@2d8@0@0@@0@@Small@True@</entry>
+    <entry>Monk Unarmed Strike@1@1d6@0@0@@3@@Medium@True@</entry>
+    <entry>Monk Unarmed Strike@4@1d8@0@0@@7@@Medium@True@</entry>
+    <entry>Monk Unarmed Strike@8@1d10@0@0@@11@@Medium@True@</entry>
+    <entry>Monk Unarmed Strike@12@2d6@0@0@@15@@Medium@True@</entry>
+    <entry>Monk Unarmed Strike@16@2d8@0@0@@19@@Medium@True@</entry>
+    <entry>Monk Unarmed Strike@20@2d10@0@0@@0@@Medium@True@</entry>
+    <entry>Monk Unarmed Strike@1@1d8@0@0@@3@@Large@True@</entry>
+    <entry>Monk Unarmed Strike@4@2d6@0@0@@7@@Large@True@</entry>
+    <entry>Monk Unarmed Strike@8@2d8@0@0@@11@@Large@True@</entry>
+    <entry>Monk Unarmed Strike@12@3d6@0@0@@15@@Large@True@</entry>
+    <entry>Monk Unarmed Strike@16@3d8@0@0@@19@@Large@True@</entry>
+    <entry>Monk Unarmed Strike@20@4d8@0@0@@0@@Large@True@</entry>
+    <entry>Improved Unarmed Strike@1@@0@0@@0@@@True@</entry>
+    <entry>Monk Bonus Feat@1@Monk Bonus Feat1@0@0@@0@@@True@</entry>
+    <entry>Monk Bonus Feat@2@Monk Bonus Feat2@0@0@@0@@@True@</entry>
+    <entry>Monk Bonus Feat@6@Monk Bonus Feat6@0@0@@0@@@True@</entry>
+    <entry>Improved Grapple@1@@0@0@@0@@@True@Monk Bonus Feat#Improved Grapple</entry>
+    <entry>Stunning Fist@1@@0@0@@0@@@True@Monk Bonus Feat#Stunning Fist</entry>
+    <entry>Combat Reflexes@1@@0@0@@0@@@True@Monk Bonus Feat#Combat Reflexes</entry>
+    <entry>Deflect Arrows@1@@0@0@@0@@@True@Monk Bonus Feat#Deflect Arrows</entry>
+    <entry>Improved Disarm@1@@0@0@@0@@@True@Monk Bonus Feat#Improved Disarm</entry>
+    <entry>Improved Trip@1@@0@0@@0@@@True@Monk Bonus Feat#Improved Trip</entry>
+    <entry>Evasion@2@@0@0@@0@@@True@</entry>
+    <entry>Fast Movement@3@@10@0@@5@@@True@</entry>
+    <entry>Fast Movement@6@@20@0@@8@@@True@</entry>
+    <entry>Fast Movement@9@@30@0@@11@@@True@</entry>
+    <entry>Fast Movement@12@@40@0@@14@@@True@</entry>
+    <entry>Fast Movement@15@@50@0@@17@@@True@</entry>
+    <entry>Fast Movement@18@@60@0@@0@@@True@</entry>
+    <entry>Still Mind@3@@2@0@@0@@@True@</entry>
+    <entry>Ki Strike@4@Magic@0@0@@0@@@True@</entry>
+    <entry>Ki Strike@10@Lawful@0@0@@0@@@True@</entry>
+    <entry>Ki Strike@16@Adamantine@0@0@@0@@@True@</entry>
+    <entry>Diamond Body@11@@0@0@@0@@@True@</entry>
+    <entry>Diamond Soul@13@@0@0@@0@@@True@</entry>
+    <entry>Empty Body@19@@0@0@@0@@@True@</entry>
+    <entry>Slow Fall@4@@20@0@@5@@@True@</entry>
+    <entry>Slow Fall@6@@30@0@@7@@@True@</entry>
+    <entry>Slow Fall@8@@40@0@@9@@@True@</entry>
+    <entry>Slow Fall@10@@50@0@@11@@@True@</entry>
+    <entry>Slow Fall@12@@60@0@@13@@@True@</entry>
+    <entry>Slow Fall@14@@70@0@@15@@@True@</entry>
+    <entry>Slow Fall@16@@80@0@@17@@@True@</entry>
+    <entry>Slow Fall@18@@90@0@@19@@@True@</entry>
+    <entry>Slow Fall@20@Any distance@0@0@@0@@@True@</entry>
+    <entry>Purity of Body@5@@0@0@@0@@@True@</entry>
+    <entry>Wholeness of Body@7@@0@0@@0@@@True@</entry>
+    <entry>Improved Evasion@9@@0@0@@0@@@True@</entry>
+    <entry>Quivering Palm@15@@0@1@Week@0@@@True@</entry>
+    <entry>Timeless Body@17@@0@0@@0@@@True@</entry>
+    <entry>Tongue of Sun and Moon@17@@0@0@@0@@@True@</entry>
+    <entry>Perfect Self@20@@0@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Paladin</name>
+    <entry>Light Armor Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Medium Armor Proficiency@1@@0@0@@0@@@True@Light Armor Proficiency#</entry>
+    <entry>Heavy Armor Proficiency@1@@0@0@@0@@@True@Medium Armor Proficiency#</entry>
+    <entry>Martial Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+    <entry>Shield Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Aura of Good@1@@0@0@@0@@@True@</entry>
+    <entry>Spell-Like Ability@1@Detect evil@0@0@At Will@0@@@True@</entry>
+    <entry>Smite Evil@1@@0@1@Day@4@@@True@</entry>
+    <entry>Smite Evil@5@@0@2@Day@9@@@True@</entry>
+    <entry>Smite Evil@10@@0@3@Day@14@@@True@</entry>
+    <entry>Smite Evil@15@@0@4@Day@19@@@True@</entry>
+    <entry>Smite Evil@20@@0@5@Day@0@@@True@</entry>
+    <entry>Divine Grace@2@@0@0@@0@@@True@</entry>
+    <entry>Lay On Hands@2@@0@0@@0@@@True@</entry>
+    <entry>Aura of Courage@3@@0@0@@0@@@True@</entry>
+    <entry>Divine Health@3@@0@0@@0@@@True@</entry>
+    <entry>Turn@4@Undead (as cleric of level - 3)@0@3@Day@0@Charisma@@True@</entry>
+    <entry>Spell-Like Ability@6@Remove disease@0@1@Week@8@@@True@</entry>
+    <entry>Spell-Like Ability@9@Remove disease@0@2@Week@11@@@True@</entry>
+    <entry>Spell-Like Ability@12@Remove disease@0@3@Week@14@@@True@</entry>
+    <entry>Spell-Like Ability@15@Remove disease@0@4@Week@17@@@True@</entry>
+    <entry>Spell-Like Ability@18@Remove disease@0@5@Week@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Ranger</name>
+    <entry>Light Armor Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Martial Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+    <entry>Shield Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Favored Enemy@1@Favored Enemies@2@0@@0@@@True@</entry>
+    <entry>Favored Enemy@5@Favored Enemies@2@0@@0@@@True@</entry>
+    <entry>Favored Enemy@10@Favored Enemies@2@0@@0@@@True@</entry>
+    <entry>Favored Enemy@15@Favored Enemies@2@0@@0@@@True@</entry>
+    <entry>Favored Enemy@20@Favored Enemies@2@0@@0@@@True@</entry>
+    <entry>Track@1@@0@0@@0@@@True@</entry>
+    <entry>Wild Empathy@1@@0@0@@0@@@True@</entry>
+    <entry>Combat Style@2@Combat Style@0@0@@0@@@True@</entry>
+    <entry>Endurance@3@@0@0@@0@@@True@</entry>
+    <entry>Improved Combat Style@6@Combat Style@0@0@@0@@@True@Combat Style#</entry>
+    <entry>Woodland Stride@7@@0@0@@0@@@True@</entry>
+    <entry>Swift Tracker@8@@0@0@@0@@@True@</entry>
+    <entry>Combat Style Mastery@11@Combat Style@0@0@@0@@@True@Improved Combat Style#</entry>
+    <entry>Camouflage@13@@0@0@@0@@@True@</entry>
+    <entry>Hide in Plain Sight@17@@0@0@@0@@@True@</entry>
+    <entry>Rapid Shot@1@@0@0@@0@@@True@Combat Style#Archery</entry>
+    <entry>Evasion@9@@0@0@@0@@@True@</entry>
+    <entry>Two-Weapon Fighting@1@@0@0@@0@@@True@Combat Style#Two-Weapon Fighting</entry>
+    <entry>Manyshot@1@@0@0@@0@@@True@Improved Combat Style#Archery</entry>
+    <entry>Improved Two-Weapon Fighting@1@@0@0@@0@@@True@Improved Combat Style#Two-Weapon Fighting</entry>
+    <entry>Improved Precise Shot@1@@0@0@@0@@@True@Combat Style Mastery#Archery</entry>
+    <entry>Greater Two-Weapon Fighting@1@@0@0@@0@@@True@Combat Style Mastery#Two-Weapon Fighting</entry>
+  </collection>
+  <collection>
+    <name>Rogue</name>
+    <entry>Simple Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+    <entry>Exotic Weapon Proficiency@1@Hand crossbow@0@0@@0@@@True@</entry>
+    <entry>Martial Weapon Proficiency@1@Rapier@0@0@@0@@@True@</entry>
+    <entry>Martial Weapon Proficiency@1@Sap@0@0@@0@@@True@</entry>
+    <entry>Martial Weapon Proficiency@1@Short sword@0@0@@0@@@True@</entry>
+    <entry>Martial Weapon Proficiency@1@Shortbow@0@0@@0@@@True@</entry>
+    <entry>Light Armor Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Sneak Attack@1@@1@0@@2@@@True@</entry>
+    <entry>Sneak Attack@3@@2@0@@4@@@True@</entry>
+    <entry>Sneak Attack@5@@3@0@@6@@@True@</entry>
+    <entry>Sneak Attack@7@@4@0@@8@@@True@</entry>
+    <entry>Sneak Attack@9@@5@0@@10@@@True@</entry>
+    <entry>Sneak Attack@11@@6@0@@12@@@True@</entry>
+    <entry>Sneak Attack@13@@7@0@@14@@@True@</entry>
+    <entry>Sneak Attack@15@@8@0@@16@@@True@</entry>
+    <entry>Sneak Attack@17@@9@0@@18@@@True@</entry>
+    <entry>Sneak Attack@19@@10@0@@0@@@True@</entry>
+    <entry>Trap Sense@3@@1@0@@5@@@True@</entry>
+    <entry>Trap Sense@6@@2@0@@8@@@True@</entry>
+    <entry>Trap Sense@9@@3@0@@11@@@True@</entry>
+    <entry>Trap Sense@12@@4@0@@14@@@True@</entry>
+    <entry>Trap Sense@15@@5@0@@17@@@True@</entry>
+    <entry>Trap Sense@18@@6@0@@0@@@True@</entry>
+    <entry>Evasion@2@@0@0@@0@@@True@</entry>
+    <entry>Uncanny Dodge@4@@0@0@@0@@@True@</entry>
+    <entry>Improved Uncanny Dodge@8@@0@0@@0@@@True@</entry>
+    <entry>Trapfinding@1@@0@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Sorcerer</name>
+    <entry>Simple Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Warrior</name>
+    <entry>Simple Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+    <entry>Martial Weapon Proficiency@1@All@0@0@@0@@@True@</entry>
+    <entry>Medium Armor Proficiency@1@@0@0@@0@@@True@Light Armor Proficiency#</entry>
+    <entry>Light Armor Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Heavy Armor Proficiency@1@@0@0@@0@@@True@Medium Armor Proficiency#</entry>
+    <entry>Shield Proficiency@1@@0@0@@0@@@True@</entry>
+    <entry>Tower Shield Proficiency@1@@0@0@@0@@@True@Shield Proficiency#</entry>
+  </collection>
+  <collection>
+    <name>Wizard</name>
+    <entry>Simple Weapon Proficiency@1@Club@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Dagger@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Heavy crossbow@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Light crossbow@0@0@@0@@@True@</entry>
+    <entry>Simple Weapon Proficiency@1@Quarterstaff@0@0@@0@@@True@</entry>
+    <entry>Scribe Scroll@1@@0@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Air</name>
+    <entry>Turn@1@Turn earth creatures, rebuke air creatures@0@3@Day@0@Charisma@@True@</entry>
+  </collection>
+  <collection>
+    <name>Animal</name>
+    <entry>Spell-Like Ability@0@Speak with animals@0@1@Day@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Chaos</name>
+    <entry>Cast Spell Bonus@1@Chaos@0@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Death</name>
+    <entry>Death Touch@1@@0@1@Day@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Destruction</name>
+    <entry>Smite@1@@4@1@Day@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Earth</name>
+    <entry>Turn@1@Turn air creatures, rebuke earth creatures@0@3@Day@0@Charisma@@True@</entry>
+  </collection>
+  <collection>
+    <name>Evil</name>
+    <entry>Cast Spell Bonus@1@Evil@0@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Fire</name>
+    <entry>Turn@1@Turn water creatures, rebuke fire creatures@0@3@Day@0@Charisma@@True@</entry>
+  </collection>
+  <collection>
+    <name>Good</name>
+    <entry>Cast Spell Bonus@1@Good@0@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Healing</name>
+    <entry>Cast Spell Bonus@1@Healing@0@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Knowledge</name>
+    <entry>Cast Spell Bonus@1@Divination@0@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Law</name>
+    <entry>Cast Spell Bonus@1@Law@0@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Luck</name>
+    <entry>Good Fortune@0@@0@1@Day@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Magic</name>
+    <entry>Use Magic Device as Wizard@0@Use as if a Wizard of half your Cleric level@0@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Plant</name>
+    <entry>Turn@1@Rebuke plant creatures@0@3@Day@0@Charisma@@True@</entry>
+  </collection>
+  <collection>
+    <name>Protection</name>
+    <entry>Spell-Like Ability@0@Grant someone you touch a resistance bonus equal to your cleric level on his or her next saving throw.@0@1@Day@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Strength</name>
+    <entry>Supernatural Strength@0@Enhance strength by cleric level, lasts 1 round@0@1@Day@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Sun</name>
+    <entry>Greater Turning@0@Undead@0@1@Day@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Travel</name>
+    <entry>Spell-Like Ability@0@Freedom of movement (Total time of 1 round/level)@0@1@Day@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Trickery</name>
+  </collection>
+  <collection>
+    <name>War</name>
+    <entry>Martial Weapon Proficiency@0@All@0@0@@0@@@False@</entry>
+    <entry>Weapon Focus@0@Weapons with unarmed, grapple, and ray@0@0@@0@@@False@WeaponProficiency#</entry>
+  </collection>
+  <collection>
+    <name>Water</name>
+    <entry>Turn@1@Turn fire creatures, rebuke water creatures@0@3@Day@0@Charisma@@True@</entry>
+  </collection>
+  <collection>
+    <name>Abjuration</name>
+    <entry>Skill Bonus@1@Spellcraft (Learn Abjuration spells)@2@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Conjuration</name>
+    <entry>Skill Bonus@1@Spellcraft (Learn Conjuration spells)@2@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Divination</name>
+    <entry>Skill Bonus@1@Spellcraft (Learn Divination spells)@2@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Enchantment</name>
+    <entry>Skill Bonus@1@Spellcraft (Learn Enchantment spells)@2@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Evocation</name>
+    <entry>Skill Bonus@1@Spellcraft (Learn Evocation spells)@2@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Illusion</name>
+    <entry>Skill Bonus@1@Spellcraft (Learn Illusion spells)@2@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Necromancy</name>
+    <entry>Skill Bonus@1@Spellcraft (Learn Necromancy spells)@2@0@@0@@@True@</entry>
+  </collection>
+  <collection>
+    <name>Transmutation</name>
+    <entry>Skill Bonus@1@Spellcraft (Learn Transmutation spells)@2@0@@0@@@True@</entry>
+  </collection>
+</collections>

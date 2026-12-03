@@ -460,11 +460,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Characters
         public void NoFilteredRaceIndicatesIncompatibleRandomizers()
         {
             mockRandomizerVerifier
-                .Setup(v => v.FilterCharacterClasses(
-                    It.IsAny<IEnumerable<CharacterClassPrototype>>(),
-                    It.IsAny<Alignment>(),
-                    mockBaseRaceRandomizer.Object,
-                    mockMetaraceRandomizer.Object))
+                .Setup(v => v.FilterRaces(It.IsAny<IEnumerable<RacePrototype>>(), It.IsAny<Alignment>(), It.IsAny<CharacterClassPrototype>()))
                 .Returns([]);
 
             Assert.That(GenerateCharacter, Throws.InstanceOf<IncompatibleRandomizersException>());

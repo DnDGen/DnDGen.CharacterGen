@@ -1,9 +1,9 @@
 ﻿using DnDGen.CharacterGen.Abilities;
 using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Combats;
-using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Selectors;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
@@ -15,20 +15,20 @@ namespace DnDGen.CharacterGen.Feats
     internal class AdditionalFeatsGenerator : IAdditionalFeatsGenerator
     {
         private readonly ICollectionSelector collectionsSelector;
-        private readonly IFeatsSelector featsSelector;
+        private readonly ICollectionDataSelector<AdditionalFeatDataSelection> additionalFeatDataSelector;
         private readonly IFeatFocusGenerator featFocusGenerator;
-        private readonly IAdjustmentsSelector adjustmentsSelector;
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
 
         public AdditionalFeatsGenerator(
             ICollectionSelector collectionsSelector,
-            IFeatsSelector featsSelector,
+            ICollectionDataSelector<AdditionalFeatDataSelection> additionalFeatDataSelector,
             IFeatFocusGenerator featFocusGenerator,
-            IAdjustmentsSelector adjustmentsSelector)
+            ICollectionTypeAndAmountSelector typeAndAmountSelector)
         {
             this.collectionsSelector = collectionsSelector;
-            this.featsSelector = featsSelector;
+            this.additionalFeatDataSelector = additionalFeatDataSelector;
             this.featFocusGenerator = featFocusGenerator;
-            this.adjustmentsSelector = adjustmentsSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
         }
 
         public IEnumerable<Feat> GenerateWith(
@@ -73,7 +73,7 @@ namespace DnDGen.CharacterGen.Feats
             var monsters = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, GroupConstants.Monsters);
             if (monsters.Contains(race.BaseRace))
             {
-                var monsterHitDice = adjustmentsSelector.SelectFrom(TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace);
+                var monsterHitDice = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, race.BaseRace).Amount;
                 numberOfAdditionalFeats += monsterHitDice / 3 + 1;
             }
 
@@ -100,18 +100,18 @@ namespace DnDGen.CharacterGen.Feats
             Dictionary<string, Ability> abilities,
             IEnumerable<Skill> skills,
             IEnumerable<Feat> preselectedFeats,
-            IEnumerable<AdditionalFeatSelection> sourceFeatSelections,
+            IEnumerable<AdditionalFeatDataSelection> sourceFeatSelections,
             int quantity)
         {
             var feats = new List<Feat>();
             var chosenFeats = new List<Feat>();
             chosenFeats.AddRange(preselectedFeats);
 
-            var chosenFeatSelections = new List<AdditionalFeatSelection>();
+            var chosenFeatSelections = new List<AdditionalFeatDataSelection>();
             var preselectedFeatSelections = GetSelectedSelections(sourceFeatSelections, preselectedFeats);
             chosenFeatSelections.AddRange(preselectedFeatSelections);
 
-            var availableFeatSelections = new List<AdditionalFeatSelection>();
+            var availableFeatSelections = new List<AdditionalFeatDataSelection>();
 
             var newAvailableFeatSelections = AddNewlyAvailableFeatSelections(availableFeatSelections, sourceFeatSelections, chosenFeatSelections, chosenFeats);
             availableFeatSelections.AddRange(newAvailableFeatSelections);
@@ -193,7 +193,7 @@ namespace DnDGen.CharacterGen.Feats
             return feats;
         }
 
-        private IEnumerable<AdditionalFeatSelection> GetSelectedSelections(IEnumerable<AdditionalFeatSelection> sourceFeatSelections, IEnumerable<Feat> preselectedFeats)
+        private IEnumerable<AdditionalFeatDataSelection> GetSelectedSelections(IEnumerable<AdditionalFeatDataSelection> sourceFeatSelections, IEnumerable<Feat> preselectedFeats)
         {
             var featNames = preselectedFeats.Select(f => f.Name);
             var featSelections = sourceFeatSelections.Where(s => featNames.Contains(s.Feat));
@@ -202,12 +202,12 @@ namespace DnDGen.CharacterGen.Feats
             return nonRepeatableFeatSelections;
         }
 
-        private bool FeatSelectionCanBeSelectedAgain(AdditionalFeatSelection featSelection)
+        private bool FeatSelectionCanBeSelectedAgain(AdditionalFeatDataSelection featSelection)
         {
             return !string.IsNullOrEmpty(featSelection.FocusType) || featSelection.CanBeTakenMultipleTimes;
         }
 
-        private bool FeatsWithFociMatch(Feat feat, AdditionalFeatSelection featSelection)
+        private bool FeatsWithFociMatch(Feat feat, AdditionalFeatDataSelection featSelection)
         {
             return feat.Frequency.TimePeriod == string.Empty
                 && feat.Name == featSelection.Feat
@@ -216,10 +216,10 @@ namespace DnDGen.CharacterGen.Feats
                 && !string.IsNullOrEmpty(featSelection.FocusType);
         }
 
-        private IEnumerable<AdditionalFeatSelection> AddNewlyAvailableFeatSelections(
-            IEnumerable<AdditionalFeatSelection> currentAdditionalFeatSelections,
-            IEnumerable<AdditionalFeatSelection> sourceFeatSelections,
-            IEnumerable<AdditionalFeatSelection> chosenFeatSelections,
+        private IEnumerable<AdditionalFeatDataSelection> AddNewlyAvailableFeatSelections(
+            IEnumerable<AdditionalFeatDataSelection> currentAdditionalFeatSelections,
+            IEnumerable<AdditionalFeatDataSelection> sourceFeatSelections,
+            IEnumerable<AdditionalFeatDataSelection> chosenFeatSelections,
             IEnumerable<Feat> chosenFeats)
         {
             var missingSelections = sourceFeatSelections.Except(currentAdditionalFeatSelections);
@@ -251,7 +251,7 @@ namespace DnDGen.CharacterGen.Feats
             BaseAttack baseAttack,
             IEnumerable<Feat> selectedFeats)
         {
-            var featSelections = featsSelector.SelectAdditional();
+            var featSelections = additionalFeatDataSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.AdditionalFeatData, GroupConstants.All);
 
             if (!string.IsNullOrEmpty(groupName))
             {

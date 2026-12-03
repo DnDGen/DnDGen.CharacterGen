@@ -31,8 +31,10 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables
 
         protected void AssertCollectionNames(IEnumerable<string> names)
         {
-            AssertUnique(names);
-            AssertCollection(table.Keys, names);
+            var expectedNames = names.ToArray();
+
+            AssertUnique(expectedNames);
+            AssertCollection(table.Keys, expectedNames);
         }
 
         protected IEnumerable<string> GetCollection(string name) => table[name];

@@ -1,10 +1,10 @@
 ﻿using DnDGen.CharacterGen.Abilities.Selectors;
-using DnDGen.CharacterGen.Feats.Selectors;
 using DnDGen.CharacterGen.Items.Selectors;
 using DnDGen.CharacterGen.Languages.Selectors;
 using DnDGen.CharacterGen.Leaders.Selectors;
 using DnDGen.CharacterGen.Selectors;
-using DnDGen.CharacterGen.Skills.Selectors;
+using DnDGen.CharacterGen.Selectors.Selections;
+using DnDGen.Infrastructure.Selectors.Collections;
 using NUnit.Framework;
 
 namespace DnDGen.CharacterGen.Tests.Integration.IoC.Modules
@@ -19,12 +19,6 @@ namespace DnDGen.CharacterGen.Tests.Integration.IoC.Modules
         }
 
         [Test]
-        public void LevelAdjustmentsSelectorsAreNotGeneratedAsSingletons()
-        {
-            AssertNotSingleton<IAdjustmentsSelector>();
-        }
-
-        [Test]
         public void StatAdjustmentsSelectorsAreNotGeneratedAsSingletons()
         {
             AssertNotSingleton<IAbilityAdjustmentsSelector>();
@@ -33,13 +27,25 @@ namespace DnDGen.CharacterGen.Tests.Integration.IoC.Modules
         [Test]
         public void SkillSelectorsAreNotGeneratedAsSingletons()
         {
-            AssertNotSingleton<ISkillSelector>();
+            AssertNotSingleton<ICollectionDataSelector<SkillDataSelection>>();
         }
 
         [Test]
-        public void FeatsSelectorsAreNotGeneratedAsSingletons()
+        public void ClassFeatDataSelectorIsNotGeneratedAsSingleton()
         {
-            AssertNotSingleton<IFeatsSelector>();
+            AssertNotSingleton<ICollectionDataSelector<CharacterClassFeatDataSelection>>();
+        }
+
+        [Test]
+        public void RacialFeatDataSelectorIsNotGeneratedAsSingleton()
+        {
+            AssertNotSingleton<ICollectionDataSelector<RacialFeatDataSelection>>();
+        }
+
+        [Test]
+        public void AdditionalFeatDataSelectorIsNotGeneratedAsSingleton()
+        {
+            AssertNotSingleton<ICollectionDataSelector<AdditionalFeatDataSelection>>();
         }
 
         [Test]

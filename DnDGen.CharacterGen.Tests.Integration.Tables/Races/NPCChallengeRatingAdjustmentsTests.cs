@@ -5,7 +5,7 @@ using NUnit.Framework;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Races
 {
     [TestFixture]
-    public class NPCChallengeRatingAdjustmentsTests : AdjustmentsTests
+    public class NPCChallengeRatingAdjustmentsTests : TypeAndAmountTests
     {
         protected override string tableName => TableNameConstants.Set.Adjustments.NPCChallengeRatingAdjustments;
 
@@ -89,7 +89,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Races
         [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, -1)]
         public void ChallengeRating(string name, int challengeRating)
         {
-            base.Adjustment(name, challengeRating);
+            base.AssertAdjustment(name, challengeRating);
         }
     }
 }

@@ -167,12 +167,17 @@ namespace DnDGen.CharacterGen.Tests.Unit.Items
 
         private void SetupSelectRandomFeat(IEnumerable<Feat> feats, string[] nonProf, Feat expected)
         {
+            var common = feats.Where(f => nonProf.Contains(f.Name)).ToArray();
+            var uncommon = feats.Where(f => f.Name == FeatConstants.MartialWeaponProficiency).ToArray();
+            var rare = feats.Where(f => f.Name == FeatConstants.SimpleWeaponProficiency).ToArray();
+            var veryRare = feats.Where(f => f.Name == FeatConstants.ExoticWeaponProficiency).ToArray();
+
             mockCollectionsSelector
                 .Setup(s => s.SelectRandomFrom(
-                    RandomWeightedCollection<Feat>.EquivalentSet(feats.Where(f => nonProf.Contains(f.Name)).ToArray()),
-                    RandomWeightedCollection<Feat>.EquivalentSet(feats.Where(f => f.Name == FeatConstants.MartialWeaponProficiency).ToArray()),
-                    RandomWeightedCollection<Feat>.EquivalentSet(feats.Where(f => f.Name == FeatConstants.SimpleWeaponProficiency).ToArray()),
-                    RandomWeightedCollection<Feat>.EquivalentSet(feats.Where(f => f.Name == FeatConstants.ExoticWeaponProficiency).ToArray())))
+                    RandomWeightedCollection<Feat>.EquivalentSet(common),
+                    RandomWeightedCollection<Feat>.EquivalentSet(uncommon),
+                    RandomWeightedCollection<Feat>.EquivalentSet(rare),
+                    RandomWeightedCollection<Feat>.EquivalentSet(veryRare)))
                 .Returns(expected);
         }
 
@@ -452,7 +457,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Items
                 Expected = feats.First(f => f.Name == GetFeatName(expected[0]))
             };
 
-            private static IEnumerable<Feat> SetProficiencies(string proficiencies, string filter)
+            private static List<Feat> SetProficiencies(string proficiencies, string filter)
             {
                 var feats = new List<Feat> { new() { Name = "other feat" } };
                 feats.AddRange(proficiencies.Select(p => BuildFeat(p, filter)));
@@ -619,6 +624,70 @@ namespace DnDGen.CharacterGen.Tests.Unit.Items
         public void GenerateFrom_GenerateMagicalWeapon()
         {
             SetupSelectRandomWeapon([.. allProficientWeapons.Except(allAmmunitions)], "my random weapon");
+
+            var weapon = weaponGenerator.GenerateFrom(feats, characterClass, race);
+            Assert.That(weapon, Is.EqualTo(magicalWeapon));
+        }
+
+        private void SetUpMartialWeaponProficiencyWithFamiliarities(params string[] familiarWeapons)
+        {
+            additionalFeats.Clear();
+            additionalFeats.Add(new Feat { Name = FeatConstants.MartialWeaponProficiency, Foci = [FeatConstants.Foci.All] });
+            if (familiarWeapons.Any())
+                additionalFeats.Add(new Feat { Name = FeatConstants.WeaponFamiliarity, Foci = familiarWeapons });
+
+            allWeapons.Add("martial weapon 1");
+            allWeapons.Add("martial weapon 2");
+            allWeapons.AddRange(familiarWeapons);
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatFoci, FeatConstants.MartialWeaponProficiency))
+                .Returns(["martial weapon 1", "martial weapon 2"]);
+        }
+
+        [Test]
+        public void GenerateFrom_MartialWeaponProficiency_ChoosesFromMartialWeapons_WhenNoWeaponFamiliarity()
+        {
+            SetUpMartialWeaponProficiencyWithFamiliarities();
+            SetupSelectRandomWeapon(["martial weapon 1", "martial weapon 2"], "my random weapon");
+
+            var weapon = weaponGenerator.GenerateFrom(feats, characterClass, race);
+            Assert.That(weapon, Is.EqualTo(magicalWeapon));
+        }
+
+        [Test]
+        public void GenerateFrom_MartialWeaponProficiency_IncludesOneWeaponFamiliarityWeapon()
+        {
+            SetUpMartialWeaponProficiencyWithFamiliarities("familiar weapon 1");
+            SetupSelectRandomWeapon(["martial weapon 1", "martial weapon 2", "familiar weapon 1"], "my random weapon");
+
+            var weapon = weaponGenerator.GenerateFrom(feats, characterClass, race);
+            Assert.That(weapon, Is.EqualTo(magicalWeapon));
+        }
+
+        [Test]
+        public void GenerateFrom_MartialWeaponProficiency_IncludesManyWeaponFamiliarityWeapons()
+        {
+            SetUpMartialWeaponProficiencyWithFamiliarities("familiar weapon 1", "familiar weapon 2");
+            SetupSelectRandomWeapon(["martial weapon 1", "martial weapon 2", "familiar weapon 1", "familiar weapon 2"], "my random weapon");
+
+            var weapon = weaponGenerator.GenerateFrom(feats, characterClass, race);
+            Assert.That(weapon, Is.EqualTo(magicalWeapon));
+        }
+
+        [Test]
+        public void GenerateFrom_SimpleWeaponProficiency_ExcludesWeaponFamiliarityWeapons()
+        {
+            additionalFeats.Clear();
+            additionalFeats.Add(new Feat { Name = FeatConstants.SimpleWeaponProficiency, Foci = [FeatConstants.Foci.All] });
+            additionalFeats.Add(new Feat { Name = FeatConstants.WeaponFamiliarity, Foci = ["familiar weapon 1"] });
+
+            allWeapons.Add("simple weapon 1");
+            allWeapons.Add("simple weapon 2");
+            allWeapons.Add("familiar weapon 1");
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatFoci, FeatConstants.SimpleWeaponProficiency))
+                .Returns(["simple weapon 1", "simple weapon 2"]);
+            SetupSelectRandomWeapon(["simple weapon 1", "simple weapon 2"], "my random weapon");
 
             var weapon = weaponGenerator.GenerateFrom(feats, characterClass, race);
             Assert.That(weapon, Is.EqualTo(magicalWeapon));

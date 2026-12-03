@@ -7,7 +7,7 @@ using System.Linq;
 namespace DnDGen.CharacterGen.Tests.Integration.Tables.Skills
 {
     [TestFixture]
-    public class SkillPointsTests : AdjustmentsTests
+    public class SkillPointsTests : TypeAndAmountTests
     {
         protected override string tableName
         {
@@ -94,7 +94,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Skills
         [TestCase(RaceConstants.BaseRaces.YuanTiPureblood, 2)]
         public void SkillPoints(string name, int points)
         {
-            base.Adjustment(name, points);
+            base.AssertAdjustment(name, points);
         }
     }
 }

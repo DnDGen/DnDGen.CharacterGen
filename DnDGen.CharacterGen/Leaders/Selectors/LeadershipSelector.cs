@@ -1,60 +1,59 @@
 ﻿using DnDGen.CharacterGen.Tables;
-using DnDGen.CharacterGen.Leaders;
-using System;
+using DnDGen.Infrastructure.Selectors.Collections;
+using System.Collections.Generic;
 using System.Linq;
-using DnDGen.CharacterGen.Selectors;
 
 namespace DnDGen.CharacterGen.Leaders.Selectors
 {
     internal class LeadershipSelector : ILeadershipSelector
     {
-        private readonly IAdjustmentsSelector adjustmentsSelector;
+        public const int MinimumScore = 1;
+        public const int MaximumScore = 25;
 
-        public LeadershipSelector(IAdjustmentsSelector adjustmentsSelector)
+        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
+
+        public LeadershipSelector(ICollectionTypeAndAmountSelector typeAndAmountSelector)
         {
-            this.adjustmentsSelector = adjustmentsSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
         }
 
         public int SelectCohortLevelFor(int leadershipScore)
         {
-            return GetAppropriateAdjustment(leadershipScore, TableNameConstants.Set.Adjustments.CohortLevels);
+            var followers = GetFollowers(leadershipScore);
+            return followers.GetValueOrDefault(GroupConstants.Cohort);
         }
 
         public FollowerQuantities SelectFollowerQuantitiesFor(int leadershipScore)
         {
-            var followerQuantities = new FollowerQuantities();
+            var followers = GetFollowers(leadershipScore);
 
-            followerQuantities.Level1 = GetQuantityOfFollowersAtLevel(1, leadershipScore);
-            followerQuantities.Level2 = GetQuantityOfFollowersAtLevel(2, leadershipScore);
-            followerQuantities.Level3 = GetQuantityOfFollowersAtLevel(3, leadershipScore);
-            followerQuantities.Level4 = GetQuantityOfFollowersAtLevel(4, leadershipScore);
-            followerQuantities.Level5 = GetQuantityOfFollowersAtLevel(5, leadershipScore);
-            followerQuantities.Level6 = GetQuantityOfFollowersAtLevel(6, leadershipScore);
-
-            return followerQuantities;
+            return new FollowerQuantities
+            {
+                Level1 = followers.GetValueOrDefault("1"),
+                Level2 = followers.GetValueOrDefault("2"),
+                Level3 = followers.GetValueOrDefault("3"),
+                Level4 = followers.GetValueOrDefault("4"),
+                Level5 = followers.GetValueOrDefault("5"),
+                Level6 = followers.GetValueOrDefault("6"),
+            };
         }
 
-        private int GetQuantityOfFollowersAtLevel(int level, int leadershipScore)
+        private Dictionary<string, int> GetFollowers(int leadershipScore)
         {
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.LevelXFollowerQuantities, level);
-            return GetAppropriateAdjustment(leadershipScore, tableName);
-        }
+            var score = leadershipScore.ToString();
 
-        private int GetAppropriateAdjustment(int leadershipScore, string tableName)
-        {
-            var adjustments = adjustmentsSelector.SelectAllFrom(tableName);
-            var numericScores = adjustments.Keys.Select(k => Convert.ToInt32(k));
-            var maxScore = numericScores.Max();
+            if (!typeAndAmountSelector.IsCollection(Config.Name, TableNameConstants.Set.Adjustments.Followers, score))
+            {
+                if (leadershipScore < MinimumScore)
+                    return [];
 
-            if (leadershipScore > maxScore)
-                return adjustments[maxScore.ToString()];
+                if (leadershipScore > MaximumScore)
+                    score = MaximumScore.ToString();
+            }
 
-            var minScore = numericScores.Min();
-
-            if (leadershipScore < minScore)
-                return 0;
-
-            return adjustments[leadershipScore.ToString()];
+            return typeAndAmountSelector
+                .SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.Followers, score)
+                .ToDictionary(f => f.Type, f => f.Amount);
         }
     }
 }

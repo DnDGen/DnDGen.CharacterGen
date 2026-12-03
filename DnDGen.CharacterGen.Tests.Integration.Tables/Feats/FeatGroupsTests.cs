@@ -24,12 +24,8 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats
                 FeatConstants.SkillBonus,
                 GroupConstants.AddMonsterHitDiceToPower,
                 GroupConstants.FighterBonusFeats,
-                GroupConstants.HasAbilityRequirements,
-                GroupConstants.HasClassRequirements,
-                GroupConstants.HasSkillRequirements,
                 GroupConstants.Initiative,
                 GroupConstants.SavingThrows,
-                GroupConstants.TakenMultipleTimes,
                 GroupConstants.TwoHanded,
                 GroupConstants.WizardBonusFeats,
                 ItemTypeConstants.Weapon + GroupConstants.Proficiency,
@@ -46,58 +42,6 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats
             FeatConstants.AttackBonus)]
         [TestCase(GroupConstants.AddMonsterHitDiceToPower,
             FeatConstants.SpellResistance)]
-        [TestCase(GroupConstants.HasSkillRequirements,
-            FeatConstants.MountedArchery,
-            FeatConstants.MountedCombat,
-            FeatConstants.RideByAttack,
-            FeatConstants.SpiritedCharge,
-            FeatConstants.Trample,
-            FeatConstants.Acrobatic,
-            FeatConstants.Agile,
-            FeatConstants.Alertness,
-            FeatConstants.AnimalAffinity,
-            FeatConstants.Athletic,
-            FeatConstants.Deceitful,
-            FeatConstants.DeftHands,
-            FeatConstants.Diligent,
-            FeatConstants.Investigator,
-            FeatConstants.MagicalAptitude,
-            FeatConstants.NatureSense,
-            FeatConstants.Negotiator,
-            FeatConstants.NimbleFingers,
-            FeatConstants.Persuasive,
-            FeatConstants.SelfSufficient,
-            FeatConstants.Stealthy)]
-        [TestCase(GroupConstants.HasAbilityRequirements,
-            FeatConstants.PowerAttack,
-            FeatConstants.CombatExpertise,
-            FeatConstants.DeflectArrows,
-            FeatConstants.Dodge,
-            FeatConstants.GreaterTwoWeaponFighting,
-            FeatConstants.ImprovedGrapple,
-            FeatConstants.ImprovedPreciseShot,
-            FeatConstants.ImprovedTwoWeaponFighting,
-            FeatConstants.Manyshot,
-            FeatConstants.Mobility,
-            FeatConstants.NaturalSpell,
-            FeatConstants.RapidShot,
-            FeatConstants.SnatchArrows,
-            FeatConstants.SpellMastery,
-            FeatConstants.SpringAttack,
-            FeatConstants.StunningFist,
-            FeatConstants.ShotOnTheRun,
-            FeatConstants.TwoWeaponDefense,
-            FeatConstants.TwoWeaponFighting,
-            FeatConstants.WhirlwindAttack)]
-        [TestCase(GroupConstants.TakenMultipleTimes,
-            FeatConstants.AttackBonus,
-            FeatConstants.SpellMastery,
-            FeatConstants.Toughness,
-            FeatConstants.SkillMastery,
-            FeatConstants.SkillBonus,
-            FeatConstants.DodgeBonus,
-            FeatConstants.SaveBonus,
-            FeatConstants.ExtraTurning)]
         [TestCase(FeatConstants.SkillBonus,
             FeatConstants.SkillBonus,
             FeatConstants.Acrobatic,
@@ -158,43 +102,6 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats
         public override void AssertDistinctCollection(string name, params string[] collection)
         {
             base.AssertDistinctCollection(name, collection);
-        }
-
-        [Test]
-        public void FeatsWithClassRequirements()
-        {
-            var featNames = new[]
-            {
-                FeatConstants.CombatCasting,
-                FeatConstants.CripplingStrike,
-                FeatConstants.DefensiveRoll,
-                FeatConstants.GreaterWeaponFocus,
-                FeatConstants.GreaterWeaponSpecialization,
-                FeatConstants.ImprovedEvasion,
-                FeatConstants.ImprovedFamiliar,
-                FeatConstants.Leadership,
-                FeatConstants.Opportunist,
-                FeatConstants.SkillMastery,
-                FeatConstants.SlipperyMind,
-                FeatConstants.SpellMastery,
-                FeatConstants.WeaponSpecialization,
-                FeatConstants.EmpowerSpell,
-                FeatConstants.EnlargeSpell,
-                FeatConstants.EschewMaterials,
-                FeatConstants.ExtendSpell,
-                FeatConstants.HeightenSpell,
-                FeatConstants.ImprovedCounterspell,
-                FeatConstants.MaximizeSpell,
-                FeatConstants.QuickenSpell,
-                FeatConstants.ScribeScroll,
-                FeatConstants.SilentSpell,
-                FeatConstants.SpellFocus,
-                FeatConstants.StillSpell,
-                FeatConstants.WidenSpell,
-                FeatConstants.SpellPenetration
-            };
-
-            base.AssertDistinctCollection(GroupConstants.HasClassRequirements, featNames);
         }
 
         [Test]

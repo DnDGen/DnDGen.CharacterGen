@@ -3,66 +3,66 @@
 <collections>
     <collection>
         <name>Barbarian</name>
-        <entry>12</entry>
+        <entry>@12</entry>
     </collection>
     <collection>
         <name>Bard</name>
-        <entry>6</entry>
+        <entry>@6</entry>
     </collection>
     <collection>
         <name>Cleric</name>
-        <entry>8</entry>
+        <entry>@8</entry>
     </collection>
     <collection>
         <name>Druid</name>
-        <entry>8</entry>
+        <entry>@8</entry>
     </collection>
     <collection>
         <name>Fighter</name>
-        <entry>10</entry>
+        <entry>@10</entry>
     </collection>
     <collection>
         <name>Monk</name>
-        <entry>8</entry>
+        <entry>@8</entry>
     </collection>
     <collection>
         <name>Paladin</name>
-        <entry>10</entry>
+        <entry>@10</entry>
     </collection>
     <collection>
         <name>Ranger</name>
-        <entry>8</entry>
+        <entry>@8</entry>
     </collection>
     <collection>
         <name>Rogue</name>
-        <entry>6</entry>
+        <entry>@6</entry>
     </collection>
     <collection>
         <name>Sorcerer</name>
-        <entry>4</entry>
+        <entry>@4</entry>
     </collection>
     <collection>
         <name>Wizard</name>
-        <entry>4</entry>
+        <entry>@4</entry>
     </collection>
   <collection>
     <name>Adept</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Aristocrat</name>
-    <entry>8</entry>
+    <entry>@8</entry>
   </collection>
   <collection>
     <name>Commoner</name>
-    <entry>4</entry>
+    <entry>@4</entry>
   </collection>
   <collection>
     <name>Expert</name>
-    <entry>6</entry>
+    <entry>@6</entry>
   </collection>
   <collection>
     <name>Warrior</name>
-    <entry>8</entry>
+    <entry>@8</entry>
   </collection>
 </collections>

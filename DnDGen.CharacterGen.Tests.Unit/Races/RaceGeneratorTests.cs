@@ -23,7 +23,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
 
         private Mock<IPercentileSelector> mockPercentileSelector;
         private Mock<ICollectionSelector> mockCollectionsSelector;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<Dice> mockDice;
         private IRaceGenerator raceGenerator;
         private Alignment alignment;
@@ -50,13 +50,13 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
         public void Setup()
         {
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockPercentileSelector = new Mock<IPercentileSelector>();
             mockDice = new Mock<Dice>();
             raceGenerator = new RaceGenerator(
                 mockPercentileSelector.Object,
                 mockCollectionsSelector.Object,
-                mockAdjustmentsSelector.Object,
+                mockTypeAndAmountSelector.Object,
                 mockDice.Object);
 
             alignment = new Alignment();
@@ -105,36 +105,31 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.AerialManeuverability, It.IsAny<string>()))
                 .Returns((string assembly, string table, string name) => aerialManeuverability[name]);
 
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.ChallengeRatings, It.IsAny<string>()))
-                .Returns((string table, string name) => challengeRatings[name]);
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.PCChallengeRatingAdjustments, It.IsAny<string>()))
-                .Returns(0);
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.NPCChallengeRatingAdjustments, It.IsAny<string>()))
-                .Returns(-1);
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.AerialSpeeds, It.IsAny<string>()))
-                .Returns((string table, string name) => aerialSpeeds[name]);
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.LandSpeeds, It.IsAny<string>()))
-                .Returns((string table, string name) => landSpeeds[name]);
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.SwimSpeeds, It.IsAny<string>()))
-                .Returns((string table, string name) => swimSpeeds[name]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.ChallengeRatings, It.IsAny<string>()))
+                .Returns((string _, string table, string name) => TypesAndAmounts.Build(challengeRatings[name]));
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.PCChallengeRatingAdjustments, It.IsAny<string>()))
+                .Returns(TypesAndAmounts.Build(0));
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.NPCChallengeRatingAdjustments, It.IsAny<string>()))
+                .Returns(TypesAndAmounts.Build(-1));
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.AerialSpeeds, It.IsAny<string>()))
+                .Returns((string _, string table, string name) => TypesAndAmounts.Build(aerialSpeeds[name]));
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LandSpeeds, It.IsAny<string>()))
+                .Returns((string _, string table, string name) => TypesAndAmounts.Build(landSpeeds[name]));
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SwimSpeeds, It.IsAny<string>()))
+                .Returns((string _, string table, string name) => TypesAndAmounts.Build(swimSpeeds[name]));
 
-            var tableName = string.Format(TableNameConstants.Formattable.Adjustments.GENDERHeights, "Male");
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(tableName, It.IsAny<string>())).Returns((string table, string name) => maleHeights[name]);
-
-            tableName = string.Format(TableNameConstants.Formattable.Adjustments.GENDERHeights, "Female");
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(tableName, It.IsAny<string>())).Returns((string table, string name) => femaleHeights[name]);
-
-            tableName = string.Format(TableNameConstants.Formattable.Adjustments.GENDERWeights, "Male");
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(tableName, It.IsAny<string>())).Returns((string table, string name) => maleWeights[name]);
-
-            tableName = string.Format(TableNameConstants.Formattable.Adjustments.GENDERWeights, "Female");
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(tableName, It.IsAny<string>())).Returns((string table, string name) => femaleWeights[name]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.Heights, It.IsAny<string>()))
+                .Returns((string _, string _, string name) => [TypesAndAmounts.Build("Male", maleHeights[name]), TypesAndAmounts.Build("Female", femaleHeights[name])]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.Weights, It.IsAny<string>()))
+                .Returns((string _, string _, string name) => [TypesAndAmounts.Build("Male", maleWeights[name]), TypesAndAmounts.Build("Female", femaleWeights[name])]);
         }
 
         private void SetUpRoll(string roll, int result, int min = 0, int max = int.MaxValue)
@@ -177,9 +172,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
             maleWeights[baseRace] = 22;
             femaleWeights[baseRace] = 2;
 
-            tableName = string.Format(TableNameConstants.Formattable.Adjustments.RACEAges, baseRace);
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(tableName)).Returns(ages);
-            mockAdjustmentsSelector.Setup(s => s.SelectFrom(tableName, It.IsAny<string>())).Returns((string table, string name) => ages[name]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Adjustments.Ages, baseRace))
+                .Returns(() => TypesAndAmounts.BuildTypes(ages));
 
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.HeightRolls, baseRace)).Returns(new[] { "10d4" });
             SetUpRoll("10d4", 104);
@@ -222,6 +217,92 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
             var prototype = raceGenerator.GeneratePrototype(alignment, classPrototype, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
             Assert.That(prototype.BaseRace, Is.EqualTo("random base race"));
             Assert.That(prototype.Metarace, Is.EqualTo("random metarace"));
+        }
+
+        [Test]
+        public void GeneratePrototypes_NoPrototypes_WhenNoBaseRaces()
+        {
+            var classPrototype = new CharacterClassPrototype { Name = "class name", Level = 3 };
+            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns([]);
+            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(["metarace 1", "metarace 2"]);
+
+            var prototypes = raceGenerator.GeneratePrototypes(alignment, classPrototype, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(prototypes, Is.Empty);
+        }
+
+        [Test]
+        public void GeneratePrototypes_NoPrototypes_WhenNoMetaraces()
+        {
+            var classPrototype = new CharacterClassPrototype { Name = "class name", Level = 3 };
+            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(["base race 1", "base race 2"]);
+            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns([]);
+
+            var prototypes = raceGenerator.GeneratePrototypes(alignment, classPrototype, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(prototypes, Is.Empty);
+        }
+
+        [Test]
+        public void GeneratePrototypes_OnePrototype_ForOneBaseRaceAndOneMetarace()
+        {
+            var classPrototype = new CharacterClassPrototype { Name = "class name", Level = 3 };
+            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(["base race 1"]);
+            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(["metarace 1"]);
+
+            var prototypes = raceGenerator.GeneratePrototypes(alignment, classPrototype, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            var races = prototypes.Select(p => (p.BaseRace, p.Metarace));
+            Assert.That(races, Is.EqualTo(new[] { ("base race 1", "metarace 1") }));
+        }
+
+        [Test]
+        public void GeneratePrototypes_FourPrototypes_ForTwoBaseRacesAndTwoMetaraces()
+        {
+            var classPrototype = new CharacterClassPrototype { Name = "class name", Level = 3 };
+            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(["base race 1", "base race 2"]);
+            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(["metarace 1", "metarace 2"]);
+
+            var prototypes = raceGenerator.GeneratePrototypes(alignment, classPrototype, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            var races = prototypes.Select(p => (p.BaseRace, p.Metarace));
+            Assert.That(races, Is.EquivalentTo(new[]
+            {
+                ("base race 1", "metarace 1"),
+                ("base race 1", "metarace 2"),
+                ("base race 2", "metarace 1"),
+                ("base race 2", "metarace 2"),
+            }));
+        }
+
+        [Test]
+        public void GeneratePrototypes_ManyPrototypes_ForManyBaseRacesAndManyMetaraces()
+        {
+            var classPrototype = new CharacterClassPrototype { Name = "class name", Level = 3 };
+            var baseRaces = Enumerable.Range(1, 10).Select(i => $"base race {i}").ToArray();
+            var metaraces = Enumerable.Range(1, 10).Select(i => $"metarace {i}").ToArray();
+            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(baseRaces);
+            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(metaraces);
+
+            var prototypes = raceGenerator.GeneratePrototypes(alignment, classPrototype, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            var races = prototypes.Select(p => (p.BaseRace, p.Metarace));
+            var expected = baseRaces.SelectMany(b => metaraces.Select(m => (b, m)));
+            Assert.That(races, Is.EquivalentTo(expected));
+        }
+
+        [Test]
+        public void GeneratePrototypes_AsksForRacesAllowedForTheAlignmentAndClass()
+        {
+            var classPrototype = new CharacterClassPrototype { Name = "class name", Level = 3 };
+            var otherAlignment = new Alignment("other lawfulness");
+            var otherClassPrototype = new CharacterClassPrototype { Name = "other class name", Level = 3 };
+
+            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(["base race 1"]);
+            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(otherAlignment, classPrototype)).Returns(["base race 2"]);
+            mockBaseRaceRandomizer.Setup(r => r.GetAllPossible(alignment, otherClassPrototype)).Returns(["base race 3"]);
+            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, classPrototype)).Returns(["metarace 1"]);
+            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(otherAlignment, classPrototype)).Returns(["metarace 2"]);
+            mockMetaraceRandomizer.Setup(r => r.GetAllPossible(alignment, otherClassPrototype)).Returns(["metarace 3"]);
+
+            var prototypes = raceGenerator.GeneratePrototypes(alignment, classPrototype, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            var races = prototypes.Select(p => (p.BaseRace, p.Metarace));
+            Assert.That(races, Is.EqualTo(new[] { ("base race 1", "metarace 1") }));
         }
 
         [Test]
@@ -860,12 +941,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
         [Test]
         public void SetChallengeRatingAdjustments()
         {
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.PCChallengeRatingAdjustments, racePrototype.BaseRace))
-                .Returns(9266);
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.NPCChallengeRatingAdjustments, racePrototype.BaseRace))
-                .Returns(90210);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.PCChallengeRatingAdjustments, racePrototype.BaseRace))
+                .Returns(TypesAndAmounts.Build(9266));
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.NPCChallengeRatingAdjustments, racePrototype.BaseRace))
+                .Returns(TypesAndAmounts.Build(90210));
 
             var race = raceGenerator.GenerateWith(alignment, characterClass, racePrototype);
             Assert.That(race.PCChallengeRatingAdjustment, Is.EqualTo(9266));

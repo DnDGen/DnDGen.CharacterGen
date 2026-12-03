@@ -47,6 +47,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Leaders
         }
 
         [Test]
+        [Repeat(100)]
         public void FollowersHappen()
         {
             var hasFollowers = false;
@@ -69,14 +70,15 @@ namespace DnDGen.CharacterGen.Tests.Integration.Leaders
             Assert.That(leadership.FollowerQuantities.Level6, Is.InRange(0, leadership.FollowerQuantities.Level5));
             Assert.That(leadership.FollowerQuantities.Level1, Is.Positive);
             Assert.That(leadership.FollowerQuantities.Level2, Is.Not.Negative);
-            Assert.That(leadership.FollowerQuantities.Level3, Is.Not.Negative);
-            Assert.That(leadership.FollowerQuantities.Level4, Is.Not.Negative);
-            Assert.That(leadership.FollowerQuantities.Level5, Is.Not.Negative);
-            Assert.That(leadership.FollowerQuantities.Level6, Is.Not.Negative);
+            Assert.That(leadership.FollowerQuantities.Level3, Is.Zero);
+            Assert.That(leadership.FollowerQuantities.Level4, Is.Zero);
+            Assert.That(leadership.FollowerQuantities.Level5, Is.Zero);
+            Assert.That(leadership.FollowerQuantities.Level6, Is.Zero);
             Assert.That(leadership.LeadershipModifiers, Is.Not.Null);
         }
 
         [Test]
+        [Repeat(100)]
         public void SomeFollowersHappen()
         {
             var hasFollowers = false;
@@ -84,8 +86,8 @@ namespace DnDGen.CharacterGen.Tests.Integration.Leaders
 
             while (attempts-- > 0 && !hasFollowers)
             {
-                leadership = leadershipGenerator.GenerateLeadership(15, 2, string.Empty);
-                hasFollowers = leadership.FollowerQuantities.Level1 > 0;
+                leadership = leadershipGenerator.GenerateLeadership(14, 2, string.Empty);
+                hasFollowers = leadership.FollowerQuantities.Level3 > 0;
             }
 
             Assert.That(hasFollowers, Is.True);
@@ -98,8 +100,8 @@ namespace DnDGen.CharacterGen.Tests.Integration.Leaders
             Assert.That(leadership.FollowerQuantities.Level5, Is.InRange(leadership.FollowerQuantities.Level6, leadership.FollowerQuantities.Level4));
             Assert.That(leadership.FollowerQuantities.Level6, Is.InRange(0, leadership.FollowerQuantities.Level5));
             Assert.That(leadership.FollowerQuantities.Level1, Is.Positive);
-            Assert.That(leadership.FollowerQuantities.Level2, Is.Not.Negative);
-            Assert.That(leadership.FollowerQuantities.Level3, Is.Not.Negative);
+            Assert.That(leadership.FollowerQuantities.Level2, Is.Positive);
+            Assert.That(leadership.FollowerQuantities.Level3, Is.Positive);
             Assert.That(leadership.FollowerQuantities.Level4, Is.Not.Negative);
             Assert.That(leadership.FollowerQuantities.Level5, Is.Not.Negative);
             Assert.That(leadership.FollowerQuantities.Level6, Is.Zero);
@@ -107,6 +109,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Leaders
         }
 
         [Test]
+        [Repeat(100)]
         public void AllFollowersHappen()
         {
             var hasFollowers = false;

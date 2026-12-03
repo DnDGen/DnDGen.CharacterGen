@@ -1,6 +1,8 @@
 ﻿using DnDGen.CharacterGen.Abilities;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
 using DnDGen.CharacterGen.Tables;
+using DnDGen.Infrastructure.Helpers;
 using NUnit.Framework;
 using System.Linq;
 
@@ -74,13 +76,15 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Skills
             if (string.IsNullOrEmpty(skillName))
                 skillName = name;
 
-            var collection = new string[4];
-            collection[DataIndexConstants.SkillSelectionData.BaseStatName] = baseStat;
-            collection[DataIndexConstants.SkillSelectionData.RandomFociQuantity] = randomFoci.ToString();
-            collection[DataIndexConstants.SkillSelectionData.SkillName] = skillName;
-            collection[DataIndexConstants.SkillSelectionData.Focus] = string.Empty;
+            var selection = new SkillDataSelection
+            {
+                BaseStatName = baseStat,
+                SkillName = skillName,
+                RandomFociQuantity = randomFoci,
+                Focus = string.Empty,
+            };
 
-            base.AssertOrderedCollection(name, collection);
+            AssertCollection(name, DataHelper.Parse(selection));
         }
 
         [TestCase(SkillConstants.Craft, AbilityConstants.Intelligence, SkillConstants.Foci.Craft.Alchemy)]
@@ -230,13 +234,15 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Skills
         {
             var name = $"{skillName}/{focus}";
 
-            var collection = new string[4];
-            collection[DataIndexConstants.SkillSelectionData.BaseStatName] = baseStat;
-            collection[DataIndexConstants.SkillSelectionData.RandomFociQuantity] = "0";
-            collection[DataIndexConstants.SkillSelectionData.SkillName] = skillName;
-            collection[DataIndexConstants.SkillSelectionData.Focus] = focus;
+            var selection = new SkillDataSelection
+            {
+                BaseStatName = baseStat,
+                SkillName = skillName,
+                RandomFociQuantity = 0,
+                Focus = focus,
+            };
 
-            base.AssertOrderedCollection(name, collection);
+            AssertCollection(name, DataHelper.Parse(selection));
         }
     }
 }

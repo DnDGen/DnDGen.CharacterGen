@@ -1,36 +1,37 @@
 ﻿using DnDGen.CharacterGen.Abilities;
 using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Races;
+using DnDGen.CharacterGen.Selectors.Selections;
 using DnDGen.CharacterGen.Skills;
+using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using DnDGen.CharacterGen.Feats.Selectors;
 
 namespace DnDGen.CharacterGen.Feats
 {
     internal class ClassFeatsGenerator : IClassFeatsGenerator
     {
-        private readonly IFeatsSelector featsSelector;
+        private readonly ICollectionDataSelector<CharacterClassFeatDataSelection> classFeatDataSelector;
         private readonly IFeatFocusGenerator featFocusGenerator;
         private readonly ICollectionSelector collectionsSelector;
 
-        public ClassFeatsGenerator(IFeatsSelector featsSelector, IFeatFocusGenerator featFocusGenerator, ICollectionSelector collectionsSelector)
+        public ClassFeatsGenerator(ICollectionDataSelector<CharacterClassFeatDataSelection> classFeatDataSelector, IFeatFocusGenerator featFocusGenerator, ICollectionSelector collectionsSelector)
         {
-            this.featsSelector = featsSelector;
+            this.classFeatDataSelector = classFeatDataSelector;
             this.featFocusGenerator = featFocusGenerator;
             this.collectionsSelector = collectionsSelector;
         }
 
         public IEnumerable<Feat> GenerateWith(CharacterClass characterClass, Race race, Dictionary<string, Ability> abilities, IEnumerable<Feat> racialFeats, IEnumerable<Skill> skills)
         {
-            var characterClassFeatSelections = featsSelector.SelectClass(characterClass.Name);
+            var characterClassFeatSelections = classFeatDataSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassFeatData, characterClass.Name);
             var classFeats = GetClassFeats(characterClassFeatSelections, race, racialFeats, abilities, characterClass, skills);
 
-            var specialistSelections = Enumerable.Empty<CharacterClassFeatSelection>();
+            var specialistSelections = Enumerable.Empty<CharacterClassFeatDataSelection>();
             foreach (var specialistField in characterClass.SpecialistFields)
             {
-                var specialistFeatSelections = featsSelector.SelectClass(specialistField);
+                var specialistFeatSelections = classFeatDataSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassFeatData, specialistField);
                 specialistSelections = specialistSelections.Union(specialistFeatSelections);
             }
 
@@ -44,7 +45,7 @@ namespace DnDGen.CharacterGen.Feats
             return classFeats;
         }
 
-        private IEnumerable<Feat> GetClassFeats(IEnumerable<CharacterClassFeatSelection> classFeatSelections, Race race, IEnumerable<Feat> earnedFeat, Dictionary<string, Ability> stats, CharacterClass characterClass, IEnumerable<Skill> skills)
+        private IEnumerable<Feat> GetClassFeats(IEnumerable<CharacterClassFeatDataSelection> classFeatSelections, Race race, IEnumerable<Feat> earnedFeat, Dictionary<string, Ability> stats, CharacterClass characterClass, IEnumerable<Skill> skills)
         {
             var classFeats = new List<Feat>();
 
@@ -69,7 +70,7 @@ namespace DnDGen.CharacterGen.Feats
             return classFeats;
         }
 
-        private Feat BuildFeatFrom(CharacterClassFeatSelection selection, string focus, IEnumerable<Feat> earnedFeat, Dictionary<string, Ability> stats, CharacterClass characterClass, IEnumerable<Skill> skills)
+        private Feat BuildFeatFrom(CharacterClassFeatDataSelection selection, string focus, IEnumerable<Feat> earnedFeat, Dictionary<string, Ability> stats, CharacterClass characterClass, IEnumerable<Skill> skills)
         {
             var feat = new Feat();
             feat.Name = selection.Feat;

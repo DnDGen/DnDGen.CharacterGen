@@ -71,83 +71,6 @@
     <entry>Great Fortitude</entry>
   </collection>
   <collection>
-    <name>Has Class Requirements</name>
-    <entry>Crippling Strike</entry>
-    <entry>Defensive Roll</entry>
-    <entry>Greater Weapon Focus</entry>
-    <entry>Greater Weapon Specialization</entry>
-    <entry>Improved Evasion</entry>
-    <entry>Opportunist</entry>
-    <entry>Skill Mastery</entry>
-    <entry>Slippery Mind</entry>
-    <entry>Improved Familiar</entry>
-    <entry>Leadership</entry>
-    <entry>Spell Mastery</entry>
-    <entry>Weapon Specialization</entry>
-    <entry>Combat Casting</entry>
-    <entry>Empower Spell</entry>
-    <entry>Enlarge Spell</entry>
-    <entry>Eschew Materials</entry>
-    <entry>Extend Spell</entry>
-    <entry>Heighten Spell</entry>
-    <entry>Improved Counterspell</entry>
-    <entry>Maximize Spell</entry>
-    <entry>Quicken Spell</entry>
-    <entry>Spell Focus</entry>
-    <entry>Still Spell</entry>
-    <entry>Silent Spell</entry>
-    <entry>Widen Spell</entry>
-    <entry>Scribe Scroll</entry>
-    <entry>Spell Penetration</entry>
-  </collection>
-  <collection>
-    <name>Has Skill Requirements</name>
-    <entry>Mounted Archery</entry>
-    <entry>Mounted Combat</entry>
-    <entry>Ride-By Attack</entry>
-    <entry>Spirited Charge</entry>
-    <entry>Trample</entry>
-    <entry>Acrobatic</entry>
-    <entry>Agile</entry>
-    <entry>Alertness</entry>
-    <entry>Animal Affinity</entry>
-    <entry>Athletic</entry>
-    <entry>Deceitful</entry>
-    <entry>Deft Hands</entry>
-    <entry>Diligent</entry>
-    <entry>Investigator</entry>
-    <entry>Magical Aptitude</entry>
-    <entry>Negotiator</entry>
-    <entry>Nature Sense</entry>
-    <entry>Nimble Fingers</entry>
-    <entry>Persuasive</entry>
-    <entry>Self-Sufficient</entry>
-    <entry>Stealthy</entry>
-  </collection>
-  <collection>
-    <name>Has Ability Requirements</name>
-    <entry>Power Attack</entry>
-    <entry>Combat Expertise</entry>
-    <entry>Deflect Arrows</entry>
-    <entry>Dodge</entry>
-    <entry>Greater Two-Weapon Fighting</entry>
-    <entry>Improved Grapple</entry>
-    <entry>Improved Precise Shot</entry>
-    <entry>Improved Two-Weapon Fighting</entry>
-    <entry>Manyshot</entry>
-    <entry>Mobility</entry>
-    <entry>Natural Spell</entry>
-    <entry>Rapid Shot</entry>
-    <entry>Shot On The Run</entry>
-    <entry>Snatch Arrows</entry>
-    <entry>Spell Mastery</entry>
-    <entry>Spring Attack</entry>
-    <entry>Stunning Fist</entry>
-    <entry>Two-Weapon Fighting</entry>
-    <entry>Two-Weapon Defense</entry>
-    <entry>Whirlwind Attack</entry>
-  </collection>
-  <collection>
     <name>Initiative</name>
     <entry>Improved Initiative</entry>
   </collection>
@@ -184,17 +107,6 @@
     <entry>Self-Sufficient</entry>
     <entry>Skill Focus</entry>
     <entry>Stealthy</entry>
-  </collection>
-  <collection>
-    <name>Taken Multiple Times</name>
-    <entry>Skill Mastery</entry>
-    <entry>Spell Mastery</entry>
-    <entry>Toughness</entry>
-    <entry>Skill Bonus</entry>
-    <entry>Attack Bonus</entry>
-    <entry>Save Bonus</entry>
-    <entry>Dodge Bonus</entry>
-    <entry>Extra Turning</entry>
   </collection>
   <collection>
     <name>Two-Handed</name>

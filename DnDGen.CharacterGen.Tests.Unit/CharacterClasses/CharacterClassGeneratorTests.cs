@@ -21,7 +21,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
         private const string BaseRacePlusOne = "baserace+1";
 
         private Mock<IPercentileSelector> mockPercentileSelector;
-        private Mock<IAdjustmentsSelector> mockAdjustmentsSelector;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private ICharacterClassGenerator characterClassGenerator;
         private Alignment alignment;
@@ -39,9 +39,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
         public void Setup()
         {
             mockPercentileSelector = new Mock<IPercentileSelector>();
-            mockAdjustmentsSelector = new Mock<IAdjustmentsSelector>();
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            characterClassGenerator = new CharacterClassGenerator(mockAdjustmentsSelector.Object, mockCollectionsSelector.Object, mockPercentileSelector.Object);
+            characterClassGenerator = new CharacterClassGenerator(mockTypeAndAmountSelector.Object, mockCollectionsSelector.Object, mockPercentileSelector.Object);
 
             alignment = new Alignment();
             classPrototype = new CharacterClassPrototype();
@@ -68,13 +68,17 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
 
             SetUpClassName(ClassName);
 
-            mockAdjustmentsSelector
-                .Setup(s => s.SelectFrom(TableNameConstants.Set.Adjustments.SpecialistFieldQuantities, It.IsAny<string>()))
-                .Returns((string _, string c) => specialistFieldQuantities[c]);
-            mockAdjustmentsSelector
-                .Setup(p => p.SelectFrom(TableNameConstants.Set.Adjustments.LevelAdjustments, It.IsAny<string>()))
-                .Returns((string table, string name) => levelAdjustments[name]);
-            mockAdjustmentsSelector.Setup(s => s.SelectAllFrom(TableNameConstants.Set.Adjustments.ProhibitedFieldQuantities)).Returns(prohibitedFieldQuantities);
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.NPCs))
+                .Returns(["npc class 1", "npc class 2"]);
+
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.SpecialistFieldQuantities, It.IsAny<string>()))
+                .Returns((string _, string _, string c) => TypesAndAmounts.Build(specialistFieldQuantities[c]));
+            mockTypeAndAmountSelector
+                .Setup(p => p.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, It.IsAny<string>()))
+                .Returns((string _, string table, string name) => TypesAndAmounts.Build(levelAdjustments[name]));
+            mockTypeAndAmountSelector.Setup(s => s.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.ProhibitedFieldQuantities)).Returns(() => TypesAndAmounts.Build(prohibitedFieldQuantities));
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SpecialistFields, racePrototype.BaseRace))
                 .Returns(specialistFields);
@@ -121,6 +125,103 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
             Assert.That(prototype.Level, Is.EqualTo(90210));
             Assert.That(prototype.Name, Is.EqualTo("random class name"));
             Assert.That(prototype.IsNPC, Is.True);
+        }
+
+        [Test]
+        public void GeneratePrototypes_NoPrototypes_WhenNoClassNamesForTheAlignment()
+        {
+            mockClassNameRandomizer.Setup(r => r.GetAllPossibleResults(alignment)).Returns([]);
+            mockLevelRandomizer.Setup(r => r.GetAllPossibleResults()).Returns([1, 2]);
+
+            var prototypes = characterClassGenerator.GeneratePrototypes(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object);
+            Assert.That(prototypes, Is.Empty);
+        }
+
+        [Test]
+        public void GeneratePrototypes_NoPrototypes_WhenNoLevels()
+        {
+            mockClassNameRandomizer.Setup(r => r.GetAllPossibleResults(alignment)).Returns(["player class 1", "player class 2"]);
+            mockLevelRandomizer.Setup(r => r.GetAllPossibleResults()).Returns([]);
+
+            var prototypes = characterClassGenerator.GeneratePrototypes(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object);
+            Assert.That(prototypes, Is.Empty);
+        }
+
+        [Test]
+        public void GeneratePrototypes_OnePrototype_ForOneClassNameAndOneLevel()
+        {
+            mockClassNameRandomizer.Setup(r => r.GetAllPossibleResults(alignment)).Returns(["player class 1"]);
+            mockLevelRandomizer.Setup(r => r.GetAllPossibleResults()).Returns([7]);
+
+            var prototypes = characterClassGenerator.GeneratePrototypes(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object);
+            var summaries = prototypes.Select(p => (p.Name, p.Level, p.IsNPC));
+            Assert.That(summaries, Is.EqualTo(new[] { ("player class 1", 7, false) }));
+        }
+
+        [Test]
+        public void GeneratePrototypes_FourPrototypes_ForTwoClassNamesAndTwoLevels()
+        {
+            mockClassNameRandomizer.Setup(r => r.GetAllPossibleResults(alignment)).Returns(["player class 1", "player class 2"]);
+            mockLevelRandomizer.Setup(r => r.GetAllPossibleResults()).Returns([3, 17]);
+
+            var prototypes = characterClassGenerator.GeneratePrototypes(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object);
+            var summaries = prototypes.Select(p => (p.Name, p.Level, p.IsNPC));
+            Assert.That(summaries, Is.EquivalentTo(new[]
+            {
+                ("player class 1", 3, false),
+                ("player class 1", 17, false),
+                ("player class 2", 3, false),
+                ("player class 2", 17, false),
+            }));
+        }
+
+        [Test]
+        public void GeneratePrototypes_ManyPrototypes_ForManyClassNamesAndManyLevels()
+        {
+            var classNames = Enumerable.Range(1, 10).Select(i => $"player class {i}").ToArray();
+            var levels = Enumerable.Range(1, 10).Select(i => i * 3).ToArray();
+            mockClassNameRandomizer.Setup(r => r.GetAllPossibleResults(alignment)).Returns(classNames);
+            mockLevelRandomizer.Setup(r => r.GetAllPossibleResults()).Returns(levels);
+
+            var prototypes = characterClassGenerator.GeneratePrototypes(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object);
+            var summaries = prototypes.Select(p => (p.Name, p.Level, p.IsNPC));
+            var expected = classNames.SelectMany(c => levels.Select(l => (c, l, false)));
+            Assert.That(summaries, Is.EquivalentTo(expected));
+        }
+
+        [Test]
+        public void GeneratePrototypes_AsksForClassNamesAllowedForTheAlignment()
+        {
+            var otherAlignment = new Alignment("other lawfulness");
+            mockClassNameRandomizer.Setup(r => r.GetAllPossibleResults(alignment)).Returns(["player class 1"]);
+            mockClassNameRandomizer.Setup(r => r.GetAllPossibleResults(otherAlignment)).Returns(["player class 2"]);
+            mockLevelRandomizer.Setup(r => r.GetAllPossibleResults()).Returns([5]);
+
+            var prototypes = characterClassGenerator.GeneratePrototypes(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object);
+            var summaries = prototypes.Select(p => (p.Name, p.Level, p.IsNPC));
+            Assert.That(summaries, Is.EqualTo(new[] { ("player class 1", 5, false) }));
+        }
+
+        [Test]
+        public void GeneratePrototypes_PrototypeIsNPC_WhenClassIsAnNPCClass()
+        {
+            mockClassNameRandomizer.Setup(r => r.GetAllPossibleResults(alignment)).Returns(["npc class 2"]);
+            mockLevelRandomizer.Setup(r => r.GetAllPossibleResults()).Returns([4]);
+
+            var prototypes = characterClassGenerator.GeneratePrototypes(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object);
+            var summaries = prototypes.Select(p => (p.Name, p.Level, p.IsNPC));
+            Assert.That(summaries, Is.EqualTo(new[] { ("npc class 2", 4, true) }));
+        }
+
+        [Test]
+        public void GeneratePrototypes_PrototypeIsNotNPC_WhenClassIsAPlayerClass()
+        {
+            mockClassNameRandomizer.Setup(r => r.GetAllPossibleResults(alignment)).Returns(["player class 2"]);
+            mockLevelRandomizer.Setup(r => r.GetAllPossibleResults()).Returns([4]);
+
+            var prototypes = characterClassGenerator.GeneratePrototypes(alignment, mockClassNameRandomizer.Object, mockLevelRandomizer.Object);
+            var summaries = prototypes.Select(p => (p.Name, p.Level, p.IsNPC));
+            Assert.That(summaries, Is.EqualTo(new[] { ("player class 2", 4, false) }));
         }
 
         [Test]
