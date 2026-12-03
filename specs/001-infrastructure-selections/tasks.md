@@ -518,11 +518,12 @@ level), and ages (by race).
   draw a reliable performance conclusion; the original regression concern is unresolved pending a
   longer or otherwise controlled benchmark.
 
-  For PR review, the maintainer supplied the [last successful Azure Pipelines main build's stress
-  output](https://dev.azure.com/dndgen/DnDGen/_build/results?buildId=2600&view=logs&j=12f1170f-54f2-53f3-20dd-22fc7dff55f9&t=f2cb40b3-d96b-536c-354f-6c9964cb5eb2).
-  Compare it with the PR's GitHub Actions full-length stress run as an additional reference. The
-  different environments prevent a direct performance conclusion; a controlled same-environment
-  comparison is needed to isolate a regression.
+  For PR review, use [Azure Pipelines main build 2600's stress output](https://dev.azure.com/dndgen/DnDGen/_build/results?buildId=2600&view=logs&j=12f1170f-54f2-53f3-20dd-22fc7dff55f9&t=f2cb40b3-d96b-536c-354f-6c9964cb5eb2)
+  ([direct log](https://dev.azure.com/dndgen/DnDGen/_apis/build/builds/2600/logs/11?api-version=7.1)).
+  The build succeeded on `966e5e80`; its Stress-configuration run collected code coverage and had
+  66 passes, one skip, and 50.66 minutes of test execution. Compare it with the PR's GitHub Actions
+  full-length stress run as an additional reference, accounting for instrumentation and environment
+  differences. A controlled same-environment comparison is needed to isolate a regression.
 - [X] T077 [US1] Confirmed against `0346d8eb`: the only integration/stress test-source change is
   the documented `LeadershipGeneratorTests.cs` exception below. The full diff contains exactly
   those three documented files; the other two changes are package metadata, not test-source changes.
