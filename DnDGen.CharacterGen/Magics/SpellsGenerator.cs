@@ -14,6 +14,9 @@ namespace DnDGen.CharacterGen.Magics
         ICollectionTypeAndAmountSelector typeAndAmountSelector,
         IPercentileSelector percentileSelector) : ISpellsGenerator
     {
+        public const int MinimumSpellLevel = 0;
+        public const int MaximumSpellLevel = 9;
+
         public IEnumerable<SpellQuantity> GeneratePerDay(CharacterClass characterClass, Dictionary<string, Ability> abilities)
         {
             var spellcasters = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.Spellcasters);
@@ -170,7 +173,7 @@ namespace DnDGen.CharacterGen.Magics
                 .GroupBy(spell => spell.Amount)
                 .ToDictionary(group => group.Key, group => group.Select(spell => spell.Type));
 
-            foreach (var key in Enumerable.Range(0, 10))
+            foreach (var key in Enumerable.Range(MinimumSpellLevel, MaximumSpellLevel - MinimumSpellLevel + 1))
                 if (!spellsByLevel.ContainsKey(key))
                     spellsByLevel[key] = [];
 

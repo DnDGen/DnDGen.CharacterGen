@@ -28,6 +28,20 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Magics.Spells.Known
             AssertCollectionNames(names);
         }
 
+        [Test]
+        public void MinimumSpellLevelMatchesConstant()
+        {
+            var minLevel = spellLevels.SelectMany(kvp => kvp.Value.Values).Min();
+            Assert.That(SpellsGenerator.MinimumSpellLevel, Is.EqualTo(minLevel));
+        }
+
+        [Test]
+        public void MaximumSpellLevelMatchesConstant()
+        {
+            var maxLevel = spellLevels.SelectMany(kvp => kvp.Value.Values).Max();
+            Assert.That(SpellsGenerator.MaximumSpellLevel, Is.EqualTo(maxLevel));
+        }
+
         private static IEnumerable<string> GetCollectionNames()
         {
             var classSpellcastingSources = new[]
