@@ -782,3 +782,9 @@ Each constants class names the values for one kind of thing. The values are the 
 ## Upgrading from 16.x
 
 Version 17.0.0 targets .NET 10. Version 16.x targeted .NET 8, which reaches end of support on November 10, 2026. It also moved to the .NET 10 versions of DnDGen.Infrastructure 8, DnDGen.RollGen 18, and DnDGen.TreasureGen 13, which load into the same kernel.
+
+## Theme Song
+
+DnDGen.CharacterGen has its own theme song, *The Ballad of Erchant Grace*: a troubadour ballad for one hero's story.
+It follows this README, so a change here may need the song updated too.
+See the song's [lyrics, notes, and update procedure](https://github.com/DnDGen/DnDGen.CharacterGen/blob/main/docs/theme-song/README.md).
