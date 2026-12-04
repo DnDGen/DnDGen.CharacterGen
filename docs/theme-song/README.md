@@ -50,13 +50,13 @@ Troubadour ballad, a lone wandering minstrel telling a story to a small room, A 
 Come gather round, good folk, and hear
 A hero's tale tonight
 A random, equipped character
-For Dungeons and Dragons, ready for the fight
+For Dungeons and Dragons, ready for the fight <suggestion: For DM's quick respite>
 
 [Verse 1 - the troubadour alone, gentle lute, slow and plain]
 Alignment, class, and level
-Base race and metarace
-And ability scores, each one chosen
-By a randomizer in its place
+Base race and metarace <suggestion: Base race, and meta too>
+And ability scores, each one chosen <suggestion: Ability scores, by random rolls>
+Or set, if you so choose <suggestion: Or set, if ye so choose>
 
 [Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
 Erchant Grace, Erchant Grace
@@ -65,82 +65,82 @@ Every hero, newly made
 Is never quite the same
 
 [Verse 2 - the troubadour alone, gentle lute, slow and plain]
-If you would set a choice yourself
-Instead of leaving it to chance
-Name the race, the class, the level
-And the rest will join the dance
+If you would set a choice yourself <suggestion: If ye do wish to set the choice>
+Instead of leaving it to chance <suggestion: And leave it not to dice>
+Name the race, the class, the level <suggestion: Name the Rogue, or Lawful Good>
+And the rest will join the dance <suggestion: Or High Elf might suffice>
 
 [Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
 Erchant Grace, Erchant Grace
 Sing the hero's name
 Every hero, newly made
-Is never quite the same
+Is never quite the same <suggestion: She's never quite the same>
 
 [Verse 3 - the troubadour alone, gentle lute, slow and plain]
-From poor and average up to heroic
-The ability scores may rise
-Set them yourself, and race and age adjustments
-Are still applied, unless you say otherwise
+From poor and average up to heroic <suggestion: Abilities are rolled with dice>
+The ability scores may rise <suggestion: The default's Best of Four>
+Set them yourself, and race and age adjustments <suggestion: Or choose thine own, or pick a range>
+Are still applied, unless you say otherwise <suggestion: From Heroic down to poor>
 
 [Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
 Erchant Grace, Erchant Grace
 Sing the hero's name
 Every hero, newly made
-Is never quite the same
+Is never quite the same <suggestion: He's never quite the same>
 
 [Verse 4 - the troubadour alone, gentle lute, slow and plain]
 Most characters have no metarace
-But you can make them be
-A vampire or a half-fiend
-By force or by decree
+But you can make them be <suggestion: 'Tis rare to find, indeed>
+A vampire or a half-fiend <suggestion: But still, the Undead can be forced>
+By force, if ye have need <suggestion: or Werewolf or half-breed>
 
 [Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
 Erchant Grace, Erchant Grace
 Sing the hero's name
 Every hero, newly made
-Is never quite the same
+Is never quite the same <suggestion: Is never rolled the same>
 
 [Verse 5 - the troubadour alone, gentle lute, slow and plain]
-A hero with the Leadership feat
+A hero with the Leadership feat <suggestion: a hero sporting Leadership>
 Can have a cohort too
 And followers of every level
-A loyal and faithful crew
+A loyal and faithful crew <suggestion: So many - or so few>
 
 [Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
 Erchant Grace, Erchant Grace
 Sing the hero's name
 Every hero, newly made
-Is never quite the same
+Is never quite the same <suggestion: They're never rolled the same>
 
 [Bridge - quiet and plain, the troubadour alone, a single picked lute, slow]
-Not every choice can come together
-No paladin can be evil, you see
-Ask the verifier whether it will fit
-And the tale can come to be
+Not every choice can come together <suggestion: Not every choice can reconcile>
+No paladin can be evil, you see <suggestion: Like Paladins not Good>
+Ask the verifier whether it will fit <suggestion: The verifier validates>
+And the tale can come to be <suggestion: If generate, ye could>
 
 [Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
 Erchant Grace, Erchant Grace
 Sing the hero's name
 Every hero, newly made
-Is never quite the same
+Is never quite the same <suggestion: Still validates the same>
 
 [Verse 6 - the troubadour alone, gentle lute, slow and plain]
 A weapon in the main hand
-A shield upon the arm
+A shield upon the arm <suggestion: A shield to stave off harm>
 The armor worn, and treasure kept
-From TreasureGen, to keep from harm
+From TreasureGen, to keep from harm <suggestion: Equipped and fully armed>
 
 [Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
 Erchant Grace, Erchant Grace
 Sing the hero's name
 Every hero, newly made
-Is never quite the same
+Is never quite the same <suggestion: Has loadout quite the same>
 
 [Verse 7 - the troubadour alone, gentle lute, slow and plain]
 Dot net ten is what you need
 The module loads the rest
-TreasureGen, RollGen, Infrastructure
-Come with it, with the best
+TreasureGen, RollGen, Infrastructure <suggestion: Don't worry about dependencies>
+Come with it, with the best <suggestion: They come at your behest>
 
 [Final Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
 Erchant Grace, Erchant Grace
