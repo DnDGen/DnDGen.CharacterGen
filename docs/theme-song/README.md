@@ -59,9 +59,9 @@ Ability scores, by random rolls
 Or set, if ye so choose
 
 [Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
-Erchant Grace, Erchant Grace
-Is the name I claim
-Hero or villain, newly made
+Erchant Grace, Erchant Grace <suggestion: Erchant Grace can shape you>
+Is the name I claim <suggestion: For infamy or fame>
+Hero or villain, newly made <suggestion: Each hero, fool, or villain>
 Is never quite the same
 
 [Verse 2 - Erchant Grace alone, gentle lute, slow and plain]
