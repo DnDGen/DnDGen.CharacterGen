@@ -5,7 +5,7 @@
     <Company>DnDGen</Company>
     <Product>CharacterGen</Product>
     <Version>17.0.2</Version>
-    <PackageReleaseNotes>Introduce Spec Kit, document the public API in the README, and add the theme song</PackageReleaseNotes>
+    <PackageReleaseNotes>Document the public API in the README, test that the README stays in step with it, and add the theme song</PackageReleaseNotes>
     <Description>This generates characters and NPCs for the Dungeons and Dragons 3.5 system. One can generate random characters or set various randomizers.</Description>
     <PackageProjectUrl>https://github.com/DnDGen/DnDGen.CharacterGen</PackageProjectUrl>
     <RepositoryUrl>https://github.com/DnDGen/DnDGen.CharacterGen</RepositoryUrl>

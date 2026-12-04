@@ -2,7 +2,7 @@
 
 [![The Ballad of Erchant Grace album art](cover.png)](https://suno.com/s/TODO_SUNO_LINK)
 
-The DnDGen.CharacterGen theme song: a troubadour ballad for one hero's story, sung by a lone minstrel with a lute to a small room.
+The DnDGen.CharacterGen theme song: a troubadour ballad for one hero's story, sung by a lone minstrel with a lute to a small room, a woman's voice for a hero whose name sounds like hers.
 Its lyrics come from the [DnDGen.CharacterGen README](https://github.com/DnDGen/DnDGen.CharacterGen/blob/main/README.md), sung in plain English as rhymed four-line verses with a returning refrain,
 and the refrain is the hero's name, *Erchant Grace*, CharacterGen's leitmotif from the [DnDGen main theme](https://github.com/DnDGen/.github/blob/main/theme-song/README.md).
 
@@ -40,7 +40,7 @@ The Ballad of Erchant Grace -DnDGen.CharacterGen Theme-
 ## Style
 
 ```
-Troubadour ballad, a lone wandering minstrel telling a story to a small room, A warm, clear, intimate male tenor, unhurried and expressive, every word plain, shaped like a tale told by the fire, Gentle strummed lute and a soft gittern, a wooden recorder, a hand frame drum and a light tambourine, with a faint crackle of a hearth, Four-line rhymed verses with a returning refrain, The verses and the bridge sung alone, The refrain a little fuller, the lute strummed warmly, The bridge quiet and plain, a single picked lute, Slow, steady walking tempo in a gentle major mode throughout, Cozy, close, acoustic, live-in-the-room production, Warm and nostalgic
+Troubadour ballad, a lone wandering minstrel telling a story to a small room, A warm, clear, intimate female mezzo-soprano troubadour, calm and in control, unhurried and expressive, every word plain, shaped like a tale told by the fire, Gentle strummed lute and a soft gittern, a wooden recorder, a hand frame drum and a light tambourine, with a faint crackle of a hearth, Four-line rhymed verses with a returning refrain, The verses and the bridge sung alone, The refrain a little fuller, the lute strummed warmly, The bridge quiet and plain, a single picked lute, Slow, steady walking tempo in a gentle Dorian mode throughout, Cozy, close, acoustic, live-in-the-room production, Warm and nostalgic
 ```
 
 ## Lyrics
@@ -181,8 +181,13 @@ This is a first draft: nothing has been generated in Suno yet, so none of it is 
   Sources for the genre are thin: this is the English ballad tradition's form, and nothing in
   these notes says Suno knows "troubadour ballad" more precisely than lute-led storytelling.
   The Style names the instruments, which counters the Sample's pull toward the orchestra.
-- **The singer is a guess.** "A warm, clear, intimate male tenor" names the singer, as RollGen's
-  lesson says, and avoids "raspy" and "gravelly", which came out growly there.
+- **The singer is a guess.** Erchant Grace sounds like a woman's name, so the troubadour is a
+  woman: "A warm, clear, intimate female mezzo-soprano troubadour, calm and in control" names the
+  singer, as RollGen's lesson says (its "poised mezzo-soprano bard, calm and in control" worked), and
+  avoids "raspy" and "gravelly", which came out growly there. The lyrics say "hero" and never "he"
+  or "she", so a male voice would work too.
+- **The mode is named, not the tradition.** "Dorian" is a sound (minor-ish, bright, folk-like), unlike
+  "medieval" or a composer. It replaces "major", after a review of what troubadour music used. Untested.
 - **No negatives and no volume words.** The Style says what is wanted (warm, close, acoustic,
   slow) and not what is not. "Fuller" for the refrain is the strongest dynamic word, and it is
   qualified ("the lute strummed warmly"); watch for it swelling into a band.
