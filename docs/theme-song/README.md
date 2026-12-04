@@ -2,7 +2,7 @@
 
 [![The Ballad of Erchant Grace album art](cover.png)](https://suno.com/s/TODO_SUNO_LINK)
 
-The DnDGen.CharacterGen theme song: a troubadour ballad for one hero's story, sung by a lone minstrel with a lute to a small room, a woman's voice for a hero whose name sounds like hers.
+The DnDGen.CharacterGen theme song: a troubadour ballad for one hero's story, sung by a lone woman minstrel with a lute to a small room.
 Its lyrics come from the [DnDGen.CharacterGen README](https://github.com/DnDGen/DnDGen.CharacterGen/blob/main/README.md), sung in plain English as rhymed four-line verses with a returning refrain,
 and the refrain, sung after every verse, is the hero's name, *Erchant Grace*, CharacterGen's leitmotif from the [DnDGen main theme](https://github.com/DnDGen/.github/blob/main/theme-song/README.md).
 
@@ -46,7 +46,7 @@ Troubadour ballad, a lone wandering minstrel telling a story to a small room, A 
 ## Lyrics
 
 ```
-[Intro - the troubadour alone, tuning his lute and greeting the room, warm and unhurried, slow]
+[Intro - the troubadour alone, tuning her lute and greeting the room, warm and unhurried, slow]
 Come gather round, good folk, and hear
 A hero's tale tonight
 A random, equipped character
@@ -209,7 +209,8 @@ This is a first draft: nothing has been generated in Suno yet, so none of it is 
   woman: "A warm, clear, intimate female mezzo-soprano troubadour, calm and in control" names the
   singer, as RollGen's lesson says (its "poised mezzo-soprano bard, calm and in control" worked), and
   avoids "raspy" and "gravelly", which came out growly there. The lyrics say "hero" and never "he"
-  or "she", so a male voice would work too.
+  or "she", so a male voice would work too. Every gendered word in this record, the
+  Style, and the section tags is now female.
 - **The mode is named, not the tradition.** "Dorian" is a sound (minor-ish, bright, folk-like), unlike
   "medieval" or a composer. It replaces "major", after a review of what troubadour music used. Untested.
 - **No negatives and no volume words.** The Style says what is wanted (warm, close, acoustic,
