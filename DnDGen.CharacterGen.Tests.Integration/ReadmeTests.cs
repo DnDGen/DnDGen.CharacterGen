@@ -1,4 +1,19 @@
+using DnDGen.CharacterGen.Abilities;
+using DnDGen.CharacterGen.Abilities.Randomizers;
+using DnDGen.CharacterGen.Alignments;
+using DnDGen.CharacterGen.Alignments.Randomizers;
+using DnDGen.CharacterGen.CharacterClasses;
+using DnDGen.CharacterGen.CharacterClasses.Randomizers.ClassNames;
+using DnDGen.CharacterGen.CharacterClasses.Randomizers.Levels;
 using DnDGen.CharacterGen.Characters;
+using DnDGen.CharacterGen.IoC;
+using DnDGen.CharacterGen.Leaders;
+using DnDGen.CharacterGen.Races;
+using DnDGen.CharacterGen.Races.Randomizers;
+using DnDGen.CharacterGen.Races.Randomizers.BaseRaces;
+using DnDGen.CharacterGen.Races.Randomizers.Metaraces;
+using DnDGen.CharacterGen.Verifiers;
+using DnDGen.CharacterGen.Verifiers.Exceptions;
 using Ninject;
 using NUnit.Framework;
 using System;
@@ -36,6 +51,204 @@ namespace DnDGen.CharacterGen.Tests.Integration
         {
             var path = Path.Combine(TestContext.CurrentContext.TestDirectory, "README.md");
             _readme = File.ReadAllLines(path);
+        }
+
+        [Test]
+        public void GettingTheGenerators()
+        {
+            var newKernel = new StandardKernel();
+            CharacterGenModuleLoader.LoadModules(newKernel);
+
+            Assert.That(newKernel.Get<ICharacterGenerator>(), Is.Not.Null);
+            Assert.That(newKernel.Get<ILeadershipGenerator>(), Is.Not.Null);
+            Assert.That(newKernel.Get<IRandomizerVerifier>(), Is.Not.Null);
+        }
+
+        [Test]
+        public void GeneratingACharacter()
+        {
+            var characterGenerator = GetNewInstanceOf<ICharacterGenerator>();
+
+            var character = characterGenerator.GenerateWith(
+                GetNewInstanceOf<IAlignmentRandomizer>(AlignmentRandomizerTypeConstants.Any),
+                GetNewInstanceOf<IClassNameRandomizer>(ClassNameRandomizerTypeConstants.AnyPlayer),
+                GetNewInstanceOf<ILevelRandomizer>(LevelRandomizerTypeConstants.Any),
+                GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.BaseRace.AnyBase),
+                GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.AnyMeta),
+                GetNewInstanceOf<IAbilitiesRandomizer>(AbilitiesRandomizerTypeConstants.Default));
+
+            Assert.That(character.Summary, Is.Not.Empty);
+            Assert.That(character.Summary, Is.EqualTo($"{character.Alignment.Full} {character.Race.Summary} {character.Class.Summary}"));
+            Assert.That(character.Combat.ArmorClass.Full, Is.Positive);
+        }
+
+        [Test]
+        public void GettingTheRandomizers()
+        {
+            var lawfulRandomizer = GetNewInstanceOf<IAlignmentRandomizer>(AlignmentRandomizerTypeConstants.Lawful);
+            var wizardRandomizer = GetNewInstanceOf<IClassNameRandomizer>(ClassNameRandomizerTypeConstants.ArcaneSpellcaster);
+            var aquaticRandomizer = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.BaseRace.AquaticBase);
+
+            Assert.That(lawfulRandomizer.GetAllPossibleResults().Select(a => a.Lawfulness), Has.All.EqualTo(AlignmentConstants.Lawful));
+            Assert.That(wizardRandomizer.GetAllPossibleResults(new Alignment(AlignmentConstants.TrueNeutral)), Does.Contain(CharacterClassConstants.Wizard));
+            Assert.That(aquaticRandomizer.GetAllPossible(new Alignment(AlignmentConstants.TrueNeutral), new CharacterClassPrototype { Name = CharacterClassConstants.Fighter, Level = 1 }), Is.Not.Empty);
+        }
+
+        [Test]
+        public void SettingAChoice()
+        {
+            var characterGenerator = GetNewInstanceOf<ICharacterGenerator>();
+
+            var setClass = GetNewInstanceOf<ISetClassNameRandomizer>();
+            setClass.SetClassName = CharacterClassConstants.Fighter;
+
+            var setLevel = GetNewInstanceOf<ISetLevelRandomizer>();
+            setLevel.SetLevel = 5;
+
+            var setRace = GetNewInstanceOf<ISetBaseRaceRandomizer>();
+            setRace.SetBaseRace = RaceConstants.BaseRaces.HillDwarf;
+
+            var setAlignment = GetNewInstanceOf<ISetAlignmentRandomizer>();
+            setAlignment.SetAlignment = new Alignment(AlignmentConstants.LawfulGood);
+
+            var fighter = characterGenerator.GenerateWith(
+                setAlignment,
+                setClass,
+                setLevel,
+                setRace,
+                GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.NoMeta),
+                GetNewInstanceOf<IAbilitiesRandomizer>(AbilitiesRandomizerTypeConstants.Heroic));
+
+            Assert.That(fighter.Alignment.Full, Is.EqualTo(AlignmentConstants.LawfulGood));
+            Assert.That(fighter.Class.Name, Is.EqualTo(CharacterClassConstants.Fighter));
+            Assert.That(fighter.Class.Level, Is.EqualTo(5));
+            Assert.That(fighter.Race.BaseRace, Is.EqualTo(RaceConstants.BaseRaces.HillDwarf));
+            Assert.That(fighter.Race.Metarace, Is.Empty);
+            Assert.That(fighter.Summary, Does.EndWith("Hill Dwarf Level 5 Fighter"));
+        }
+
+        [Test]
+        public void AbilityScores()
+        {
+            var characterGenerator = GetNewInstanceOf<ICharacterGenerator>();
+
+            var setAbilities = GetNewInstanceOf<ISetAbilitiesRandomizer>();
+            setAbilities.SetStrength = 18;
+            setAbilities.SetDexterity = 14;
+            setAbilities.SetConstitution = 16;
+            setAbilities.SetIntelligence = 8;
+            setAbilities.SetWisdom = 12;
+            setAbilities.SetCharisma = 10;
+            setAbilities.AllowAdjustments = false;
+
+            var strongCharacter = characterGenerator.GenerateWith(
+                GetNewInstanceOf<IAlignmentRandomizer>(AlignmentRandomizerTypeConstants.Any),
+                GetNewInstanceOf<IClassNameRandomizer>(ClassNameRandomizerTypeConstants.PhysicalCombat),
+                GetNewInstanceOf<ILevelRandomizer>(LevelRandomizerTypeConstants.Any),
+                GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.BaseRace.StandardBase),
+                GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.NoMeta),
+                setAbilities);
+
+            Assert.That(strongCharacter.Abilities[AbilityConstants.Strength].Value, Is.EqualTo(18));
+            Assert.That(strongCharacter.Abilities[AbilityConstants.Strength].Bonus, Is.EqualTo(4));
+            Assert.That(strongCharacter.Abilities[AbilityConstants.Intelligence].Value, Is.EqualTo(8));
+        }
+
+        [Test]
+        public void Metaraces()
+        {
+            var vampireRandomizer = GetNewInstanceOf<ISetMetaraceRandomizer>();
+            vampireRandomizer.SetMetarace = RaceConstants.Metaraces.Vampire;
+
+            var undeadRandomizer = GetNewInstanceOf<IForcableMetaraceRandomizer>(RaceRandomizerTypeConstants.Metarace.UndeadMeta);
+            undeadRandomizer.ForceMetarace = true;
+
+            var alignment = new Alignment(AlignmentConstants.LawfulEvil);
+            var characterClass = new CharacterClassPrototype { Name = CharacterClassConstants.Fighter, Level = 5 };
+
+            Assert.That(vampireRandomizer.Randomize(alignment, characterClass), Is.EqualTo(RaceConstants.Metaraces.Vampire));
+            Assert.That(undeadRandomizer.GetAllPossible(alignment, characterClass), Is.Not.Empty.And.Not.Contain(RaceConstants.Metaraces.None));
+        }
+
+        [Test]
+        public void Prototypes()
+        {
+            var characterGenerator = GetNewInstanceOf<ICharacterGenerator>();
+
+            var prototype = characterGenerator.GeneratePrototypeWith(
+                GetNewInstanceOf<IAlignmentRandomizer>(AlignmentRandomizerTypeConstants.Any),
+                GetNewInstanceOf<IClassNameRandomizer>(ClassNameRandomizerTypeConstants.AnyPlayer),
+                GetNewInstanceOf<ILevelRandomizer>(LevelRandomizerTypeConstants.Any),
+                GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.BaseRace.AnyBase),
+                GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.AnyMeta));
+
+            Assert.That(prototype.Race.Summary, Is.Not.Empty);
+            Assert.That(prototype.Alignment.Full, Is.Not.Empty);
+            Assert.That(prototype.CharacterClass.Summary, Is.Not.Empty);
+        }
+
+        [Test]
+        public void Leadership()
+        {
+            var leadershipGenerator = GetNewInstanceOf<ILeadershipGenerator>();
+            var characterGenerator = GetNewInstanceOf<ICharacterGenerator>();
+
+            var setClass = GetNewInstanceOf<ISetClassNameRandomizer>();
+            setClass.SetClassName = CharacterClassConstants.Fighter;
+
+            var setLevel = GetNewInstanceOf<ISetLevelRandomizer>();
+            setLevel.SetLevel = 6;
+
+            var character = characterGenerator.GenerateWith(
+                GetNewInstanceOf<IAlignmentRandomizer>(AlignmentRandomizerTypeConstants.Any),
+                setClass,
+                setLevel,
+                GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.BaseRace.StandardBase),
+                GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.NoMeta),
+                GetNewInstanceOf<IAbilitiesRandomizer>(AbilitiesRandomizerTypeConstants.Default));
+
+            var leadership = leadershipGenerator.GenerateLeadership(6, 3, RaceConstants.BaseRaces.Animals.Pseudodragon);
+            var cohort = leadershipGenerator.GenerateCohort(leadership.CohortScore, character.Class.Level, character.Alignment.Full, character.Class.Name);
+            var follower = leadershipGenerator.GenerateFollower(1, character.Alignment.Full, character.Class.Name);
+
+            Assert.That(leadership.Score, Is.Positive);
+            Assert.That(leadership.FollowerQuantities, Is.Not.Null);
+            Assert.That(cohort.Class.Level, Is.Positive);
+            Assert.That(follower.Class.Level, Is.Positive);
+        }
+
+        [Test]
+        public void CheckingCompatibility()
+        {
+            var randomizerVerifier = GetNewInstanceOf<IRandomizerVerifier>();
+            var characterGenerator = GetNewInstanceOf<ICharacterGenerator>();
+
+            var evilRandomizer = GetNewInstanceOf<IAlignmentRandomizer>(AlignmentRandomizerTypeConstants.Evil);
+            var paladinRandomizer = GetNewInstanceOf<ISetClassNameRandomizer>();
+            paladinRandomizer.SetClassName = CharacterClassConstants.Paladin;
+
+            var levelRandomizer = GetNewInstanceOf<ILevelRandomizer>(LevelRandomizerTypeConstants.Any);
+            var baseRaceRandomizer = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.BaseRace.AnyBase);
+            var metaraceRandomizer = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.AnyMeta);
+
+            var compatible = randomizerVerifier.VerifyCompatibility(evilRandomizer, paladinRandomizer, levelRandomizer, baseRaceRandomizer, metaraceRandomizer);
+            var alignments = randomizerVerifier.FilterAlignments(
+                GetNewInstanceOf<IAlignmentRandomizer>(AlignmentRandomizerTypeConstants.Any).GetAllPossibleResults(),
+                paladinRandomizer,
+                levelRandomizer,
+                baseRaceRandomizer,
+                metaraceRandomizer);
+
+            Assert.That(compatible, Is.False);
+            Assert.That(alignments.Select(a => a.Full), Is.EqualTo([AlignmentConstants.LawfulGood]));
+            Assert.That(() => characterGenerator.GenerateWith(
+                evilRandomizer,
+                paladinRandomizer,
+                levelRandomizer,
+                baseRaceRandomizer,
+                metaraceRandomizer,
+                GetNewInstanceOf<IAbilitiesRandomizer>(AbilitiesRandomizerTypeConstants.Default)),
+                Throws.InstanceOf<IncompatibleRandomizersException>());
         }
 
         [Test]

@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-04
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "Use Spec Kit to flesh out the CharacterGen README, as it was done for
 DnDGen.Stress, RollGen, Infrastructure, TreasureGen, and CreatureGen, then write the theme song."

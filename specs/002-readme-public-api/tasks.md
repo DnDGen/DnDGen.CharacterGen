@@ -31,16 +31,16 @@ reason before the README changes that make them pass (II).
   5. `DocumentLinks_AreAbsolute`: if a README link is relative, I expect a failure, because it
      breaks on NuGet.
 - [X] T004 [US1] Write the tests in `ReadmeTests.cs` and see them fail against today's README
-- [ ] T005 [US1] Add a Reference section to `README.md` until they pass
+- [X] T005 [US1] Add a Reference section to `README.md` until they pass
 
 ## Phase 3: User Story 2 - The README's code samples work (P2)
 
-- [ ] T006 [US2] Write a test for each README sample
-- [ ] T007 [US2] Correct the samples until the tests pass
+- [X] T006 [US2] Write a test for each README sample
+- [X] T007 [US2] Correct the samples until the tests pass
 
 ## Phase 4: Polish
 
 - [ ] T008 Run every test project; confirm coverage of `DnDGen.CharacterGen.dll` didn't drop (no
   package code changed; not measured yet)
-- [ ] T009 Remove one documented row and change one default, confirm each fails only the expected
+- [X] T009 Remove one documented row and change one default, confirm each fails only the expected
   test naming the member; then revert
