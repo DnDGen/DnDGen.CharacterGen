@@ -2,9 +2,9 @@
 
 [![The Ballad of Erchant Grace album art](cover.png)](https://suno.com/s/TODO_SUNO_LINK)
 
-The DnDGen.CharacterGen theme song: a troubadour ballad for one hero's story, sung by a lone woman minstrel with a lute to a small room.
+The DnDGen.CharacterGen theme song: a troubadour ballad for one hero's story, sung in the first person by a lone woman minstrel with a lute: Erchant Grace herself, the trainer of heroes and villains.
 Its lyrics come from the [DnDGen.CharacterGen README](https://github.com/DnDGen/DnDGen.CharacterGen/blob/main/README.md), sung in plain English as rhymed four-line verses with a returning refrain,
-and the refrain, sung after every verse, is the hero's name, *Erchant Grace*, CharacterGen's leitmotif from the [DnDGen main theme](https://github.com/DnDGen/.github/blob/main/theme-song/README.md).
+and the refrain, sung after every verse, is her name, *Erchant Grace*, CharacterGen's leitmotif from the [DnDGen main theme](https://github.com/DnDGen/.github/blob/main/theme-song/README.md).
 
 **Listen on [Suno](https://suno.com/s/TODO_SUNO_LINK).**
 
@@ -46,110 +46,110 @@ Troubadour ballad, a lone wandering minstrel telling a story to a small room, A 
 ## Lyrics
 
 ```
-[Intro - the troubadour alone, tuning her lute and greeting the room, warm and unhurried, slow]
+[Intro - Erchant Grace alone, tuning her lute and greeting the room, warm and unhurried, slow]
 Come gather round, good folk, and hear
-A hero's tale tonight
-A random, equipped character
-For Dungeons and Dragons, ready for the fight <suggestion: For DM's quick respite>
+Of heroes made tonight
+I'm Erchant Grace, I train them all
+For DM's quick respite
 
-[Verse 1 - the troubadour alone, gentle lute, slow and plain]
-Alignment, class, and level
-Base race and metarace <suggestion: Base race, and meta too>
-And ability scores, each one chosen <suggestion: Ability scores, by random rolls>
-Or set, if you so choose <suggestion: Or set, if ye so choose>
+[Verse 1 - Erchant Grace alone, gentle lute, slow and plain]
+I roll alignment, class, and level
+Base race, and meta too
+Ability scores, by random rolls
+Or set, if ye so choose
 
-[Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
+[Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
 Erchant Grace, Erchant Grace
-Sing the hero's name
-Every hero, newly made
+Is the name I claim
+Hero or villain, newly made
 Is never quite the same
 
-[Verse 2 - the troubadour alone, gentle lute, slow and plain]
-If you would set a choice yourself <suggestion: If ye do wish to set the choice>
-Instead of leaving it to chance <suggestion: And leave it not to dice>
-Name the race, the class, the level <suggestion: Name the Rogue, or Lawful Good>
-And the rest will join the dance <suggestion: Or High Elf might suffice>
+[Verse 2 - Erchant Grace alone, gentle lute, slow and plain]
+If ye do wish to set the choice
+And leave it not to dice
+Name the Rogue, or Lawful Good
+Or High Elf might suffice
 
-[Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
+[Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
 Erchant Grace, Erchant Grace
-Sing the hero's name
-Every hero, newly made
-Is never quite the same <suggestion: She's never quite the same>
+Is the name I claim
+Hero or villain, newly made
+She's never quite the same
 
-[Verse 3 - the troubadour alone, gentle lute, slow and plain]
-From poor and average up to heroic <suggestion: Abilities are rolled with dice>
-The ability scores may rise <suggestion: The default's Best of Four>
-Set them yourself, and race and age adjustments <suggestion: Or choose thine own, or pick a range>
-Are still applied, unless you say otherwise <suggestion: From Heroic down to poor>
+[Verse 3 - Erchant Grace alone, gentle lute, slow and plain]
+Abilities are rolled with dice
+The default's Best of Four
+Or choose thine own, or pick a range
+From Heroic down to poor
 
-[Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
+[Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
 Erchant Grace, Erchant Grace
-Sing the hero's name
-Every hero, newly made
-Is never quite the same <suggestion: He's never quite the same>
+Is the name I claim
+Hero or villain, newly made
+He's never quite the same
 
-[Verse 4 - the troubadour alone, gentle lute, slow and plain]
+[Verse 4 - Erchant Grace alone, gentle lute, slow and plain]
 Most characters have no metarace
-But you can make them be <suggestion: 'Tis rare to find, indeed>
-A vampire or a half-fiend <suggestion: But still, the Undead can be forced>
-By force, if ye have need <suggestion: or Werewolf or half-breed>
+'Tis rare to find, indeed
+But still, the Undead can be forced
+Or Werewolf or half-breed
 
-[Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
+[Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
 Erchant Grace, Erchant Grace
-Sing the hero's name
-Every hero, newly made
-Is never quite the same <suggestion: Is never rolled the same>
+Is the name I claim
+Hero or villain, newly made
+Is never rolled the same
 
-[Verse 5 - the troubadour alone, gentle lute, slow and plain]
-A hero with the Leadership feat <suggestion: a hero sporting Leadership>
+[Verse 5 - Erchant Grace alone, gentle lute, slow and plain]
+A hero sporting Leadership
 Can have a cohort too
 And followers of every level
-A loyal and faithful crew <suggestion: So many - or so few>
+So many - or so few
 
-[Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
+[Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
 Erchant Grace, Erchant Grace
-Sing the hero's name
-Every hero, newly made
-Is never quite the same <suggestion: They're never rolled the same>
+Is the name I claim
+Hero or villain, newly made
+They're never rolled the same
 
-[Bridge - quiet and plain, the troubadour alone, a single picked lute, slow]
-Not every choice can come together <suggestion: Not every choice can reconcile>
-No paladin can be evil, you see <suggestion: Like Paladins not Good>
-Ask the verifier whether it will fit <suggestion: The verifier validates>
-And the tale can come to be <suggestion: If generate, ye could>
+[Bridge - quiet and plain, Erchant Grace alone, a single picked lute, slow]
+Not every choice can reconcile
+Like Paladins not Good
+The verifier validates
+If generate, ye could
 
-[Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
+[Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
 Erchant Grace, Erchant Grace
-Sing the hero's name
-Every hero, newly made
-Is never quite the same <suggestion: Still validates the same>
+Is the name I claim
+Hero or villain, newly made
+Still validates the same
 
-[Verse 6 - the troubadour alone, gentle lute, slow and plain]
+[Verse 6 - Erchant Grace alone, gentle lute, slow and plain]
 A weapon in the main hand
-A shield upon the arm <suggestion: A shield to stave off harm>
+A shield to stave off harm
 The armor worn, and treasure kept
-From TreasureGen, to keep from harm <suggestion: Equipped and fully armed>
+Equipped and fully armed
 
-[Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
+[Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
 Erchant Grace, Erchant Grace
-Sing the hero's name
-Every hero, newly made
-Is never quite the same <suggestion: Has loadout quite the same>
+Is the name I claim
+Hero or villain, newly made
+Has loadout quite the same
 
-[Verse 7 - the troubadour alone, gentle lute, slow and plain]
-Dot net ten is what you need
+[Verse 7 - Erchant Grace alone, gentle lute, slow and plain]
+Dot net ten is what ye need
 The module loads the rest
-TreasureGen, RollGen, Infrastructure <suggestion: Don't worry about dependencies>
-Come with it, with the best <suggestion: They come at your behest>
+Don't worry about dependencies
+They come at thy behest
 
-[Final Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
+[Final Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
 Erchant Grace, Erchant Grace
-Sing the hero's name
-Every hero, newly made
+Is the name I claim
+Hero or villain, newly made
 Is never quite the same
 
-[Outro - the troubadour alone, the lute fading, slow]
-And so the tale of Erchant Grace is told
+[Outro - Erchant Grace alone, the lute fading, slow]
+And so my tale is told
 Until the next hero is rolled
 ```
 

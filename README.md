@@ -86,7 +86,7 @@ A set choice that doesn't work with the others (a lawful paladin who is chaotic 
 
 ### Ability scores
 
-The ability randomizers decide how the six ability scores are rolled, from `Poor` and `Average` up to `Heroic`. To choose the scores yourself, set them on the `ISetAbilitiesRandomizer`. Racial and age adjustments are applied to the scores you set, unless you turn them off with `AllowAdjustments`.
+The ability randomizers decide how the six ability scores are rolled, from `Poor` and `Average` up to `Heroic`. The default is Best of four. To choose the scores yourself, set them on the `ISetAbilitiesRandomizer`. Racial and age adjustments are applied to the scores you set, unless you turn them off with `AllowAdjustments`.
 
 ```C#
 var setAbilities = kernel.Get<ISetAbilitiesRandomizer>();
