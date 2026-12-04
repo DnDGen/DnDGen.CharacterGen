@@ -2,7 +2,7 @@
 
 Generates a random, equipped character for Dungeons and Dragons 3.X
 
-[![Build Status](https://dev.azure.com/dndgen/DnDGen/_apis/build/status/DnDGen.CharacterGen?branchName=master)](https://dev.azure.com/dndgen/DnDGen/_build/latest?definitionId=19&branchName=master)
+[![Build Status](https://github.com/DnDGen/DnDGen.CharacterGen/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/DnDGen/DnDGen.CharacterGen/actions/workflows/release.yml)
 
 ### Use
 
@@ -36,6 +36,6 @@ kernel.Get<RaceRandomizer>(RaceRandomizerTypeConstants.BaseRace.StandardBase);
 
 ### Installing CharacterGen
 
-The project is on [Nuget](https://www.nuget.org/packages/CharacterGen). Install via the NuGet Package Manager.
+The project is on [Nuget](https://www.nuget.org/packages/DnDGen.CharacterGen). Install via the NuGet Package Manager.
 
-    PM > Install-Package CharacterGen
+    PM > Install-Package DnDGen.CharacterGen

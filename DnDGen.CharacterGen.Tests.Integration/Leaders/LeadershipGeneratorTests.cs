@@ -8,15 +8,17 @@ namespace DnDGen.CharacterGen.Tests.Integration.Leaders
     {
         private ILeadershipGenerator leadershipGenerator;
         private int attempts;
+        private const int RepeatCount = 100;
 
         [SetUp]
         public void Setup()
         {
             leadershipGenerator = GetNewInstanceOf<ILeadershipGenerator>();
-            attempts = 10;
+            attempts = 100;
         }
 
         [Test]
+        [Repeat(RepeatCount)]
         public void NoFollowersHappen()
         {
             var hasFollowers = true;
@@ -47,7 +49,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Leaders
         }
 
         [Test]
-        [Repeat(100)]
+        [Repeat(RepeatCount)]
         public void FollowersHappen()
         {
             var hasFollowers = false;
@@ -78,7 +80,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Leaders
         }
 
         [Test]
-        [Repeat(100)]
+        [Repeat(RepeatCount)]
         public void SomeFollowersHappen()
         {
             var hasFollowers = false;
@@ -109,7 +111,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Leaders
         }
 
         [Test]
-        [Repeat(100)]
+        [Repeat(RepeatCount)]
         public void AllFollowersHappen()
         {
             var hasFollowers = false;
