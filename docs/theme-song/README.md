@@ -4,7 +4,7 @@
 
 The DnDGen.CharacterGen theme song: a troubadour ballad for one hero's story, sung by a lone minstrel with a lute to a small room, a woman's voice for a hero whose name sounds like hers.
 Its lyrics come from the [DnDGen.CharacterGen README](https://github.com/DnDGen/DnDGen.CharacterGen/blob/main/README.md), sung in plain English as rhymed four-line verses with a returning refrain,
-and the refrain is the hero's name, *Erchant Grace*, CharacterGen's leitmotif from the [DnDGen main theme](https://github.com/DnDGen/.github/blob/main/theme-song/README.md).
+and the refrain, sung after every verse, is the hero's name, *Erchant Grace*, CharacterGen's leitmotif from the [DnDGen main theme](https://github.com/DnDGen/.github/blob/main/theme-song/README.md).
 
 **Listen on [Suno](https://suno.com/s/TODO_SUNO_LINK).**
 
@@ -58,6 +58,12 @@ Base race and metarace
 And ability scores, each one chosen
 By a randomizer in its place
 
+[Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
+Erchant Grace, Erchant Grace
+Sing the hero's name
+Every hero, newly made
+Is never quite the same
+
 [Verse 2 - the troubadour alone, gentle lute, slow and plain]
 If you would set a choice yourself
 Instead of leaving it to chance
@@ -75,6 +81,12 @@ From poor and average up to heroic
 The ability scores may rise
 Set them yourself, and race and age adjustments
 Are still applied, unless you say otherwise
+
+[Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
+Erchant Grace, Erchant Grace
+Sing the hero's name
+Every hero, newly made
+Is never quite the same
 
 [Verse 4 - the troubadour alone, gentle lute, slow and plain]
 Most characters have no metarace
@@ -94,6 +106,12 @@ Can have a cohort too
 And followers of every level
 A loyal and faithful crew
 
+[Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
+Erchant Grace, Erchant Grace
+Sing the hero's name
+Every hero, newly made
+Is never quite the same
+
 [Bridge - quiet and plain, the troubadour alone, a single picked lute, slow]
 Not every choice can come together
 No paladin can be evil, you see
@@ -111,6 +129,12 @@ A weapon in the main hand
 A shield upon the arm
 The armor worn, and treasure kept
 From TreasureGen, to keep from harm
+
+[Chorus - the troubadour alone, a little fuller, the lute strummed warmly, slow]
+Erchant Grace, Erchant Grace
+Sing the hero's name
+Every hero, newly made
+Is never quite the same
 
 [Verse 7 - the troubadour alone, gentle lute, slow and plain]
 Dot net ten is what you need
@@ -141,10 +165,10 @@ The verses are four rhymed lines, with the second and fourth lines rhyming (*met
 | A random, equipped character<br>For Dungeons and Dragons, ready for the fight | Introduction: "Generates a random, equipped character for Dungeons and Dragons 3.5" |
 | Alignment, class, and level<br>Base race and metarace | Use, Generating a character: "alignment, class, level, base race, metarace, and ability scores" |
 | And ability scores, each one chosen<br>By a randomizer in its place | Use, Generating a character: "There is a randomizer for each choice that makes up a character" |
-| If you would set a choice yourself<br>Instead of leaving it to chance | Use, Setting a choice: "If you want to set a choice yourself, instead of leaving it to chance" |
-| Name the race, the class, the level<br>And the rest will join the dance | Use, Setting a choice: "The other randomizers can stay general" |
 | Erchant Grace, Erchant Grace<br>Sing the hero's name | Not from the README: the refrain, CharacterGen's leitmotif from the main theme |
 | Every hero, newly made<br>Is never quite the same | Not from the README: the refrain's promise that every character is generated afresh |
+| If you would set a choice yourself<br>Instead of leaving it to chance | Use, Setting a choice: "If you want to set a choice yourself, instead of leaving it to chance" |
+| Name the race, the class, the level<br>And the rest will join the dance | Use, Setting a choice: "The other randomizers can stay general" |
 | From poor and average up to heroic<br>The ability scores may rise | Use, Ability scores: "The ability randomizers decide how the six ability scores are rolled" |
 | Set them yourself, and race and age adjustments<br>Are still applied, unless you say otherwise | Use, Ability scores: "Racial and age adjustments are applied to the scores you set" and "unless you turn them off" |
 | Most characters have no metarace<br>But you can make them be | Use, Metaraces: "Most characters have no metarace" and "To make sure that a character has one" |
@@ -194,16 +218,19 @@ This is a first draft: nothing has been generated in Suno yet, so none of it is 
 - **Pace and the lute are said twice.** The Style says slow and steady, and every section tag
   says "slow", because the Sample's cinematic swell tends to build over a song. The solo voice and the lute are in the
   Style and in every tag.
-- **The chorus is spread.** It follows every second verse or section: after verse 2, verse 4,
-  the bridge, and verse 7, so a listener hears the hero's name four times in all.
+- **The refrain follows every verse and the bridge.** The English ballad's burden is a recurring line
+  sung at the end of every stanza, so the chorus comes after each of the seven verses and the bridge: eight times,
+  the last one as the final chorus. An earlier draft spread it after every second verse, which was
+  this record's habit, not the genre's. Eight choruses is a lot of repetition, so if a take drags,
+  shorten the refrain to its first two lines before dropping any.
 - **The bridge is quiet and plain.** It is about checking compatibility, "the verifier", not about
   the exception the generator throws, which is an implementation detail and not a warning. Its
   "quiet and plain, a single picked lute" is in the Style and its tag, as Web's hushed bridge
   was.
 - **"Dot net ten"** is spelled out so Suno doesn't read ".NET" as a symbol.
-- **Length.** About 1,600 characters are sung (the lyrics are 2,600 with the section tags). At a slow
+- **Length.** About 2,000 characters are sung (the lyrics are about 3,200 with the section tags). At a slow
   ballad's pace, around 460 characters a minute as the slow chant ran, that is about three and a half
-  minutes, with the chorus sung four times, well under Suno's eight-minute cap. The real duration
+  minutes before the extra choruses, so nearer five with the chorus sung eight times, well under Suno's eight-minute cap. The real duration
   goes here after the first generation.
 
 ## Album Art

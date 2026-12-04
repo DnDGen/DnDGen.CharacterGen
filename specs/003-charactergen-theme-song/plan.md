@@ -39,7 +39,8 @@ also `docs/**/*.md` and `docs/**/*.png`, to its output.
   thing Suno dropped in Infrastructure's and CreatureGen's drafts, and a ballad's refrain doesn't
   need one.
 - **D3: Verse form.** Four-line rhymed verses (ABCB), the English ballad stanza, with the refrain
-  after every second verse or section, and a final one before the outro (four in all). The Nordic and chant songs don't rhyme because their genres
+  after every verse and the bridge, as the ballad's burden is sung at the end of every stanza (eight
+  choruses, the last the final one). The Nordic and chant songs don't rhyme because their genres
   don't; a ballad does.
 - **D4: Sources.** Every sung line quotes the README's prose or table text, not its code samples,
   so lines are sung as words. The greeting, the refrain, and the sign-off are the lines not from
