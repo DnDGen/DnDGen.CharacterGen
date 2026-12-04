@@ -4,7 +4,7 @@
 
 The DnDGen.CharacterGen theme song: a troubadour ballad for one hero's story, sung in the first person by a lone woman minstrel with a lute: Erchant Grace herself, the trainer of heroes and villains.
 Its lyrics come from the [DnDGen.CharacterGen README](https://github.com/DnDGen/DnDGen.CharacterGen/blob/main/README.md), sung in plain English as rhymed four-line verses with a returning refrain,
-and the refrain, sung after every verse, is her name, *Erchant Grace*, CharacterGen's leitmotif from the [DnDGen main theme](https://github.com/DnDGen/.github/blob/main/theme-song/README.md).
+and the refrain, sung after every verse, is about her, *Erchant Grace*, CharacterGen's leitmotif from the [DnDGen main theme](https://github.com/DnDGen/.github/blob/main/theme-song/README.md).
 
 **Listen on [Suno](https://suno.com/s/TODO_SUNO_LINK).**
 
@@ -59,9 +59,9 @@ Ability scores, by random rolls
 Or set, if ye so choose
 
 [Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
-Erchant Grace, Erchant Grace <suggestion: Erchant Grace can shape you>
-Is the name I claim <suggestion: For infamy or fame>
-Hero or villain, newly made <suggestion: Each hero, fool, or villain>
+Erchant Grace can shape ye
+For infamy or fame
+Each hero, fool, or villain
 Is never quite the same
 
 [Verse 2 - Erchant Grace alone, gentle lute, slow and plain]
@@ -71,9 +71,9 @@ Name the Rogue, or Lawful Good
 Or High Elf might suffice
 
 [Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
-Erchant Grace, Erchant Grace
-Is the name I claim
-Hero or villain, newly made
+Erchant Grace can shape ye
+For infamy or fame
+Each hero, fool, or villain
 She's never quite the same
 
 [Verse 3 - Erchant Grace alone, gentle lute, slow and plain]
@@ -83,9 +83,9 @@ Or choose thine own, or pick a range
 From Heroic down to poor
 
 [Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
-Erchant Grace, Erchant Grace
-Is the name I claim
-Hero or villain, newly made
+Erchant Grace can shape ye
+For infamy or fame
+Each hero, fool, or villain
 He's never quite the same
 
 [Verse 4 - Erchant Grace alone, gentle lute, slow and plain]
@@ -95,9 +95,9 @@ But still, the Undead can be forced
 Or Werewolf or half-breed
 
 [Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
-Erchant Grace, Erchant Grace
-Is the name I claim
-Hero or villain, newly made
+Erchant Grace can shape ye
+For infamy or fame
+Each hero, fool, or villain
 Is never rolled the same
 
 [Verse 5 - Erchant Grace alone, gentle lute, slow and plain]
@@ -107,9 +107,9 @@ And followers of every level
 So many - or so few
 
 [Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
-Erchant Grace, Erchant Grace
-Is the name I claim
-Hero or villain, newly made
+Erchant Grace can shape ye
+For infamy or fame
+Each hero, fool, or villain
 They're never rolled the same
 
 [Bridge - quiet and plain, Erchant Grace alone, a single picked lute, slow]
@@ -119,9 +119,9 @@ The verifier validates
 If generate, ye could
 
 [Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
-Erchant Grace, Erchant Grace
-Is the name I claim
-Hero or villain, newly made
+Erchant Grace can shape ye
+For infamy or fame
+Each hero, fool, or villain
 Still validates the same
 
 [Verse 6 - Erchant Grace alone, gentle lute, slow and plain]
@@ -131,9 +131,9 @@ The armor worn, and treasure kept
 Equipped and fully armed
 
 [Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
-Erchant Grace, Erchant Grace
-Is the name I claim
-Hero or villain, newly made
+Erchant Grace can shape ye
+For infamy or fame
+Each hero, fool, or villain
 Has loadout quite the same
 
 [Verse 7 - Erchant Grace alone, gentle lute, slow and plain]
@@ -143,9 +143,9 @@ Don't worry about dependencies
 They come at thy behest
 
 [Final Chorus - Erchant Grace alone, a little fuller, the lute strummed warmly, slow]
-Erchant Grace, Erchant Grace
-Is the name I claim
-Hero or villain, newly made
+Erchant Grace can shape ye
+For infamy or fame
+Each hero, fool, or villain
 Is never quite the same
 
 [Outro - Erchant Grace alone, the lute fading, slow]
