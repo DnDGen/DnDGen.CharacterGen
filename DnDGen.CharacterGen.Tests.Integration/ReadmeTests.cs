@@ -130,6 +130,50 @@ namespace DnDGen.CharacterGen.Tests.Integration
         }
 
         [Test]
+        public void SettingEveryChoice_StillRollsTheRest()
+        {
+            var characterGenerator = GetNewInstanceOf<ICharacterGenerator>();
+
+            var setClass = GetNewInstanceOf<ISetClassNameRandomizer>();
+            setClass.SetClassName = CharacterClassConstants.Fighter;
+
+            var setLevel = GetNewInstanceOf<ISetLevelRandomizer>();
+            setLevel.SetLevel = 10;
+
+            var setRace = GetNewInstanceOf<ISetBaseRaceRandomizer>();
+            setRace.SetBaseRace = RaceConstants.BaseRaces.HillDwarf;
+
+            var setAlignment = GetNewInstanceOf<ISetAlignmentRandomizer>();
+            setAlignment.SetAlignment = new Alignment(AlignmentConstants.LawfulGood);
+
+            var setAbilities = GetNewInstanceOf<ISetAbilitiesRandomizer>();
+            setAbilities.SetStrength = 16;
+            setAbilities.SetDexterity = 14;
+            setAbilities.SetConstitution = 15;
+            setAbilities.SetIntelligence = 10;
+            setAbilities.SetWisdom = 12;
+            setAbilities.SetCharisma = 8;
+            setAbilities.AllowAdjustments = false;
+
+            var noMetarace = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.NoMeta);
+
+            var characters = Enumerable.Range(0, 10)
+                .Select(i => characterGenerator.GenerateWith(setAlignment, setClass, setLevel, setRace, noMetarace, setAbilities))
+                .ToArray();
+            var hitPoints = characters.Select(c => c.Combat.HitPoints).Distinct();
+            var skillRanks = characters.Select(c => string.Join(",", c.Skills.Where(s => s.Ranks > 0).Select(s => $"{s.Name}/{s.Focus}={s.Ranks}"))).Distinct();
+            var feats = characters.Select(c => string.Join(",", c.Feats.Additional.Select(f => f.Summary))).Distinct();
+
+            var setChoices = characters.Select(c => $"{c.Alignment.Full} {c.Race.BaseRace} {c.Class.Summary}").Distinct();
+            var abilities = characters.Select(c => string.Join(",", c.Abilities.Select(a => $"{a.Key}={a.Value.Value}"))).Distinct();
+            var genders = characters.Select(c => c.Race.Gender).Distinct();
+
+            Assert.That(setChoices, Is.EqualTo(["Lawful Good Hill Dwarf Level 10 Fighter"]));
+            Assert.That(abilities, Has.Exactly(1).Items);
+            Assert.That(hitPoints.Count() + skillRanks.Count() + feats.Count() + genders.Count(), Is.GreaterThan(4));
+        }
+
+        [Test]
         public void AbilityScores()
         {
             var characterGenerator = GetNewInstanceOf<ICharacterGenerator>();
