@@ -193,8 +193,14 @@ The verses are four rhymed lines, with the second and fourth lines rhyming (*ton
 
 ## Suno Notes
 
-Two takes of the first generation were solid, and the maintainer picked one (the link above), so the Style and lyrics worked as written. What was meant, and what is still unrecorded (anything Suno dropped or added: add it here):
+Two takes of the first generation were solid and came across clearly, and the maintainer picked one (the link above), so the Style and lyrics worked as written. What came out, and what was meant:
 
+- **What the picked take sounds like.** It leans major, not the Dorian the Style asked for, with a
+  lighter, almost jaunty feel, which suited the maintainer and is a long way from the heavy, dark
+  CreatureGen song. It is musically simpler and less full than the other take (also good, but not as
+  good), and the refrain has more than one voice in it, although the Style says Erchant Grace sings
+  alone and only asks for the refrain to be "a little fuller". The take is the keeper, not the prompt:
+  a backing chorus and a major mode are things to expect next time, not things to fix. The song runs 3:55.
 - **Drafts and the Sample.** Every draft before this song first merges is a fresh generation that
   Samples the main theme's "Rogante Marendor" snippet (3:00.0 to 3:17.1) with Variety all the way
   down, per the main theme's
@@ -228,7 +234,8 @@ Two takes of the first generation were solid, and the maintainer picked one (the
   ballad singer and is the maintainer's choice. They are used throughout, not mixed.
 - **The sound.** The Style names the lute, gittern, recorder, and frame drum, which counters the
   Sample's pull toward the orchestra, and "Dorian", which is a sound (minor-ish, bright, folk-like),
-  not a tradition. "Fuller" for the refrain is the strongest dynamic word, qualified by "the lute
+  not a tradition. The picked take came out major, so "Dorian" did not hold, and "a little fuller"
+  for the refrain brought in more voices. "Fuller" for the refrain is the strongest dynamic word, qualified by "the lute
   strummed warmly", and the Style has no negatives. The pace ("slow") and the lute are in the Style and
   every section tag, because the Sample's cinematic swell tends to build over a song.
 - **The bridge is quiet and plain.** It is about checking compatibility, not about the exception the

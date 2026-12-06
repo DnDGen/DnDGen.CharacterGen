@@ -129,14 +129,13 @@ namespace DnDGen.CharacterGen.Tests.Integration
             Assert.That(fighter.Summary, Does.EndWith("Hill Dwarf Level 5 Fighter"));
         }
 
-        [TestCase(CharacterClassConstants.Fighter)]
-        [TestCase(CharacterClassConstants.Cleric)]
-        public void SettingEveryChoice_StillRollsTheRest(string className)
+        [Test]
+        public void SettingEveryChoice_StillRollsTheRest()
         {
             var characterGenerator = GetNewInstanceOf<ICharacterGenerator>();
 
             var setClass = GetNewInstanceOf<ISetClassNameRandomizer>();
-            setClass.SetClassName = className;
+            setClass.SetClassName = CharacterClassConstants.Cleric;
 
             var setLevel = GetNewInstanceOf<ISetLevelRandomizer>();
             setLevel.SetLevel = 10;
@@ -168,7 +167,7 @@ namespace DnDGen.CharacterGen.Tests.Integration
 
             var setChoices = characters.Select(c => $"{c.Alignment.Full} {c.Race.BaseRace} {c.Class.Summary}");
             var abilities = characters.Select(c => string.Join(",", c.Abilities.Select(a => $"{a.Key}={a.Value.Value}")));
-            Assert.That(setChoices, Has.All.EqualTo($"Lawful Good Hill Dwarf Level 10 {className}"));
+            Assert.That(setChoices, Has.All.EqualTo("Lawful Good Hill Dwarf Level 10 Cleric"));
             Assert.That(abilities, Has.All.EqualTo(abilities.First()));
 
             AssertVaries("Gender", characters.Select(c => c.Race.Gender));
@@ -177,24 +176,27 @@ namespace DnDGen.CharacterGen.Tests.Integration
             AssertVaries("Additional feats", characters.Select(c => string.Join(",", c.Feats.Additional.Select(f => f.Summary))));
             AssertVaries("Equipment", characters.Select(c => $"{c.Equipment.PrimaryHand?.Name}|{c.Equipment.Armor?.Name}|{c.Equipment.OffHand?.Name}"));
             AssertVaries("Interesting trait", characters.Select(c => c.InterestingTrait));
+            AssertVaries("Domains", characters.Select(c => string.Join(",", c.Class.SpecialistFields)));
+            AssertVaries("Known spells", characters.Select(c => string.Join(",", c.Magic.KnownSpells.Select(spell => spell.Summary))));
+            AssertVaries("Prepared spells", characters.Select(c => string.Join(",", c.Magic.PreparedSpells.Select(spell => spell.Summary))));
         }
 
         [Test]
-        public void SettingEveryChoice_StillRollsTheClericsDomainsAndSpells()
+        public void SettingEveryChoice_StillRollsTheAnimalCompanion()
         {
             var characterGenerator = GetNewInstanceOf<ICharacterGenerator>();
 
             var setClass = GetNewInstanceOf<ISetClassNameRandomizer>();
-            setClass.SetClassName = CharacterClassConstants.Cleric;
+            setClass.SetClassName = CharacterClassConstants.Druid;
 
             var setLevel = GetNewInstanceOf<ISetLevelRandomizer>();
             setLevel.SetLevel = 10;
 
             var setRace = GetNewInstanceOf<ISetBaseRaceRandomizer>();
-            setRace.SetBaseRace = RaceConstants.BaseRaces.HillDwarf;
+            setRace.SetBaseRace = RaceConstants.BaseRaces.Human;
 
             var setAlignment = GetNewInstanceOf<ISetAlignmentRandomizer>();
-            setAlignment.SetAlignment = new Alignment(AlignmentConstants.LawfulGood);
+            setAlignment.SetAlignment = new Alignment(AlignmentConstants.TrueNeutral);
 
             var noMetarace = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.NoMeta);
             var abilities = GetNewInstanceOf<IAbilitiesRandomizer>(AbilitiesRandomizerTypeConstants.Default);
@@ -207,9 +209,8 @@ namespace DnDGen.CharacterGen.Tests.Integration
                 characters.Add(character);
             }
 
-            AssertVaries("Domains", characters.Select(c => string.Join(",", c.Class.SpecialistFields)));
-            AssertVaries("Known spells", characters.Select(c => string.Join(",", c.Magic.KnownSpells.Select(spell => spell.Summary))));
-            AssertVaries("Prepared spells", characters.Select(c => string.Join(",", c.Magic.PreparedSpells.Select(spell => spell.Summary))));
+            Assert.That(characters.Select(c => c.Magic.Animal), Has.None.Empty);
+            AssertVaries("Animal companion", characters.Select(c => c.Magic.Animal));
         }
 
         private static void AssertVaries<T>(string what, IEnumerable<T> values)

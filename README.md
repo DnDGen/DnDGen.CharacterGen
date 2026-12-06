@@ -82,7 +82,7 @@ var fighter = characterGenerator.GenerateWith(
     kernel.Get<IAbilitiesRandomizer>(AbilitiesRandomizerTypeConstants.Heroic));
 ```
 
-Setting every choice doesn't make the character the same each time. Gender, skill ranks, additional feats, hit points, equipment, spells, a specialist's schools and a cleric's domains, and the interesting trait are still rolled for every character.
+Setting every choice doesn't make the character the same each time. Gender, skill ranks, additional feats, hit points, equipment, spells, an animal companion or familiar, a specialist's schools and a cleric's domains, and the interesting trait are still rolled for every character.
 
 A set choice that doesn't work with the others (a lawful paladin who is chaotic evil) is an incompatible combination, which is explained under Checking compatibility below.
 
