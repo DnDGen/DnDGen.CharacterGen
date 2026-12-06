@@ -33,7 +33,7 @@ description: "Task list for the DnDGen.CharacterGen theme song"
 - [X] T006 Draft the Title, Style, and Lyrics from the README, and their Sources
 - [X] T007 (maintainer) Review the draft lyrics and style, and confirm the genre and English (lyrics rewritten with the maintainer, 2026-12)
 - [X] T008 Draw the album art, recoloured from the main theme's cover, and render it
-- [ ] T009 (maintainer) Approve the album art, or ask for a scene
+- [X] T009 (maintainer) Approve the album art (approved 2026-12-07: the d20 in a wingback armchair by the fire)
 - [X] T010 (maintainer) Generate drafts in Suno, each Sampling the main theme's "Rogante
   Marendor" snippet (3:00.0 to 3:17.1) with Variety all the way down; pick and publish the take
 - [X] T011 (maintainer) Add the Suno link to the record (`TODO_SUNO_LINK`, twice) and the README
