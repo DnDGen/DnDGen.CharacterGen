@@ -29,6 +29,7 @@ namespace DnDGen.CharacterGen.Tests.Integration
     [TestFixture]
     public partial class ReadmeTests : IntegrationTests
     {
+        private const int Generations = 100;
         private const string ThemeSongBadge = "[![Theme Song](https://img.shields.io/badge/theme_song-Suno-ff69b4)]";
         private const string RecordUrl = "https://github.com/DnDGen/DnDGen.CharacterGen/blob/main/docs/theme-song/README.md";
         private const BindingFlags DeclaredPublicMembers = BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
@@ -159,7 +160,7 @@ namespace DnDGen.CharacterGen.Tests.Integration
 
             var characters = new List<Character>();
 
-            while (characters.Count < 50)
+            while (characters.Count < Generations)
             {
                 var character = characterGenerator.GenerateWith(setAlignment, setClass, setLevel, setRace, noMetarace, setAbilities);
                 characters.Add(character);
@@ -182,12 +183,12 @@ namespace DnDGen.CharacterGen.Tests.Integration
         }
 
         [Test]
-        public void SettingEveryChoice_StillRollsTheAnimalCompanion()
+        public void SettingEveryChoice_StillRollsTheWizardsFamiliarAndSpecialty()
         {
             var characterGenerator = GetNewInstanceOf<ICharacterGenerator>();
 
             var setClass = GetNewInstanceOf<ISetClassNameRandomizer>();
-            setClass.SetClassName = CharacterClassConstants.Druid;
+            setClass.SetClassName = CharacterClassConstants.Wizard;
 
             var setLevel = GetNewInstanceOf<ISetLevelRandomizer>();
             setLevel.SetLevel = 10;
@@ -196,21 +197,26 @@ namespace DnDGen.CharacterGen.Tests.Integration
             setRace.SetBaseRace = RaceConstants.BaseRaces.Human;
 
             var setAlignment = GetNewInstanceOf<ISetAlignmentRandomizer>();
-            setAlignment.SetAlignment = new Alignment(AlignmentConstants.TrueNeutral);
+            setAlignment.SetAlignment = new Alignment(AlignmentConstants.LawfulGood);
 
             var noMetarace = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.NoMeta);
             var abilities = GetNewInstanceOf<IAbilitiesRandomizer>(AbilitiesRandomizerTypeConstants.Default);
 
-            var characters = new List<Character>();
+            var wizards = new List<Character>();
 
-            while (characters.Count < 50)
+            while (wizards.Count < Generations)
             {
-                var character = characterGenerator.GenerateWith(setAlignment, setClass, setLevel, setRace, noMetarace, abilities);
-                characters.Add(character);
+                var wizard = characterGenerator.GenerateWith(setAlignment, setClass, setLevel, setRace, noMetarace, abilities);
+                wizards.Add(wizard);
             }
 
-            Assert.That(characters.Select(c => c.Magic.Animal), Has.None.Empty);
-            AssertVaries("Animal companion", characters.Select(c => c.Magic.Animal));
+            var specialists = wizards.Where(w => w.Class.SpecialistFields.Any()).ToArray();
+
+            Assert.That(wizards.Select(w => w.Magic.Animal), Has.None.Empty);
+            AssertVaries("Familiar", wizards.Select(w => w.Magic.Animal));
+            Assert.That(specialists, Has.Length.AtLeast(2), $"Only about 1 in 10 wizards is a specialist, so some of the {Generations} should be");
+            AssertVaries("Specialist schools", specialists.Select(w => string.Join(",", w.Class.SpecialistFields)));
+            AssertVaries("Prohibited schools", specialists.Select(w => string.Join(",", w.Class.ProhibitedFields)));
         }
 
         private static void AssertVaries<T>(string what, IEnumerable<T> values)
