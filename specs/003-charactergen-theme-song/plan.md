@@ -47,8 +47,7 @@ also `docs/**/*.md` and `docs/**/*.png`, to its output.
   the README.
 - **D5: Suno link.** Until the maintainer has one, the record says `TODO_SUNO_LINK` and the README
   has no badge, so the link tests fail. The patch's `SUNO_LINK` is replaced at the same time.
-- **D6: Album art.** The main theme's cover recoloured: a gold d20 on dark wine-red, with the title
-  over two lines. It is the plainest draft, and the maintainer may want a scene.
+- **D6: Album art.** A scene, like the other songs' covers: the glowing d20 is Erchant Grace, sitting in an armchair in an inn's common room and playing her lute, with a log fire behind her to the right and six figurines of heroes and villains on the mantel. The first, recoloured cover was too plain; a lute with the d20 as its sound hole was ruled out.
 
 ## Project Structure
 
