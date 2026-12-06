@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-04
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "Generate the CharacterGen theme song", following the rules in
 DnDGen/.github, with DnDGen.CreatureGen's spec 002 as the example.
