@@ -164,13 +164,13 @@ The verses are four rhymed lines, with the second and fourth lines rhyming (*ton
 | Come gather round, good folk, and hear | Not from the README: Erchant Grace greets the room |
 | Of heroes made tonight | Introduction: "Generates a random, equipped character" |
 | I'm Erchant Grace, I train them all | Not from the README: Erchant Grace introduces herself, CharacterGen's leitmotif from the main theme, as the trainer |
-| For DM's quick respite | Introduction: "Generates a random, equipped character for Dungeons and Dragons 3.5"; the Dungeon Master, who would use one quickly, is not named |
+| For DM's quick respite | Introduction: "Generates a random, equipped character for Dungeons and Dragons 3.5" |
 | I roll alignment, class, and level<br>Base race, and meta too | Use, Generating a character: "alignment, class, level, base race, metarace, and ability scores" |
 | Ability scores, by random rolls<br>Or set, if ye so choose | Use, Generating a character: "There is a randomizer for each choice that makes up a character"; Use, Setting a choice: "If you want to set a choice yourself" |
 | Erchant Grace can shape ye<br>For infamy or fame | Introduction: "Generates a random, equipped character" (to shape is to generate); Reference, Alignment: "Good, Neutral, or Evil" (fame is good, infamy is evil). Erchant Grace herself, CharacterGen's leitmotif from the main theme, is not from the README |
 | Each hero, fool, or villain<br>Is never quite the same | Use, Ability scores: "from `Poor` and `Average` up to `Heroic`" (the hero is heroic, the fool is poor); Reference, Alignment: "Good, Neutral, or Evil" (the villain is evil); Use, Setting a choice: "are still rolled for every character" |
 | If ye do wish to set the choice<br>And leave it not to dice | Use, Setting a choice: "instead of leaving it to chance" |
-| Name the Rogue, or Lawful Good<br>Or High Elf might suffice | Use, Setting a choice: "The other randomizers can stay general"; Rogue: "Chaotic Good Female Half-Elf Level 5 Rogue"; Lawful Good: "Lawful Good Male Hill Dwarf Level 5 Fighter"; High Elf is one of "Every base race" in Reference, Constants, but is not named in the README |
+| Name the Rogue, or Lawful Good<br>Or High Elf might suffice | Use, Setting a choice: "The other randomizers can stay general"; Use, Generating a character: "Chaotic Good Female High Elf Level 17 Rogue"; Use, Setting a choice: "Lawful Good Male Hill Dwarf Level 5 Fighter" |
 | She's never quite the same | Not from the README: the refrain's last line, varied |
 | Abilities are rolled with dice<br>The default's Best of Four | Use, Ability scores: "The ability randomizers decide how the six ability scores are rolled" and "The default is Best of four." |
 | Or choose thine own, or pick a range<br>From Heroic down to poor | Use, Ability scores: "To choose the scores yourself" and "from `Poor` and `Average` up to `Heroic`" |
@@ -193,7 +193,7 @@ The verses are four rhymed lines, with the second and fourth lines rhyming (*ton
 
 ## Suno Notes
 
-Two takes of the first generation were solid, and the maintainer picked one (the link above), so the Style and lyrics worked as written. What was meant, and what is still unrecorded (the real length, and anything Suno dropped or added: add them here):
+Two takes of the first generation were solid, and the maintainer picked one (the link above), so the Style and lyrics worked as written. What was meant, and what is still unrecorded (anything Suno dropped or added: add it here):
 
 - **Drafts and the Sample.** Every draft before this song first merges is a fresh generation that
   Samples the main theme's "Rogante Marendor" snippet (3:00.0 to 3:17.1) with Variety all the way
@@ -235,9 +235,7 @@ Two takes of the first generation were solid, and the maintainer picked one (the
   generator throws, which is an implementation detail and not a warning. "Quiet and plain, a single
   picked lute" is in the Style and its tag, as Web's hushed bridge was.
 - **"Dot net ten"** is spelled out so Suno doesn't read ".NET" as a symbol.
-- **Length.** About 2,000 characters are sung (the lyrics are 3,200 with the section tags).
-  At a slow ballad's pace, around 460 characters a minute as the slow chant ran, that is about
-  four to five minutes, well under Suno's eight-minute cap. The real duration goes here.
+- **Length.** The song runs 3:55. About 2,000 characters are sung (the lyrics are 3,200 with the section tags), so the ballad sang at about 510 characters a minute, a little faster than the slow chant's 460, with the refrain sung eight times, well under Suno's eight-minute cap.
 
 ## Album Art
 

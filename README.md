@@ -44,7 +44,7 @@ var summary = character.Summary;
 var armorClass = character.Combat.ArmorClass.Full;
 ```
 
-The `Summary` reads like "Chaotic Good Female Half-Elf Level 5 Rogue".
+The `Summary` reads like "Chaotic Good Female High Elf Level 17 Rogue".
 
 ### Getting the randomizers
 

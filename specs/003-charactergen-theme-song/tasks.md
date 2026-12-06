@@ -38,7 +38,7 @@ description: "Task list for the DnDGen.CharacterGen theme song"
   Marendor" snippet (3:00.0 to 3:17.1) with Variety all the way down; pick and publish the take
 - [X] T011 (maintainer) Add the Suno link to the record (`TODO_SUNO_LINK`, twice) and the README
   (the badge beside the build badge, and the Theme Song section's link to the song), and record
-  what was learned in Suno Notes (the real duration and anything Suno dropped are still to be added)
+  what was learned in Suno Notes (the real duration, 3:55, is recorded; anything Suno dropped is still to be added)
 
 ## Phase 4: The README
 

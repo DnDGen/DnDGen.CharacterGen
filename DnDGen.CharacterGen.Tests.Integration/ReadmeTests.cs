@@ -129,13 +129,14 @@ namespace DnDGen.CharacterGen.Tests.Integration
             Assert.That(fighter.Summary, Does.EndWith("Hill Dwarf Level 5 Fighter"));
         }
 
-        [Test]
-        public void SettingEveryChoice_StillRollsTheRest()
+        [TestCase(CharacterClassConstants.Fighter)]
+        [TestCase(CharacterClassConstants.Cleric)]
+        public void SettingEveryChoice_StillRollsTheRest(string className)
         {
             var characterGenerator = GetNewInstanceOf<ICharacterGenerator>();
 
             var setClass = GetNewInstanceOf<ISetClassNameRandomizer>();
-            setClass.SetClassName = CharacterClassConstants.Fighter;
+            setClass.SetClassName = className;
 
             var setLevel = GetNewInstanceOf<ISetLevelRandomizer>();
             setLevel.SetLevel = 10;
@@ -157,20 +158,64 @@ namespace DnDGen.CharacterGen.Tests.Integration
 
             var noMetarace = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.NoMeta);
 
-            var characters = Enumerable.Range(0, 10)
-                .Select(i => characterGenerator.GenerateWith(setAlignment, setClass, setLevel, setRace, noMetarace, setAbilities))
-                .ToArray();
-            var hitPoints = characters.Select(c => c.Combat.HitPoints).Distinct();
-            var skillRanks = characters.Select(c => string.Join(",", c.Skills.Where(s => s.Ranks > 0).Select(s => $"{s.Name}/{s.Focus}={s.Ranks}"))).Distinct();
-            var feats = characters.Select(c => string.Join(",", c.Feats.Additional.Select(f => f.Summary))).Distinct();
+            var characters = new List<Character>();
 
-            var setChoices = characters.Select(c => $"{c.Alignment.Full} {c.Race.BaseRace} {c.Class.Summary}").Distinct();
-            var abilities = characters.Select(c => string.Join(",", c.Abilities.Select(a => $"{a.Key}={a.Value.Value}"))).Distinct();
-            var genders = characters.Select(c => c.Race.Gender).Distinct();
+            while (characters.Count < 50)
+            {
+                var character = characterGenerator.GenerateWith(setAlignment, setClass, setLevel, setRace, noMetarace, setAbilities);
+                characters.Add(character);
+            }
 
-            Assert.That(setChoices, Is.EqualTo(["Lawful Good Hill Dwarf Level 10 Fighter"]));
-            Assert.That(abilities, Has.Exactly(1).Items);
-            Assert.That(hitPoints.Count() + skillRanks.Count() + feats.Count() + genders.Count(), Is.GreaterThan(4));
+            var setChoices = characters.Select(c => $"{c.Alignment.Full} {c.Race.BaseRace} {c.Class.Summary}");
+            var abilities = characters.Select(c => string.Join(",", c.Abilities.Select(a => $"{a.Key}={a.Value.Value}")));
+            Assert.That(setChoices, Has.All.EqualTo($"Lawful Good Hill Dwarf Level 10 {className}"));
+            Assert.That(abilities, Has.All.EqualTo(abilities.First()));
+
+            AssertVaries("Gender", characters.Select(c => c.Race.Gender));
+            AssertVaries("Hit points", characters.Select(c => c.Combat.HitPoints));
+            AssertVaries("Skill ranks", characters.Select(c => string.Join(",", c.Skills.Where(s => s.Ranks > 0).Select(s => $"{s.Name}/{s.Focus}={s.Ranks}"))));
+            AssertVaries("Additional feats", characters.Select(c => string.Join(",", c.Feats.Additional.Select(f => f.Summary))));
+            AssertVaries("Equipment", characters.Select(c => $"{c.Equipment.PrimaryHand?.Name}|{c.Equipment.Armor?.Name}|{c.Equipment.OffHand?.Name}"));
+            AssertVaries("Interesting trait", characters.Select(c => c.InterestingTrait));
+        }
+
+        [Test]
+        public void SettingEveryChoice_StillRollsTheClericsDomainsAndSpells()
+        {
+            var characterGenerator = GetNewInstanceOf<ICharacterGenerator>();
+
+            var setClass = GetNewInstanceOf<ISetClassNameRandomizer>();
+            setClass.SetClassName = CharacterClassConstants.Cleric;
+
+            var setLevel = GetNewInstanceOf<ISetLevelRandomizer>();
+            setLevel.SetLevel = 10;
+
+            var setRace = GetNewInstanceOf<ISetBaseRaceRandomizer>();
+            setRace.SetBaseRace = RaceConstants.BaseRaces.HillDwarf;
+
+            var setAlignment = GetNewInstanceOf<ISetAlignmentRandomizer>();
+            setAlignment.SetAlignment = new Alignment(AlignmentConstants.LawfulGood);
+
+            var noMetarace = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.NoMeta);
+            var abilities = GetNewInstanceOf<IAbilitiesRandomizer>(AbilitiesRandomizerTypeConstants.Default);
+
+            var characters = new List<Character>();
+
+            while (characters.Count < 50)
+            {
+                var character = characterGenerator.GenerateWith(setAlignment, setClass, setLevel, setRace, noMetarace, abilities);
+                characters.Add(character);
+            }
+
+            AssertVaries("Domains", characters.Select(c => string.Join(",", c.Class.SpecialistFields)));
+            AssertVaries("Known spells", characters.Select(c => string.Join(",", c.Magic.KnownSpells.Select(spell => spell.Summary))));
+            AssertVaries("Prepared spells", characters.Select(c => string.Join(",", c.Magic.PreparedSpells.Select(spell => spell.Summary))));
+        }
+
+        private static void AssertVaries<T>(string what, IEnumerable<T> values)
+        {
+            T[] all = [.. values];
+            Assert.That(all, Is.Not.All.EqualTo(all[0]), $"{what} was the same for every generated character");
         }
 
         [Test]
