@@ -4,8 +4,8 @@
     <Authors>Karl M. Speer</Authors>
     <Company>DnDGen</Company>
     <Product>CharacterGen</Product>
-    <Version>17.0.1</Version>
-    <PackageReleaseNotes>Fix leadership integration tests to account for persistent low leadership scores when generating followers</PackageReleaseNotes>
+    <Version>17.0.2</Version>
+    <PackageReleaseNotes>Document the public API in the README, test that the README stays in step with it, and add the theme song</PackageReleaseNotes>
     <Description>This generates characters and NPCs for the Dungeons and Dragons 3.5 system. One can generate random characters or set various randomizers.</Description>
     <PackageProjectUrl>https://github.com/DnDGen/DnDGen.CharacterGen</PackageProjectUrl>
     <RepositoryUrl>https://github.com/DnDGen/DnDGen.CharacterGen</RepositoryUrl>
