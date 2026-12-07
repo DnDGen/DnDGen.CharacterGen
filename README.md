@@ -2,7 +2,7 @@
 
 Generates a random, equipped character for Dungeons and Dragons 3.5
 
-[![Build Status](https://github.com/DnDGen/DnDGen.CharacterGen/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/DnDGen/DnDGen.CharacterGen/actions/workflows/release.yml?query=branch%3Amain) [![Theme Song](https://img.shields.io/badge/theme_song-Suno-ff69b4)](https://suno.com/s/hQHR5XZPeiPPwNeC)
+[![Build Status](https://github.com/DnDGen/DnDGen.CharacterGen/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/DnDGen/DnDGen.CharacterGen/actions/workflows/release.yml?query=branch%3Amain) [![Theme Song](https://img.shields.io/badge/theme_song-Suno-ff69b4)](https://suno.com/s/O6DdI9XM2aseiaaO)
 
 ## Installing CharacterGen
 
@@ -787,6 +787,6 @@ Version 17.0.0 targets .NET 10. Version 16.x targeted .NET 8, which reaches end 
 
 ## Theme Song
 
-DnDGen.CharacterGen has its own theme song: [The Ballad of Erchant Grace -DnDGen.CharacterGen Theme-](https://suno.com/s/hQHR5XZPeiPPwNeC), a troubadour ballad sung by Erchant Grace, the trainer of heroes.
+DnDGen.CharacterGen has its own theme song: [The Ballad of Erchant Grace -DnDGen.CharacterGen Theme-](https://suno.com/s/O6DdI9XM2aseiaaO), a troubadour ballad sung by Erchant Grace, the trainer of heroes.
 It follows this README, so a change here may need the song updated too.
 See the song's [lyrics, notes, and update procedure](https://github.com/DnDGen/DnDGen.CharacterGen/blob/main/docs/theme-song/README.md).
