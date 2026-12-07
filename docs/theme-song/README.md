@@ -1,12 +1,12 @@
 # The Ballad of Erchant Grace -DnDGen.CharacterGen Theme-
 
-[![The Ballad of Erchant Grace album art](cover.png)](https://suno.com/s/hQHR5XZPeiPPwNeC)
+[![The Ballad of Erchant Grace album art](cover.png)](https://suno.com/s/O6DdI9XM2aseiaaO)
 
 The DnDGen.CharacterGen theme song: a troubadour ballad sung in the first person by a lone woman minstrel with a lute: *Erchant Grace* herself, the trainer of heroes and villains, who brings forth every character the generator makes.
 Its lyrics come from the [DnDGen.CharacterGen README](https://github.com/DnDGen/DnDGen.CharacterGen/blob/main/README.md), sung in plain English as rhymed four-line verses with a refrain after every one,
 and her name is CharacterGen's leitmotif from the [DnDGen main theme](https://github.com/DnDGen/.github/blob/main/theme-song/README.md).
 
-**Listen on [Suno](https://suno.com/s/hQHR5XZPeiPPwNeC).**
+**Listen on [Suno](https://suno.com/s/O6DdI9XM2aseiaaO).**
 
 ## Updating
 
