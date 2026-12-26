@@ -191,6 +191,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Languages
             LanguageConstants.Terran)]
         [TestCase(RaceConstants.BaseRaces.Scrag, LanguageConstants.Giant)]
         [TestCase(RaceConstants.BaseRaces.StoneGiant, LanguageConstants.Giant)]
+        [TestCase(RaceConstants.BaseRaces.StoneGiantElder, LanguageConstants.Giant)]
         [TestCase(RaceConstants.BaseRaces.StormGiant,
             LanguageConstants.Common,
             LanguageConstants.Giant)]

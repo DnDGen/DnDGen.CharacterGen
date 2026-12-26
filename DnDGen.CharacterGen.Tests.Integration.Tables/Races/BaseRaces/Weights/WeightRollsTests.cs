@@ -81,6 +81,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Races.BaseRaces.Weights
         [TestCase(RaceConstants.BaseRaces.Scorpionfolk, "3d4")]
         [TestCase(RaceConstants.BaseRaces.Scrag, "2d4")]
         [TestCase(RaceConstants.BaseRaces.StoneGiant, "15d6")]
+        [TestCase(RaceConstants.BaseRaces.StoneGiantElder, "15d6")]
         [TestCase(RaceConstants.BaseRaces.StormGiant, "15d6")]
         [TestCase(RaceConstants.BaseRaces.Svirfneblin, "1")]
         [TestCase(RaceConstants.BaseRaces.TallfellowHalfling, "1")]

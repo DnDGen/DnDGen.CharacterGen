@@ -571,6 +571,11 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Skills
             SkillConstants.Hide,
             SkillConstants.Listen,
             SkillConstants.Spot)]
+        [TestCase(RaceConstants.BaseRaces.StoneGiantElder,
+            SkillConstants.Climb,
+            SkillConstants.Hide,
+            SkillConstants.Listen,
+            SkillConstants.Spot)]
         [TestCase(RaceConstants.BaseRaces.StormGiant,
             SkillConstants.Climb,
             SkillConstants.Concentration,

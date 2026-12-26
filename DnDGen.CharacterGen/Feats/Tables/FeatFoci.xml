@@ -622,4 +622,9 @@
     <entry>Grapple</entry>
     <entry>Ray</entry>
   </collection>
+  <collection>
+    <name>Stone Giant Elder Transmutation</name>
+    <entry>Transmute mud to rock</entry>
+    <entry>Transmute rock to mud</entry>
+  </collection>
 </collections>

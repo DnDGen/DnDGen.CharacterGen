@@ -91,6 +91,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Races
         [TestCase(RaceConstants.BaseRaces.Scorpionfolk)]
         [TestCase(RaceConstants.BaseRaces.Scrag)]
         [TestCase(RaceConstants.BaseRaces.StoneGiant)]
+        [TestCase(RaceConstants.BaseRaces.StoneGiantElder)]
         [TestCase(RaceConstants.BaseRaces.StormGiant)]
         [TestCase(RaceConstants.BaseRaces.Svirfneblin)]
         [TestCase(RaceConstants.BaseRaces.TallfellowHalfling)]
@@ -526,6 +527,13 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Races
                 [RaceConstants.Ages.Venerable] = 80,
             };
             data[RaceConstants.BaseRaces.StoneGiant] = new()
+            {
+                [RaceConstants.Ages.Adulthood] = 80,
+                [RaceConstants.Ages.MiddleAge] = 240,
+                [RaceConstants.Ages.Old] = 460,
+                [RaceConstants.Ages.Venerable] = 600,
+            };
+            data[RaceConstants.BaseRaces.StoneGiantElder] = new()
             {
                 [RaceConstants.Ages.Adulthood] = 80,
                 [RaceConstants.Ages.MiddleAge] = 240,

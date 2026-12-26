@@ -30,6 +30,7 @@
         public const string Proficiency = "Proficiency";
         public const string SavingThrows = "Saving Throws";
         public const string SchoolsOfMagic = "Schools of Magic";
+        public const string StoneGiantElderTransmutation = "Stone Giant Elder Transmutation";
         public const string Size = "Size";
         public const string Skills = "Skills";
         public const string Spellcasters = "Spellcasters";

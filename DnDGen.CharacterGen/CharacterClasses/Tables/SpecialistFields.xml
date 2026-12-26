@@ -2132,6 +2132,39 @@
     <entry>Transmutation</entry>
   </collection>
   <collection>
+    <name>Stone Giant Elder</name>
+    <entry>Air</entry>
+    <entry>Animal</entry>
+    <entry>Chaos</entry>
+    <entry>Death</entry>
+    <entry>Destruction</entry>
+    <entry>Earth</entry>
+    <entry>Evil</entry>
+    <entry>Fire</entry>
+    <entry>Good</entry>
+    <entry>Healing</entry>
+    <entry>Knowledge</entry>
+    <entry>Law</entry>
+    <entry>Luck</entry>
+    <entry>Magic</entry>
+    <entry>Plant</entry>
+    <entry>Protection</entry>
+    <entry>Strength</entry>
+    <entry>Sun</entry>
+    <entry>Travel</entry>
+    <entry>Trickery</entry>
+    <entry>War</entry>
+    <entry>Water</entry>
+    <entry>Abjuration</entry>
+    <entry>Conjuration</entry>
+    <entry>Divination</entry>
+    <entry>Enchantment</entry>
+    <entry>Evocation</entry>
+    <entry>Illusion</entry>
+    <entry>Necromancy</entry>
+    <entry>Transmutation</entry>
+  </collection>
+  <collection>
     <name>Storm Giant</name>
     <entry>Chaos</entry>
     <entry>Good</entry>

@@ -412,6 +412,22 @@ namespace DnDGen.CharacterGen.Tests.Unit.Abilities
             Assert.That(abilities[AbilityConstants.Strength].Value, Is.EqualTo(3));
         }
 
+        [TestCase(3, 15)]
+        [TestCase(14, 15)]
+        [TestCase(15, 15)]
+        [TestCase(16, 16)]
+        public void StoneGiantEldersHaveCharismaOfAtLeast15(int randomizedCharisma, int expectedCharisma)
+        {
+            //INFO: https://www.d20srd.org/srd/monsters/giant.htm#stoneGiant
+            race.BaseRace = RaceConstants.BaseRaces.StoneGiantElder;
+            abilityPriorities.Clear();
+            randomizedAbilities[AbilityConstants.Charisma].Value = randomizedCharisma;
+
+            var abilities = abilitiesGenerator.GenerateWith(mockAbilitiesRandomizer.Object, characterClass, race);
+            AssertAbilities(abilities);
+            Assert.That(abilities[AbilityConstants.Charisma].Value, Is.EqualTo(expectedCharisma));
+        }
+
         [Test]
         public void SetMinimumAbilityBeforeIncreasingAbilities()
         {

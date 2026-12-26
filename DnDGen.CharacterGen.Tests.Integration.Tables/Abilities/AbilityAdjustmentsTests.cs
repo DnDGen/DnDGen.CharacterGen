@@ -111,6 +111,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Abilities
         [TestCase(RaceConstants.BaseRaces.Scorpionfolk)]
         [TestCase(RaceConstants.BaseRaces.Scrag)]
         [TestCase(RaceConstants.BaseRaces.StoneGiant)]
+        [TestCase(RaceConstants.BaseRaces.StoneGiantElder)]
         [TestCase(RaceConstants.BaseRaces.StormGiant)]
         [TestCase(RaceConstants.BaseRaces.Svirfneblin)]
         [TestCase(RaceConstants.BaseRaces.TallfellowHalfling)]
@@ -778,6 +779,15 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Abilities
                 [AbilityConstants.Wisdom] = -2,
             };
             data[RaceConstants.BaseRaces.StoneGiant] = new()
+            {
+                [AbilityConstants.Charisma] = 0,
+                [AbilityConstants.Constitution] = 8,
+                [AbilityConstants.Dexterity] = 4,
+                [AbilityConstants.Intelligence] = 0,
+                [AbilityConstants.Strength] = 16,
+                [AbilityConstants.Wisdom] = 0,
+            };
+            data[RaceConstants.BaseRaces.StoneGiantElder] = new()
             {
                 [AbilityConstants.Charisma] = 0,
                 [AbilityConstants.Constitution] = 8,

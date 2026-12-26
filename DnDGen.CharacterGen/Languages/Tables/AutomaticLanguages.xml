@@ -352,6 +352,10 @@
     <entry>Giant</entry>
   </collection>
   <collection>
+    <name>Stone Giant Elder</name>
+    <entry>Giant</entry>
+  </collection>
+  <collection>
     <name>Storm Giant</name>
     <entry>Common</entry>
     <entry>Giant</entry>

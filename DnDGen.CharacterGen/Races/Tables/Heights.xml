@@ -302,6 +302,11 @@
     <entry>Female@126</entry>
   </collection>
   <collection>
+    <name>Stone Giant Elder</name>
+    <entry>Male@132</entry>
+    <entry>Female@126</entry>
+  </collection>
+  <collection>
     <name>Storm Giant</name>
     <entry>Male@240</entry>
     <entry>Female@234</entry>

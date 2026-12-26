@@ -66,6 +66,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
         [TestCase(RaceConstants.BaseRaces.Scorpionfolk, "Scorpionfolk")]
         [TestCase(RaceConstants.BaseRaces.Scrag, "Scrag")]
         [TestCase(RaceConstants.BaseRaces.StoneGiant, "Stone Giant")]
+        [TestCase(RaceConstants.BaseRaces.StoneGiantElder, "Stone Giant Elder")]
         [TestCase(RaceConstants.BaseRaces.StormGiant, "Storm Giant")]
         [TestCase(RaceConstants.BaseRaces.Svirfneblin, "Svirfneblin")]
         [TestCase(RaceConstants.BaseRaces.TallfellowHalfling, "Tallfellow Halfling")]

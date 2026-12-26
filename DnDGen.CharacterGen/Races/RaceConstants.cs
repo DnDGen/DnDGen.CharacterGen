@@ -84,6 +84,7 @@
             public const string Scorpionfolk = "Scorpionfolk";
             public const string Scrag = "Scrag";
             public const string StoneGiant = "Stone Giant";
+            public const string StoneGiantElder = "Stone Giant Elder";
             public const string StormGiant = "Storm Giant";
             public const string Svirfneblin = "Svirfneblin";
             public const string TallfellowHalfling = "Tallfellow Halfling";

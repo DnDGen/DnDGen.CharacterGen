@@ -984,6 +984,13 @@
     <entry>Spot</entry>
   </collection>
   <collection>
+    <name>Stone Giant Elder</name>
+    <entry>Climb</entry>
+    <entry>Hide</entry>
+    <entry>Listen</entry>
+    <entry>Spot</entry>
+  </collection>
+  <collection>
     <name>Storm Giant</name>
     <entry>Climb</entry>
     <entry>Concentration</entry>

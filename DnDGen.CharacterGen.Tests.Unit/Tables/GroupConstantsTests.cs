@@ -34,6 +34,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
         [TestCase(GroupConstants.Proficiency, "Proficiency")]
         [TestCase(GroupConstants.SavingThrows, "Saving Throws")]
         [TestCase(GroupConstants.SchoolsOfMagic, "Schools of Magic")]
+        [TestCase(GroupConstants.StoneGiantElderTransmutation, "Stone Giant Elder Transmutation")]
         [TestCase(GroupConstants.Size, "Size")]
         [TestCase(GroupConstants.Skills, "Skills")]
         [TestCase(GroupConstants.Spellcasters, "Spellcasters")]
