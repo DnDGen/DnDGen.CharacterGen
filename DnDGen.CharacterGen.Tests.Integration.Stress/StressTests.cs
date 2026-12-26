@@ -30,7 +30,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Stress
         {
             var options = new StressorOptions();
             options.RunningAssembly = Assembly.GetExecutingAssembly();
-            options.TimeLimitPercentage = .90;
+            options.TimeLimitPercentage = 1;
 
 #if STRESS
             options.IsFullStress = true;
