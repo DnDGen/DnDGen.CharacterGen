@@ -467,6 +467,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
             Assert.That(spellcaster.Magic, Is.Not.Null);
             Assert.That(spellcaster.Magic.Animal, Is.Not.Null);
             Assert.That(spellcaster.Magic.ArcaneSpellFailure, Is.InRange(0, 100));
+            Assert.That(spellcaster.Magic.CasterLevel, Is.Not.Negative, spellcaster.Summary);
 
             Assert.That(spellcaster.Magic.SpellsPerDay, Is.Not.Empty, spellcaster.Class.Summary);
 

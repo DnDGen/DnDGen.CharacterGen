@@ -651,6 +651,7 @@ A character's alignment, class, and race, before anything else is made.
 | `KnownSpells` | `IEnumerable<Spell>` | The spells the character knows |
 | `PreparedSpells` | `IEnumerable<Spell>` | The spells the character has prepared |
 | `ArcaneSpellFailure` | `int` | The chance, as a percentage, that an arcane spell fails because of armor |
+| `CasterLevel` | `int` | The level the character casts spells at: the class level, or half of it for a paladin or ranger from level 4. A rakshasa casts as a level 7 sorcerer on top of that. 0 for a character who can't cast |
 
 #### Spell
 

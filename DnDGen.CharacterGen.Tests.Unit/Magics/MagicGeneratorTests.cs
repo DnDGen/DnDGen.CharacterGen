@@ -69,6 +69,96 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             Assert.That(magic, Is.Not.Null);
         }
 
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(10)]
+        [TestCase(20)]
+        [TestCase(21)]
+        public void GenerateWith_FullSpellcaster_CasterLevelIsClassLevel(int level)
+        {
+            SetUpSpellcasters(characterClass.Name);
+            characterClass.Level = level;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(level));
+        }
+
+        [TestCase(CharacterClassConstants.Paladin, 1, 0)]
+        [TestCase(CharacterClassConstants.Paladin, 3, 0)]
+        [TestCase(CharacterClassConstants.Paladin, 4, 2)]
+        [TestCase(CharacterClassConstants.Paladin, 5, 2)]
+        [TestCase(CharacterClassConstants.Paladin, 6, 3)]
+        [TestCase(CharacterClassConstants.Paladin, 20, 10)]
+        [TestCase(CharacterClassConstants.Ranger, 1, 0)]
+        [TestCase(CharacterClassConstants.Ranger, 3, 0)]
+        [TestCase(CharacterClassConstants.Ranger, 4, 2)]
+        [TestCase(CharacterClassConstants.Ranger, 5, 2)]
+        [TestCase(CharacterClassConstants.Ranger, 6, 3)]
+        [TestCase(CharacterClassConstants.Ranger, 20, 10)]
+        public void GenerateWith_HalfSpellcaster_CasterLevelIsHalfClassLevelFromFourthLevel(string className, int level, int casterLevel)
+        {
+            SetUpSpellcasters(className);
+            characterClass.Name = className;
+            characterClass.Level = level;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(casterLevel));
+        }
+
+        [Test]
+        public void GenerateWith_NonSpellcaster_HasNoCasterLevel()
+        {
+            SetUpSpellcasters("other class");
+            characterClass.Level = 10;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.Zero);
+        }
+
+        [TestCase(1, 8)]
+        [TestCase(13, 20)]
+        public void GenerateWith_RakshasaSorcerer_CasterLevelStacksWithRakshasaLevels(int level, int casterLevel)
+        {
+            SetUpSpellcasters(CharacterClassConstants.Sorcerer);
+            race.BaseRace = RaceConstants.BaseRaces.Rakshasa;
+            characterClass.Name = CharacterClassConstants.Sorcerer;
+            characterClass.Level = level;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(casterLevel));
+        }
+
+        [TestCase(1, 7)]
+        [TestCase(7, 7)]
+        [TestCase(8, 8)]
+        public void GenerateWith_RakshasaOfAnotherSpellcasterClass_CasterLevelIsTheHigherOfTheTwo(int level, int casterLevel)
+        {
+            SetUpSpellcasters(characterClass.Name);
+            race.BaseRace = RaceConstants.BaseRaces.Rakshasa;
+            characterClass.Level = level;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(casterLevel));
+        }
+
+        [Test]
+        public void GenerateWith_RakshasaNonSpellcaster_CasterLevelIsRakshasaLevels()
+        {
+            SetUpSpellcasters("other class");
+            race.BaseRace = RaceConstants.BaseRaces.Rakshasa;
+            characterClass.Level = 10;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(7));
+        }
+
+        private void SetUpSpellcasters(params string[] classNames)
+        {
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.Spellcasters))
+                .Returns(classNames);
+        }
+
         [Test]
         public void GenerateSpells()
         {

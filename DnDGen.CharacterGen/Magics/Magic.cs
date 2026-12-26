@@ -10,6 +10,7 @@ namespace DnDGen.CharacterGen.Magics
         public IEnumerable<Spell> KnownSpells { get; set; }
         public IEnumerable<Spell> PreparedSpells { get; set; }
         public int ArcaneSpellFailure { get; set; }
+        public int CasterLevel { get; set; }
 
         public Magic()
         {

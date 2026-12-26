@@ -16,6 +16,8 @@ namespace DnDGen.CharacterGen.Magics
 {
     internal class MagicGenerator : IMagicGenerator
     {
+        private const int RakshasaSorcererLevels = 7;
+
         private readonly ISpellsGenerator spellsGenerator;
         private readonly IAnimalGenerator animalGenerator;
         private readonly ICollectionSelector collectionsSelector;
@@ -53,7 +55,7 @@ namespace DnDGen.CharacterGen.Magics
                 var adjustedClass = new CharacterClass
                 {
                     Name = characterClass.Name,
-                    Level = characterClass.Level + 7,
+                    Level = characterClass.Level + RakshasaSorcererLevels,
                     ProhibitedFields = characterClass.ProhibitedFields,
                     SpecialistFields = characterClass.SpecialistFields
                 };
@@ -65,7 +67,7 @@ namespace DnDGen.CharacterGen.Magics
                 var adjustedClass = new CharacterClass
                 {
                     Name = CharacterClassConstants.Sorcerer,
-                    Level = 7
+                    Level = RakshasaSorcererLevels
                 };
 
                 var rakshasaMagic = new Magic();
@@ -75,6 +77,7 @@ namespace DnDGen.CharacterGen.Magics
                 magic.KnownSpells = CombineSpellLists(magic.KnownSpells, rakshasaMagic.KnownSpells);
             }
 
+            magic.CasterLevel = GetCasterLevel(characterClass, race);
             magic.Animal = animalGenerator.GenerateFrom(alignment, characterClass, race, feats);
 
             if (equipment.Armor == null && equipment.OffHand == null)
@@ -93,6 +96,33 @@ namespace DnDGen.CharacterGen.Magics
                 magic.ArcaneSpellFailure += GetArcaneSpellFailure(equipment.OffHand);
 
             return magic;
+        }
+
+        private int GetCasterLevel(CharacterClass characterClass, Race race)
+        {
+            var classCasterLevel = GetClassCasterLevel(characterClass);
+            if (race.BaseRace != RaceConstants.BaseRaces.Rakshasa)
+                return classCasterLevel;
+
+            if (characterClass.Name == CharacterClassConstants.Sorcerer)
+                return classCasterLevel + RakshasaSorcererLevels;
+
+            return Math.Max(classCasterLevel, RakshasaSorcererLevels);
+        }
+
+        private int GetClassCasterLevel(CharacterClass characterClass)
+        {
+            var spellcasters = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.Spellcasters);
+            if (!spellcasters.Contains(characterClass.Name))
+                return 0;
+
+            if (characterClass.Name != CharacterClassConstants.Paladin && characterClass.Name != CharacterClassConstants.Ranger)
+                return characterClass.Level;
+
+            if (characterClass.Level < 4)
+                return 0;
+
+            return characterClass.Level / 2;
         }
 
         private IEnumerable<Spell> CombineSpellLists(IEnumerable<Spell> first, IEnumerable<Spell> second)
