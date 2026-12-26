@@ -16,6 +16,19 @@ namespace DnDGen.CharacterGen.Feats
         private const string TurnedUndead = "Undead";
         private const string RebukedUndead = "Rebuke undead";
 
+        private static readonly Dictionary<string, int> RequiredPerformRanks = new()
+        {
+            [FeatConstants.Countersong] = 3,
+            [FeatConstants.Fascinate] = 3,
+            [FeatConstants.InspireCourage] = 3,
+            [FeatConstants.InspireCompetence] = 6,
+            [FeatConstants.Suggestion] = 9,
+            [FeatConstants.InspireGreatness] = 12,
+            [FeatConstants.SongOfFreedom] = 15,
+            [FeatConstants.InspireHeroics] = 18,
+            [FeatConstants.MassSuggestion] = 21,
+        };
+
         private readonly ICollectionDataSelector<CharacterClassFeatDataSelection> classFeatDataSelector;
         private readonly IFeatFocusGenerator featFocusGenerator;
         private readonly ICollectionSelector collectionsSelector;
@@ -61,6 +74,9 @@ namespace DnDGen.CharacterGen.Feats
                 if (classFeatSelection.RequirementsMet(characterClass, race, earnedFeat) == false)
                     continue;
 
+                if (HasPerformRanksFor(classFeatSelection.Feat, skills) == false)
+                    continue;
+
                 var focus = classFeatSelection.FocusType;
 
                 if (classFeatSelection.AllowFocusOfAll)
@@ -75,6 +91,15 @@ namespace DnDGen.CharacterGen.Feats
             }
 
             return classFeats;
+        }
+
+        private static bool HasPerformRanksFor(string feat, IEnumerable<Skill> skills)
+        {
+            if (!RequiredPerformRanks.TryGetValue(feat, out var requiredRanks))
+                return true;
+
+            var performSkills = skills.Where(s => s.Name == SkillConstants.Perform);
+            return performSkills.Any(s => s.EffectiveRanks >= requiredRanks);
         }
 
         private Feat BuildFeatFrom(CharacterClassFeatDataSelection selection, string focus, IEnumerable<Feat> earnedFeat, Dictionary<string, Ability> stats, CharacterClass characterClass, IEnumerable<Skill> skills)

@@ -92,6 +92,50 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
                 .Returns("Undead");
         }
 
+        //INFO: Source: SRD 3.5, Bard, Bardic Music (https://www.d20srd.org/srd/classes/bard.htm), for the Perform ranks each ability needs.
+        [TestCase(FeatConstants.Countersong, 3)]
+        [TestCase(FeatConstants.Fascinate, 3)]
+        [TestCase(FeatConstants.InspireCourage, 3)]
+        [TestCase(FeatConstants.InspireCompetence, 6)]
+        [TestCase(FeatConstants.Suggestion, 9)]
+        [TestCase(FeatConstants.InspireGreatness, 12)]
+        [TestCase(FeatConstants.SongOfFreedom, 15)]
+        [TestCase(FeatConstants.InspireHeroics, 18)]
+        [TestCase(FeatConstants.MassSuggestion, 21)]
+        public void GenerateWith_BardicMusicAbility_RequiresRanksInOnePerformSkill(string feat, int requiredRanks)
+        {
+            AddClassFeat(characterClass.Name, feat);
+            AddPerformSkill("focus 1", requiredRanks - 1);
+
+            var tooFewRanks = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
+            Assert.That(tooFewRanks, Is.Empty);
+
+            AddPerformSkill("focus 2", requiredRanks);
+
+            var enoughRanks = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
+            var names = enoughRanks.Select(f => f.Name);
+            Assert.That(names, Is.EqualTo(new[] { feat }));
+        }
+
+        [Test]
+        public void GenerateWith_NoPerformSkill_KeepsFeatsThatNeedNoRanks()
+        {
+            AddClassFeat(characterClass.Name, FeatConstants.BardicMusic);
+            AddClassFeat(characterClass.Name, FeatConstants.Countersong);
+
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
+            var names = feats.Select(f => f.Name);
+            Assert.That(names, Is.EqualTo(new[] { FeatConstants.BardicMusic }));
+        }
+
+        private void AddPerformSkill(string focus, int ranks)
+        {
+            var skill = new Skill(SkillConstants.Perform, stats[AbilityConstants.Intelligence], 30, focus);
+            skill.ClassSkill = true;
+            skill.Ranks = ranks;
+            skills.Add(skill);
+        }
+
         [Test]
         public void GetClassFeatsForClass()
         {
