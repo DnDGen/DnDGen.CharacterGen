@@ -35,15 +35,19 @@ No additions.
   the consumer's kernel or CharacterGen's own. NUnit, with Moq for test doubles and DnDGen.Stress
   for the stress tests.
 - **Versioning and release**: A NuGet package, versioned and released as the DnDGen constitution
-  describes. MAJOR also covers changing a table so that a race, class, feat, skill, spell, or
-  leadership result can no longer be generated or has a different value, and raising the minimum
-  .NET, Ninject, DnDGen.Infrastructure, DnDGen.RollGen, or DnDGen.TreasureGen major version.
-  Ninject and the DnDGen dependencies are MAJOR because consumers load CharacterGen into their own
-  kernel. `.github/workflows/build.yml` checks every pull request with the DnDGen organisation's
-  shared `nuget-build.yml`: it builds and runs the unit, IoC, tables, integration, and stress tests
-  in that order (the stress tests in the `Stress` configuration) with code coverage, merges their
-  coverage reports into one, and fails if `<Version>` isn't greater than the latest release's, or
-  if the merged coverage is lower than the latest release's coverage report. On every push to
+  describes. The tables are internal, so changing one is never MAJOR by itself: only the public
+  surface it feeds counts. MAJOR also covers changing a public constant's value so that it means
+  something else (correcting a spelling is a PATCH), changing whether a model member is null or
+  empty by default, and raising the minimum target framework (such as `net10.0` to `net11.0`) or
+  the major version of Ninject, DnDGen.Infrastructure, DnDGen.RollGen, or DnDGen.TreasureGen,
+  because consumers load CharacterGen into their own kernel and must move to the same versions.
+  Updating a dependency within its major version is a PATCH. A table change is a PATCH, or a MINOR
+  when it comes with a new public constant. `.github/workflows/build.yml` checks every pull request
+  with the DnDGen organisation's shared `nuget-build.yml`: it builds and runs the unit, IoC,
+  tables, integration, and stress tests in that order (the stress tests in the `Stress`
+  configuration) with code coverage, merges their coverage reports into one, and fails if
+  `<Version>` isn't greater than the latest release's, or if the merged coverage is lower than the
+  latest release's coverage report. On every push to
   `main`, `.github/workflows/release.yml` runs the same check, publishes to NuGet.org with Trusted
   Publishing using the shared `nuget-publish` action, then the shared `nuget-release.yml` creates a
   GitHub release, tagged with `<Version>`, with the package and merged coverage report attached.
@@ -63,4 +67,4 @@ No additions.
 This repository follows the DnDGen constitution's Governance. The additions in this file are
 amended by pull request to this repository and versioned the same way.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-30 | **Last Amended**: 2026-11-30
+**Version**: 1.1.0 | **Ratified**: 2026-11-30 | **Last Amended**: 2026-12-26

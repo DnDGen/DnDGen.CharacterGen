@@ -4,14 +4,14 @@
     <Authors>Karl M. Speer</Authors>
     <Company>DnDGen</Company>
     <Product>CharacterGen</Product>
-    <Version>17.0.3</Version>
-    <PackageReleaseNotes>Fix theme song: sample the Rogante Marendor main theme properly</PackageReleaseNotes>
+    <Version>17.0.4</Version>
+    <PackageReleaseNotes>License the package as MIT, matching LICENSE.md</PackageReleaseNotes>
     <Description>This generates characters and NPCs for the Dungeons and Dragons 3.5 system. One can generate random characters or set various randomizers.</Description>
     <PackageProjectUrl>https://github.com/DnDGen/DnDGen.CharacterGen</PackageProjectUrl>
     <RepositoryUrl>https://github.com/DnDGen/DnDGen.CharacterGen</RepositoryUrl>
     <PackageTags>character npc generator dice dungeons dragons d20 dnd 3.5 gen</PackageTags>
 	  <PackageIcon>avatar-128.png</PackageIcon>
-    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 	  <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
