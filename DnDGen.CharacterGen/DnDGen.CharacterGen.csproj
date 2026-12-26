@@ -4,8 +4,8 @@
     <Authors>Karl M. Speer</Authors>
     <Company>DnDGen</Company>
     <Product>CharacterGen</Product>
-    <Version>17.0.4</Version>
-    <PackageReleaseNotes>License the package as MIT, matching LICENSE.md</PackageReleaseNotes>
+    <Version>17.1.0</Version>
+    <PackageReleaseNotes>Add Magic.CasterLevel, and CharacterClass.ExperiencePoints and NextLevelExperiencePoints</PackageReleaseNotes>
     <Description>This generates characters and NPCs for the Dungeons and Dragons 3.5 system. One can generate random characters or set various randomizers.</Description>
     <PackageProjectUrl>https://github.com/DnDGen/DnDGen.CharacterGen</PackageProjectUrl>
     <RepositoryUrl>https://github.com/DnDGen/DnDGen.CharacterGen</RepositoryUrl>
