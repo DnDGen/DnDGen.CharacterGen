@@ -67,10 +67,35 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
                 .Returns(sumMock.Object);
         }
 
+        [TestCase(0, 9266)]
+        [TestCase(2, 9268)]
+        [TestCase(-3, 9263)]
+        [TestCase(-9265, 1)]
+        [TestCase(-10000, 1)]
+        public void GenerateWith_MaxFirstHitDieAtFirstLevel_HitPointsAreTheFullDie(int bonus, int expected)
+        {
+            characterClass.Level = 1;
+
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, bonus, race, feats, true);
+            Assert.That(hitPoints, Is.EqualTo(expected));
+        }
+
+        [TestCase(2, 1)]
+        [TestCase(3, 2)]
+        [TestCase(11, 10)]
+        public void GenerateWith_MaxFirstHitDie_OnlyLaterLevelsAreRolled(int level, int rolledLevels)
+        {
+            characterClass.Level = level;
+            SetUpRoll(rolledLevels, 9266, 600);
+
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, 0, race, feats, true);
+            Assert.That(hitPoints, Is.EqualTo(9866));
+        }
+
         [Test]
         public void GetHitDieFromAdjustments()
         {
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(42));
         }
 
@@ -80,7 +105,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             characterClass.Level = 600;
             SetUpRoll(600, 9266, 90210);
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(90210));
         }
 
@@ -91,7 +116,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             constitutionBonus = 5;
             SetUpRoll(2, 9266, 90210, 42);
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(90262));
             mockDice.Verify(d => d.Roll(2).d(9266).Plus(10).AsSum<int>(), Times.Once);
             mockDice.Verify(d => d.Roll(2).d(9266).AsIndividualRolls<int>(), Times.Never);
@@ -104,7 +129,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             constitutionBonus = int.MinValue;
             SetUpRoll(5, 9266, 90210, 42, 600, 1337, 1234);
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(5));
             mockDice.Verify(d => d.Roll(5).d(9266).Plus(It.IsAny<int>()).AsSum<int>(), Times.Never);
             mockDice.Verify(d => d.Roll(5).d(9266).AsIndividualRolls<int>(), Times.Once);
@@ -128,7 +153,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
                 .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()))
                 .Returns((string _, string _, string baseRace) => TypesAndAmounts.Build(monsterHitDice[baseRace]));
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(90252));
             mockTypeAndAmountSelector.Verify(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, It.IsAny<string>()), Times.Never);
         }
@@ -153,7 +178,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
 
             SetUpRoll(3, 8, 600, 1337, 1234);
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(93423));
         }
 
@@ -177,7 +202,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
 
             SetUpRoll(0, 8, 600, 1337, 1234);
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(90252));
         }
 
@@ -202,7 +227,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
 
             SetUpRoll(3, 8, 600, 1337, 1234);
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(93448));
         }
 
@@ -227,7 +252,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
 
             SetUpRoll(3, 8, 600, 1337, 1234);
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(5));
         }
 
@@ -253,7 +278,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             SetUpRoll(3, 10, 2345, 3456, 4567);
             SetUpRoll(3, 8, 600, 1337, 1234);
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(100620));
             mockDice.Verify(d => d.Roll(It.IsAny<int>()).d(8), Times.Never);
             mockDice.Verify(d => d.Roll(3).d(10), Times.Once);
@@ -286,7 +311,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             SetUpRoll(3, 10, 2345, 3456, 4567);
             SetUpRoll(3, 8, 600, 1337, 1234);
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(110609));
             mockDice.Verify(d => d.Roll(It.IsAny<int>()).d(8), Times.Never);
             mockDice.Verify(d => d.Roll(It.IsAny<int>()).d(10), Times.Never);
@@ -324,7 +349,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             SetUpRoll(5, 10, 666, 666);
             SetUpRoll(5, 8, 666, 666);
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(102719));
             mockDice.Verify(d => d.Roll(It.IsAny<int>()).d(8), Times.Never);
             mockDice.Verify(d => d.Roll(It.IsAny<int>()).d(10), Times.Never);
@@ -343,7 +368,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.MetaraceGroups, GroupConstants.Undead))
                 .Returns(["undead", "other undead"]);
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(90252));
             mockDice.Verify(d => d.Roll(It.IsAny<int>()).d(8), Times.Never);
             mockDice.Verify(d => d.Roll(It.IsAny<int>()).d(10), Times.Never);
@@ -363,7 +388,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.MetaraceGroups, GroupConstants.Undead))
                 .Returns(["undead", "other undead"]);
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(90252));
             mockDice.Verify(d => d.Roll(It.IsAny<int>()).d(8), Times.Never);
             mockDice.Verify(d => d.Roll(It.IsAny<int>()).d(10), Times.Never);
@@ -376,7 +401,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
         {
             feats.Add(new Feat { Name = FeatConstants.Toughness, Power = 3 });
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(45));
         }
 
@@ -386,7 +411,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             feats.Add(new Feat { Name = FeatConstants.Toughness, Power = 3 });
             feats.Add(new Feat { Name = FeatConstants.Toughness, Power = 3 });
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(48));
         }
 
@@ -398,7 +423,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
 
             SetUpRoll(3, 9266, 1, 2, 4);
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(4));
             mockDice.Verify(d => d.Roll(3).d(9266).Plus(It.IsAny<int>()).AsSum<int>(), Times.Never);
             mockDice.Verify(d => d.Roll(3).d(9266).AsIndividualRolls<int>(), Times.Once);
@@ -425,7 +450,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
 
             SetUpRoll(3, 8, 1, 2, 4);
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(90252));
             mockDice.Verify(d => d.Roll(3).d(8).Plus(It.IsAny<int>()).AsSum<int>(), Times.Never);
             mockDice.Verify(d => d.Roll(3).d(8).AsIndividualRolls<int>(), Times.Once);
@@ -458,7 +483,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             mockRacePartialRoll.Setup(r => r.d(12).AsIndividualRolls<int>()).Returns(new[] { 1, 3, 8 });
             mockDice.Setup(d => d.Roll(3)).Returns(mockRacePartialRoll.Object);
 
-            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats);
+            var hitPoints = hitPointsGenerator.GenerateWith(characterClass, constitutionBonus, race, feats, false);
             Assert.That(hitPoints, Is.EqualTo(21));
         }
     }

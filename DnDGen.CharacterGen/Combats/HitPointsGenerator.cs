@@ -24,9 +24,9 @@ namespace DnDGen.CharacterGen.Combats
             this.collectionsSelector = collectionsSelector;
         }
 
-        public int GenerateWith(CharacterClass characterClass, int constitutionBonus, Race race, IEnumerable<Feat> feats)
+        public int GenerateWith(CharacterClass characterClass, int constitutionBonus, Race race, IEnumerable<Feat> feats, bool maxFirstHitDie)
         {
-            var hitPoints = GetClassHitPoints(characterClass, constitutionBonus, race);
+            var hitPoints = GetClassHitPoints(characterClass, constitutionBonus, race, maxFirstHitDie);
 
             var toughness = feats.Where(f => f.Name == FeatConstants.Toughness);
             hitPoints += toughness.Sum(f => f.Power);
@@ -39,14 +39,27 @@ namespace DnDGen.CharacterGen.Combats
             return hitPoints + monsterHitPoints;
         }
 
-        private int GetClassHitPoints(CharacterClass characterClass, int constitutionBonus, Race race)
+        private int GetClassHitPoints(CharacterClass characterClass, int constitutionBonus, Race race, bool maxFirstHitDie)
         {
             var undead = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.MetaraceGroups, GroupConstants.Undead);
             if (undead.Contains(race.Metarace))
-                return RollHitPoints(characterClass.Level, 12, constitutionBonus);
+                return GetHitPointsForLevels(characterClass.Level, 12, constitutionBonus, maxFirstHitDie);
 
             var hitDice = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.ClassHitDice, characterClass.Name).Amount;
-            return RollHitPoints(characterClass.Level, hitDice, constitutionBonus);
+            return GetHitPointsForLevels(characterClass.Level, hitDice, constitutionBonus, maxFirstHitDie);
+        }
+
+        private int GetHitPointsForLevels(int levels, int die, int constitutionBonus, bool maxFirstHitDie)
+        {
+            if (!maxFirstHitDie)
+                return RollHitPoints(levels, die, constitutionBonus);
+
+            var firstLevelHitPoints = Math.Max(die + constitutionBonus, 1);
+            if (levels == 1)
+                return firstLevelHitPoints;
+
+            var laterHitPoints = RollHitPoints(levels - 1, die, constitutionBonus);
+            return firstLevelHitPoints + laterHitPoints;
         }
 
         private int GetAdditionalMonsterHitDice(Race race, int constitutionBonus)

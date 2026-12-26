@@ -184,6 +184,7 @@ Generates characters. Throws an `IncompatibleRandomizersException` when the rand
 | Method | Returns |
 | --- | --- |
 | `GenerateWith(IAlignmentRandomizer alignmentRandomizer, IClassNameRandomizer classNameRandomizer, ILevelRandomizer levelRandomizer, RaceRandomizer baseRaceRandomizer, RaceRandomizer metaraceRandomizer, IAbilitiesRandomizer statsRandomizer)` | A complete `Character`, with the choices made by the randomizers |
+| `GenerateWith(IAlignmentRandomizer alignmentRandomizer, IClassNameRandomizer classNameRandomizer, ILevelRandomizer levelRandomizer, RaceRandomizer baseRaceRandomizer, RaceRandomizer metaraceRandomizer, IAbilitiesRandomizer statsRandomizer, bool maxFirstHitDie)` | The same, with the first class level's hit die at its maximum when `maxFirstHitDie` is true |
 | `GeneratePrototypeWith(IAlignmentRandomizer alignmentRandomizer, IClassNameRandomizer classNameRandomizer, ILevelRandomizer levelRandomizer, RaceRandomizer baseRaceRandomizer, RaceRandomizer metaraceRandomizer)` | Only the alignment, class, and race, as a `CharacterPrototype` |
 
 #### ILeadershipGenerator

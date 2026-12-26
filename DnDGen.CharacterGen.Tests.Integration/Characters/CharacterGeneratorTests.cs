@@ -98,6 +98,32 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
         }
 
         [Test]
+        public void GenerateWith_MaxFirstHitDieForFirstLevelFighter_HasFullHitDie()
+        {
+            var setClassNameRandomizer = GetNewInstanceOf<ISetClassNameRandomizer>();
+            var setLevelRandomizer = GetNewInstanceOf<ISetLevelRandomizer>();
+            var setBaseRaceRandomizer = GetNewInstanceOf<ISetBaseRaceRandomizer>();
+            var noMetaraceRandomizer = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.NoMeta);
+
+            setClassNameRandomizer.SetClassName = CharacterClassConstants.Fighter;
+            setLevelRandomizer.SetLevel = 1;
+            setBaseRaceRandomizer.SetBaseRace = RaceConstants.BaseRaces.Human;
+
+            var character = characterGenerator.GenerateWith(
+                alignmentRandomizer,
+                setClassNameRandomizer,
+                setLevelRandomizer,
+                setBaseRaceRandomizer,
+                noMetaraceRandomizer,
+                abilitiesRandomizer,
+                true);
+
+            var toughness = character.Feats.All.Where(f => f.Name == FeatConstants.Toughness).Sum(f => f.Power);
+            var fullHitDie = Math.Max(10 + character.Abilities[AbilityConstants.Constitution].Bonus, 1);
+            Assert.That(character.Combat.HitPoints, Is.EqualTo(fullHitDie + toughness), character.Summary);
+        }
+
+        [Test]
         public void BUG_GenerateWith_ReturnsCharacter_WithoutMetarace()
         {
             //INFO: will try 2 times to see if we get a character without metarace. Should happen at least once, if not more than once

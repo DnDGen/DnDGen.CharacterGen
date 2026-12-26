@@ -9,7 +9,7 @@ namespace DnDGen.CharacterGen.Combats
 {
     internal interface ICombatGenerator
     {
-        Combat GenerateWith(BaseAttack baseAttack, CharacterClass characterClass, Race race, IEnumerable<Feat> feats, Dictionary<string, Ability> abilities, Equipment equipment);
+        Combat GenerateWith(BaseAttack baseAttack, CharacterClass characterClass, Race race, IEnumerable<Feat> feats, Dictionary<string, Ability> abilities, Equipment equipment, bool maxFirstHitDie);
         BaseAttack GenerateBaseAttackWith(CharacterClass characterClass, Race race, Dictionary<string, Ability> abilities);
     }
 }

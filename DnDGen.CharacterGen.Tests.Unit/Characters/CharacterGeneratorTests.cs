@@ -252,7 +252,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Characters
                     It.IsAny<Race>(),
                     It.IsAny<IEnumerable<Feat>>(),
                     It.IsAny<Dictionary<string, Ability>>(),
-                    It.IsAny<Equipment>()))
+                    It.IsAny<Equipment>(),
+                    It.IsAny<bool>()))
                 .Returns(() => new Combat());
             mockMagicGenerator
                 .Setup(g => g.GenerateWith(
@@ -293,7 +294,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Characters
             mockFeatsGenerator.Setup(g => g.GenerateWith(alignment, characterClass, race, abilities, skills, baseAttack)).Returns(featCollections);
 
             mockTreasureGenerator.Setup(g => g.GenerateWith(featCollections, characterClass, race)).Returns(equipment);
-            mockCombatGenerator.Setup(g => g.GenerateWith(baseAttack, characterClass, race, It.IsAny<IEnumerable<Feat>>(), abilities, equipment)).Returns(combat);
+            mockCombatGenerator.Setup(g => g.GenerateWith(baseAttack, characterClass, race, It.IsAny<IEnumerable<Feat>>(), abilities, equipment, false)).Returns(combat);
             mockMagicGenerator.Setup(g => g.GenerateWith(alignment, characterClass, race, abilities, It.IsAny<IEnumerable<Feat>>(), equipment)).Returns(magic);
         }
 
@@ -310,6 +311,23 @@ namespace DnDGen.CharacterGen.Tests.Unit.Characters
                 .Returns(false);
 
             Assert.That(() => GenerateCharacter(), Throws.InstanceOf<IncompatibleRandomizersException>());
+        }
+
+        [Test]
+        public void GenerateWith_MaxFirstHitDie_CombatIsGeneratedWithIt()
+        {
+            var maxedCombat = new Combat();
+            mockCombatGenerator.Setup(g => g.GenerateWith(baseAttack, characterClass, race, It.IsAny<IEnumerable<Feat>>(), abilities, equipment, true)).Returns(maxedCombat);
+
+            var character = characterGenerator.GenerateWith(
+                mockAlignmentRandomizer.Object,
+                mockClassNameRandomizer.Object,
+                mockLevelRandomizer.Object,
+                mockBaseRaceRandomizer.Object,
+                mockMetaraceRandomizer.Object,
+                mockAbilitiesRandomizer.Object,
+                true);
+            Assert.That(character.Combat, Is.SameAs(maxedCombat));
         }
 
         private Character GenerateCharacter()
@@ -401,7 +419,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Characters
             mockFeatsGenerator.Setup(g => g.GenerateWith(alignment, otherClass, race, abilities, skills, baseAttack)).Returns(featCollections);
 
             mockTreasureGenerator.Setup(g => g.GenerateWith(featCollections, otherClass, race)).Returns(equipment);
-            mockCombatGenerator.Setup(g => g.GenerateWith(baseAttack, otherClass, race, It.IsAny<IEnumerable<Feat>>(), abilities, equipment)).Returns(combat);
+            mockCombatGenerator.Setup(g => g.GenerateWith(baseAttack, otherClass, race, It.IsAny<IEnumerable<Feat>>(), abilities, equipment, false)).Returns(combat);
             mockMagicGenerator.Setup(g => g.GenerateWith(alignment, otherClass, race, abilities, It.IsAny<IEnumerable<Feat>>(), equipment)).Returns(magic);
 
             var character = GenerateCharacter();
@@ -450,7 +468,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Characters
             mockFeatsGenerator.Setup(g => g.GenerateWith(alignment, characterClass, otherRace, abilities, skills, baseAttack)).Returns(featCollections);
 
             mockTreasureGenerator.Setup(g => g.GenerateWith(featCollections, characterClass, otherRace)).Returns(equipment);
-            mockCombatGenerator.Setup(g => g.GenerateWith(baseAttack, characterClass, otherRace, It.IsAny<IEnumerable<Feat>>(), abilities, equipment)).Returns(combat);
+            mockCombatGenerator.Setup(g => g.GenerateWith(baseAttack, characterClass, otherRace, It.IsAny<IEnumerable<Feat>>(), abilities, equipment, false)).Returns(combat);
             mockMagicGenerator.Setup(g => g.GenerateWith(alignment, characterClass, otherRace, abilities, It.IsAny<IEnumerable<Feat>>(), equipment)).Returns(magic);
 
             var character = GenerateCharacter();
@@ -493,7 +511,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Characters
             mockFeatsGenerator.Setup(g => g.GenerateWith(alignment, characterClass, otherRace, abilities, skills, baseAttack)).Returns(featCollections);
 
             mockTreasureGenerator.Setup(g => g.GenerateWith(featCollections, characterClass, otherRace)).Returns(equipment);
-            mockCombatGenerator.Setup(g => g.GenerateWith(baseAttack, characterClass, otherRace, It.IsAny<IEnumerable<Feat>>(), abilities, equipment)).Returns(combat);
+            mockCombatGenerator.Setup(g => g.GenerateWith(baseAttack, characterClass, otherRace, It.IsAny<IEnumerable<Feat>>(), abilities, equipment, false)).Returns(combat);
             mockMagicGenerator.Setup(g => g.GenerateWith(alignment, characterClass, otherRace, abilities, It.IsAny<IEnumerable<Feat>>(), equipment)).Returns(magic);
 
             var character = GenerateCharacter();
@@ -526,7 +544,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Characters
             mockFeatsGenerator.Setup(g => g.GenerateWith(alignment, characterClass, otherRace, abilities, skills, baseAttack)).Returns(featCollections);
 
             mockTreasureGenerator.Setup(g => g.GenerateWith(featCollections, characterClass, otherRace)).Returns(equipment);
-            mockCombatGenerator.Setup(g => g.GenerateWith(baseAttack, characterClass, otherRace, It.IsAny<IEnumerable<Feat>>(), abilities, equipment)).Returns(combat);
+            mockCombatGenerator.Setup(g => g.GenerateWith(baseAttack, characterClass, otherRace, It.IsAny<IEnumerable<Feat>>(), abilities, equipment, false)).Returns(combat);
             mockMagicGenerator.Setup(g => g.GenerateWith(alignment, characterClass, otherRace, abilities, It.IsAny<IEnumerable<Feat>>(), equipment)).Returns(magic);
 
             var character = GenerateCharacter();
