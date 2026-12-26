@@ -1,4 +1,5 @@
 ﻿using DnDGen.CharacterGen.Abilities;
+using DnDGen.CharacterGen.Alignments;
 using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Selectors.Selections;
@@ -12,6 +13,9 @@ namespace DnDGen.CharacterGen.Feats
 {
     internal class ClassFeatsGenerator : IClassFeatsGenerator
     {
+        private const string TurnedUndead = "Undead";
+        private const string RebukedUndead = "Rebuke undead";
+
         private readonly ICollectionDataSelector<CharacterClassFeatDataSelection> classFeatDataSelector;
         private readonly IFeatFocusGenerator featFocusGenerator;
         private readonly ICollectionSelector collectionsSelector;
@@ -23,7 +27,7 @@ namespace DnDGen.CharacterGen.Feats
             this.collectionsSelector = collectionsSelector;
         }
 
-        public IEnumerable<Feat> GenerateWith(CharacterClass characterClass, Race race, Dictionary<string, Ability> abilities, IEnumerable<Feat> racialFeats, IEnumerable<Skill> skills)
+        public IEnumerable<Feat> GenerateWith(Alignment alignment, CharacterClass characterClass, Race race, Dictionary<string, Ability> abilities, IEnumerable<Feat> racialFeats, IEnumerable<Skill> skills)
         {
             var characterClassFeatSelections = classFeatDataSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassFeatData, characterClass.Name);
             var classFeats = GetClassFeats(characterClassFeatSelections, race, racialFeats, abilities, characterClass, skills);
@@ -41,6 +45,9 @@ namespace DnDGen.CharacterGen.Feats
 
             if (characterClass.Name == CharacterClassConstants.Ranger)
                 return ImproveFavoredEnemyStrength(classFeats);
+
+            if (characterClass.Name == CharacterClassConstants.Cleric)
+                return SetSpontaneousCasting(classFeats, alignment);
 
             return classFeats;
         }
@@ -88,6 +95,37 @@ namespace DnDGen.CharacterGen.Feats
                 feat.Frequency.Quantity = 0;
 
             return feat;
+        }
+
+        private IEnumerable<Feat> SetSpontaneousCasting(IEnumerable<Feat> classFeats, Alignment alignment)
+        {
+            var spells = GetSpontaneousSpells(alignment);
+            var spontaneousCasting = classFeats.Where(f => f.Name == FeatConstants.SpontaneousCasting);
+
+            foreach (var feat in spontaneousCasting)
+                feat.Foci = [spells];
+
+            if (spells != FeatConstants.Foci.InflictSpells)
+                return classFeats;
+
+            var turnUndead = classFeats.Where(f => f.Name == FeatConstants.Turn && f.Foci.Contains(TurnedUndead));
+
+            foreach (var feat in turnUndead)
+                feat.Foci = [RebukedUndead];
+
+            return classFeats;
+        }
+
+        private string GetSpontaneousSpells(Alignment alignment)
+        {
+            if (alignment.Goodness == AlignmentConstants.Good)
+                return FeatConstants.Foci.CureSpells;
+
+            if (alignment.Goodness == AlignmentConstants.Evil)
+                return FeatConstants.Foci.InflictSpells;
+
+            var options = new[] { FeatConstants.Foci.CureSpells, FeatConstants.Foci.InflictSpells };
+            return collectionsSelector.SelectRandomFrom(options);
         }
 
         private IEnumerable<Feat> ImproveFavoredEnemyStrength(IEnumerable<Feat> classFeats)

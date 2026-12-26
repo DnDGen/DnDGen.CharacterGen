@@ -290,7 +290,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Characters
             mockSkillsGenerator.Setup(g => g.UpdateSkillsFromFeats(skills, It.IsAny<IEnumerable<Feat>>())).Returns(skills);
             mockSkillsGenerator.Setup(g => g.UpdateSkillsFromEquipment(skills, equipment)).Returns(skills);
             mockCombatGenerator.Setup(g => g.GenerateBaseAttackWith(characterClass, race, abilities)).Returns(baseAttack);
-            mockFeatsGenerator.Setup(g => g.GenerateWith(characterClass, race, abilities, skills, baseAttack)).Returns(featCollections);
+            mockFeatsGenerator.Setup(g => g.GenerateWith(alignment, characterClass, race, abilities, skills, baseAttack)).Returns(featCollections);
 
             mockTreasureGenerator.Setup(g => g.GenerateWith(featCollections, characterClass, race)).Returns(equipment);
             mockCombatGenerator.Setup(g => g.GenerateWith(baseAttack, characterClass, race, It.IsAny<IEnumerable<Feat>>(), abilities, equipment)).Returns(combat);
@@ -348,6 +348,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Characters
                 .Setup(g => g.GeneratePrototypes(otherAlignmentPrototype, expectedCharacterClassPrototype, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object))
                 .Returns([expectedRacePrototype, new RacePrototype { BaseRace = "other race" }]);
             mockRaceGenerator.Setup(g => g.GenerateWith(otherAlignment, characterClass, expectedRacePrototype)).Returns(race);
+            mockFeatsGenerator.Setup(g => g.GenerateWith(otherAlignment, characterClass, race, abilities, skills, baseAttack)).Returns(featCollections);
 
             var character = GenerateCharacter();
             Assert.That(character.Alignment, Is.EqualTo(otherAlignment));
@@ -397,7 +398,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Characters
             mockLanguageGenerator.Setup(g => g.GenerateWith(race, otherClass, abilities, skills)).Returns(languages);
             mockSkillsGenerator.Setup(g => g.GenerateWith(otherClass, race, abilities)).Returns(skills);
             mockCombatGenerator.Setup(g => g.GenerateBaseAttackWith(otherClass, race, abilities)).Returns(baseAttack);
-            mockFeatsGenerator.Setup(g => g.GenerateWith(otherClass, race, abilities, skills, baseAttack)).Returns(featCollections);
+            mockFeatsGenerator.Setup(g => g.GenerateWith(alignment, otherClass, race, abilities, skills, baseAttack)).Returns(featCollections);
 
             mockTreasureGenerator.Setup(g => g.GenerateWith(featCollections, otherClass, race)).Returns(equipment);
             mockCombatGenerator.Setup(g => g.GenerateWith(baseAttack, otherClass, race, It.IsAny<IEnumerable<Feat>>(), abilities, equipment)).Returns(combat);
@@ -446,7 +447,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Characters
             mockLanguageGenerator.Setup(g => g.GenerateWith(otherRace, characterClass, abilities, skills)).Returns(languages);
             mockSkillsGenerator.Setup(g => g.GenerateWith(characterClass, otherRace, abilities)).Returns(skills);
             mockCombatGenerator.Setup(g => g.GenerateBaseAttackWith(characterClass, otherRace, abilities)).Returns(baseAttack);
-            mockFeatsGenerator.Setup(g => g.GenerateWith(characterClass, otherRace, abilities, skills, baseAttack)).Returns(featCollections);
+            mockFeatsGenerator.Setup(g => g.GenerateWith(alignment, characterClass, otherRace, abilities, skills, baseAttack)).Returns(featCollections);
 
             mockTreasureGenerator.Setup(g => g.GenerateWith(featCollections, characterClass, otherRace)).Returns(equipment);
             mockCombatGenerator.Setup(g => g.GenerateWith(baseAttack, characterClass, otherRace, It.IsAny<IEnumerable<Feat>>(), abilities, equipment)).Returns(combat);
@@ -489,7 +490,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Characters
             mockLanguageGenerator.Setup(g => g.GenerateWith(otherRace, characterClass, abilities, skills)).Returns(languages);
             mockSkillsGenerator.Setup(g => g.GenerateWith(characterClass, otherRace, abilities)).Returns(skills);
             mockCombatGenerator.Setup(g => g.GenerateBaseAttackWith(characterClass, otherRace, abilities)).Returns(baseAttack);
-            mockFeatsGenerator.Setup(g => g.GenerateWith(characterClass, otherRace, abilities, skills, baseAttack)).Returns(featCollections);
+            mockFeatsGenerator.Setup(g => g.GenerateWith(alignment, characterClass, otherRace, abilities, skills, baseAttack)).Returns(featCollections);
 
             mockTreasureGenerator.Setup(g => g.GenerateWith(featCollections, characterClass, otherRace)).Returns(equipment);
             mockCombatGenerator.Setup(g => g.GenerateWith(baseAttack, characterClass, otherRace, It.IsAny<IEnumerable<Feat>>(), abilities, equipment)).Returns(combat);
@@ -522,7 +523,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Characters
             mockLanguageGenerator.Setup(g => g.GenerateWith(otherRace, characterClass, abilities, skills)).Returns(languages);
             mockSkillsGenerator.Setup(g => g.GenerateWith(characterClass, otherRace, abilities)).Returns(skills);
             mockCombatGenerator.Setup(g => g.GenerateBaseAttackWith(characterClass, otherRace, abilities)).Returns(baseAttack);
-            mockFeatsGenerator.Setup(g => g.GenerateWith(characterClass, otherRace, abilities, skills, baseAttack)).Returns(featCollections);
+            mockFeatsGenerator.Setup(g => g.GenerateWith(alignment, characterClass, otherRace, abilities, skills, baseAttack)).Returns(featCollections);
 
             mockTreasureGenerator.Setup(g => g.GenerateWith(featCollections, characterClass, otherRace)).Returns(equipment);
             mockCombatGenerator.Setup(g => g.GenerateWith(baseAttack, characterClass, otherRace, It.IsAny<IEnumerable<Feat>>(), abilities, equipment)).Returns(combat);

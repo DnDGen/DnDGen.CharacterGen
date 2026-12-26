@@ -235,6 +235,7 @@
         public const string SpellFocus = "Spell Focus";
         public const string SpellLikeAbility = "Spell-Like Ability";
         public const string SpellMastery = "Spell Mastery";
+        public const string SpontaneousCasting = "Spontaneous Casting";
         public const string SpellPenetration = "Spell Penetration";
         public const string SpellResistance = "Spell Resistance";
         public const string SpellStrength = "Spell Strength";
@@ -311,6 +312,9 @@
             public const string Grapple = "Grapple";
             public const string Ray = "Ray";
             public const string Sonic = "Sonic";
+            public const string CureSpells = "Cure spells";
+            public const string InflictSpells = "Inflict spells";
+            public const string SummonNaturesAllySpells = "Summon Nature's Ally spells";
             public const string UnarmedStrike = "Unarmed Strike";
             public const string Weapons = "Weapons";
             public const string WeaponsWithUnarmed = "Weapons with unarmed";

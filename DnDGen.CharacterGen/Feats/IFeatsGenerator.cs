@@ -1,4 +1,5 @@
 ﻿using DnDGen.CharacterGen.Abilities;
+using DnDGen.CharacterGen.Alignments;
 using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Combats;
 using DnDGen.CharacterGen.Races;
@@ -9,6 +10,6 @@ namespace DnDGen.CharacterGen.Feats
 {
     internal interface IFeatsGenerator
     {
-        FeatCollections GenerateWith(CharacterClass characterClass, Race race, Dictionary<string, Ability> abilities, IEnumerable<Skill> skills, BaseAttack baseAttack);
+        FeatCollections GenerateWith(Alignment alignment, CharacterClass characterClass, Race race, Dictionary<string, Ability> abilities, IEnumerable<Skill> skills, BaseAttack baseAttack);
     }
 }
