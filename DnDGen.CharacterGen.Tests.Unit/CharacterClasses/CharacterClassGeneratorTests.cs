@@ -7,6 +7,7 @@ using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
+using DnDGen.RollGen;
 using Moq;
 using NUnit.Framework;
 using System.Collections.Generic;
@@ -21,6 +22,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
         private const string BaseRacePlusOne = "baserace+1";
 
         private Mock<IPercentileSelector> mockPercentileSelector;
+        private Mock<Dice> mockDice;
         private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private ICharacterClassGenerator characterClassGenerator;
@@ -41,7 +43,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
             mockPercentileSelector = new Mock<IPercentileSelector>();
             mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            characterClassGenerator = new CharacterClassGenerator(mockTypeAndAmountSelector.Object, mockCollectionsSelector.Object, mockPercentileSelector.Object);
+            mockDice = new Mock<Dice>();
+            characterClassGenerator = new CharacterClassGenerator(mockTypeAndAmountSelector.Object, mockCollectionsSelector.Object, mockPercentileSelector.Object, mockDice.Object);
 
             alignment = new Alignment();
             classPrototype = new CharacterClassPrototype();
@@ -67,6 +70,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
             levelAdjustments[racePrototype.Metarace] = 2;
 
             SetUpClassName(ClassName);
+            mockDice.Setup(d => d.Roll(1).d(100).AsSum<int>()).Returns(1);
 
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.NPCs))
@@ -235,6 +239,38 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
             Assert.That(characterClass.LevelAdjustment, Is.EqualTo(2));
             Assert.That(characterClass.IsNPC, Is.False);
             Assert.That(characterClass.EffectiveLevel, Is.EqualTo(9268));
+        }
+
+        [TestCase(1, 0, 0, 1_000)]
+        [TestCase(2, 0, 1_000, 3_000)]
+        [TestCase(10, 0, 45_000, 55_000)]
+        [TestCase(20, 0, 190_000, 210_000)]
+        [TestCase(30, 0, 435_000, 465_000)]
+        [TestCase(1, 1, 1_000, 3_000)]
+        [TestCase(3, 2, 10_000, 15_000)]
+        public void GenerateWith_LevelAndLevelAdjustment_ExperienceStartsAtThatLevel(int level, int levelAdjustment, int experience, int nextLevel)
+        {
+            classPrototype.Level = level;
+            levelAdjustments[racePrototype.Metarace] = levelAdjustment;
+
+            var characterClass = characterClassGenerator.GenerateWith(alignment, classPrototype, racePrototype);
+            Assert.That(characterClass.ExperiencePoints, Is.EqualTo(experience));
+            Assert.That(characterClass.NextLevelExperiencePoints, Is.EqualTo(nextLevel));
+        }
+
+        [TestCase(1, 45_000)]
+        [TestCase(2, 45_100)]
+        [TestCase(51, 50_000)]
+        [TestCase(100, 54_900)]
+        public void GenerateWith_ProgressThroughTheLevel_ExperienceIsThatFarTowardTheNextLevel(int roll, int experience)
+        {
+            classPrototype.Level = 10;
+            levelAdjustments[racePrototype.Metarace] = 0;
+            mockDice.Setup(d => d.Roll(1).d(100).AsSum<int>()).Returns(roll);
+
+            var characterClass = characterClassGenerator.GenerateWith(alignment, classPrototype, racePrototype);
+            Assert.That(characterClass.ExperiencePoints, Is.EqualTo(experience));
+            Assert.That(characterClass.NextLevelExperiencePoints, Is.EqualTo(55_000));
         }
 
         [Test]

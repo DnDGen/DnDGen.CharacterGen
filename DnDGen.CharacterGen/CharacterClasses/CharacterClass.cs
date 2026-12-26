@@ -7,6 +7,8 @@ namespace DnDGen.CharacterGen.CharacterClasses
         public int Level { get; set; }
         public int LevelAdjustment { get; set; }
         public bool IsNPC { get; set; }
+        public int ExperiencePoints { get; set; }
+        public int NextLevelExperiencePoints { get; set; }
         public string Name { get; set; }
         public IEnumerable<string> SpecialistFields { get; set; }
         public IEnumerable<string> ProhibitedFields { get; set; }

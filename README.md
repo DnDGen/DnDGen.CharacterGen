@@ -397,6 +397,8 @@ A character's alignment, class, and race, before anything else is made.
 | `Level` | `int` | The class level |
 | `LevelAdjustment` | `int` | The levels that the race adds to the character's effective level |
 | `IsNPC` | `bool` | Whether the class is an NPC class, such as Commoner or Expert |
+| `ExperiencePoints` | `int` | The experience points earned, somewhere from the start of the effective level up to just short of the next |
+| `NextLevelExperiencePoints` | `int` | The experience points at which the next level is gained |
 | `Name` | `string` | The class, from `CharacterClassConstants` |
 | `SpecialistFields` | `IEnumerable<string>` | The schools of a specialist wizard, or the domains of a cleric |
 | `ProhibitedFields` | `IEnumerable<string>` | The schools a specialist wizard can't cast |

@@ -72,6 +72,8 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
             Assert.That(character.Class.Level, Is.Positive, character.Summary);
             Assert.That(character.Class.LevelAdjustment, Is.Not.Negative, character.Summary);
             Assert.That(character.Class.EffectiveLevel, Is.Positive, character.Summary);
+            Assert.That(character.Class.ExperiencePoints, Is.Not.Negative, character.Summary);
+            Assert.That(character.Class.ExperiencePoints, Is.LessThan(character.Class.NextLevelExperiencePoints), character.Summary);
             Assert.That(character.Class.ProhibitedFields, Is.Not.Null, character.Summary);
             Assert.That(character.Class.SpecialistFields, Is.Not.Null, character.Summary);
             Assert.That(character.Class.Summary, Is.Not.Empty, character.Summary);

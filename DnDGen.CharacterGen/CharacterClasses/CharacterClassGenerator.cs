@@ -6,6 +6,7 @@ using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
+using DnDGen.RollGen;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -16,12 +17,14 @@ namespace DnDGen.CharacterGen.CharacterClasses
         private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
         private readonly ICollectionSelector collectionsSelector;
         private readonly IPercentileSelector percentileSelector;
+        private readonly Dice dice;
 
-        public CharacterClassGenerator(ICollectionTypeAndAmountSelector typeAndAmountSelector, ICollectionSelector collectionsSelector, IPercentileSelector percentileSelector)
+        public CharacterClassGenerator(ICollectionTypeAndAmountSelector typeAndAmountSelector, ICollectionSelector collectionsSelector, IPercentileSelector percentileSelector, Dice dice)
         {
             this.typeAndAmountSelector = typeAndAmountSelector;
             this.percentileSelector = percentileSelector;
             this.collectionsSelector = collectionsSelector;
+            this.dice = dice;
         }
 
         public CharacterClassPrototype GeneratePrototype(Alignment alignmentPrototype, IClassNameRandomizer classNameRandomizer, ILevelRandomizer levelRandomizer)
@@ -50,6 +53,8 @@ namespace DnDGen.CharacterGen.CharacterClasses
             characterClass.LevelAdjustment += typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.BaseRace).Amount;
             characterClass.LevelAdjustment += typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.Metarace).Amount;
 
+            SetExperiencePoints(characterClass);
+
             var tableName = string.Format(TableNameConstants.Formattable.TrueOrFalse.CLASSHasSpecialistFields, characterClass.Name);
             var isSpecialist = percentileSelector.SelectFrom<bool>(Config.Name, tableName);
 
@@ -60,6 +65,17 @@ namespace DnDGen.CharacterGen.CharacterClasses
             characterClass.ProhibitedFields = GenerateProhibitedFields(characterClass, alignment);
 
             return characterClass;
+        }
+
+        private void SetExperiencePoints(CharacterClass characterClass)
+        {
+            var effectiveLevel = characterClass.Level + characterClass.LevelAdjustment;
+            var levelMinimum = 500 * effectiveLevel * (effectiveLevel - 1);
+            characterClass.NextLevelExperiencePoints = 500 * effectiveLevel * (effectiveLevel + 1);
+
+            var percentileRoll = dice.Roll(1).d(100).AsSum();
+            var levelSpan = characterClass.NextLevelExperiencePoints - levelMinimum;
+            characterClass.ExperiencePoints = levelMinimum + levelSpan / 100 * (percentileRoll - 1);
         }
 
         private IEnumerable<string> GenerateSpecialistFields(CharacterClass characterClass, Alignment alignment, RacePrototype racePrototype)
