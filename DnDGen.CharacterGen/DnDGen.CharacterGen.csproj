@@ -154,6 +154,7 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Items\Tables\RodAsWeapon.xml" />
     <EmbeddedResource Include="Items\Tables\ItemGroups.xml">
       <SubType>Designer</SubType>
     </EmbeddedResource>

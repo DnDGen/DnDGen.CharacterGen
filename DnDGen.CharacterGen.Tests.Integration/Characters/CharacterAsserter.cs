@@ -304,7 +304,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
 
                 Assert.That(character.Equipment.PrimaryHand, Is.Not.Null, feats);
                 Assert.That(character.Equipment.PrimaryHand.Name, Is.Not.Empty, feats);
-                Assert.That(character.Equipment.PrimaryHand.ItemType, Is.EqualTo(ItemTypeConstants.Weapon), character.Equipment.PrimaryHand.Summary);
+                Assert.That(character.Equipment.PrimaryHand.ItemType, Is.EqualTo(ItemTypeConstants.Weapon).Or.EqualTo(ItemTypeConstants.Rod), character.Equipment.PrimaryHand.Summary);
                 Assert.That(character.Equipment.PrimaryHand.Quantity, Is.Positive, character.Equipment.PrimaryHand.Summary);
                 Assert.That(character.Equipment.PrimaryHand.CanBeUsedAsWeaponOrArmor, Is.True, character.Equipment.PrimaryHand.Summary);
                 Assert.That(character.Equipment.PrimaryHand.CriticalMultiplier, Is.Not.Empty, character.Equipment.PrimaryHand.Summary);
@@ -322,7 +322,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
                         var weapon = character.Equipment.OffHand as Weapon;
                         Assert.That(weapon, Is.Not.Null, feats);
                         Assert.That(weapon.Name, Is.Not.Empty, feats);
-                        Assert.That(weapon.ItemType, Is.EqualTo(ItemTypeConstants.Weapon), weapon.Summary);
+                        Assert.That(weapon.ItemType, Is.EqualTo(ItemTypeConstants.Weapon).Or.EqualTo(ItemTypeConstants.Rod), weapon.Summary);
                         Assert.That(weapon.Quantity, Is.Positive, weapon.Summary);
                         Assert.That(weapon.CanBeUsedAsWeaponOrArmor, Is.True, weapon.Summary);
                         Assert.That(weapon.CriticalMultiplier, Is.Not.Empty, weapon.Summary);

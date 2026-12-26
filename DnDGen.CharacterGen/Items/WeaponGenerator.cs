@@ -5,6 +5,7 @@ using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Factories;
 using DnDGen.Infrastructure.Selectors.Collections;
+using DnDGen.Infrastructure.Selectors.Percentiles;
 using DnDGen.TreasureGen.Items;
 using DnDGen.TreasureGen.Items.Magical;
 using DnDGen.TreasureGen.Items.Mundane;
@@ -17,12 +18,26 @@ namespace DnDGen.CharacterGen.Items
     internal class WeaponGenerator(
         ICollectionSelector collectionsSelector,
         JustInTimeFactory justInTimeFactory,
-        ITreasureLevelSelector treasureLevelSelector) : IWeaponGenerator
+        ITreasureLevelSelector treasureLevelSelector,
+        IPercentileSelector percentileSelector) : IWeaponGenerator
     {
+        private static readonly Dictionary<string, string> RodWeapons = new()
+        {
+            [RodConstants.Alertness] = WeaponConstants.LightMace,
+            [RodConstants.Flailing] = WeaponConstants.DireFlail,
+            [RodConstants.LordlyMight] = WeaponConstants.LightMace,
+            [RodConstants.Python] = WeaponConstants.Quarterstaff,
+            [RodConstants.ThunderAndLightning] = WeaponConstants.LightMace,
+            [RodConstants.Viper] = WeaponConstants.HeavyMace,
+            [RodConstants.Withering] = WeaponConstants.LightMace,
+        };
+
         private readonly ICollectionSelector collectionsSelector = collectionsSelector;
         private readonly MundaneItemGenerator mundaneWeaponGenerator = justInTimeFactory.Build<MundaneItemGenerator>(ItemTypeConstants.Weapon);
         private readonly MagicalItemGenerator magicalWeaponGenerator = justInTimeFactory.Build<MagicalItemGenerator>(ItemTypeConstants.Weapon);
         private readonly ITreasureLevelSelector treasureLevelSelector = treasureLevelSelector;
+        private readonly IPercentileSelector percentileSelector = percentileSelector;
+        private readonly MagicalItemGenerator rodGenerator = justInTimeFactory.Build<MagicalItemGenerator>(ItemTypeConstants.Rod);
 
         public Weapon GenerateFrom(FeatCollections feats, CharacterClass characterClass, Race race)
         {
@@ -71,9 +86,29 @@ namespace DnDGen.CharacterGen.Items
             if (!possibleWeapons.Any())
                 return null;
 
+            var power = treasureLevelSelector.SelectPowerFrom(characterClass, race);
+            if (ReplaceWithRod(power))
+            {
+                var possibleRods = RodWeapons.Where(kvp => possibleWeapons.Contains(kvp.Value)).Select(kvp => kvp.Key);
+                if (possibleRods.Any())
+                {
+                    var rodName = collectionsSelector.SelectRandomFrom(possibleRods);
+                    var rod = rodGenerator.Generate(power, rodName, race.Size);
+                    return rod as Weapon;
+                }
+            }
+
             var weaponName = GetPreferredWeapon(feats, filteredWeapons);
-            var filteredWeapon = GenerateFrom(weaponName, characterClass, race);
-            return filteredWeapon;
+            var filteredWeapon = GenerateWeapon(power, weaponName, race);
+            return filteredWeapon as Weapon;
+        }
+
+        private bool ReplaceWithRod(string power)
+        {
+            if (power != PowerConstants.Medium && power != PowerConstants.Major)
+                return false;
+
+            return percentileSelector.SelectFrom<bool>(Config.Name, TableNameConstants.Set.TrueOrFalse.RodAsWeapon);
         }
 
         private IEnumerable<string> GetPossibleWeapons(IEnumerable<Feat> feats, IEnumerable<string> filteredWeapons)
