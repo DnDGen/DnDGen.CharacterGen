@@ -72,8 +72,14 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
             Assert.That(character.Class.Level, Is.Positive, character.Summary);
             Assert.That(character.Class.LevelAdjustment, Is.Not.Negative, character.Summary);
             Assert.That(character.Class.EffectiveLevel, Is.Positive, character.Summary);
-            Assert.That(character.Class.ExperiencePoints, Is.Not.Negative, character.Summary);
-            Assert.That(character.Class.ExperiencePoints, Is.LessThan(character.Class.NextLevelExperiencePoints), character.Summary);
+            Assert.That(character.Class.RacialHitDice, Is.Not.Negative, character.Summary);
+
+            //INFO: 1,000 times the sum of the numbers from 1 to one below the level
+            var effectiveLevel = (int)character.Class.EffectiveLevel;
+            var levelStart = 1000 * (effectiveLevel * (effectiveLevel - 1) / 2);
+            var nextLevelStart = 1000 * (effectiveLevel * (effectiveLevel + 1) / 2);
+            Assert.That(character.Class.NextLevelExperiencePoints, Is.EqualTo(nextLevelStart), character.Summary);
+            Assert.That(character.Class.ExperiencePoints, Is.InRange(levelStart, nextLevelStart - 1), character.Summary);
             Assert.That(character.Class.ProhibitedFields, Is.Not.Null, character.Summary);
             Assert.That(character.Class.SpecialistFields, Is.Not.Null, character.Summary);
             Assert.That(character.Class.Summary, Is.Not.Empty, character.Summary);
@@ -469,7 +475,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
             Assert.That(spellcaster.Magic, Is.Not.Null);
             Assert.That(spellcaster.Magic.Animal, Is.Not.Null);
             Assert.That(spellcaster.Magic.ArcaneSpellFailure, Is.InRange(0, 100));
-            Assert.That(spellcaster.Magic.CasterLevel, Is.Not.Negative, spellcaster.Summary);
+            Assert.That(spellcaster.Magic.CasterLevel, Is.Positive, spellcaster.Summary);
 
             Assert.That(spellcaster.Magic.SpellsPerDay, Is.Not.Empty, spellcaster.Class.Summary);
 

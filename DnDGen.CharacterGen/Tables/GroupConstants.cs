@@ -16,6 +16,7 @@
         public const string FighterBonusFeats = "Fighter Bonus Feats";
         public const string Genetic = "Genetic";
         public const string GoodBaseAttack = "Good Base Attack";
+        public const string HalfSpellcasters = "Half Spellcasters";
         public const string HasWings = "Has Wings";
         public const string Initiative = "Initiative";
         public const string Lycanthrope = "Lycanthrope";

@@ -21,6 +21,11 @@
     <entry>Wizard</entry>
   </collection>
   <collection>
+    <name>Half Spellcasters</name>
+    <entry>Paladin</entry>
+    <entry>Ranger</entry>
+  </collection>
+  <collection>
     <name>Spellcasters</name>
     <entry>Bard</entry>
     <entry>Cleric</entry>

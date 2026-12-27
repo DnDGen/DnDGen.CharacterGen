@@ -69,12 +69,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             Assert.That(magic, Is.Not.Null);
         }
 
-        [TestCase(1)]
-        [TestCase(2)]
-        [TestCase(10)]
-        [TestCase(20)]
-        [TestCase(21)]
-        public void GenerateWith_FullSpellcaster_CasterLevelIsClassLevel(int level)
+        [Test]
+        public void GenerateWith_FullSpellcaster_CasterLevelIsClassLevel([Range(1, 20)] int level)
         {
             SetUpSpellcasters(characterClass.Name);
             characterClass.Level = level;
@@ -83,22 +79,31 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             Assert.That(magic.CasterLevel, Is.EqualTo(level));
         }
 
-        [TestCase(CharacterClassConstants.Paladin, 1, 0)]
-        [TestCase(CharacterClassConstants.Paladin, 3, 0)]
-        [TestCase(CharacterClassConstants.Paladin, 4, 2)]
-        [TestCase(CharacterClassConstants.Paladin, 5, 2)]
-        [TestCase(CharacterClassConstants.Paladin, 6, 3)]
-        [TestCase(CharacterClassConstants.Paladin, 20, 10)]
-        [TestCase(CharacterClassConstants.Ranger, 1, 0)]
-        [TestCase(CharacterClassConstants.Ranger, 3, 0)]
-        [TestCase(CharacterClassConstants.Ranger, 4, 2)]
-        [TestCase(CharacterClassConstants.Ranger, 5, 2)]
-        [TestCase(CharacterClassConstants.Ranger, 6, 3)]
-        [TestCase(CharacterClassConstants.Ranger, 20, 10)]
-        public void GenerateWith_HalfSpellcaster_CasterLevelIsHalfClassLevelFromFourthLevel(string className, int level, int casterLevel)
+        [TestCase(1, 0)]
+        [TestCase(2, 0)]
+        [TestCase(3, 0)]
+        [TestCase(4, 2)]
+        [TestCase(5, 2)]
+        [TestCase(6, 3)]
+        [TestCase(7, 3)]
+        [TestCase(8, 4)]
+        [TestCase(9, 4)]
+        [TestCase(10, 5)]
+        [TestCase(11, 5)]
+        [TestCase(12, 6)]
+        [TestCase(13, 6)]
+        [TestCase(14, 7)]
+        [TestCase(15, 7)]
+        [TestCase(16, 8)]
+        [TestCase(17, 8)]
+        [TestCase(18, 9)]
+        [TestCase(19, 9)]
+        [TestCase(20, 10)]
+        public void GenerateWith_HalfSpellcaster_CasterLevelIsHalfClassLevelFromFourthLevel(int level, int casterLevel)
         {
-            SetUpSpellcasters(className);
-            characterClass.Name = className;
+            SetUpSpellcasters("half caster");
+            SetUpHalfSpellcasters("half caster");
+            characterClass.Name = "half caster";
             characterClass.Level = level;
 
             var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
@@ -116,7 +121,25 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         }
 
         [TestCase(1, 8)]
+        [TestCase(2, 9)]
+        [TestCase(3, 10)]
+        [TestCase(4, 11)]
+        [TestCase(5, 12)]
+        [TestCase(6, 13)]
+        [TestCase(7, 14)]
+        [TestCase(8, 15)]
+        [TestCase(9, 16)]
+        [TestCase(10, 17)]
+        [TestCase(11, 18)]
+        [TestCase(12, 19)]
         [TestCase(13, 20)]
+        [TestCase(14, 21)]
+        [TestCase(15, 22)]
+        [TestCase(16, 23)]
+        [TestCase(17, 24)]
+        [TestCase(18, 25)]
+        [TestCase(19, 26)]
+        [TestCase(20, 27)]
         public void GenerateWith_RakshasaSorcerer_CasterLevelStacksWithRakshasaLevels(int level, int casterLevel)
         {
             SetUpSpellcasters(CharacterClassConstants.Sorcerer);
@@ -129,8 +152,25 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         }
 
         [TestCase(1, 7)]
+        [TestCase(2, 7)]
+        [TestCase(3, 7)]
+        [TestCase(4, 7)]
+        [TestCase(5, 7)]
+        [TestCase(6, 7)]
         [TestCase(7, 7)]
         [TestCase(8, 8)]
+        [TestCase(9, 9)]
+        [TestCase(10, 10)]
+        [TestCase(11, 11)]
+        [TestCase(12, 12)]
+        [TestCase(13, 13)]
+        [TestCase(14, 14)]
+        [TestCase(15, 15)]
+        [TestCase(16, 16)]
+        [TestCase(17, 17)]
+        [TestCase(18, 18)]
+        [TestCase(19, 19)]
+        [TestCase(20, 20)]
         public void GenerateWith_RakshasaOfAnotherSpellcasterClass_CasterLevelIsTheHigherOfTheTwo(int level, int casterLevel)
         {
             SetUpSpellcasters(characterClass.Name);
@@ -150,6 +190,13 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
 
             var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
             Assert.That(magic.CasterLevel, Is.EqualTo(7));
+        }
+
+        private void SetUpHalfSpellcasters(params string[] classNames)
+        {
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.HalfSpellcasters))
+                .Returns(classNames);
         }
 
         private void SetUpSpellcasters(params string[] classNames)

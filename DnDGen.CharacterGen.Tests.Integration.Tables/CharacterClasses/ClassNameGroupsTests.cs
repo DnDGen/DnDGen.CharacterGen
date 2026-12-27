@@ -23,6 +23,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.CharacterClasses
                 GroupConstants.All,
                 GroupConstants.AverageBaseAttack,
                 GroupConstants.GoodBaseAttack,
+                GroupConstants.HalfSpellcasters,
                 GroupConstants.NPCs,
                 GroupConstants.PhysicalCombat,
                 GroupConstants.Players,
@@ -52,6 +53,9 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.CharacterClasses
             AssertCollectionNames(names);
         }
 
+        [TestCase(GroupConstants.HalfSpellcasters,
+            CharacterClassConstants.Paladin,
+            CharacterClassConstants.Ranger)]
         [TestCase(GroupConstants.Spellcasters,
             CharacterClassConstants.Adept,
             CharacterClassConstants.Bard,
