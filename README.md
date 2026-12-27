@@ -397,14 +397,19 @@ A character's alignment, class, and race, before anything else is made.
 | --- | --- | --- |
 | `Level` | `int` | The class level |
 | `LevelAdjustment` | `int` | The levels that the race adds to the character's effective level |
+| `RacialHitDice` | `int` | The Hit Dice of a monster base race, which also add to the effective level. 0 for other races |
 | `IsNPC` | `bool` | Whether the class is an NPC class, such as Commoner or Expert |
 | `ExperiencePoints` | `int` | The experience points earned, somewhere from the start of the effective level up to just short of the next |
-| `NextLevelExperiencePoints` | `int` | The experience points at which the next level is gained |
+| `NextLevelExperiencePoints` | `int` | The experience points at which the next level is gained (read only) |
 | `Name` | `string` | The class, from `CharacterClassConstants` |
 | `SpecialistFields` | `IEnumerable<string>` | The schools of a specialist wizard, or the domains of a cleric |
 | `ProhibitedFields` | `IEnumerable<string>` | The schools a specialist wizard can't cast |
-| `EffectiveLevel` | `double` | The level plus the level adjustment (read only) |
+| `EffectiveLevel` | `double` | The level plus the level adjustment and racial Hit Dice (read only) |
 | `Summary` | `string` | The level and class, such as "Level 5 Fighter" (read only) |
+
+| Method | Returns | Description |
+| --- | --- | --- |
+| `GetMinimumExperiencePoints(int effectiveLevel)` | `int` | The experience points at which that effective level is gained (static) |
 
 #### CharacterClassPrototype
 
