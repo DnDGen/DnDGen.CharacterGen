@@ -174,11 +174,23 @@ namespace DnDGen.CharacterGen.Items
             var nonProficiencyFeats = GetNonProficiencyFeatsWithWeaponFoci(feats, filteredWeapons);
             var proficiencyFeats = GetProficiencyFeats(feats, filteredWeapons);
 
-            return collectionsSelector.SelectRandomFrom(
-                nonProficiencyFeats,
-                proficiencyFeats.Where(f => f.Name == FeatConstants.MartialWeaponProficiency),
-                proficiencyFeats.Where(f => f.Name == FeatConstants.SimpleWeaponProficiency),
-                proficiencyFeats.Where(f => f.Name == FeatConstants.ExoticWeaponProficiency));
+            var weightedProficiencyFeats = WeightByProficiency(proficiencyFeats);
+
+            return collectionsSelector.SelectRandomFrom(nonProficiencyFeats, weightedProficiencyFeats);
+        }
+
+        private static IEnumerable<Feat> WeightByProficiency(IEnumerable<Feat> proficiencyFeats)
+        {
+            var martial = proficiencyFeats.Where(f => f.Name == FeatConstants.MartialWeaponProficiency);
+            var simple = proficiencyFeats.Where(f => f.Name == FeatConstants.SimpleWeaponProficiency);
+            var exotic = proficiencyFeats.Where(f => f.Name == FeatConstants.ExoticWeaponProficiency);
+
+            return martial
+                .Concat(martial)
+                .Concat(martial)
+                .Concat(simple)
+                .Concat(simple)
+                .Concat(exotic);
         }
     }
 }

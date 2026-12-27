@@ -209,6 +209,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data
                     BuildClassFeat(FeatConstants.HeavyArmorProficiency, "", 0, "", "", 1, 0, 0, "", true, requiredFeat: FeatConstants.MediumArmorProficiency),
                     BuildClassFeat(FeatConstants.ShieldProficiency, "", 0, "", "", 1, 0, 0, "", true),
                     BuildClassFeat(FeatConstants.Turn, "Undead", 3, AbilityConstants.Charisma, FeatConstants.Frequencies.Day, 1, 0, 0, "", true),
+                    BuildClassFeat(FeatConstants.SpontaneousCasting, "", 0, "", "", 1, 0, 0, "", true),
                 ],
                 [CharacterClassConstants.Commoner] =
                 [
@@ -216,6 +217,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data
                 ],
                 [CharacterClassConstants.Druid] =
                 [
+                    BuildClassFeat(FeatConstants.SpontaneousCasting, FeatConstants.Foci.SummonNaturesAllySpells, 0, "", "", 1, 0, 0, "", true),
                     BuildClassFeat(FeatConstants.SimpleWeaponProficiency, WeaponConstants.Quarterstaff, 0, "", "", 1, 0, 0, "", true),
                     BuildClassFeat(FeatConstants.SimpleWeaponProficiency, WeaponConstants.Dagger, 0, "", "", 1, 0, 0, "", true),
                     BuildClassFeat(FeatConstants.SimpleWeaponProficiency, WeaponConstants.Club, 0, "", "", 1, 0, 0, "", true),

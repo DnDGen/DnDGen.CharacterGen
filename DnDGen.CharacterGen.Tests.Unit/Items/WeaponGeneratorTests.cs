@@ -168,16 +168,17 @@ namespace DnDGen.CharacterGen.Tests.Unit.Items
         private void SetupSelectRandomFeat(IEnumerable<Feat> feats, string[] nonProf, Feat expected)
         {
             var common = feats.Where(f => nonProf.Contains(f.Name)).ToArray();
-            var uncommon = feats.Where(f => f.Name == FeatConstants.MartialWeaponProficiency).ToArray();
-            var rare = feats.Where(f => f.Name == FeatConstants.SimpleWeaponProficiency).ToArray();
-            var veryRare = feats.Where(f => f.Name == FeatConstants.ExoticWeaponProficiency).ToArray();
+            var martial = feats.Where(f => f.Name == FeatConstants.MartialWeaponProficiency);
+            var simple = feats.Where(f => f.Name == FeatConstants.SimpleWeaponProficiency);
+            var exotic = feats.Where(f => f.Name == FeatConstants.ExoticWeaponProficiency);
+            var uncommon = martial.Concat(martial).Concat(martial).Concat(simple).Concat(simple).Concat(exotic).ToArray();
 
             mockCollectionsSelector
                 .Setup(s => s.SelectRandomFrom(
                     RandomWeightedCollection<Feat>.EquivalentSet(common),
                     RandomWeightedCollection<Feat>.EquivalentSet(uncommon),
-                    RandomWeightedCollection<Feat>.EquivalentSet(rare),
-                    RandomWeightedCollection<Feat>.EquivalentSet(veryRare)))
+                    null,
+                    null))
                 .Returns(expected);
         }
 
@@ -451,9 +452,16 @@ namespace DnDGen.CharacterGen.Tests.Unit.Items
             private static RandomWeightedCollection<Feat> SetWeights(IEnumerable<Feat> feats, string expected) => new()
             {
                 Common = [.. feats.Where(f => f.Name == SpecialistFeatName)],
-                Uncommon = [.. feats.Where(f => f.Name == FeatConstants.MartialWeaponProficiency)],
-                Rare = [.. feats.Where(f => f.Name == FeatConstants.SimpleWeaponProficiency)],
-                VeryRare = [.. feats.Where(f => f.Name == FeatConstants.ExoticWeaponProficiency)],
+                Uncommon = [
+                    .. feats.Where(f => f.Name == FeatConstants.MartialWeaponProficiency),
+                    .. feats.Where(f => f.Name == FeatConstants.MartialWeaponProficiency),
+                    .. feats.Where(f => f.Name == FeatConstants.MartialWeaponProficiency),
+                    .. feats.Where(f => f.Name == FeatConstants.SimpleWeaponProficiency),
+                    .. feats.Where(f => f.Name == FeatConstants.SimpleWeaponProficiency),
+                    .. feats.Where(f => f.Name == FeatConstants.ExoticWeaponProficiency),
+                ],
+                Rare = null,
+                VeryRare = null,
                 Expected = feats.First(f => f.Name == GetFeatName(expected[0]))
             };
 
@@ -605,6 +613,25 @@ namespace DnDGen.CharacterGen.Tests.Unit.Items
 
             var weapon = weaponGenerator.GenerateFrom(feats, characterClass, race);
             Assert.That(weapon, Is.EqualTo(otherMundaneWeapon));
+        }
+
+        [Test]
+        public void GenerateFrom_ProficienciesOfEveryKind_MartialCountsThreeTimesAndSimpleTwice()
+        {
+            var martial = new Feat { Name = FeatConstants.MartialWeaponProficiency, Foci = ["other weapon"] };
+            var simple = new Feat { Name = FeatConstants.SimpleWeaponProficiency, Foci = ["other melee"] };
+            var exotic = new Feat { Name = FeatConstants.ExoticWeaponProficiency, Foci = ["other ranged"] };
+            classFeats.AddRange([martial, simple, exotic]);
+            additionalFeats.Clear();
+
+            IEnumerable<Feat> weighted = null;
+            mockCollectionsSelector
+                .Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<Feat>>(), It.IsAny<IEnumerable<Feat>>(), null, null))
+                .Callback((IEnumerable<Feat> _, IEnumerable<Feat> uncommon, IEnumerable<Feat> _, IEnumerable<Feat> _) => weighted = uncommon)
+                .Returns(martial);
+
+            weaponGenerator.GenerateFrom(feats, characterClass, race);
+            Assert.That(weighted, Is.EquivalentTo(new[] { martial, martial, martial, simple, simple, exotic }));
         }
 
         [Test]

@@ -1,4 +1,5 @@
 ﻿using DnDGen.CharacterGen.Abilities;
+using DnDGen.CharacterGen.Alignments;
 using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Feats;
 using DnDGen.CharacterGen.Races;
@@ -26,6 +27,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         private List<Feat> racialFeats;
         private List<Skill> skills;
         private Race race;
+        private Alignment alignment;
 
         [SetUp]
         public void Setup()
@@ -41,6 +43,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             racialFeats = new List<Feat>();
             skills = new List<Skill>();
             race = new Race();
+            alignment = new Alignment();
 
             mockClassFeatDataSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassFeatData, It.IsAny<string>()))
@@ -51,13 +54,95 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             characterClass.Level = 1;
         }
 
+        [TestCase(AlignmentConstants.Good, FeatConstants.Foci.CureSpells, "Undead")]
+        [TestCase(AlignmentConstants.Evil, FeatConstants.Foci.InflictSpells, "Rebuke undead")]
+        public void GenerateWith_GoodOrEvilCleric_SpontaneousCastingMatchesTurningOrRebuking(string goodness, string spells, string turning)
+        {
+            alignment.Goodness = goodness;
+            SetUpCleric();
+
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
+            var foci = feats.Select(f => $"{f.Name}: {string.Join(", ", f.Foci)}");
+            Assert.That(foci, Is.EqualTo(new[] { $"Turn: {turning}", $"Spontaneous Casting: {spells}" }));
+        }
+
+        [TestCase(FeatConstants.Foci.CureSpells, "Undead")]
+        [TestCase(FeatConstants.Foci.InflictSpells, "Rebuke undead")]
+        public void GenerateWith_NeutralCleric_ChoosesOneSpellAndMatchesTurningOrRebuking(string spells, string turning)
+        {
+            alignment.Goodness = AlignmentConstants.Neutral;
+            SetUpCleric();
+            var options = new[] { FeatConstants.Foci.CureSpells, FeatConstants.Foci.InflictSpells };
+            mockCollectionsSelector
+                .Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<string>>(c => c.SequenceEqual(options))))
+                .Returns(spells);
+
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
+            var foci = feats.Select(f => $"{f.Name}: {string.Join(", ", f.Foci)}");
+            Assert.That(foci, Is.EqualTo(new[] { $"Turn: {turning}", $"Spontaneous Casting: {spells}" }));
+        }
+
+        private void SetUpCleric()
+        {
+            characterClass.Name = CharacterClassConstants.Cleric;
+            AddClassFeat(characterClass.Name, FeatConstants.Turn, focusType: "Undead");
+            AddClassFeat(characterClass.Name, FeatConstants.SpontaneousCasting);
+            mockFeatFocusGenerator
+                .Setup(g => g.GenerateAllowingFocusOfAllFrom(FeatConstants.Turn, "Undead", skills, It.IsAny<IEnumerable<RequiredFeatDataSelection>>(), It.IsAny<IEnumerable<Feat>>(), characterClass))
+                .Returns("Undead");
+        }
+
+        //INFO: Source: SRD 3.5, Bard, Bardic Music (https://www.d20srd.org/srd/classes/bard.htm), for the Perform ranks each ability needs.
+        [TestCase(FeatConstants.Countersong, 3)]
+        [TestCase(FeatConstants.Fascinate, 3)]
+        [TestCase(FeatConstants.InspireCourage, 3)]
+        [TestCase(FeatConstants.InspireCompetence, 6)]
+        [TestCase(FeatConstants.Suggestion, 9)]
+        [TestCase(FeatConstants.InspireGreatness, 12)]
+        [TestCase(FeatConstants.SongOfFreedom, 15)]
+        [TestCase(FeatConstants.InspireHeroics, 18)]
+        [TestCase(FeatConstants.MassSuggestion, 21)]
+        public void GenerateWith_BardicMusicAbility_RequiresRanksInOnePerformSkill(string feat, int requiredRanks)
+        {
+            AddClassFeat(characterClass.Name, feat);
+            AddPerformSkill("focus 1", requiredRanks - 1);
+
+            var tooFewRanks = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
+            Assert.That(tooFewRanks, Is.Empty);
+
+            AddPerformSkill("focus 2", requiredRanks);
+
+            var enoughRanks = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
+            var names = enoughRanks.Select(f => f.Name);
+            Assert.That(names, Is.EqualTo(new[] { feat }));
+        }
+
+        [Test]
+        public void GenerateWith_NoPerformSkill_KeepsFeatsThatNeedNoRanks()
+        {
+            AddClassFeat(characterClass.Name, FeatConstants.BardicMusic);
+            AddClassFeat(characterClass.Name, FeatConstants.Countersong);
+
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
+            var names = feats.Select(f => f.Name);
+            Assert.That(names, Is.EqualTo(new[] { FeatConstants.BardicMusic }));
+        }
+
+        private void AddPerformSkill(string focus, int ranks)
+        {
+            var skill = new Skill(SkillConstants.Perform, stats[AbilityConstants.Intelligence], 30, focus);
+            skill.ClassSkill = true;
+            skill.Ranks = ranks;
+            skills.Add(skill);
+        }
+
         [Test]
         public void GetClassFeatsForClass()
         {
             AddClassFeat(characterClass.Name, "class feat 1", power: 9266);
             AddClassFeat(characterClass.Name, "class feat 2", frequencyPeriod: "fortnight", frequencyQuantity: 600);
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             var first = feats.First();
             var last = feats.Last();
 
@@ -83,7 +168,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             AddClassFeat("specialist 1", "specialist feat 2", frequencyPeriod: "fortnight", frequencyQuantity: 600);
             AddClassFeat("specialist 2", "specialist feat 3", power: 42);
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             var feat1 = feats.First(f => f.Name == "specialist feat 1");
             var feat2 = feats.First(f => f.Name == "specialist feat 2");
             var feat3 = feats.First(f => f.Name == "specialist feat 3");
@@ -114,7 +199,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             AddClassFeat(characterClass.Name, "class feat", power: 9266);
             AddClassFeat("specialist", "specialist feat", power: 42);
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             Assert.That(feats.Count(), Is.EqualTo(2));
         }
 
@@ -129,7 +214,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             AddClassFeat(characterClass.Name, "feat 4", maximumLevel: 1);
             AddClassFeat(characterClass.Name, "feat 5", maximumLevel: 2);
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             var featNames = feats.Select(f => f.Name);
 
             Assert.That(featNames, Contains.Item("feat 1"));
@@ -165,7 +250,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         [Test]
         public void DoNotGetClassFeatsIfNone()
         {
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             Assert.That(feats, Is.Empty);
         }
 
@@ -177,7 +262,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             AddClassFeat(characterClass.Name, "feat 2", minimumLevel: 3);
             AddClassFeat(characterClass.Name, "feat 2", maximumLevel: 1);
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             Assert.That(feats, Is.Empty);
         }
 
@@ -188,7 +273,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             mockFeatFocusGenerator.Setup(g => g.GenerateAllowingFocusOfAllFrom("feat1", "focus type", skills, classFeatSelections[characterClass.Name][0].RequiredFeats, It.IsAny<IEnumerable<Feat>>(), characterClass))
                 .Returns("focus");
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             var onlyFeat = feats.Single();
 
             Assert.That(onlyFeat.Name, Is.EqualTo(classFeatSelections[characterClass.Name][0].Feat));
@@ -206,7 +291,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             mockFeatFocusGenerator.Setup(g => g.GenerateAllowingFocusOfAllFrom("feat2", string.Empty, skills, classFeatSelections[characterClass.Name][1].RequiredFeats, It.IsAny<IEnumerable<Feat>>(), characterClass))
                 .Returns(string.Empty);
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             var first = feats.First();
             var last = feats.Last();
 
@@ -229,7 +314,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             mockFeatFocusGenerator.SetupSequence(g => g.GenerateAllowingFocusOfAllFrom("feat1", "focus type", skills, classFeatSelections[characterClass.Name][0].RequiredFeats, It.IsAny<IEnumerable<Feat>>(), characterClass))
                 .Returns("focus 1").Returns("focus 2");
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             var first = feats.First();
             var last = feats.Last();
 
@@ -250,7 +335,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             mockFeatFocusGenerator.Setup(g => g.GenerateAllowingFocusOfAllFrom("feat2", "focus type", skills, classFeatSelections[characterClass.Name][1].RequiredFeats, It.Is<IEnumerable<Feat>>(fs => fs.Any(f => f.Name == "feat1")), characterClass))
                 .Returns("focus 1");
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             var firstFeat = feats.First();
             var lastFeat = feats.Last();
 
@@ -270,7 +355,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             stats["stat"] = new Ability("stat");
             stats["stat"].Value = 15;
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             var onlyFeat = feats.Single();
             Assert.That(onlyFeat.Frequency.Quantity, Is.EqualTo(3));
         }
@@ -284,7 +369,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             stats["stat"] = new Ability("stat");
             stats["stat"].Value = 1;
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             var onlyFeat = feats.Single();
             Assert.That(onlyFeat.Frequency.Quantity, Is.EqualTo(0));
         }
@@ -301,7 +386,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             while (numberOfFavoredEnemies-- > 0)
                 AddClassFeat(characterClass.Name, FeatConstants.FavoredEnemy, power: 2);
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             var feat1 = feats.First();
             Assert.That(feat1.Power, Is.EqualTo(power));
         }
@@ -331,7 +416,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             mockFeatFocusGenerator.SetupSequence(g => g.GenerateAllowingFocusOfAllFrom(FeatConstants.FavoredEnemy, "focus type", skills, It.IsAny<IEnumerable<RequiredFeatDataSelection>>(), It.IsAny<IEnumerable<Feat>>(), characterClass))
                 .Returns("focus 1").Returns("focus 2").Returns("focus 3").Returns("focus 4").Returns("focus 5");
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             Assert.That(feats.First(f => f.Foci.Contains("focus 1")).Power, Is.EqualTo(4));
             Assert.That(feats.First(f => f.Foci.Contains("focus 2")).Power, Is.EqualTo(6));
             Assert.That(feats.First(f => f.Foci.Contains("focus 3")).Power, Is.EqualTo(2));
@@ -362,7 +447,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             mockFeatFocusGenerator.SetupSequence(g => g.GenerateAllowingFocusOfAllFrom(FeatConstants.FavoredEnemy, "focus type", skills, It.IsAny<IEnumerable<RequiredFeatDataSelection>>(), It.IsAny<IEnumerable<Feat>>(), characterClass))
                 .Returns("focus 1").Returns("focus 2").Returns("focus 3").Returns("focus 4").Returns("focus 5");
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             Assert.That(feats.First(f => f.Foci.Contains("focus 1")).Power, Is.EqualTo(2));
             Assert.That(feats.First(f => f.Foci.Contains("focus 2")).Power, Is.EqualTo(2));
             Assert.That(feats.First(f => f.Foci.Contains("focus 3")).Power, Is.EqualTo(2));
@@ -376,7 +461,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             AddClassFeat(characterClass.Name, "class feat 1", power: 9266);
             AddClassFeat(characterClass.Name, "class feat 2", frequencyPeriod: "fortnight", frequencyQuantity: 600);
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             Assert.That(racialFeats, Is.Empty);
         }
 
@@ -391,7 +476,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             mockFeatFocusGenerator.Setup(g => g.GenerateAllowingFocusOfAllFrom("feat1", FeatConstants.Foci.All, skills, classFeatSelections["specialist"][0].RequiredFeats, It.IsAny<IEnumerable<Feat>>(), characterClass))
                 .Returns(FeatConstants.Foci.All);
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             var onlyFeat = feats.Single();
 
             Assert.That(onlyFeat.Name, Is.EqualTo(classFeatSelections["specialist"][0].Feat));
@@ -409,7 +494,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             mockFeatFocusGenerator.Setup(g => g.GenerateFrom("feat1", FeatConstants.Foci.All, skills, classFeatSelections["specialist"][0].RequiredFeats, It.IsAny<IEnumerable<Feat>>(), characterClass))
                 .Returns("focus");
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             var onlyFeat = feats.Single();
 
             Assert.That(onlyFeat.Name, Is.EqualTo(classFeatSelections["specialist"][0].Feat));
@@ -435,7 +520,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             racialFeats.Add(new Feat { Name = "feat 3", Foci = new[] { "wrong focus" } });
             racialFeats.Add(new Feat { Name = "feat 4", Foci = new[] { "focus 4" } });
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             var featNames = feats.Select(f => f.Name);
 
             Assert.That(featNames, Is.All.Not.EqualTo("feat with requirements 1"));
@@ -464,7 +549,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             mockFeatFocusGenerator.Setup(g => g.GenerateAllowingFocusOfAllFrom("feat with requirements 2", "focus type", skills, classFeatSelections[characterClass.Name][1].RequiredFeats, It.IsAny<IEnumerable<Feat>>(), characterClass))
                 .Returns("focus 2");
 
-            var feats = classFeatsGenerator.GenerateWith(characterClass, race, stats, racialFeats, skills);
+            var feats = classFeatsGenerator.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills);
             var featNames = feats.Select(f => f.Name);
 
             Assert.That(featNames, Contains.Item("feat with requirements 1"));

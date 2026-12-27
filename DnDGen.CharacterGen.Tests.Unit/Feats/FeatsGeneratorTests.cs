@@ -1,4 +1,5 @@
 ﻿using DnDGen.CharacterGen.Abilities;
+using DnDGen.CharacterGen.Alignments;
 using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Combats;
 using DnDGen.CharacterGen.Feats;
@@ -20,6 +21,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
         private Mock<IClassFeatsGenerator> mockClassFeatsGenerator;
         private Mock<IAdditionalFeatsGenerator> mockAdditionalFeatsGenerator;
         private CharacterClass characterClass;
+        private Alignment alignment;
         private Race race;
         private Dictionary<string, Ability> stats;
         private List<Skill> skills;
@@ -35,6 +37,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             featsGenerator = new FeatsGenerator(mockRacialFeatsGenerator.Object, mockClassFeatsGenerator.Object, mockAdditionalFeatsGenerator.Object);
 
             characterClass = new CharacterClass();
+            alignment = new Alignment();
             race = new Race();
             stats = [];
             skills = [];
@@ -57,7 +60,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             racialFeats[1].Frequency.TimePeriod = "fortnight";
             racialFeats[1].Name = "racialFeat2";
 
-            var feats = featsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack);
+            var feats = featsGenerator.GenerateWith(alignment, characterClass, race, stats, skills, baseAttack);
             Assert.That(feats.Racial, Is.EquivalentTo(racialFeats));
         }
 
@@ -78,7 +81,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             racialFeats[3].Name = "feat with foci";
             racialFeats[3].Foci = ["focus 5", "focus 6"];
 
-            var feats = featsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack);
+            var feats = featsGenerator.GenerateWith(alignment, characterClass, race, stats, skills, baseAttack);
             var actualFeats = feats.Racial.ToArray();
             Assert.That(actualFeats[0].Name, Is.EqualTo("feat without foci"));
             Assert.That(actualFeats[0].Foci, Is.Empty);
@@ -103,7 +106,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             racialFeats[2].Name = "feat with foci";
             racialFeats[2].Foci = ["focus 5", "focus 6"];
 
-            var feats = featsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack);
+            var feats = featsGenerator.GenerateWith(alignment, characterClass, race, stats, skills, baseAttack);
             var actualFeats = feats.Racial.ToArray();
             Assert.That(actualFeats[0].Name, Is.EqualTo("feat with foci"));
             Assert.That(actualFeats[0].Foci, Is.EquivalentTo([GroupConstants.All]));
@@ -129,7 +132,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             racialFeats[2].Foci = ["focus 5", "focus 6"];
             racialFeats[2].Power = 9266;
 
-            var feats = featsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack);
+            var feats = featsGenerator.GenerateWith(alignment, characterClass, race, stats, skills, baseAttack);
             var actualFeats = feats.Racial.ToArray();
             Assert.That(actualFeats[0].Name, Is.EqualTo("feat with foci"));
             Assert.That(actualFeats[0].Foci, Is.EquivalentTo(["focus 1", "focus 2", "focus 5", "focus 6"]));
@@ -165,7 +168,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             racialFeats[3].Frequency.Quantity = 9266;
             racialFeats[3].Frequency.TimePeriod = "often";
 
-            var feats = featsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack);
+            var feats = featsGenerator.GenerateWith(alignment, characterClass, race, stats, skills, baseAttack);
             var actualFeats = feats.Racial.ToArray();
             Assert.That(actualFeats[0].Name, Is.EqualTo("feat with foci"));
             Assert.That(actualFeats[0].Foci, Is.EquivalentTo(["focus 1", "focus 2", "focus 5", "focus 6"]));
@@ -198,9 +201,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             classFeats[1].Frequency.Quantity = 42;
             classFeats[1].Frequency.TimePeriod = "fortnight";
 
-            mockClassFeatsGenerator.Setup(g => g.GenerateWith(characterClass, race, stats, racialFeats, skills)).Returns(classFeats);
+            mockClassFeatsGenerator.Setup(g => g.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills)).Returns(classFeats);
 
-            var feats = featsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack);
+            var feats = featsGenerator.GenerateWith(alignment, characterClass, race, stats, skills, baseAttack);
             Assert.That(feats.Class, Is.EquivalentTo(classFeats));
         }
 
@@ -224,9 +227,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             classFeats[3].Name = "feat with foci";
             classFeats[3].Foci = ["focus 5", "focus 6"];
 
-            mockClassFeatsGenerator.Setup(g => g.GenerateWith(characterClass, race, stats, racialFeats, skills)).Returns(classFeats);
+            mockClassFeatsGenerator.Setup(g => g.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills)).Returns(classFeats);
 
-            var feats = featsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack);
+            var feats = featsGenerator.GenerateWith(alignment, characterClass, race, stats, skills, baseAttack);
             var actualFeats = feats.Class.ToArray();
             Assert.That(actualFeats[0].Name, Is.EqualTo("feat without foci"));
             Assert.That(actualFeats[0].Foci, Is.Empty);
@@ -254,9 +257,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             classFeats[2].Name = "feat with foci";
             classFeats[2].Foci = [GroupConstants.All];
 
-            mockClassFeatsGenerator.Setup(g => g.GenerateWith(characterClass, race, stats, racialFeats, skills)).Returns(classFeats);
+            mockClassFeatsGenerator.Setup(g => g.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills)).Returns(classFeats);
 
-            var feats = featsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack);
+            var feats = featsGenerator.GenerateWith(alignment, characterClass, race, stats, skills, baseAttack);
             var actualFeats = feats.Class.ToArray();
             Assert.That(actualFeats[0].Name, Is.EqualTo("feat with foci"));
             Assert.That(actualFeats[0].Foci, Is.EquivalentTo([GroupConstants.All]));
@@ -285,9 +288,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             classFeats[2].Foci = ["focus 5", "focus 6"];
             classFeats[2].Power = 9266;
 
-            mockClassFeatsGenerator.Setup(g => g.GenerateWith(characterClass, race, stats, racialFeats, skills)).Returns(classFeats);
+            mockClassFeatsGenerator.Setup(g => g.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills)).Returns(classFeats);
 
-            var feats = featsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack);
+            var feats = featsGenerator.GenerateWith(alignment, characterClass, race, stats, skills, baseAttack);
             var actualFeats = feats.Class.ToArray();
             Assert.That(actualFeats[0].Name, Is.EqualTo("feat with foci"));
             Assert.That(actualFeats[0].Foci, Is.EquivalentTo(["focus 1", "focus 2", "focus 5", "focus 6"]));
@@ -326,9 +329,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             classFeats[3].Frequency.Quantity = 9266;
             classFeats[3].Frequency.TimePeriod = "often";
 
-            mockClassFeatsGenerator.Setup(g => g.GenerateWith(characterClass, race, stats, racialFeats, skills)).Returns(classFeats);
+            mockClassFeatsGenerator.Setup(g => g.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills)).Returns(classFeats);
 
-            var feats = featsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack);
+            var feats = featsGenerator.GenerateWith(alignment, characterClass, race, stats, skills, baseAttack);
             var actualFeats = feats.Class.ToArray();
             Assert.That(actualFeats[0].Name, Is.EqualTo("feat with foci"));
             Assert.That(actualFeats[0].Foci, Is.EquivalentTo(["focus 1", "focus 2", "focus 5", "focus 6"]));
@@ -363,7 +366,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
 
             mockAdditionalFeatsGenerator.Setup(g => g.GenerateWith(characterClass, race, stats, skills, baseAttack, It.IsAny<IEnumerable<Feat>>())).Returns(additionalFeats);
 
-            var feats = featsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack);
+            var feats = featsGenerator.GenerateWith(alignment, characterClass, race, stats, skills, baseAttack);
             Assert.That(feats.Additional, Is.EquivalentTo(additionalFeats));
         }
 
@@ -389,7 +392,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
 
             mockAdditionalFeatsGenerator.Setup(g => g.GenerateWith(characterClass, race, stats, skills, baseAttack, It.IsAny<IEnumerable<Feat>>())).Returns(additionalFeats);
 
-            var feats = featsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack);
+            var feats = featsGenerator.GenerateWith(alignment, characterClass, race, stats, skills, baseAttack);
             var actualFeats = feats.Additional.ToArray();
             Assert.That(actualFeats[0].Name, Is.EqualTo("feat without foci"));
             Assert.That(actualFeats[0].Foci, Is.Empty);
@@ -419,7 +422,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
 
             mockAdditionalFeatsGenerator.Setup(g => g.GenerateWith(characterClass, race, stats, skills, baseAttack, It.IsAny<IEnumerable<Feat>>())).Returns(additionalFeats);
 
-            var feats = featsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack);
+            var feats = featsGenerator.GenerateWith(alignment, characterClass, race, stats, skills, baseAttack);
             var actualFeats = feats.Additional.ToArray();
             Assert.That(actualFeats[0].Name, Is.EqualTo("feat with foci"));
             Assert.That(actualFeats[0].Foci, Is.EquivalentTo([GroupConstants.All]));
@@ -450,7 +453,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
 
             mockAdditionalFeatsGenerator.Setup(g => g.GenerateWith(characterClass, race, stats, skills, baseAttack, It.IsAny<IEnumerable<Feat>>())).Returns(additionalFeats);
 
-            var feats = featsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack);
+            var feats = featsGenerator.GenerateWith(alignment, characterClass, race, stats, skills, baseAttack);
             var actualFeats = feats.Additional.ToArray();
             Assert.That(actualFeats[0].Name, Is.EqualTo("feat with foci"));
             Assert.That(actualFeats[0].Foci, Is.EquivalentTo(["focus 1", "focus 2", "focus 5", "focus 6"]));
@@ -496,7 +499,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
 
             mockAdditionalFeatsGenerator.Setup(g => g.GenerateWith(characterClass, race, stats, skills, baseAttack, It.IsAny<IEnumerable<Feat>>())).Returns(additionalFeats);
 
-            var feats = featsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack);
+            var feats = featsGenerator.GenerateWith(alignment, characterClass, race, stats, skills, baseAttack);
             var actualFeats = feats.Additional.ToArray();
             Assert.That(actualFeats[0].Name, Is.EqualTo("feat with foci"));
             Assert.That(actualFeats[0].Foci, Is.EquivalentTo(["focus 1", "focus 2", "focus 5", "focus 6"]));
@@ -541,7 +544,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             classFeats[2].Name = "feat with foci";
             classFeats[2].Foci = [GroupConstants.All];
 
-            mockClassFeatsGenerator.Setup(g => g.GenerateWith(characterClass, race, stats, racialFeats, skills)).Returns(classFeats);
+            mockClassFeatsGenerator.Setup(g => g.GenerateWith(alignment, characterClass, race, stats, racialFeats, skills)).Returns(classFeats);
 
             var additionalFeats = new List<Feat>
             {
@@ -559,7 +562,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
 
             mockAdditionalFeatsGenerator.Setup(g => g.GenerateWith(characterClass, race, stats, skills, baseAttack, It.IsAny<IEnumerable<Feat>>())).Returns(additionalFeats);
 
-            var feats = featsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack);
+            var feats = featsGenerator.GenerateWith(alignment, characterClass, race, stats, skills, baseAttack);
             var actualFeats = feats.Racial.ToArray();
             Assert.That(actualFeats[0].Name, Is.EqualTo("feat with foci"));
             Assert.That(actualFeats[0].Foci, Is.EquivalentTo(["focus 1", "focus 2", "focus 5", "focus 6"]));

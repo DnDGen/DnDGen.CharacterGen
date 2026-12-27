@@ -34,7 +34,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Items
             if (expected is null)
                 return null;
 
-            return It.Is<IEnumerable<T>>(ss => ss.Intersect(expected).Count() == expected.Length && ss.Count() == expected.Length);
+            return It.Is<IEnumerable<T>>(ss => ss.Count() == expected.Length && expected.All(e => ss.Count(s => Equals(s, e)) == expected.Count(x => Equals(x, e))));
         }
 
         public void VerifyMock(Mock<ICollectionSelector> mockCollectionSelector)

@@ -12,6 +12,7 @@ using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Races.Randomizers;
 using DnDGen.CharacterGen.Races.Randomizers.BaseRaces;
 using DnDGen.CharacterGen.Races.Randomizers.Metaraces;
+using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.TreasureGen.Items;
 using NUnit.Framework;
@@ -46,6 +47,54 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
             levelRandomizer = GetNewInstanceOf<ILevelRandomizer>(LevelRandomizerTypeConstants.Default);
             classNameRandomizer = GetNewInstanceOf<IClassNameRandomizer>(ClassNameRandomizerTypeConstants.Default);
             alignmentRandomizer = GetNewInstanceOf<IAlignmentRandomizer>(AlignmentRandomizerTypeConstants.Default);
+        }
+
+        [TestCase(CharacterClassConstants.Monk, WeaponConstants.Handaxe)]
+        [TestCase(CharacterClassConstants.Bard, WeaponConstants.Longsword)]
+        public void GenerateWith_ManyCharactersOfAClass_MostDoNotWieldItsOnlyMartialWeapon(string className, string weapon)
+        {
+            var weapons = GeneratePrimaryWeaponsFor(className);
+            Assert.That(weapons.Count(w => w == weapon), Is.LessThan(weapons.Count / 2), string.Join(", ", weapons));
+        }
+
+        [Test]
+        public void GenerateWith_ManyFighters_MoreWieldMartialWeaponsThanSimpleOnes()
+        {
+            var martialWeapons = collectionSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatFoci, FeatConstants.MartialWeaponProficiency);
+            var simpleWeapons = collectionSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.FeatFoci, FeatConstants.SimpleWeaponProficiency);
+
+            var weapons = GeneratePrimaryWeaponsFor(CharacterClassConstants.Fighter);
+            var martialCount = weapons.Count(martialWeapons.Contains);
+            var simpleCount = weapons.Count(simpleWeapons.Contains);
+            Assert.That(martialCount, Is.GreaterThan(simpleCount), string.Join(", ", weapons));
+        }
+
+        private List<string> GeneratePrimaryWeaponsFor(string className)
+        {
+            var setClassNameRandomizer = GetNewInstanceOf<ISetClassNameRandomizer>();
+            var setLevelRandomizer = GetNewInstanceOf<ISetLevelRandomizer>();
+            var setBaseRaceRandomizer = GetNewInstanceOf<ISetBaseRaceRandomizer>();
+            var noMetaraceRandomizer = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.NoMeta);
+
+            setClassNameRandomizer.SetClassName = className;
+            setLevelRandomizer.SetLevel = 1;
+            setBaseRaceRandomizer.SetBaseRace = RaceConstants.BaseRaces.Human;
+
+            var weapons = new List<string>();
+            while (weapons.Count < 500)
+            {
+                var character = characterGenerator.GenerateWith(
+                    alignmentRandomizer,
+                    setClassNameRandomizer,
+                    setLevelRandomizer,
+                    setBaseRaceRandomizer,
+                    noMetaraceRandomizer,
+                    abilitiesRandomizer);
+                var weaponName = character.Equipment.PrimaryHand?.Name ?? string.Empty;
+                weapons.Add(weaponName);
+            }
+
+            return weapons;
         }
 
         [Test]
