@@ -70,7 +70,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
             levelAdjustments[racePrototype.Metarace] = 2;
 
             SetUpClassName(ClassName);
-            mockDice.Setup(d => d.Roll(1).d(100).AsSum<int>()).Returns(1);
+            mockDice.Setup(d => d.Roll(It.IsAny<string>()).AsSum<int>()).Returns(0);
 
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.NPCs))
@@ -93,6 +93,22 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.SpecialistFields, alignment.Full))
                 .Returns(specialistFields);
             mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>())).Returns((IEnumerable<string> c) => c.First());
+        }
+
+        private void SetUpMonster(string baseRace, int hitDice)
+        {
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, GroupConstants.Monsters))
+                .Returns([baseRace]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, baseRace))
+                .Returns(TypesAndAmounts.Build(hitDice));
+        }
+
+        private void SetUpExperienceRoll(int lower, int upper, int result)
+        {
+            var roll = RollHelper.GetRollWithMostEvenDistribution(lower, upper, true, true);
+            mockDice.Setup(d => d.Roll(roll).AsSum<int>()).Returns(result);
         }
 
         private void SetUpClassName(string className)
@@ -241,36 +257,77 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
             Assert.That(characterClass.EffectiveLevel, Is.EqualTo(9268));
         }
 
-        [TestCase(1, 0, 0, 1_000)]
-        [TestCase(2, 0, 1_000, 3_000)]
-        [TestCase(10, 0, 45_000, 55_000)]
-        [TestCase(20, 0, 190_000, 210_000)]
-        [TestCase(30, 0, 435_000, 465_000)]
-        [TestCase(1, 1, 1_000, 3_000)]
-        [TestCase(3, 2, 10_000, 15_000)]
-        public void GenerateWith_LevelAndLevelAdjustment_ExperienceStartsAtThatLevel(int level, int levelAdjustment, int experience, int nextLevel)
+        [TestCase(1, 0, 1_000)]
+        [TestCase(2, 1_000, 3_000)]
+        [TestCase(3, 3_000, 6_000)]
+        [TestCase(4, 6_000, 10_000)]
+        [TestCase(5, 10_000, 15_000)]
+        [TestCase(6, 15_000, 21_000)]
+        [TestCase(7, 21_000, 28_000)]
+        [TestCase(8, 28_000, 36_000)]
+        [TestCase(9, 36_000, 45_000)]
+        [TestCase(10, 45_000, 55_000)]
+        [TestCase(11, 55_000, 66_000)]
+        [TestCase(12, 66_000, 78_000)]
+        [TestCase(13, 78_000, 91_000)]
+        [TestCase(14, 91_000, 105_000)]
+        [TestCase(15, 105_000, 120_000)]
+        [TestCase(16, 120_000, 136_000)]
+        [TestCase(17, 136_000, 153_000)]
+        [TestCase(18, 153_000, 171_000)]
+        [TestCase(19, 171_000, 190_000)]
+        [TestCase(20, 190_000, 210_000)]
+        public void GenerateWith_Level_ExperienceIsWithinThatLevel(int level, int levelStart, int nextLevel)
         {
             classPrototype.Level = level;
-            levelAdjustments[racePrototype.Metarace] = levelAdjustment;
+            levelAdjustments[racePrototype.Metarace] = 0;
+            SetUpExperienceRoll(levelStart, nextLevel - 1, levelStart + 42);
 
             var characterClass = characterClassGenerator.GenerateWith(alignment, classPrototype, racePrototype);
-            Assert.That(characterClass.ExperiencePoints, Is.EqualTo(experience));
+            Assert.That(characterClass.ExperiencePoints, Is.EqualTo(levelStart + 42));
             Assert.That(characterClass.NextLevelExperiencePoints, Is.EqualTo(nextLevel));
         }
 
-        [TestCase(1, 45_000)]
-        [TestCase(2, 45_100)]
-        [TestCase(51, 50_000)]
-        [TestCase(100, 54_900)]
-        public void GenerateWith_ProgressThroughTheLevel_ExperienceIsThatFarTowardTheNextLevel(int roll, int experience)
+        [TestCase(1, 1, 0, 1_000, 3_000)]
+        [TestCase(3, 2, 0, 10_000, 15_000)]
+        [TestCase(1, 8, 0, 36_000, 45_000)]
+        [TestCase(5, 7, 0, 66_000, 78_000)]
+        [TestCase(20, 15, 0, 595_000, 630_000)]
+        [TestCase(1, 0, 2, 3_000, 6_000)]
+        [TestCase(1, 2, 4, 21_000, 28_000)]
+        [TestCase(20, 4, 19, 903_000, 946_000)]
+        public void GenerateWith_LevelAdjustmentAndRacialHitDice_ExperienceIsWithinTheEffectiveLevel(int level, int levelAdjustment, int hitDice, int levelStart, int nextLevel)
         {
-            classPrototype.Level = 10;
-            levelAdjustments[racePrototype.Metarace] = 0;
-            mockDice.Setup(d => d.Roll(1).d(100).AsSum<int>()).Returns(roll);
+            classPrototype.Level = level;
+            levelAdjustments[racePrototype.Metarace] = levelAdjustment;
+            SetUpMonster(racePrototype.BaseRace, hitDice);
+            SetUpExperienceRoll(levelStart, nextLevel - 1, levelStart + 42);
 
             var characterClass = characterClassGenerator.GenerateWith(alignment, classPrototype, racePrototype);
-            Assert.That(characterClass.ExperiencePoints, Is.EqualTo(experience));
-            Assert.That(characterClass.NextLevelExperiencePoints, Is.EqualTo(55_000));
+            Assert.That(characterClass.ExperiencePoints, Is.EqualTo(levelStart + 42));
+            Assert.That(characterClass.NextLevelExperiencePoints, Is.EqualTo(nextLevel));
+        }
+
+        [Test]
+        public void GenerateWith_MonsterBaseRace_HasItsRacialHitDice()
+        {
+            classPrototype.Level = 1;
+            SetUpMonster(racePrototype.BaseRace, 4);
+
+            var characterClass = characterClassGenerator.GenerateWith(alignment, classPrototype, racePrototype);
+            Assert.That(characterClass.RacialHitDice, Is.EqualTo(4));
+            Assert.That(characterClass.EffectiveLevel, Is.EqualTo(7));
+        }
+
+        [Test]
+        public void GenerateWith_NonMonsterBaseRace_HasNoRacialHitDice()
+        {
+            classPrototype.Level = 1;
+            SetUpMonster("other base race", 4);
+
+            var characterClass = characterClassGenerator.GenerateWith(alignment, classPrototype, racePrototype);
+            Assert.That(characterClass.RacialHitDice, Is.Zero);
+            Assert.That(characterClass.EffectiveLevel, Is.EqualTo(3));
         }
 
         [Test]

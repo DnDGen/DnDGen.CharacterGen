@@ -116,7 +116,8 @@ namespace DnDGen.CharacterGen.Magics
             if (!spellcasters.Contains(characterClass.Name))
                 return 0;
 
-            if (characterClass.Name != CharacterClassConstants.Paladin && characterClass.Name != CharacterClassConstants.Ranger)
+            var halfSpellcasters = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.HalfSpellcasters);
+            if (!halfSpellcasters.Contains(characterClass.Name))
                 return characterClass.Level;
 
             if (characterClass.Level < 4)

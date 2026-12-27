@@ -5,7 +5,7 @@
     <Company>DnDGen</Company>
     <Product>CharacterGen</Product>
     <Version>17.1.0</Version>
-    <PackageReleaseNotes>Add Magic.CasterLevel, and CharacterClass.ExperiencePoints and NextLevelExperiencePoints</PackageReleaseNotes>
+    <PackageReleaseNotes>Add Magic.CasterLevel, and CharacterClass.RacialHitDice, ExperiencePoints and NextLevelExperiencePoints. CharacterClass.EffectiveLevel now includes racial Hit Dice</PackageReleaseNotes>
     <Description>This generates characters and NPCs for the Dungeons and Dragons 3.5 system. One can generate random characters or set various randomizers.</Description>
     <PackageProjectUrl>https://github.com/DnDGen/DnDGen.CharacterGen</PackageProjectUrl>
     <RepositoryUrl>https://github.com/DnDGen/DnDGen.CharacterGen</RepositoryUrl>

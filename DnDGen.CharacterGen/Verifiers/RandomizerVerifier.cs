@@ -155,6 +155,7 @@ namespace DnDGen.CharacterGen.Verifiers
             testClass.LevelAdjustment += typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.BaseRace).Amount;
             testClass.LevelAdjustment += typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.Metarace).Amount;
 
+            //INFO: Racial hit dice are left out of this limit on purpose, so that high-hit-dice monsters stay available
             return testClass.EffectiveLevel <= 30;
         }
 

@@ -53,7 +53,8 @@ namespace DnDGen.CharacterGen.CharacterClasses
             characterClass.LevelAdjustment += typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.BaseRace).Amount;
             characterClass.LevelAdjustment += typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.Metarace).Amount;
 
-            SetExperiencePoints(characterClass);
+            characterClass.RacialHitDice = GetRacialHitDice(racePrototype.BaseRace);
+            characterClass.ExperiencePoints = GenerateExperiencePoints(characterClass);
 
             var tableName = string.Format(TableNameConstants.Formattable.TrueOrFalse.CLASSHasSpecialistFields, characterClass.Name);
             var isSpecialist = percentileSelector.SelectFrom<bool>(Config.Name, tableName);
@@ -67,15 +68,21 @@ namespace DnDGen.CharacterGen.CharacterClasses
             return characterClass;
         }
 
-        private void SetExperiencePoints(CharacterClass characterClass)
+        private int GetRacialHitDice(string baseRace)
         {
-            var effectiveLevel = characterClass.Level + characterClass.LevelAdjustment;
-            var levelMinimum = 500 * effectiveLevel * (effectiveLevel - 1);
-            characterClass.NextLevelExperiencePoints = 500 * effectiveLevel * (effectiveLevel + 1);
+            var monsters = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, GroupConstants.Monsters);
+            if (!monsters.Contains(baseRace))
+                return 0;
 
-            var percentileRoll = dice.Roll(1).d(100).AsSum();
-            var levelSpan = characterClass.NextLevelExperiencePoints - levelMinimum;
-            characterClass.ExperiencePoints = levelMinimum + levelSpan / 100 * (percentileRoll - 1);
+            return typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, baseRace).Amount;
+        }
+
+        private int GenerateExperiencePoints(CharacterClass characterClass)
+        {
+            var levelMinimum = CharacterClass.GetMinimumExperiencePoints((int)characterClass.EffectiveLevel);
+            var roll = RollHelper.GetRollWithMostEvenDistribution(levelMinimum, characterClass.NextLevelExperiencePoints - 1, true, true);
+
+            return dice.Roll(roll).AsSum();
         }
 
         private IEnumerable<string> GenerateSpecialistFields(CharacterClass characterClass, Alignment alignment, RacePrototype racePrototype)
