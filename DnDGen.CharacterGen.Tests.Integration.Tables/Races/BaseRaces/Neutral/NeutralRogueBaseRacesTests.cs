@@ -38,7 +38,8 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Races.BaseRaces.Neutral
         [TestCase(59, 63, RaceConstants.BaseRaces.TallfellowHalfling)]
         [TestCase(64, 72, RaceConstants.BaseRaces.HalfOrc)]
         [TestCase(73, 73, RaceConstants.BaseRaces.Githzerai)]
-        [TestCase(74, 97, RaceConstants.BaseRaces.Human)]
+        [TestCase(74, 96, RaceConstants.BaseRaces.Human)]
+        [TestCase(97, 97, RaceConstants.BaseRaces.StoneGiantElder)]
         [TestCase(98, 98, RaceConstants.BaseRaces.Doppelganger)]
         [TestCase(99, 100, RaceConstants.BaseRaces.Janni)]
         public override void Percentile(int lower, int upper, string content)

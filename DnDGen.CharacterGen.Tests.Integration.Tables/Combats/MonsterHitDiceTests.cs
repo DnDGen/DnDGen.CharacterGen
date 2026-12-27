@@ -66,6 +66,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Combats
         [TestCase(RaceConstants.BaseRaces.Scorpionfolk, 12)]
         [TestCase(RaceConstants.BaseRaces.Scrag, 6)]
         [TestCase(RaceConstants.BaseRaces.StoneGiant, 14)]
+        [TestCase(RaceConstants.BaseRaces.StoneGiantElder, 14)]
         [TestCase(RaceConstants.BaseRaces.StormGiant, 19)]
         [TestCase(RaceConstants.BaseRaces.Troglodyte, 2)]
         [TestCase(RaceConstants.BaseRaces.Troll, 6)]

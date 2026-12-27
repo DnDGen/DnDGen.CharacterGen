@@ -614,6 +614,15 @@
     <entry>Wisdom@0</entry>
   </collection>
   <collection>
+    <name>Stone Giant Elder</name>
+    <entry>Charisma@0</entry>
+    <entry>Constitution@8</entry>
+    <entry>Dexterity@4</entry>
+    <entry>Intelligence@0</entry>
+    <entry>Strength@16</entry>
+    <entry>Wisdom@0</entry>
+  </collection>
+  <collection>
     <name>Storm Giant</name>
     <entry>Charisma@4</entry>
     <entry>Constitution@12</entry>

@@ -309,6 +309,12 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Languages
             LanguageConstants.Elven,
             LanguageConstants.Goblin,
             LanguageConstants.Orc)]
+        [TestCase(RaceConstants.BaseRaces.StoneGiantElder,
+            LanguageConstants.Common,
+            LanguageConstants.Draconic,
+            LanguageConstants.Elven,
+            LanguageConstants.Goblin,
+            LanguageConstants.Orc)]
         [TestCase(RaceConstants.BaseRaces.StormGiant,
             LanguageConstants.Auran,
             LanguageConstants.Celestial,

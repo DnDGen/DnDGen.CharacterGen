@@ -82,6 +82,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Races.BaseRaces.Ages.Roll
         [TestCase(RaceConstants.BaseRaces.Scorpionfolk, "1d4")]
         [TestCase(RaceConstants.BaseRaces.Scrag, "1d4")]
         [TestCase(RaceConstants.BaseRaces.StoneGiant, "2d4")]
+        [TestCase(RaceConstants.BaseRaces.StoneGiantElder, "2d4")]
         [TestCase(RaceConstants.BaseRaces.StormGiant, "2d4")]
         [TestCase(RaceConstants.BaseRaces.Svirfneblin, "4d6")]
         [TestCase(RaceConstants.BaseRaces.TallfellowHalfling, "2d4")]

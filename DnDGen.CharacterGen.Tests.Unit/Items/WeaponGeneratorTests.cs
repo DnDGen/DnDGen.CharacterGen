@@ -6,6 +6,7 @@ using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Factories;
 using DnDGen.Infrastructure.Selectors.Collections;
+using DnDGen.Infrastructure.Selectors.Percentiles;
 using DnDGen.TreasureGen.Items;
 using DnDGen.TreasureGen.Items.Magical;
 using DnDGen.TreasureGen.Items.Mundane;
@@ -25,6 +26,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Items
         private Mock<ITreasureLevelSelector> mockTreasureLevelSelector;
         private Mock<MundaneItemGenerator> mockMundaneWeaponGenerator;
         private Mock<MagicalItemGenerator> mockMagicalWeaponGenerator;
+        private Mock<MagicalItemGenerator> mockRodGenerator;
+        private Mock<IPercentileSelector> mockPercentileSelector;
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private Mock<JustInTimeFactory> mockJustInTimeFactory;
         private Weapon magicalWeapon;
@@ -49,12 +52,16 @@ namespace DnDGen.CharacterGen.Tests.Unit.Items
             mockMundaneWeaponGenerator = new Mock<MundaneItemGenerator>();
             mockMagicalWeaponGenerator = new Mock<MagicalItemGenerator>();
             mockCollectionsSelector = new Mock<ICollectionSelector>();
+            mockRodGenerator = new Mock<MagicalItemGenerator>();
+            mockPercentileSelector = new Mock<IPercentileSelector>();
             mockJustInTimeFactory = new Mock<JustInTimeFactory>();
 
             mockJustInTimeFactory.Setup(f => f.Build<MundaneItemGenerator>(ItemTypeConstants.Weapon)).Returns(mockMundaneWeaponGenerator.Object);
             mockJustInTimeFactory.Setup(f => f.Build<MagicalItemGenerator>(ItemTypeConstants.Weapon)).Returns(mockMagicalWeaponGenerator.Object);
 
-            weaponGenerator = new WeaponGenerator(mockCollectionsSelector.Object, mockJustInTimeFactory.Object, mockTreasureLevelSelector.Object);
+            mockJustInTimeFactory.Setup(f => f.Build<MagicalItemGenerator>(ItemTypeConstants.Rod)).Returns(mockRodGenerator.Object);
+
+            weaponGenerator = new WeaponGenerator(mockCollectionsSelector.Object, mockJustInTimeFactory.Object, mockTreasureLevelSelector.Object, mockPercentileSelector.Object);
 
             magicalWeapon = new Weapon();
             additionalFeats = [];
@@ -632,6 +639,66 @@ namespace DnDGen.CharacterGen.Tests.Unit.Items
 
             weaponGenerator.GenerateFrom(feats, characterClass, race);
             Assert.That(weighted, Is.EquivalentTo(new[] { martial, martial, martial, simple, simple, exotic }));
+        }
+
+        [TestCase(PowerConstants.Medium, WeaponConstants.LightMace, RodConstants.Alertness)]
+        [TestCase(PowerConstants.Major, WeaponConstants.DireFlail, RodConstants.Flailing)]
+        [TestCase(PowerConstants.Medium, WeaponConstants.Quarterstaff, RodConstants.Python)]
+        [TestCase(PowerConstants.Major, WeaponConstants.HeavyMace, RodConstants.Viper)]
+        public void GenerateFrom_RodChanceForAProficientWielder_ReturnsARod(string rodPower, string proficientWeapon, string rod)
+        {
+            var rodWeapon = SetUpRodChance(rodPower, proficientWeapon, rod);
+
+            var weapon = weaponGenerator.GenerateFrom(feats, characterClass, race);
+            Assert.That(weapon, Is.SameAs(rodWeapon));
+        }
+
+        [TestCase(PowerConstants.Mundane)]
+        [TestCase(PowerConstants.Minor)]
+        public void GenerateFrom_LowPower_NeverReturnsARod(string lowPower)
+        {
+            var rodWeapon = SetUpRodChance(lowPower, WeaponConstants.LightMace, RodConstants.Alertness);
+
+            var weapon = weaponGenerator.GenerateFrom(feats, characterClass, race);
+            Assert.That(weapon, Is.Not.SameAs(rodWeapon));
+        }
+
+        [Test]
+        public void GenerateFrom_NoRodChance_ReturnsAWeapon()
+        {
+            SetUpRodChance(PowerConstants.Medium, WeaponConstants.LightMace, RodConstants.Alertness);
+            mockPercentileSelector.Setup(s => s.SelectFrom<bool>(Config.Name, TableNameConstants.Set.TrueOrFalse.RodAsWeapon)).Returns(false);
+            mockMagicalWeaponGenerator.Setup(g => g.Generate(PowerConstants.Medium, It.IsAny<string>(), race.Size)).Returns(magicalWeapon);
+
+            var weapon = weaponGenerator.GenerateFrom(feats, characterClass, race);
+            Assert.That(weapon, Is.SameAs(magicalWeapon));
+        }
+
+        [Test]
+        public void GenerateFrom_NotProficientWithAnyRodWeapon_ReturnsAWeapon()
+        {
+            mockTreasureLevelSelector.Setup(s => s.SelectPowerFrom(characterClass, race)).Returns(PowerConstants.Medium);
+            mockPercentileSelector.Setup(s => s.SelectFrom<bool>(Config.Name, TableNameConstants.Set.TrueOrFalse.RodAsWeapon)).Returns(true);
+            mockMagicalWeaponGenerator.Setup(g => g.Generate(PowerConstants.Medium, It.IsAny<string>(), race.Size)).Returns(magicalWeapon);
+
+            var weapon = weaponGenerator.GenerateFrom(feats, characterClass, race);
+            Assert.That(weapon, Is.SameAs(magicalWeapon));
+        }
+
+        private Weapon SetUpRodChance(string rodPower, string proficientWeapon, string rod)
+        {
+            allWeapons.Add(proficientWeapon);
+            allProficientWeapons.Add(proficientWeapon);
+            mockTreasureLevelSelector.Setup(s => s.SelectPowerFrom(characterClass, race)).Returns(rodPower);
+            mockPercentileSelector.Setup(s => s.SelectFrom<bool>(Config.Name, TableNameConstants.Set.TrueOrFalse.RodAsWeapon)).Returns(true);
+            mockCollectionsSelector
+                .Setup(s => s.SelectRandomFrom(It.Is<IEnumerable<string>>(r => r.Contains(rod))))
+                .Returns(rod);
+
+            var rodWeapon = CreateOneHandedMeleeWeapon(rod);
+            mockRodGenerator.Setup(g => g.Generate(rodPower, rod, race.Size)).Returns(rodWeapon);
+
+            return rodWeapon;
         }
 
         [Test]

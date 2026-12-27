@@ -86,6 +86,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Skills
         [TestCase(RaceConstants.BaseRaces.Scorpionfolk, 2)]
         [TestCase(RaceConstants.BaseRaces.Scrag, 2)]
         [TestCase(RaceConstants.BaseRaces.StoneGiant, 2)]
+        [TestCase(RaceConstants.BaseRaces.StoneGiantElder, 2)]
         [TestCase(RaceConstants.BaseRaces.StormGiant, 2)]
         [TestCase(RaceConstants.BaseRaces.Troglodyte, 2)]
         [TestCase(RaceConstants.BaseRaces.Troll, 2)]

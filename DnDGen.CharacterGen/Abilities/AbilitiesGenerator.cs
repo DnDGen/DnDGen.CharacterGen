@@ -13,6 +13,8 @@ namespace DnDGen.CharacterGen.Abilities
 {
     internal class AbilitiesGenerator : IAbilitiesGenerator
     {
+        private const int StoneGiantElderMinimumCharisma = 15;
+
         private readonly IPercentileSelector percentileSelector;
         private readonly IAbilityAdjustmentsSelector abilityAdjustmentsSelector;
         private readonly ICollectionSelector collectionsSelector;
@@ -33,11 +35,13 @@ namespace DnDGen.CharacterGen.Abilities
                 abilities = PrioritizeAbilities(abilities, characterClass);
                 abilities = AdjustAbilities(race, abilities);
                 abilities = SetMinimumAbilities(abilities);
+                abilities = SetRacialMinimumAbilities(race, abilities);
                 abilities = IncreaseAbilities(abilities, characterClass, race);
             }
             else
             {
                 abilities = SetMinimumAbilities(abilities);
+                abilities = SetRacialMinimumAbilities(race, abilities);
             }
 
             var undead = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.MetaraceGroups, GroupConstants.Undead);
@@ -112,6 +116,17 @@ namespace DnDGen.CharacterGen.Abilities
         {
             foreach (var ability in abilities.Values)
                 ability.Value = Math.Max(ability.Value, 3);
+
+            return abilities;
+        }
+
+        private Dictionary<string, Ability> SetRacialMinimumAbilities(Race race, Dictionary<string, Ability> abilities)
+        {
+            if (race.BaseRace != RaceConstants.BaseRaces.StoneGiantElder)
+                return abilities;
+
+            var charisma = abilities[AbilityConstants.Charisma];
+            charisma.Value = Math.Max(charisma.Value, StoneGiantElderMinimumCharisma);
 
             return abilities;
         }

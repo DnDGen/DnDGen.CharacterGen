@@ -422,6 +422,13 @@
     <entry>Venerable@600</entry>
   </collection>
   <collection>
+    <name>Stone Giant Elder</name>
+    <entry>Adulthood@80</entry>
+    <entry>Middle Age@240</entry>
+    <entry>Old@460</entry>
+    <entry>Venerable@600</entry>
+  </collection>
+  <collection>
     <name>Storm Giant</name>
     <entry>Adulthood@60</entry>
     <entry>Middle Age@180</entry>

@@ -875,6 +875,25 @@
     <entry>Simple Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
   </collection>
   <collection>
+    <name>Stone Giant Elder</name>
+    <entry>Skill Bonus@@0@8@Hide (in rocky terrain)@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@9@Fortitude@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Will@0@@0@@0@@</entry>
+    <entry>Save Bonus@@0@4@Reflex@0@@0@@0@@</entry>
+    <entry>Natural Armor@@0@11@@0@@0@@0@@</entry>
+    <entry>Darkvision@@0@60@@0@@0@@0@@</entry>
+    <entry>Light Armor Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Medium Armor Proficiency@@0@0@@0@@0@@0@@Light Armor Proficiency#</entry>
+    <entry>Shield Proficiency@@0@0@@0@@0@@0@@</entry>
+    <entry>Rock Catching@@0@0@@0@@0@@0@@</entry>
+    <entry>Rock Throwing@@0@0@@0@@0@@0@@</entry>
+    <entry>Martial Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+    <entry>Simple Weapon Proficiency@@0@0@All@0@@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Stone shape@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Stone tell@1@Day@0@@0@@</entry>
+    <entry>Spell-Like Ability@@0@0@Stone Giant Elder Transmutation@1@Day@0@@0@@</entry>
+  </collection>
+  <collection>
     <name>Storm Giant</name>
     <entry>Immune to Effect@@0@0@Electricity@0@@0@@0@@</entry>
     <entry>Water Breathing@@0@0@@0@@0@@0@@</entry>

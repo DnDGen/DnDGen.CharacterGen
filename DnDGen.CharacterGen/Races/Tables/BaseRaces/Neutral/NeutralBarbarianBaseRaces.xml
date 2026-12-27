@@ -39,6 +39,11 @@
   <percentile>
     <lower>20</lower>
     <content>Half-Orc</content>
+    <upper>57</upper>
+  </percentile>
+  <percentile>
+    <lower>58</lower>
+    <content>Stone Giant Elder</content>
     <upper>58</upper>
   </percentile>
   <percentile>

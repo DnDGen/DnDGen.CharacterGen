@@ -8,6 +8,7 @@ using DnDGen.CharacterGen.CharacterClasses.Randomizers.Levels;
 using DnDGen.CharacterGen.Characters;
 using DnDGen.CharacterGen.Feats;
 using DnDGen.CharacterGen.Languages;
+using DnDGen.CharacterGen.Magics;
 using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Races.Randomizers;
 using DnDGen.CharacterGen.Races.Randomizers.BaseRaces;
@@ -95,6 +96,32 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
             }
 
             return weapons;
+        }
+
+        [Test]
+        public void GenerateWith_MaxFirstHitDieForFirstLevelFighter_HasFullHitDie()
+        {
+            var setClassNameRandomizer = GetNewInstanceOf<ISetClassNameRandomizer>();
+            var setLevelRandomizer = GetNewInstanceOf<ISetLevelRandomizer>();
+            var setBaseRaceRandomizer = GetNewInstanceOf<ISetBaseRaceRandomizer>();
+            var noMetaraceRandomizer = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.NoMeta);
+
+            setClassNameRandomizer.SetClassName = CharacterClassConstants.Fighter;
+            setLevelRandomizer.SetLevel = 1;
+            setBaseRaceRandomizer.SetBaseRace = RaceConstants.BaseRaces.Human;
+
+            var character = characterGenerator.GenerateWith(
+                alignmentRandomizer,
+                setClassNameRandomizer,
+                setLevelRandomizer,
+                setBaseRaceRandomizer,
+                noMetaraceRandomizer,
+                abilitiesRandomizer,
+                true);
+
+            var toughness = character.Feats.All.Where(f => f.Name == FeatConstants.Toughness).Sum(f => f.Power);
+            var fullHitDie = Math.Max(10 + character.Abilities[AbilityConstants.Constitution].Bonus, 1);
+            Assert.That(character.Combat.HitPoints, Is.EqualTo(fullHitDie + toughness), character.Summary);
         }
 
         [Test]
@@ -283,6 +310,37 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
                 Assert.That(armor.Attributes, Contains.Item(AttributeConstants.Shield), stormGiant.Summary);
                 Assert.That(armor.Size, Is.EqualTo(stormGiant.Race.Size), stormGiant.Summary);
             }
+        }
+
+        [Repeat(20)]
+        [Test]
+        public void GenerateWith_StoneGiantElder_HasItsSpellLikeAbilitiesAndCharisma()
+        {
+            var metaraceRandomizer = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.NoMeta);
+
+            var baseRaceRandomizer = GetNewInstanceOf<ISetBaseRaceRandomizer>();
+            baseRaceRandomizer.SetBaseRace = RaceConstants.BaseRaces.StoneGiantElder;
+
+            var elder = characterGenerator.GenerateWith(
+                alignmentRandomizer,
+                classNameRandomizer,
+                levelRandomizer,
+                baseRaceRandomizer,
+                metaraceRandomizer,
+                abilitiesRandomizer);
+
+            characterAsserter.AssertCharacter(elder);
+
+            var transmutations = new[] { SpellConstants.TransmuteMudToRock, SpellConstants.TransmuteRockToMud };
+            var spellLikeAbilities = elder.Feats.Racial
+                .Where(f => f.Name == FeatConstants.SpellLikeAbility)
+                .SelectMany(f => f.Foci)
+                .ToArray();
+
+            Assert.That(spellLikeAbilities, Has.Length.EqualTo(3), elder.Summary);
+            Assert.That(spellLikeAbilities, Is.SupersetOf(new[] { SpellConstants.StoneShape, SpellConstants.StoneTell }), elder.Summary);
+            Assert.That(spellLikeAbilities.Intersect(transmutations).Count(), Is.EqualTo(1), elder.Summary);
+            Assert.That(elder.Abilities[AbilityConstants.Charisma].Value, Is.AtLeast(15), elder.Summary);
         }
 
         //INFO: Want to verify rakshasas have native sorcerer spells and additional spellcaster class spells

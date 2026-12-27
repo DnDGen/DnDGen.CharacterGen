@@ -84,7 +84,7 @@ namespace DnDGen.CharacterGen.Combats
             return sizeModifier;
         }
 
-        public Combat GenerateWith(BaseAttack baseAttack, CharacterClass characterClass, Race race, IEnumerable<Feat> feats, Dictionary<string, Ability> stats, Equipment equipment)
+        public Combat GenerateWith(BaseAttack baseAttack, CharacterClass characterClass, Race race, IEnumerable<Feat> feats, Dictionary<string, Ability> stats, Equipment equipment, bool maxFirstHitDie)
         {
             var combat = new Combat();
 
@@ -95,9 +95,9 @@ namespace DnDGen.CharacterGen.Combats
             combat.ArmorClass = armorClassGenerator.GenerateWith(equipment, combat.AdjustedDexterityBonus, feats, race);
 
             if (stats.ContainsKey(AbilityConstants.Constitution))
-                combat.HitPoints = hitPointsGenerator.GenerateWith(characterClass, stats[AbilityConstants.Constitution].Bonus, race, feats);
+                combat.HitPoints = hitPointsGenerator.GenerateWith(characterClass, stats[AbilityConstants.Constitution].Bonus, race, feats, maxFirstHitDie);
             else
-                combat.HitPoints = hitPointsGenerator.GenerateWith(characterClass, 0, race, feats);
+                combat.HitPoints = hitPointsGenerator.GenerateWith(characterClass, 0, race, feats, maxFirstHitDie);
 
             combat.SavingThrows = savingThrowsGenerator.GenerateWith(characterClass, feats, stats);
             combat.InitiativeBonus = GetInitiativeBonus(combat.AdjustedDexterityBonus, feats);

@@ -63,6 +63,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -137,6 +138,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -222,6 +224,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -294,6 +297,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -368,6 +372,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -485,6 +490,7 @@
     <entry>Satyr</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -559,6 +565,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -636,6 +643,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -710,6 +718,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -784,6 +793,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -856,6 +866,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -898,6 +909,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Troll</entry>
     <entry>Yuan-ti Abomination</entry>
   </collection>
@@ -977,6 +989,7 @@
     <entry>Sahuagin</entry>
     <entry>Scorpionfolk</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
     <entry>Tiefling</entry>
@@ -1087,6 +1100,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -1146,6 +1160,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Troglodyte</entry>
     <entry>Troll</entry>
@@ -1196,6 +1211,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
     <entry>Tiefling</entry>
@@ -1232,6 +1248,7 @@
     <entry>Pixie</entry>
     <entry>Rock Gnome</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -1316,6 +1333,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -1388,6 +1406,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -1475,6 +1494,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -1531,6 +1551,7 @@
     <entry>Rock Gnome</entry>
     <entry>Satyr</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
     <entry>Tiefling</entry>
@@ -1596,6 +1617,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>
@@ -1670,6 +1692,7 @@
     <entry>Scorpionfolk</entry>
     <entry>Scrag</entry>
     <entry>Stone Giant</entry>
+    <entry>Stone Giant Elder</entry>
     <entry>Storm Giant</entry>
     <entry>Svirfneblin</entry>
     <entry>Tallfellow Halfling</entry>

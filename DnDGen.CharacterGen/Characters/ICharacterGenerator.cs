@@ -21,6 +21,14 @@ namespace DnDGen.CharacterGen.Characters
             RaceRandomizer metaraceRandomizer,
             IAbilitiesRandomizer statsRandomizer);
 
+        Character GenerateWith(IAlignmentRandomizer alignmentRandomizer,
+            IClassNameRandomizer classNameRandomizer,
+            ILevelRandomizer levelRandomizer,
+            RaceRandomizer baseRaceRandomizer,
+            RaceRandomizer metaraceRandomizer,
+            IAbilitiesRandomizer statsRandomizer,
+            bool maxFirstHitDie);
+
         CharacterPrototype GeneratePrototypeWith(IAlignmentRandomizer alignmentRandomizer,
             IClassNameRandomizer classNameRandomizer,
             ILevelRandomizer levelRandomizer,

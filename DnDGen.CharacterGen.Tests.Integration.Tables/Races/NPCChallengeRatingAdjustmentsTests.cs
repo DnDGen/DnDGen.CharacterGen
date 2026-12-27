@@ -76,6 +76,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Races
         [TestCase(RaceConstants.BaseRaces.Scorpionfolk, -1)]
         [TestCase(RaceConstants.BaseRaces.Scrag, -1)]
         [TestCase(RaceConstants.BaseRaces.StoneGiant, -1)]
+        [TestCase(RaceConstants.BaseRaces.StoneGiantElder, -1)]
         [TestCase(RaceConstants.BaseRaces.StormGiant, -1)]
         [TestCase(RaceConstants.BaseRaces.Svirfneblin, 0)]
         [TestCase(RaceConstants.BaseRaces.TallfellowHalfling, -1)]

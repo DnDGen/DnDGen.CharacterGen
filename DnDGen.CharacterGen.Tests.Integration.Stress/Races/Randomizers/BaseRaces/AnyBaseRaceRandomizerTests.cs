@@ -65,6 +65,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Stress.Races.Randomizers.BaseRac
                     RaceConstants.BaseRaces.Satyr,
                     RaceConstants.BaseRaces.Scorpionfolk,
                     RaceConstants.BaseRaces.StoneGiant,
+                    RaceConstants.BaseRaces.StoneGiantElder,
                     RaceConstants.BaseRaces.StormGiant,
                     RaceConstants.BaseRaces.Svirfneblin,
                     RaceConstants.BaseRaces.TallfellowHalfling,

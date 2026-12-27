@@ -108,6 +108,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data
         [TestCase(RaceConstants.BaseRaces.Scorpionfolk)]
         [TestCase(RaceConstants.BaseRaces.Scrag)]
         [TestCase(RaceConstants.BaseRaces.StoneGiant)]
+        [TestCase(RaceConstants.BaseRaces.StoneGiantElder)]
         [TestCase(RaceConstants.BaseRaces.StormGiant)]
         [TestCase(RaceConstants.BaseRaces.Svirfneblin)]
         [TestCase(RaceConstants.BaseRaces.TallfellowHalfling)]
@@ -1041,6 +1042,25 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats.Data
                 BuildRacialFeat(FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0),
                 BuildRacialFeat(FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0),
                 BuildRacialFeat(FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.LightArmorProficiency),
+            ],
+                [RaceConstants.BaseRaces.StoneGiantElder] =
+            [
+                BuildRacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Fortitude, 0, "", 0, "", 9, 0, 0),
+                BuildRacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Will, 0, "", 0, "", 4, 0, 0),
+                BuildRacialFeat(FeatConstants.SaveBonus, SavingThrowConstants.Reflex, 0, "", 0, "", 4, 0, 0),
+                BuildRacialFeat(FeatConstants.SkillBonus, SkillConstants.Hide + " (in rocky terrain)", 0, "", 0, "", 8, 0, 0),
+                BuildRacialFeat(FeatConstants.NaturalArmor, "", 0, "", 0, "", 11, 0, 0),
+                BuildRacialFeat(FeatConstants.Darkvision, "", 0, "", 0, "", 60, 0, 0),
+                BuildRacialFeat(FeatConstants.RockThrowing, "", 0, "", 0, "", 0, 0, 0),
+                BuildRacialFeat(FeatConstants.RockCatching, "", 0, "", 0, "", 0, 0, 0),
+                BuildRacialFeat(FeatConstants.SimpleWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                BuildRacialFeat(FeatConstants.MartialWeaponProficiency, FeatConstants.Foci.All, 0, "", 0, "", 0, 0, 0),
+                BuildRacialFeat(FeatConstants.LightArmorProficiency, "", 0, "", 0, "", 0, 0, 0),
+                BuildRacialFeat(FeatConstants.ShieldProficiency, "", 0, "", 0, "", 0, 0, 0),
+                BuildRacialFeat(FeatConstants.MediumArmorProficiency, "", 0, "", 0, "", 0, 0, 0, requiredFeat: FeatConstants.LightArmorProficiency),
+                BuildRacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.StoneShape, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                BuildRacialFeat(FeatConstants.SpellLikeAbility, SpellConstants.StoneTell, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
+                BuildRacialFeat(FeatConstants.SpellLikeAbility, GroupConstants.StoneGiantElderTransmutation, 1, FeatConstants.Frequencies.Day, 0, "", 0, 0, 0),
             ],
                 [RaceConstants.BaseRaces.StormGiant] =
             [

@@ -75,9 +75,20 @@ namespace DnDGen.CharacterGen.Characters
             RaceRandomizer metaraceRandomizer,
             IAbilitiesRandomizer statsRandomizer)
         {
+            return GenerateWith(alignmentRandomizer, classNameRandomizer, levelRandomizer, baseRaceRandomizer, metaraceRandomizer, statsRandomizer, false);
+        }
+
+        public Character GenerateWith(IAlignmentRandomizer alignmentRandomizer,
+            IClassNameRandomizer classNameRandomizer,
+            ILevelRandomizer levelRandomizer,
+            RaceRandomizer baseRaceRandomizer,
+            RaceRandomizer metaraceRandomizer,
+            IAbilitiesRandomizer statsRandomizer,
+            bool maxFirstHitDie)
+        {
             VerifyRandomizers(alignmentRandomizer, classNameRandomizer, levelRandomizer, baseRaceRandomizer, metaraceRandomizer);
 
-            var character = GenerateCharacter(alignmentRandomizer, classNameRandomizer, levelRandomizer, baseRaceRandomizer, metaraceRandomizer, statsRandomizer);
+            var character = GenerateCharacter(alignmentRandomizer, classNameRandomizer, levelRandomizer, baseRaceRandomizer, metaraceRandomizer, statsRandomizer, maxFirstHitDie);
 
             return character;
         }
@@ -87,7 +98,8 @@ namespace DnDGen.CharacterGen.Characters
             ILevelRandomizer levelRandomizer,
             RaceRandomizer baseRaceRandomizer,
             RaceRandomizer metaraceRandomizer,
-            IAbilitiesRandomizer statsRandomizer)
+            IAbilitiesRandomizer statsRandomizer,
+            bool maxFirstHitDie)
         {
             var character = new Character();
             var prototype = GeneratePrototypeWith(alignmentRandomizer, classNameRandomizer, levelRandomizer, baseRaceRandomizer, metaraceRandomizer);
@@ -105,7 +117,7 @@ namespace DnDGen.CharacterGen.Characters
             character.Skills = skillsGenerator.UpdateSkillsFromEquipment(character.Skills, character.Equipment);
 
             character.Languages = languageGenerator.GenerateWith(character.Race, character.Class, character.Abilities, character.Skills);
-            character.Combat = combatGenerator.GenerateWith(baseAttack, character.Class, character.Race, character.Feats.All, character.Abilities, character.Equipment);
+            character.Combat = combatGenerator.GenerateWith(baseAttack, character.Class, character.Race, character.Feats.All, character.Abilities, character.Equipment, maxFirstHitDie);
             character.InterestingTrait = percentileSelector.SelectFrom(Config.Name, TableNameConstants.Set.Percentile.Traits);
             character.Magic = magicGenerator.GenerateWith(character.Alignment, character.Class, character.Race, character.Abilities, character.Feats.All, character.Equipment);
 

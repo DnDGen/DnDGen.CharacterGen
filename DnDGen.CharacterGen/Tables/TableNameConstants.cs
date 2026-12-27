@@ -80,6 +80,7 @@
                 public const string KilledCohort = "KilledCohort";
                 public const string KilledFollowers = "KilledFollowers";
                 public const string Male = "Male";
+                public const string RodAsWeapon = "RodAsWeapon";
             }
         }
 

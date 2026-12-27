@@ -653,6 +653,14 @@
     <entry>Goblin</entry>
   </collection>
   <collection>
+    <name>Stone Giant Elder</name>
+    <entry>Draconic</entry>
+    <entry>Orc</entry>
+    <entry>Common</entry>
+    <entry>Elven</entry>
+    <entry>Goblin</entry>
+  </collection>
+  <collection>
     <name>Storm Giant</name>
     <entry>Auran</entry>
     <entry>Draconic</entry>

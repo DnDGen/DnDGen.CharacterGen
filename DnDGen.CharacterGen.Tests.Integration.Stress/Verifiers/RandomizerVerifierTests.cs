@@ -186,6 +186,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Stress.Verifiers
                 RaceConstants.BaseRaces.Scorpionfolk,
                 RaceConstants.BaseRaces.Scrag,
                 RaceConstants.BaseRaces.StoneGiant,
+                RaceConstants.BaseRaces.StoneGiantElder,
                 RaceConstants.BaseRaces.StormGiant,
                 RaceConstants.BaseRaces.Svirfneblin,
                 RaceConstants.BaseRaces.TallfellowHalfling,

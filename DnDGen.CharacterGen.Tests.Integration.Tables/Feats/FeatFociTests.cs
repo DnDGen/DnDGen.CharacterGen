@@ -1,5 +1,6 @@
 ﻿using DnDGen.CharacterGen.CharacterClasses;
 using DnDGen.CharacterGen.Feats;
+using DnDGen.CharacterGen.Magics;
 using DnDGen.CharacterGen.Skills;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.TreasureGen.Items;
@@ -29,6 +30,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats
                 FeatConstants.MonkBonusFeat + "2",
                 FeatConstants.MonkBonusFeat + "6",
                 FeatConstants.SimpleWeaponProficiency,
+                GroupConstants.StoneGiantElderTransmutation,
                 FeatConstants.Foci.Weapons,
                 FeatConstants.Foci.WeaponsWithUnarmed,
                 FeatConstants.Foci.WeaponsWithUnarmedAndGrapple,
@@ -142,6 +144,9 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Feats
             FeatConstants.HorrificAppearance,
             FeatConstants.Malevolence,
             FeatConstants.Telekinesis)]
+        [TestCase(GroupConstants.StoneGiantElderTransmutation,
+            SpellConstants.TransmuteMudToRock,
+            SpellConstants.TransmuteRockToMud)]
         public void FeatFoci(string feat, params string[] foci)
         {
             base.AssertDistinctCollection(feat, foci);

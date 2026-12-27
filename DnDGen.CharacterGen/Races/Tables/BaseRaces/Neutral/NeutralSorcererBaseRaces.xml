@@ -54,6 +54,11 @@
   <percentile>
     <lower>49</lower>
     <content>Human</content>
+    <upper>89</upper>
+  </percentile>
+  <percentile>
+    <lower>90</lower>
+    <content>Stone Giant Elder</content>
     <upper>90</upper>
   </percentile>
   <percentile>

@@ -252,7 +252,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
         public void ReturnCombatWithBaseAttack()
         {
             var baseAttack = combatGenerator.GenerateBaseAttackWith(characterClass, race, stats);
-            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, false);
             Assert.That(combat.BaseAttack, Is.EqualTo(baseAttack));
         }
 
@@ -271,7 +271,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
 
             attackBonusFeats.Add(feats[1].Name);
 
-            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, false);
             Assert.That(combat.BaseAttack, Is.EqualTo(baseAttack));
             Assert.That(combat.BaseAttack.BaseBonus, Is.EqualTo(1347));
             Assert.That(combat.BaseAttack.CircumstantialBonus, Is.False);
@@ -298,7 +298,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             attackBonusFeats.Add(feats[1].Name);
             attackBonusFeats.Add(feats[2].Name);
 
-            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, false);
             Assert.That(combat.BaseAttack, Is.EqualTo(baseAttack));
             Assert.That(combat.BaseAttack.BaseBonus, Is.EqualTo(1347));
             Assert.That(combat.BaseAttack.CircumstantialBonus, Is.True);
@@ -325,7 +325,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             attackBonusFeats.Add(feats[1].Name);
             attackBonusFeats.Add(feats[2].Name);
 
-            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, false);
             Assert.That(combat.BaseAttack, Is.EqualTo(baseAttack));
             Assert.That(combat.BaseAttack.BaseBonus, Is.EqualTo(52));
             Assert.That(combat.BaseAttack.CircumstantialBonus, Is.True);
@@ -337,7 +337,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             equipment.Armor = new Armor { Name = "armor", MaxDexterityBonus = 17 };
 
             var baseAttack = combatGenerator.GenerateBaseAttackWith(characterClass, race, stats);
-            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, false);
 
             Assert.That(combat.AdjustedDexterityBonus, Is.EqualTo(16));
         }
@@ -348,7 +348,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             equipment.Armor = new Armor { Name = "armor", MaxDexterityBonus = 5 };
 
             var baseAttack = combatGenerator.GenerateBaseAttackWith(characterClass, race, stats);
-            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, false);
 
             Assert.That(combat.AdjustedDexterityBonus, Is.EqualTo(5));
         }
@@ -359,7 +359,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             equipment.OffHand = new Armor { Name = "shield", MaxDexterityBonus = 5 };
 
             var baseAttack = combatGenerator.GenerateBaseAttackWith(characterClass, race, stats);
-            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, false);
 
             Assert.That(combat.AdjustedDexterityBonus, Is.EqualTo(5));
         }
@@ -371,7 +371,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             equipment.Armor.Traits.Add(TraitConstants.SpecialMaterials.Mithral);
 
             var baseAttack = combatGenerator.GenerateBaseAttackWith(characterClass, race, stats);
-            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, false);
 
             Assert.That(combat.AdjustedDexterityBonus, Is.EqualTo(7));
         }
@@ -384,7 +384,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             mockArmorClassGenerator.Setup(g => g.GenerateWith(equipment, 5, feats, race)).Returns(armorClass);
 
             var baseAttack = combatGenerator.GenerateBaseAttackWith(characterClass, race, stats);
-            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, false);
 
             Assert.That(combat.ArmorClass, Is.EqualTo(armorClass));
         }
@@ -396,7 +396,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             mockArmorClassGenerator.Setup(g => g.GenerateWith(equipment, 16, feats, race)).Returns(armorClass);
 
             var baseAttack = combatGenerator.GenerateBaseAttackWith(characterClass, race, stats);
-            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, false);
 
             Assert.That(combat.ArmorClass, Is.EqualTo(armorClass));
         }
@@ -404,10 +404,10 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
         [Test]
         public void GetHitPointsFromGenerator()
         {
-            mockHitPointsGenerator.Setup(g => g.GenerateWith(characterClass, stats[AbilityConstants.Constitution].Bonus, race, feats)).Returns(90210);
+            mockHitPointsGenerator.Setup(g => g.GenerateWith(characterClass, stats[AbilityConstants.Constitution].Bonus, race, feats, false)).Returns(90210);
 
             var baseAttack = combatGenerator.GenerateBaseAttackWith(characterClass, race, stats);
-            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, false);
 
             Assert.That(combat.HitPoints, Is.EqualTo(90210));
         }
@@ -417,10 +417,21 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
         {
             stats.Remove(AbilityConstants.Constitution);
 
-            mockHitPointsGenerator.Setup(g => g.GenerateWith(characterClass, 0, race, feats)).Returns(90210);
+            mockHitPointsGenerator.Setup(g => g.GenerateWith(characterClass, 0, race, feats, false)).Returns(90210);
 
             var baseAttack = combatGenerator.GenerateBaseAttackWith(characterClass, race, stats);
-            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, false);
+
+            Assert.That(combat.HitPoints, Is.EqualTo(90210));
+        }
+
+        [Test]
+        public void GenerateWith_MaxFirstHitDie_HitPointsAreGeneratedWithIt()
+        {
+            mockHitPointsGenerator.Setup(g => g.GenerateWith(characterClass, stats[AbilityConstants.Constitution].Bonus, race, feats, true)).Returns(90210);
+
+            var baseAttack = combatGenerator.GenerateBaseAttackWith(characterClass, race, stats);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, true);
 
             Assert.That(combat.HitPoints, Is.EqualTo(90210));
         }
@@ -432,7 +443,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             mockSavingThrowsGenerator.Setup(g => g.GenerateWith(characterClass, feats, stats)).Returns(savingThrows);
 
             var baseAttack = combatGenerator.GenerateBaseAttackWith(characterClass, race, stats);
-            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, false);
 
             Assert.That(combat.SavingThrows, Is.EqualTo(savingThrows));
         }
@@ -451,7 +462,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             initiativeFeats.Add(feats[1].Name);
 
             var baseAttack = combatGenerator.GenerateBaseAttackWith(characterClass, race, stats);
-            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, false);
 
             Assert.That(combat.InitiativeBonus, Is.EqualTo(616));
         }
@@ -462,7 +473,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             stats[AbilityConstants.Dexterity].Value = 1;
 
             var baseAttack = combatGenerator.GenerateBaseAttackWith(characterClass, race, stats);
-            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, false);
 
             Assert.That(combat.InitiativeBonus, Is.EqualTo(-5));
         }
@@ -473,7 +484,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             equipment.Armor = new Armor { Name = "armor", MaxDexterityBonus = 5 };
 
             var baseAttack = combatGenerator.GenerateBaseAttackWith(characterClass, race, stats);
-            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment);
+            var combat = combatGenerator.GenerateWith(baseAttack, characterClass, race, feats, stats, equipment, false);
 
             Assert.That(combat.InitiativeBonus, Is.EqualTo(5));
         }
