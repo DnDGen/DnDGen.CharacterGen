@@ -396,19 +396,18 @@ A character's alignment, class, and race, before anything else is made.
 | --- | --- | --- |
 | `Level` | `int` | The class level |
 | `LevelAdjustment` | `int` | The levels that the race adds to the character's effective level |
-| `RacialHitDice` | `int` | The Hit Dice of a monster base race, which also add to the effective level. 0 for other races |
 | `IsNPC` | `bool` | Whether the class is an NPC class, such as Commoner or Expert |
-| `ExperiencePoints` | `int` | The experience points earned, somewhere from the start of the effective level up to just short of the next |
+| `EffectiveCharacterLevel` | `int` | The class level plus the level adjustment and the racial Hit Dice |
+| `ExperiencePoints` | `int` | The experience points earned, somewhere from the start of the effective character level up to just short of the next |
 | `NextLevelExperiencePoints` | `int` | The experience points at which the next level is gained (read only) |
 | `Name` | `string` | The class, from `CharacterClassConstants` |
 | `SpecialistFields` | `IEnumerable<string>` | The schools of a specialist wizard, or the domains of a cleric |
 | `ProhibitedFields` | `IEnumerable<string>` | The schools a specialist wizard can't cast |
-| `EffectiveLevel` | `double` | The level plus the level adjustment and racial Hit Dice (read only) |
 | `Summary` | `string` | The level and class, such as "Level 5 Fighter" (read only) |
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `GetMinimumExperiencePoints(int effectiveLevel)` | `int` | The experience points at which that effective level is gained (static) |
+| `GetMinimumExperiencePoints(int effectiveCharacterLevel)` | `int` | The experience points at which that effective character level is gained (static) |
 
 #### CharacterClassPrototype
 
@@ -437,6 +436,7 @@ A character's alignment, class, and race, before anything else is made.
 | `IsMale` | `bool` | Whether the character is male |
 | `HasWings` | `bool` | Whether the character has wings |
 | `Size` | `string` | From `RaceConstants.Sizes` |
+| `RacialHitDice` | `int` | The Hit Dice of a monster base race. 0 for other races |
 | `ChallengeRating` | `int` | The challenge rating of the race alone |
 | `PCChallengeRatingAdjustment` | `int` | What the race adds to the challenge rating of a player class |
 | `NPCChallengeRatingAdjustment` | `int` | What the race adds to the challenge rating of an NPC class |
@@ -788,6 +788,10 @@ Each constants class names the values for one kind of thing. The values are the 
 | Constructor |
 | --- |
 | `RaceConstants()` |
+
+## Upgrading from 17.x
+
+Version 18.0.0 renamed `CharacterClass.EffectiveLevel`, a read-only `double`, to `EffectiveCharacterLevel`, an `int` that now includes racial Hit Dice. It targets .NET 10, as 17.x does.
 
 ## Upgrading from 16.x
 

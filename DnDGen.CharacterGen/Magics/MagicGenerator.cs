@@ -16,7 +16,7 @@ namespace DnDGen.CharacterGen.Magics
 {
     internal class MagicGenerator : IMagicGenerator
     {
-        private const int RakshasaSorcererLevels = 7;
+        public const int RakshasaSorcererLevels = 7;
 
         private readonly ISpellsGenerator spellsGenerator;
         private readonly IAnimalGenerator animalGenerator;

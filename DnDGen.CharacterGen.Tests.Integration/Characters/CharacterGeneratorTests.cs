@@ -298,7 +298,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
             Assert.That(sorcerer.Race.BaseRace, Is.EqualTo(RaceConstants.BaseRaces.Rakshasa), sorcerer.Summary);
             Assert.That(sorcerer.Class.Name, Is.EqualTo(CharacterClassConstants.Sorcerer), sorcerer.Summary);
             Assert.That(sorcerer.Class.Level, Is.AtLeast(16), sorcerer.Summary);
-            Assert.That(sorcerer.Class.EffectiveLevel, Is.AtLeast(18), sorcerer.Summary);
+            Assert.That(sorcerer.Class.EffectiveCharacterLevel, Is.AtLeast(18), sorcerer.Summary);
             Assert.That(sorcerer.Magic.SpellsPerDay.Any(q => q.Source == CharacterClassConstants.Sorcerer && q.Level == 0), Is.True, sorcerer.Summary);
             Assert.That(sorcerer.Magic.SpellsPerDay.Any(q => q.Source == CharacterClassConstants.Sorcerer && q.Level == 1), Is.True, sorcerer.Summary);
             Assert.That(sorcerer.Magic.SpellsPerDay.Any(q => q.Source == CharacterClassConstants.Sorcerer && q.Level == 2), Is.True, sorcerer.Summary);

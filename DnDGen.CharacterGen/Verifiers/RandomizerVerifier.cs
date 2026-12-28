@@ -147,16 +147,10 @@ namespace DnDGen.CharacterGen.Verifiers
             if (!verified)
                 return false;
 
-            var testClass = new CharacterClass
-            {
-                Level = classPrototype.Level,
-                IsNPC = classPrototype.IsNPC
-            };
-            testClass.LevelAdjustment += typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.BaseRace).Amount;
-            testClass.LevelAdjustment += typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.Metarace).Amount;
+            var levelAdjustment = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.BaseRace).Amount;
+            levelAdjustment += typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.Metarace).Amount;
 
-            //INFO: Racial hit dice are left out of this limit on purpose, so that high-hit-dice monsters stay available
-            return testClass.EffectiveLevel <= 30;
+            return classPrototype.Level + levelAdjustment <= 30;
         }
 
         private bool Verify(Alignment alignmentPrototype, CharacterClassPrototype classPrototype, RacePrototype racePrototype)

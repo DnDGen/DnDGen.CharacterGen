@@ -71,13 +71,13 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
             Assert.That(character.Class.Name, Is.Not.Empty, character.Summary);
             Assert.That(character.Class.Level, Is.Positive, character.Summary);
             Assert.That(character.Class.LevelAdjustment, Is.Not.Negative, character.Summary);
-            Assert.That(character.Class.EffectiveLevel, Is.Positive, character.Summary);
-            Assert.That(character.Class.RacialHitDice, Is.Not.Negative, character.Summary);
+            Assert.That(character.Race.RacialHitDice, Is.Not.Negative, character.Summary);
 
-            //INFO: 1,000 times the sum of the numbers from 1 to one below the level
-            var effectiveLevel = (int)character.Class.EffectiveLevel;
-            var levelStart = 1000 * (effectiveLevel * (effectiveLevel - 1) / 2);
-            var nextLevelStart = 1000 * (effectiveLevel * (effectiveLevel + 1) / 2);
+            var effectiveCharacterLevel = character.Class.Level + character.Class.LevelAdjustment + character.Race.RacialHitDice;
+            Assert.That(character.Class.EffectiveCharacterLevel, Is.EqualTo(effectiveCharacterLevel), character.Summary);
+
+            var levelStart = CharacterClass.GetMinimumExperiencePoints(effectiveCharacterLevel);
+            var nextLevelStart = CharacterClass.GetMinimumExperiencePoints(effectiveCharacterLevel + 1);
             Assert.That(character.Class.NextLevelExperiencePoints, Is.EqualTo(nextLevelStart), character.Summary);
             Assert.That(character.Class.ExperiencePoints, Is.InRange(levelStart, nextLevelStart - 1), character.Summary);
             Assert.That(character.Class.ProhibitedFields, Is.Not.Null, character.Summary);

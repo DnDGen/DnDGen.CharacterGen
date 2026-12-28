@@ -19,36 +19,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
         {
             Assert.That(characterClass.Name, Is.Empty);
             Assert.That(characterClass.Level, Is.EqualTo(0));
-            Assert.That(characterClass.EffectiveLevel, Is.EqualTo(0));
+            Assert.That(characterClass.EffectiveCharacterLevel, Is.Zero);
             Assert.That(characterClass.IsNPC, Is.False);
-            Assert.That(characterClass.RacialHitDice, Is.Zero);
             Assert.That(characterClass.ExperiencePoints, Is.Zero);
             Assert.That(characterClass.SpecialistFields, Is.Empty);
             Assert.That(characterClass.ProhibitedFields, Is.Empty);
-        }
-
-        [Test]
-        public void EffectiveLevelIsLevel()
-        {
-            characterClass.Level = 9266;
-            Assert.That(characterClass.EffectiveLevel, Is.EqualTo(9266));
-        }
-
-        [Test]
-        public void EffectiveLevelIsLevelAndAdjustment()
-        {
-            characterClass.Level = 9266;
-            characterClass.LevelAdjustment = 90210;
-            Assert.That(characterClass.EffectiveLevel, Is.EqualTo(9266 + 90210));
-        }
-
-        [Test]
-        public void EffectiveLevelIsLevelAndAdjustmentAndRacialHitDice()
-        {
-            characterClass.Level = 9266;
-            characterClass.LevelAdjustment = 90210;
-            characterClass.RacialHitDice = 42;
-            Assert.That(characterClass.EffectiveLevel, Is.EqualTo(9266 + 90210 + 42));
         }
 
         [TestCase(1, 0)]
@@ -57,18 +32,20 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
         [TestCase(4, 6_000)]
         [TestCase(20, 190_000)]
         [TestCase(43, 903_000)]
-        public void MinimumExperiencePointsForEffectiveLevel(int effectiveLevel, int experience)
+        public void MinimumExperiencePointsForEffectiveCharacterLevel(int effectiveCharacterLevel, int experience)
         {
-            Assert.That(CharacterClass.GetMinimumExperiencePoints(effectiveLevel), Is.EqualTo(experience));
+            var minimum = CharacterClass.GetMinimumExperiencePoints(effectiveCharacterLevel);
+            Assert.That(minimum, Is.EqualTo(experience));
         }
 
-        [Test]
-        public void NextLevelExperiencePointsAreForTheNextEffectiveLevel()
+        [TestCase(1, 1_000)]
+        [TestCase(2, 3_000)]
+        [TestCase(7, 28_000)]
+        [TestCase(20, 210_000)]
+        public void NextLevelExperiencePointsAreForTheNextEffectiveCharacterLevel(int effectiveCharacterLevel, int experience)
         {
-            characterClass.Level = 1;
-            characterClass.LevelAdjustment = 2;
-            characterClass.RacialHitDice = 4;
-            Assert.That(characterClass.NextLevelExperiencePoints, Is.EqualTo(28_000));
+            characterClass.EffectiveCharacterLevel = effectiveCharacterLevel;
+            Assert.That(characterClass.NextLevelExperiencePoints, Is.EqualTo(experience));
         }
 
         [Test]

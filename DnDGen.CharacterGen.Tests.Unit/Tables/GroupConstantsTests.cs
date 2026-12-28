@@ -20,7 +20,7 @@ namespace DnDGen.CharacterGen.Tests.Unit.Tables
         [TestCase(GroupConstants.FavoredEnemies, "Favored Enemies")]
         [TestCase(GroupConstants.Genetic, "Genetic")]
         [TestCase(GroupConstants.GoodBaseAttack, "Good Base Attack")]
-        [TestCase(GroupConstants.HalfSpellcasters, "Half Spellcasters")]
+        [TestCase(GroupConstants.HalfSpellcasters, "Half-Spellcasters")]
         [TestCase(GroupConstants.HasWings, "Has Wings")]
         [TestCase(GroupConstants.Initiative, "Initiative")]
         [TestCase(GroupConstants.Lycanthrope, "Lycanthrope")]

@@ -312,6 +312,14 @@ namespace DnDGen.CharacterGen.Tests.Unit.Characters
             Assert.That(() => GenerateCharacter(), Throws.InstanceOf<IncompatibleRandomizersException>());
         }
 
+        [Test]
+        public void GenerateWith_GeneratesExperienceFromTheClassAndRace()
+        {
+            var character = GenerateCharacter();
+            mockCharacterClassGenerator.Verify(g => g.GenerateExperience(character.Class, race), Times.Once);
+            Assert.That(character.Class, Is.EqualTo(characterClass));
+        }
+
         private Character GenerateCharacter()
         {
             return characterGenerator.GenerateWith(
