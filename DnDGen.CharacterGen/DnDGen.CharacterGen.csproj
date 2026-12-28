@@ -5,7 +5,7 @@
     <Company>DnDGen</Company>
     <Product>CharacterGen</Product>
     <Version>18.0.0</Version>
-    <PackageReleaseNotes>Rename CharacterClass.EffectiveLevel to EffectiveCharacterLevel, an int that includes racial Hit Dice. Add Magic.CasterLevel, Race.RacialHitDice, and CharacterClass.ExperiencePoints and NextLevelExperiencePoints</PackageReleaseNotes>
+    <PackageReleaseNotes>Rename CharacterClass.EffectiveLevel to EffectiveCharacterLevel, an int that includes racial Hit Dice. Add Magic.CasterLevel, Race.RacialHitDice, and CharacterClass.ExperiencePoints and NextLevelExperiencePoints. Limit class levels to 30, no longer counting level adjustments</PackageReleaseNotes>
     <Description>This generates characters and NPCs for the Dungeons and Dragons 3.5 system. One can generate random characters or set various randomizers.</Description>
     <PackageProjectUrl>https://github.com/DnDGen/DnDGen.CharacterGen</PackageProjectUrl>
     <RepositoryUrl>https://github.com/DnDGen/DnDGen.CharacterGen</RepositoryUrl>

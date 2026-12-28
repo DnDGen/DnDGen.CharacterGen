@@ -154,7 +154,7 @@ The leadership describes how many followers of each level the leader attracts, i
 
 ### Checking compatibility
 
-Not every combination of randomizers can make a character: a paladin can't be evil, for example. If you generate a character with randomizers that have no valid result, an `IncompatibleRandomizersException` is thrown. Ask the `RandomizerVerifier` first if you want to know whether a combination is valid.
+Not every combination of randomizers can make a character: a paladin can't be evil, for example. If you generate a character with randomizers that have no valid result, an `IncompatibleRandomizersException` is thrown. Ask the `RandomizerVerifier` first if you want to know whether a combination is valid. Class levels above 30, where epic treasure ends, are not valid.
 
 ```C#
 var evilRandomizer = kernel.Get<IAlignmentRandomizer>(AlignmentRandomizerTypeConstants.Evil);
