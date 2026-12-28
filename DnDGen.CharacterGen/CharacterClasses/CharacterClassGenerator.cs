@@ -70,8 +70,9 @@ namespace DnDGen.CharacterGen.CharacterClasses
         {
             characterClass.EffectiveCharacterLevel = characterClass.Level + characterClass.LevelAdjustment + race.RacialHitDice;
 
-            var levelMinimum = CharacterClass.GetMinimumExperiencePoints(characterClass.EffectiveCharacterLevel);
-            var roll = RollHelper.GetRollWithMostEvenDistribution(levelMinimum, characterClass.NextLevelExperiencePoints - 1, true, true);
+            var roll = collectionsSelector
+                .SelectFrom(Config.Name, TableNameConstants.Set.Collection.ExperiencePointRolls, characterClass.EffectiveCharacterLevel.ToString())
+                .Single();
             characterClass.ExperiencePoints = dice.Roll(roll).AsSum();
         }
 

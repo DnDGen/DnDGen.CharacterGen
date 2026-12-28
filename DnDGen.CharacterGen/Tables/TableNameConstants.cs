@@ -47,6 +47,7 @@
                 public const string ClassNameGroups = "ClassNameGroups";
                 public const string ClassSkills = "ClassSkills";
                 public const string DragonSpecies = "DragonSpecies";
+                public const string ExperiencePointRolls = "ExperiencePointRolls";
                 public const string FeatFoci = "FeatFoci";
                 public const string FeatGroups = "FeatGroups";
                 public const string HeightRolls = "HeightRolls";

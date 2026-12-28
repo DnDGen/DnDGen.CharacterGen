@@ -48,6 +48,12 @@
     <EmbeddedResource Include="CharacterClasses\Tables\ClassNameGroups.xml" />
   </ItemGroup>
   <ItemGroup>
+    <None Remove="CharacterClasses\Tables\ExperiencePointRolls.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="CharacterClasses\Tables\ExperiencePointRolls.xml" />
+  </ItemGroup>
+  <ItemGroup>
     <EmbeddedResource Include="CharacterClasses\Tables\EvilCharacterClasses.xml" />
   </ItemGroup>
   <ItemGroup>

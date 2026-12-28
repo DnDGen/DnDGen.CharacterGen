@@ -7,9 +7,9 @@ using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Races.Randomizers;
 using DnDGen.CharacterGen.Races.Randomizers.BaseRaces;
 using DnDGen.CharacterGen.Races.Randomizers.Metaraces;
-using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
+using DnDGen.TreasureGen;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -17,12 +17,10 @@ namespace DnDGen.CharacterGen.Verifiers
 {
     internal class RandomizerVerifier : IRandomizerVerifier
     {
-        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
         private readonly ICollectionSelector collectionsSelector;
 
-        public RandomizerVerifier(ICollectionTypeAndAmountSelector typeAndAmountSelector, ICollectionSelector collectionsSelector)
+        public RandomizerVerifier(ICollectionSelector collectionsSelector)
         {
-            this.typeAndAmountSelector = typeAndAmountSelector;
             this.collectionsSelector = collectionsSelector;
         }
 
@@ -82,7 +80,7 @@ namespace DnDGen.CharacterGen.Verifiers
 
         private IEnumerable<CharacterClassPrototype> GetAllCharacterClassPrototypes(IEnumerable<string> classNames, IEnumerable<int> levels)
         {
-            //INFO: We only check the minimum because we only add to this level with the level adjustments in the class
+            //INFO: We only check the minimum because the only level limit is a maximum
             var levelToCheck = levels.Min();
             var npcs = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.NPCs);
 
@@ -143,14 +141,9 @@ namespace DnDGen.CharacterGen.Verifiers
 
         public bool VerifyRaceCompatibility(Alignment alignmentPrototype, CharacterClassPrototype classPrototype, RacePrototype racePrototype)
         {
-            var verified = Verify(alignmentPrototype, classPrototype, racePrototype);
-            if (!verified)
-                return false;
-
-            var levelAdjustment = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.BaseRace).Amount;
-            levelAdjustment += typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.Metarace).Amount;
-
-            return classPrototype.Level + levelAdjustment <= 30;
+            //INFO: Treasure is generated at the class level, never higher, and the power tables stop at the highest epic level
+            return Verify(alignmentPrototype, classPrototype, racePrototype)
+                && classPrototype.Level <= LevelLimits.Maximum_Epic;
         }
 
         private bool Verify(Alignment alignmentPrototype, CharacterClassPrototype classPrototype, RacePrototype racePrototype)

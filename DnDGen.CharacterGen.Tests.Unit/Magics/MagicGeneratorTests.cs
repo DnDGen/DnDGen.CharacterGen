@@ -80,27 +80,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             Assert.That(magic.CasterLevel, Is.EqualTo(level));
         }
 
-        [TestCase(1, 0)]
-        [TestCase(2, 0)]
-        [TestCase(3, 0)]
-        [TestCase(4, 2)]
-        [TestCase(5, 2)]
-        [TestCase(6, 3)]
-        [TestCase(7, 3)]
-        [TestCase(8, 4)]
-        [TestCase(9, 4)]
-        [TestCase(10, 5)]
-        [TestCase(11, 5)]
-        [TestCase(12, 6)]
-        [TestCase(13, 6)]
-        [TestCase(14, 7)]
-        [TestCase(15, 7)]
-        [TestCase(16, 8)]
-        [TestCase(17, 8)]
-        [TestCase(18, 9)]
-        [TestCase(19, 9)]
-        [TestCase(20, 10)]
-        public void GenerateWith_HalfSpellcaster_CasterLevelIsHalfClassLevelFromFourthLevel(int level, int casterLevel)
+        [Test]
+        public void GenerateWith_HalfSpellcasterBelowFourthLevel_HasNoCasterLevel([Range(1, 3)] int level)
         {
             SetUpSpellcasters("half caster");
             SetUpHalfSpellcasters("half caster");
@@ -108,7 +89,19 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             characterClass.Level = level;
 
             var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
-            Assert.That(magic.CasterLevel, Is.EqualTo(casterLevel));
+            Assert.That(magic.CasterLevel, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void GenerateWith_HalfSpellcaster_CasterLevelIsHalfClassLevel([Range(4, 20)] int level)
+        {
+            SetUpSpellcasters("half caster");
+            SetUpHalfSpellcasters("half caster");
+            characterClass.Name = "half caster";
+            characterClass.Level = level;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(level / 2));
         }
 
         [Test]
@@ -134,27 +127,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             Assert.That(magic.CasterLevel, Is.EqualTo(level + MagicGenerator.RakshasaSorcererLevels));
         }
 
-        [TestCase(1, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(2, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(3, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(4, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(5, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(6, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(7, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(8, 8)]
-        [TestCase(9, 9)]
-        [TestCase(10, 10)]
-        [TestCase(11, 11)]
-        [TestCase(12, 12)]
-        [TestCase(13, 13)]
-        [TestCase(14, 14)]
-        [TestCase(15, 15)]
-        [TestCase(16, 16)]
-        [TestCase(17, 17)]
-        [TestCase(18, 18)]
-        [TestCase(19, 19)]
-        [TestCase(20, 20)]
-        public void GenerateWith_RakshasaOfAnotherSpellcasterClass_CasterLevelIsTheHigherOfTheTwo(int level, int casterLevel)
+        [Test]
+        public void GenerateWith_LowLevelRakshasaOfAnotherSpellcasterClass_CasterLevelIsRakshasaLevels([Range(1, 7)] int level)
         {
             SetUpSpellcasters(characterClass.Name);
             SetUpHalfSpellcasters("other half caster");
@@ -162,30 +136,23 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             characterClass.Level = level;
 
             var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
-            Assert.That(magic.CasterLevel, Is.EqualTo(casterLevel));
+            Assert.That(magic.CasterLevel, Is.EqualTo(MagicGenerator.RakshasaSorcererLevels));
         }
 
-        [TestCase(1, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(2, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(3, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(4, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(5, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(6, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(7, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(8, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(9, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(10, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(11, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(12, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(13, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(14, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(15, MagicGenerator.RakshasaSorcererLevels)]
-        [TestCase(16, 8)]
-        [TestCase(17, 8)]
-        [TestCase(18, 9)]
-        [TestCase(19, 9)]
-        [TestCase(20, 10)]
-        public void GenerateWith_RakshasaHalfSpellcaster_CasterLevelIsTheHigherOfTheTwo(int level, int casterLevel)
+        [Test]
+        public void GenerateWith_HighLevelRakshasaOfAnotherSpellcasterClass_CasterLevelIsClassLevel([Range(8, 20)] int level)
+        {
+            SetUpSpellcasters(characterClass.Name);
+            SetUpHalfSpellcasters("other half caster");
+            race.BaseRace = RaceConstants.BaseRaces.Rakshasa;
+            characterClass.Level = level;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(level));
+        }
+
+        [Test]
+        public void GenerateWith_LowLevelRakshasaHalfSpellcaster_CasterLevelIsRakshasaLevels([Range(1, 15)] int level)
         {
             SetUpSpellcasters("half caster");
             SetUpHalfSpellcasters("half caster");
@@ -194,7 +161,20 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
             characterClass.Level = level;
 
             var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
-            Assert.That(magic.CasterLevel, Is.EqualTo(casterLevel));
+            Assert.That(magic.CasterLevel, Is.EqualTo(MagicGenerator.RakshasaSorcererLevels));
+        }
+
+        [Test]
+        public void GenerateWith_HighLevelRakshasaHalfSpellcaster_CasterLevelIsHalfClassLevel([Range(16, 20)] int level)
+        {
+            SetUpSpellcasters("half caster");
+            SetUpHalfSpellcasters("half caster");
+            race.BaseRace = RaceConstants.BaseRaces.Rakshasa;
+            characterClass.Name = "half caster";
+            characterClass.Level = level;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(level / 2));
         }
 
         [Test]

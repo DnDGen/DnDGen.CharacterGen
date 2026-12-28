@@ -71,6 +71,9 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
 
             SetUpClassName(ClassName);
             mockDice.Setup(d => d.Roll(It.IsAny<string>()).AsSum<int>()).Returns(0);
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ExperiencePointRolls, It.IsAny<string>()))
+                .Returns(["any experience roll"]);
 
             mockCollectionsSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.NPCs))
@@ -95,9 +98,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
             mockCollectionsSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>())).Returns((IEnumerable<string> c) => c.First());
         }
 
-        private void SetUpExperienceRoll(int lower, int upper, int result)
+        private void SetUpExperienceRoll(int effectiveCharacterLevel, string roll, int result)
         {
-            var roll = RollHelper.GetRollWithMostEvenDistribution(lower, upper, true, true);
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ExperiencePointRolls, effectiveCharacterLevel.ToString()))
+                .Returns([roll]);
             mockDice.Setup(d => d.Roll(roll).AsSum<int>()).Returns(result);
         }
 
@@ -246,57 +251,24 @@ namespace DnDGen.CharacterGen.Tests.Unit.CharacterClasses
             Assert.That(characterClass.IsNPC, Is.False);
         }
 
-        [TestCase(1, 0, 1_000)]
-        [TestCase(2, 1_000, 3_000)]
-        [TestCase(3, 3_000, 6_000)]
-        [TestCase(4, 6_000, 10_000)]
-        [TestCase(5, 10_000, 15_000)]
-        [TestCase(6, 15_000, 21_000)]
-        [TestCase(7, 21_000, 28_000)]
-        [TestCase(8, 28_000, 36_000)]
-        [TestCase(9, 36_000, 45_000)]
-        [TestCase(10, 45_000, 55_000)]
-        [TestCase(11, 55_000, 66_000)]
-        [TestCase(12, 66_000, 78_000)]
-        [TestCase(13, 78_000, 91_000)]
-        [TestCase(14, 91_000, 105_000)]
-        [TestCase(15, 105_000, 120_000)]
-        [TestCase(16, 120_000, 136_000)]
-        [TestCase(17, 136_000, 153_000)]
-        [TestCase(18, 153_000, 171_000)]
-        [TestCase(19, 171_000, 190_000)]
-        [TestCase(20, 190_000, 210_000)]
-        public void GenerateExperience_ForEveryLevel_ExperienceIsWithinThatLevel(int level, int levelStart, int nextLevel)
-        {
-            var characterClass = new CharacterClass { Level = level };
-            SetUpExperienceRoll(levelStart, nextLevel - 1, levelStart + 42);
-
-            characterClassGenerator.GenerateExperience(characterClass, new Race());
-            Assert.That(characterClass.ExperiencePoints, Is.EqualTo(levelStart + 42));
-            Assert.That(characterClass.NextLevelExperiencePoints, Is.EqualTo(nextLevel));
-            //INFO: A check on the values above: each level spans 1,000 times its number
-            Assert.That(nextLevel, Is.EqualTo(levelStart + level * 1000));
-        }
-
         //INFO: A Gnoll: 2 racial Hit Dice and +1 level adjustment
-        [TestCase(1, 1, 2, 6_000, 10_000)]
+        [TestCase(1, 1, 2, 4)]
         //INFO: A Drow: +2 level adjustment
-        [TestCase(3, 2, 0, 10_000, 15_000)]
+        [TestCase(3, 2, 0, 5)]
         //INFO: A Yuan-ti Pureblood: 4 racial Hit Dice and +2 level adjustment
-        [TestCase(1, 2, 4, 21_000, 28_000)]
+        [TestCase(1, 2, 4, 7)]
         //INFO: A vampire Human: +8 level adjustment
-        [TestCase(1, 8, 0, 36_000, 45_000)]
+        [TestCase(1, 8, 0, 9)]
         //INFO: A Storm Giant: 19 racial Hit Dice and +4 level adjustment
-        [TestCase(20, 4, 19, 903_000, 946_000)]
-        public void GenerateExperience_ForARace_ExperienceIsWithinTheEffectiveCharacterLevel(int level, int levelAdjustment, int hitDice, int levelStart, int nextLevel)
+        [TestCase(20, 4, 19, 43)]
+        public void GenerateExperience_ForARace_RollsForTheEffectiveCharacterLevel(int level, int levelAdjustment, int hitDice, int effectiveCharacterLevel)
         {
             var characterClass = new CharacterClass { Level = level, LevelAdjustment = levelAdjustment };
             var race = new Race { RacialHitDice = hitDice };
-            SetUpExperienceRoll(levelStart, nextLevel - 1, levelStart + 42);
+            SetUpExperienceRoll(effectiveCharacterLevel, "my experience roll", 9266);
 
             characterClassGenerator.GenerateExperience(characterClass, race);
-            Assert.That(characterClass.ExperiencePoints, Is.EqualTo(levelStart + 42));
-            Assert.That(characterClass.NextLevelExperiencePoints, Is.EqualTo(nextLevel));
+            Assert.That(characterClass.ExperiencePoints, Is.EqualTo(9266));
         }
 
         [Test]
