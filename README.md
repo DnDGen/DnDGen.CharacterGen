@@ -154,7 +154,7 @@ The leadership describes how many followers of each level the leader attracts, i
 
 ### Checking compatibility
 
-Not every combination of randomizers can make a character: a paladin can't be evil, for example. If you generate a character with randomizers that have no valid result, an `IncompatibleRandomizersException` is thrown. Ask the `RandomizerVerifier` first if you want to know whether a combination is valid. Class levels above 30, where epic treasure ends, are not valid.
+Not every combination of randomizers can make a character: a paladin can't be evil, for example. If you generate a character with randomizers that have no valid result, an `IncompatibleRandomizersException` is thrown. Ask the `RandomizerVerifier` first if you want to know whether a combination is valid. Class levels above 20 are not valid, since epic characters are not supported.
 
 ```C#
 var evilRandomizer = kernel.Get<IAlignmentRandomizer>(AlignmentRandomizerTypeConstants.Evil);
@@ -791,7 +791,7 @@ Each constants class names the values for one kind of thing. The values are the 
 
 ## Upgrading from 17.x
 
-Version 18.0.0 renamed `CharacterClass.EffectiveLevel`, a read-only `double`, to `EffectiveCharacterLevel`, an `int` that now includes racial Hit Dice. It targets .NET 10, as 17.x does.
+Version 18.0.0 renamed `CharacterClass.EffectiveLevel`, a read-only `double`, to `EffectiveCharacterLevel`, an `int` that now includes racial Hit Dice. The `RandomizerVerifier` now rejects class levels above 20, and no longer counts the level adjustment. It targets .NET 10, as 17.x does.
 
 ## Upgrading from 16.x
 

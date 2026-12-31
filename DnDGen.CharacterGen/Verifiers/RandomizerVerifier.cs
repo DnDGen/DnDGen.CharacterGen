@@ -9,7 +9,6 @@ using DnDGen.CharacterGen.Races.Randomizers.BaseRaces;
 using DnDGen.CharacterGen.Races.Randomizers.Metaraces;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
-using DnDGen.TreasureGen;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -17,6 +16,9 @@ namespace DnDGen.CharacterGen.Verifiers
 {
     internal class RandomizerVerifier : IRandomizerVerifier
     {
+        //INFO: Higher levels are epic, with their own feats and items, which aren't implemented
+        public const int MaximumLevel = 20;
+
         private readonly ICollectionSelector collectionsSelector;
 
         public RandomizerVerifier(ICollectionSelector collectionsSelector)
@@ -141,9 +143,8 @@ namespace DnDGen.CharacterGen.Verifiers
 
         public bool VerifyRaceCompatibility(Alignment alignmentPrototype, CharacterClassPrototype classPrototype, RacePrototype racePrototype)
         {
-            //INFO: Treasure is generated at the class level, never higher, and the power tables stop at the highest epic level
             return Verify(alignmentPrototype, classPrototype, racePrototype)
-                && classPrototype.Level <= LevelLimits.Maximum_Epic;
+                && classPrototype.Level <= MaximumLevel;
         }
 
         private bool Verify(Alignment alignmentPrototype, CharacterClassPrototype classPrototype, RacePrototype racePrototype)

@@ -104,6 +104,12 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         }
 
         [Test]
+        public void MaximumLevelIsTheHighestLevelBeforeEpic()
+        {
+            Assert.That(RandomizerVerifier.MaximumLevel, Is.EqualTo(20));
+        }
+
+        [Test]
         public void RandomizersVerifiedIfAllRandomizersAreCompatible()
         {
             var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
@@ -194,25 +200,24 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
             Assert.That(verified, Is.True);
         }
 
-        [TestCase(31)]
-        [TestCase(100)]
-        public void RandomizersNotVerifiedIfLevelIsAboveTheTreasureLimit(int level)
-        {
-            levels.Clear();
-            levels.Add(level);
-
-            var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
-            Assert.That(verified, Is.False);
-        }
-
         [Test]
-        public void RandomizersVerifiedIfLevelIsWithinTheTreasureLimit([Range(1, 30)] int level)
+        public void RandomizersVerifiedIfLevelIsNotEpic([Range(1, RandomizerVerifier.MaximumLevel)] int level)
         {
             levels.Clear();
             levels.Add(level);
 
             var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
             Assert.That(verified, Is.True);
+        }
+
+        [Test]
+        public void RandomizersNotVerifiedIfLevelIsEpic([Values(21, 30, 100)] int level)
+        {
+            levels.Clear();
+            levels.Add(level);
+
+            var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(verified, Is.False);
         }
 
         [Test]
@@ -286,25 +291,24 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
             Assert.That(verified, Is.True);
         }
 
-        [TestCase(31)]
-        [TestCase(100)]
-        public void AlignmentNotVerifiedIfLevelIsAboveTheTreasureLimit(int level)
-        {
-            levels.Clear();
-            levels.Add(level);
-
-            var verified = verifier.VerifyAlignmentCompatibility(alignments[0], mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
-            Assert.That(verified, Is.False);
-        }
-
         [Test]
-        public void AlignmentVerifiedIfLevelIsWithinTheTreasureLimit([Range(1, 30)] int level)
+        public void AlignmentVerifiedIfLevelIsNotEpic([Range(1, RandomizerVerifier.MaximumLevel)] int level)
         {
             levels.Clear();
             levels.Add(level);
 
             var verified = verifier.VerifyAlignmentCompatibility(alignments[0], mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
             Assert.That(verified, Is.True);
+        }
+
+        [Test]
+        public void AlignmentNotVerifiedIfLevelIsEpic([Values(21, 30, 100)] int level)
+        {
+            levels.Clear();
+            levels.Add(level);
+
+            var verified = verifier.VerifyAlignmentCompatibility(alignments[0], mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(verified, Is.False);
         }
 
         [Test]
@@ -338,9 +342,17 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
             Assert.That(verified, Is.True);
         }
 
-        [TestCase(31)]
-        [TestCase(100)]
-        public void CharacterClassNotVerifiedIfLevelIsAboveTheTreasureLimit(int level)
+        [Test]
+        public void CharacterClassVerifiedIfLevelIsNotEpic([Range(1, RandomizerVerifier.MaximumLevel)] int level)
+        {
+            characterClass.Level = level;
+
+            var verified = verifier.VerifyCharacterClassCompatibility(alignment, characterClass, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(verified, Is.True);
+        }
+
+        [Test]
+        public void CharacterClassNotVerifiedIfLevelIsEpic([Values(21, 30, 100)] int level)
         {
             characterClass.Level = level;
 
@@ -349,31 +361,21 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         }
 
         [Test]
-        public void CharacterClassVerifiedIfLevelIsWithinTheTreasureLimit([Range(1, 30)] int level)
+        public void RaceVerifiedIfLevelIsNotEpic([Range(1, RandomizerVerifier.MaximumLevel)] int level)
         {
             characterClass.Level = level;
 
-            var verified = verifier.VerifyCharacterClassCompatibility(alignment, characterClass, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            var verified = verifier.VerifyRaceCompatibility(alignment, characterClass, race);
             Assert.That(verified, Is.True);
         }
 
-        [TestCase(31)]
-        [TestCase(100)]
-        public void RaceNotVerifiedIfLevelIsAboveTheTreasureLimit(int level)
+        [Test]
+        public void RaceNotVerifiedIfLevelIsEpic([Values(21, 30, 100)] int level)
         {
             characterClass.Level = level;
 
             var verified = verifier.VerifyRaceCompatibility(alignment, characterClass, race);
             Assert.That(verified, Is.False);
-        }
-
-        [Test]
-        public void RaceVerifiedIfLevelIsWithinTheTreasureLimit([Range(1, 30)] int level)
-        {
-            characterClass.Level = level;
-
-            var verified = verifier.VerifyRaceCompatibility(alignment, characterClass, race);
-            Assert.That(verified, Is.True);
         }
 
         private Mock<ISetBaseRaceRandomizer> SetUpSetBaseRaceRandomizer(string setBaseRace)

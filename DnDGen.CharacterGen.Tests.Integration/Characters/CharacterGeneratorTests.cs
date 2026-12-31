@@ -14,6 +14,7 @@ using DnDGen.CharacterGen.Races.Randomizers.BaseRaces;
 using DnDGen.CharacterGen.Races.Randomizers.Metaraces;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.TreasureGen.Items;
+using DnDGen.CharacterGen.Verifiers.Exceptions;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
@@ -236,13 +237,13 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
             }
         }
 
-        //INFO: The highest level with treasure, on a race that also has the most racial hit dice
+        //INFO: A level 20 Storm Giant is an epic encounter, and has the most racial hit dice of any race
         [Repeat(100)]
         [Test]
-        public void BUG_GenerateEpicStormGiant()
+        public void BUG_GenerateHighestLevelStormGiant()
         {
             var levelRandomizer = GetNewInstanceOf<ISetLevelRandomizer>();
-            levelRandomizer.SetLevel = 30;
+            levelRandomizer.SetLevel = 20;
 
             var metaraceRandomizer = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.NoMeta);
             var classNameRandomizer = GetNewInstanceOf<IClassNameRandomizer>(ClassNameRandomizerTypeConstants.AnyPlayer);
@@ -260,8 +261,29 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
                 abilitiesRandomizer);
 
             characterAsserter.AssertCharacter(stormGiant);
-            Assert.That(stormGiant.Class.Level, Is.EqualTo(30), stormGiant.Summary);
-            Assert.That(stormGiant.Class.EffectiveCharacterLevel, Is.EqualTo(53), stormGiant.Summary);
+            Assert.That(stormGiant.Class.Level, Is.EqualTo(20), stormGiant.Summary);
+            Assert.That(stormGiant.Class.EffectiveCharacterLevel, Is.EqualTo(43), stormGiant.Summary);
+        }
+
+        [Test]
+        public void EpicLevelsCannotBeGenerated([Values(21, 30)] int level)
+        {
+            var levelRandomizer = GetNewInstanceOf<ISetLevelRandomizer>();
+            levelRandomizer.SetLevel = level;
+
+            var metaraceRandomizer = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.NoMeta);
+            var baseRaceRandomizer = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.BaseRace.AnyBase);
+            var classNameRandomizer = GetNewInstanceOf<IClassNameRandomizer>(ClassNameRandomizerTypeConstants.AnyPlayer);
+            var abilitiesRandomizer = GetNewInstanceOf<IAbilitiesRandomizer>(AbilitiesRandomizerTypeConstants.Heroic);
+
+            Assert.That(() => characterGenerator.GenerateWith(
+                    alignmentRandomizer,
+                    classNameRandomizer,
+                    levelRandomizer,
+                    baseRaceRandomizer,
+                    metaraceRandomizer,
+                    abilitiesRandomizer),
+                Throws.InstanceOf<IncompatibleRandomizersException>());
         }
 
         //INFO: Want to verify rakshasas have native sorcerer spells and additional spellcaster class spells
