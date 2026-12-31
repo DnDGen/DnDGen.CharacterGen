@@ -29,7 +29,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         private Mock<ILevelRandomizer> mockLevelRandomizer;
         private Mock<RaceRandomizer> mockBaseRaceRandomizer;
         private Mock<RaceRandomizer> mockMetaraceRandomizer;
-        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<ICollectionSelector> mockCollectionsSelector;
         private Mock<ISetLevelRandomizer> mockSetLevelRandomizer;
         private Mock<ISetClassNameRandomizer> mockSetClassNameRandomizer;
@@ -40,7 +39,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         private List<int> levels;
         private List<string> baseRaces;
         private List<string> metaraces;
-        private Dictionary<string, int> adjustments;
         private Alignment alignment;
         private RacePrototype race;
         private List<string> npcs;
@@ -48,9 +46,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         [SetUp]
         public void Setup()
         {
-            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockCollectionsSelector = new Mock<ICollectionSelector>();
-            verifier = new RandomizerVerifier(mockTypeAndAmountSelector.Object, mockCollectionsSelector.Object);
+            verifier = new RandomizerVerifier(mockCollectionsSelector.Object);
             mockAlignmentRandomizer = new Mock<IAlignmentRandomizer>();
             mockClassNameRandomizer = new Mock<IClassNameRandomizer>();
             mockSetClassNameRandomizer = new Mock<ISetClassNameRandomizer>();
@@ -65,7 +62,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
             levels = [];
             baseRaces = [];
             metaraces = [];
-            adjustments = [];
             alignment = new Alignment();
             race = new RacePrototype();
             npcs = [];
@@ -98,19 +94,19 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
             baseRaces.Add(race.BaseRace);
             metaraces.Add(race.Metarace);
 
-            adjustments[race.BaseRace] = 0;
-            adjustments[race.Metarace] = 0;
 
-            mockTypeAndAmountSelector
-                .Setup(p => p.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, It.IsAny<string>()))
-                .Returns((string _, string table, string name) => TypesAndAmounts.Build(adjustments[name]));
-            mockTypeAndAmountSelector.Setup(p => p.SelectAllFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments)).Returns(() => TypesAndAmounts.Build(adjustments));
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.NPCs)).Returns(npcs);
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, alignment.Full)).Returns(classNames);
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, alignment.Full)).Returns(baseRaces);
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, characterClass.Name)).Returns(baseRaces);
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.MetaraceGroups, alignment.Full)).Returns(metaraces);
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.MetaraceGroups, characterClass.Name)).Returns(metaraces);
+        }
+
+        [Test]
+        public void MaximumLevelIsTheHighestLevelBeforeEpic()
+        {
+            Assert.That(RandomizerVerifier.MaximumLevel, Is.EqualTo(20));
         }
 
         [Test]
@@ -205,33 +201,23 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         }
 
         [Test]
-        public void RandomizersNotVerifiedIfLevelAdjustmentsInvalid()
+        public void RandomizersVerifiedIfLevelIsNotEpic([Range(1, RandomizerVerifier.MaximumLevel)] int level)
         {
-            adjustments[baseRaces[0]] = 8;
-            adjustments[metaraces[0]] = 8;
             levels.Clear();
-            levels.Add(15);
-
-            var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
-            Assert.That(verified, Is.False);
-        }
-
-        [Test]
-        public void RandomizersVerifiedIfOneLevelAdjustmentIsAllowed()
-        {
-            baseRaces.Add("other base race");
-            metaraces.Add("other metarace");
-
-            adjustments[baseRaces[0]] = 8;
-            adjustments[metaraces[0]] = 8;
-            adjustments[baseRaces[1]] = 0;
-            adjustments[metaraces[1]] = 0;
-
-            levels.Clear();
-            levels.Add(15);
+            levels.Add(level);
 
             var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
             Assert.That(verified, Is.True);
+        }
+
+        [Test]
+        public void RandomizersNotVerifiedIfLevelIsEpic([Values(21, 30, 100)] int level)
+        {
+            levels.Clear();
+            levels.Add(level);
+
+            var verified = verifier.VerifyCompatibility(mockAlignmentRandomizer.Object, mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(verified, Is.False);
         }
 
         [Test]
@@ -306,34 +292,23 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         }
 
         [Test]
-        public void AlignmentNotVerifiedIfLevelAdjustmentsInvalid()
+        public void AlignmentVerifiedIfLevelIsNotEpic([Range(1, RandomizerVerifier.MaximumLevel)] int level)
         {
-            adjustments[baseRaces[0]] = 8;
-            adjustments[metaraces[0]] = 8;
-
             levels.Clear();
-            levels.Add(15);
-
-            var verified = verifier.VerifyAlignmentCompatibility(alignments[0], mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
-            Assert.That(verified, Is.False);
-        }
-
-        [Test]
-        public void AlignmentVerifiedIfOneLevelAdjustmentIsAllowed()
-        {
-            baseRaces.Add("other base race");
-            metaraces.Add("other metarace");
-
-            adjustments[baseRaces[0]] = 8;
-            adjustments[metaraces[0]] = 8;
-            adjustments[baseRaces[1]] = 0;
-            adjustments[metaraces[1]] = 0;
-
-            levels.Clear();
-            levels.Add(15);
+            levels.Add(level);
 
             var verified = verifier.VerifyAlignmentCompatibility(alignments[0], mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
             Assert.That(verified, Is.True);
+        }
+
+        [Test]
+        public void AlignmentNotVerifiedIfLevelIsEpic([Values(21, 30, 100)] int level)
+        {
+            levels.Clear();
+            levels.Add(level);
+
+            var verified = verifier.VerifyAlignmentCompatibility(alignments[0], mockClassNameRandomizer.Object, mockLevelRandomizer.Object, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
+            Assert.That(verified, Is.False);
         }
 
         [Test]
@@ -368,56 +343,39 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         }
 
         [Test]
-        public void CharacterClassNotVerifiedIfLevelAdjustmentsInvalid()
+        public void CharacterClassVerifiedIfLevelIsNotEpic([Range(1, RandomizerVerifier.MaximumLevel)] int level)
         {
-            adjustments[baseRaces[0]] = 8;
-            adjustments[metaraces[0]] = 8;
-
-            characterClass.Level = 15;
-
-            var verified = verifier.VerifyCharacterClassCompatibility(alignment, characterClass, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
-            Assert.That(verified, Is.False);
-        }
-
-        [Test]
-        public void CharacterClassVerifiedIfOneLevelAdjustmentIsAllowed()
-        {
-            baseRaces.Add("other base race");
-            metaraces.Add("other metarace");
-
-            adjustments[baseRaces[0]] = 8;
-            adjustments[metaraces[0]] = 8;
-            adjustments[baseRaces[1]] = 0;
-            adjustments[metaraces[1]] = 1;
-
-            characterClass.Level = 15;
+            characterClass.Level = level;
 
             var verified = verifier.VerifyCharacterClassCompatibility(alignment, characterClass, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
             Assert.That(verified, Is.True);
         }
 
         [Test]
-        public void RaceNotVerifiedIfLevelAdjustmentsInvalid()
+        public void CharacterClassNotVerifiedIfLevelIsEpic([Values(21, 30, 100)] int level)
         {
-            adjustments[race.BaseRace] = 8;
-            adjustments[race.Metarace] = 8;
+            characterClass.Level = level;
 
-            characterClass.Level = 15;
-
-            var verified = verifier.VerifyRaceCompatibility(alignment, characterClass, race);
+            var verified = verifier.VerifyCharacterClassCompatibility(alignment, characterClass, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
             Assert.That(verified, Is.False);
         }
 
         [Test]
-        public void RaceVerifiedIfLevelAdjustmentIsAllowed()
+        public void RaceVerifiedIfLevelIsNotEpic([Range(1, RandomizerVerifier.MaximumLevel)] int level)
         {
-            adjustments[race.BaseRace] = 7;
-            adjustments[race.Metarace] = 8;
-
-            characterClass.Level = 15;
+            characterClass.Level = level;
 
             var verified = verifier.VerifyRaceCompatibility(alignment, characterClass, race);
             Assert.That(verified, Is.True);
+        }
+
+        [Test]
+        public void RaceNotVerifiedIfLevelIsEpic([Values(21, 30, 100)] int level)
+        {
+            characterClass.Level = level;
+
+            var verified = verifier.VerifyRaceCompatibility(alignment, characterClass, race);
+            Assert.That(verified, Is.False);
         }
 
         private Mock<ISetBaseRaceRandomizer> SetUpSetBaseRaceRandomizer(string setBaseRace)
@@ -647,18 +605,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
         }
 
         [Test]
-        public void CharacterClassVerifiedIfNoneMetaraceIsAllowed_ChecksOnlyNone()
-        {
-            metaraces.Add(RaceConstants.Metaraces.None);
-            adjustments[RaceConstants.Metaraces.None] = 0;
-
-            var verified = verifier.VerifyCharacterClassCompatibility(alignment, characterClass, mockBaseRaceRandomizer.Object, mockMetaraceRandomizer.Object);
-            Assert.That(verified, Is.True);
-            mockTypeAndAmountSelector.Verify(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, RaceConstants.Metaraces.None), Times.Once);
-            mockTypeAndAmountSelector.Verify(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, race.Metarace), Times.Never);
-        }
-
-        [Test]
         public void RaceNotVerifiedIfBaseRaceNotAllowedForAlignment()
         {
             mockCollectionsSelector
@@ -820,7 +766,6 @@ namespace DnDGen.CharacterGen.Tests.Unit.Verifiers
             if (compatible)
                 baseRaces.Add(baseRace);
 
-            adjustments[baseRace] = 0;
             return new RacePrototype { BaseRace = baseRace, Metarace = race.Metarace };
         }
 

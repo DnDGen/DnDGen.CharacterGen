@@ -69,28 +69,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, GroupConstants.Monsters)).Returns(monsters);
         }
 
-        [TestCase(1, 1)]
-        [TestCase(2, 1)]
-        [TestCase(3, 2)]
-        [TestCase(4, 2)]
-        [TestCase(5, 2)]
-        [TestCase(6, 3)]
-        [TestCase(7, 3)]
-        [TestCase(8, 3)]
-        [TestCase(9, 4)]
-        [TestCase(10, 4)]
-        [TestCase(11, 4)]
-        [TestCase(12, 5)]
-        [TestCase(13, 5)]
-        [TestCase(14, 5)]
-        [TestCase(15, 6)]
-        [TestCase(16, 6)]
-        [TestCase(17, 6)]
-        [TestCase(18, 7)]
-        [TestCase(19, 7)]
-        [TestCase(20, 7)]
-        public void GetAdditionalFeats(int level, int numberOfFeats)
+        [Test]
+        public void GetAdditionalFeats([Range(1, 20)] int level)
         {
+            var numberOfFeats = level / 3 + 1;
+
             characterClass.Level = level;
             AddFeatSelections(8);
 
@@ -199,28 +182,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             Assert.That(featNames.Count(), Is.EqualTo(1));
         }
 
-        [TestCase(1, 1)]
-        [TestCase(2, 2)]
-        [TestCase(3, 2)]
-        [TestCase(4, 3)]
-        [TestCase(5, 3)]
-        [TestCase(6, 4)]
-        [TestCase(7, 4)]
-        [TestCase(8, 5)]
-        [TestCase(9, 5)]
-        [TestCase(10, 6)]
-        [TestCase(11, 6)]
-        [TestCase(12, 7)]
-        [TestCase(13, 7)]
-        [TestCase(14, 8)]
-        [TestCase(15, 8)]
-        [TestCase(16, 9)]
-        [TestCase(17, 9)]
-        [TestCase(18, 10)]
-        [TestCase(19, 10)]
-        [TestCase(20, 11)]
-        public void FightersGetBonusFighterFeats(int level, int numberOfBonusFeats)
+        [Test]
+        public void FightersGetBonusFighterFeats([Range(1, 20)] int level)
         {
+            var numberOfBonusFeats = level / 2 + 1;
+
             characterClass.Name = CharacterClassConstants.Fighter;
             characterClass.Level = level;
             AddFeatSelections(20);
@@ -351,28 +317,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             Assert.That(featNames.Count(), Is.EqualTo(1));
         }
 
-        [TestCase(1, 0)]
-        [TestCase(2, 0)]
-        [TestCase(3, 0)]
-        [TestCase(4, 0)]
-        [TestCase(5, 1)]
-        [TestCase(6, 1)]
-        [TestCase(7, 1)]
-        [TestCase(8, 1)]
-        [TestCase(9, 1)]
-        [TestCase(10, 2)]
-        [TestCase(11, 2)]
-        [TestCase(12, 2)]
-        [TestCase(13, 2)]
-        [TestCase(14, 2)]
-        [TestCase(15, 3)]
-        [TestCase(16, 3)]
-        [TestCase(17, 3)]
-        [TestCase(18, 3)]
-        [TestCase(19, 3)]
-        [TestCase(20, 4)]
-        public void WizardsGetBonusWizardFeats(int level, int numberOfBonusFeats)
+        [Test]
+        public void WizardsGetBonusWizardFeats([Range(1, 20)] int level)
         {
+            var numberOfBonusFeats = level / 5;
+
             characterClass.Name = CharacterClassConstants.Wizard;
             characterClass.Level = level;
             AddFeatSelections(20);
@@ -599,28 +548,29 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             Assert.That(feats.Count(), Is.EqualTo(2));
         }
 
-        [TestCase(1, 1)]
-        [TestCase(2, 1)]
-        [TestCase(3, 2)]
-        [TestCase(4, 2)]
-        [TestCase(5, 2)]
-        [TestCase(6, 3)]
-        [TestCase(7, 3)]
-        [TestCase(8, 3)]
-        [TestCase(9, 4)]
-        [TestCase(10, 5)]
-        [TestCase(11, 5)]
-        [TestCase(12, 6)]
-        [TestCase(13, 7)]
-        [TestCase(14, 7)]
-        [TestCase(15, 8)]
-        [TestCase(16, 9)]
-        [TestCase(17, 9)]
-        [TestCase(18, 10)]
-        [TestCase(19, 11)]
-        [TestCase(20, 11)]
-        public void RoguesGetBonusFeats(int level, int quantity)
+        [Test]
+        public void RoguesGetBonusFeats([Range(1, 9)] int level)
         {
+            var quantity = level / 3 + 1;
+
+            characterClass.Level = level;
+            characterClass.Name = CharacterClassConstants.Rogue;
+            AddFeatSelections(12);
+
+            var feats = additionalFeatsGenerator.GenerateWith(characterClass, race, stats, skills, baseAttack, preselectedFeats);
+            var featNames = feats.Select(f => f.Name);
+
+            for (var i = 0; i < quantity; i++)
+                Assert.That(featNames, Contains.Item(additionalFeatSelections[i].Feat));
+
+            Assert.That(featNames.Count(), Is.EqualTo(quantity));
+        }
+
+        [Test]
+        public void RoguesGetSpecialAbilityBonusFeats([Range(10, 20)] int level)
+        {
+            var quantity = level / 3 + 1 + (level - 7) / 3;
+
             characterClass.Level = level;
             characterClass.Name = CharacterClassConstants.Rogue;
             AddFeatSelections(12);
@@ -798,18 +748,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             Assert.That(onlyFeat.Name, Is.EqualTo("feat2"));
         }
 
-        [TestCase(1, 1)]
-        [TestCase(2, 1)]
-        [TestCase(3, 2)]
-        [TestCase(4, 2)]
-        [TestCase(5, 2)]
-        [TestCase(6, 3)]
-        [TestCase(7, 3)]
-        [TestCase(8, 3)]
-        [TestCase(9, 4)]
-        [TestCase(10, 4)]
-        public void MonsterCanSelectAdditionalFeats(int monsterHitDie, int monsterFeatQuantity)
+        [Test]
+        public void MonsterCanSelectAdditionalFeats([Range(1, 10)] int monsterHitDie)
         {
+            var monsterFeatQuantity = monsterHitDie / 3 + 1;
+
             race.BaseRace = monsters[0];
             AddFeatSelections(monsterFeatQuantity + 10);
 

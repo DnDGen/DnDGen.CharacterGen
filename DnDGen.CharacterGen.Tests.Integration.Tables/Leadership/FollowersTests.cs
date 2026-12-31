@@ -52,32 +52,8 @@ namespace DnDGen.CharacterGen.Tests.Integration.Tables.Leadership
             Assert.That(table.Keys, Is.EquivalentTo(scores));
         }
 
-        [TestCase(1)]
-        [TestCase(2)]
-        [TestCase(3)]
-        [TestCase(4)]
-        [TestCase(5)]
-        [TestCase(6)]
-        [TestCase(7)]
-        [TestCase(8)]
-        [TestCase(9)]
-        [TestCase(10)]
-        [TestCase(11)]
-        [TestCase(12)]
-        [TestCase(13)]
-        [TestCase(14)]
-        [TestCase(15)]
-        [TestCase(16)]
-        [TestCase(17)]
-        [TestCase(18)]
-        [TestCase(19)]
-        [TestCase(20)]
-        [TestCase(21)]
-        [TestCase(22)]
-        [TestCase(23)]
-        [TestCase(24)]
-        [TestCase(25)]
-        public void Followers(int score)
+        [Test]
+        public void Followers([Range(1, 25)] int score)
         {
             var key = score.ToString();
             Assert.That(followers, Contains.Key(key));

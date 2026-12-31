@@ -59,6 +59,7 @@ namespace DnDGen.CharacterGen.Races
                 Metarace = racePrototype.Metarace
             };
 
+            race.RacialHitDice = DetermineRacialHitDice(race.BaseRace);
             race.MetaraceSpecies = DetermineMetaraceSpecies(alignment, race.Metarace);
             race.IsMale = DetermineIfMale(race.BaseRace, characterClass.Name);
             race.Size = DetermineSize(race.BaseRace);
@@ -136,6 +137,15 @@ namespace DnDGen.CharacterGen.Races
             var metaraceChallengeRating = typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.ChallengeRatings, race.Metarace).Amount;
 
             return baseRaceChallengeRating + metaraceChallengeRating;
+        }
+
+        private int DetermineRacialHitDice(string baseRace)
+        {
+            var monsters = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, GroupConstants.Monsters);
+            if (!monsters.Contains(baseRace))
+                return 0;
+
+            return typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, baseRace).Amount;
         }
 
         private string DetermineMetaraceSpecies(Alignment alignment, string metarace)

@@ -4,8 +4,8 @@
     <Authors>Karl M. Speer</Authors>
     <Company>DnDGen</Company>
     <Product>CharacterGen</Product>
-    <Version>17.0.4</Version>
-    <PackageReleaseNotes>License the package as MIT, matching LICENSE.md</PackageReleaseNotes>
+    <Version>18.0.0</Version>
+    <PackageReleaseNotes>Rename CharacterClass.EffectiveLevel to EffectiveCharacterLevel, an int that includes racial Hit Dice. Add Magic.CasterLevel, Race.RacialHitDice, and CharacterClass.ExperiencePoints and NextLevelExperiencePoints. Reject class levels above 20, no longer counting level adjustments</PackageReleaseNotes>
     <Description>This generates characters and NPCs for the Dungeons and Dragons 3.5 system. One can generate random characters or set various randomizers.</Description>
     <PackageProjectUrl>https://github.com/DnDGen/DnDGen.CharacterGen</PackageProjectUrl>
     <RepositoryUrl>https://github.com/DnDGen/DnDGen.CharacterGen</RepositoryUrl>
@@ -46,6 +46,12 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="CharacterClasses\Tables\ClassNameGroups.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="CharacterClasses\Tables\ExperiencePointRolls.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="CharacterClasses\Tables\ExperiencePointRolls.xml" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="CharacterClasses\Tables\EvilCharacterClasses.xml" />

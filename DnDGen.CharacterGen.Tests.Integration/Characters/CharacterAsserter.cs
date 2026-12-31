@@ -71,7 +71,15 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
             Assert.That(character.Class.Name, Is.Not.Empty, character.Summary);
             Assert.That(character.Class.Level, Is.Positive, character.Summary);
             Assert.That(character.Class.LevelAdjustment, Is.Not.Negative, character.Summary);
-            Assert.That(character.Class.EffectiveLevel, Is.Positive, character.Summary);
+            Assert.That(character.Race.RacialHitDice, Is.Not.Negative, character.Summary);
+
+            var effectiveCharacterLevel = character.Class.Level + character.Class.LevelAdjustment + character.Race.RacialHitDice;
+            Assert.That(character.Class.EffectiveCharacterLevel, Is.EqualTo(effectiveCharacterLevel), character.Summary);
+
+            var levelStart = CharacterClass.GetMinimumExperiencePoints(effectiveCharacterLevel);
+            var nextLevelStart = CharacterClass.GetMinimumExperiencePoints(effectiveCharacterLevel + 1);
+            Assert.That(character.Class.NextLevelExperiencePoints, Is.EqualTo(nextLevelStart), character.Summary);
+            Assert.That(character.Class.ExperiencePoints, Is.InRange(levelStart, nextLevelStart - 1), character.Summary);
             Assert.That(character.Class.ProhibitedFields, Is.Not.Null, character.Summary);
             Assert.That(character.Class.SpecialistFields, Is.Not.Null, character.Summary);
             Assert.That(character.Class.Summary, Is.Not.Empty, character.Summary);
@@ -467,6 +475,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
             Assert.That(spellcaster.Magic, Is.Not.Null);
             Assert.That(spellcaster.Magic.Animal, Is.Not.Null);
             Assert.That(spellcaster.Magic.ArcaneSpellFailure, Is.InRange(0, 100));
+            Assert.That(spellcaster.Magic.CasterLevel, Is.Positive, spellcaster.Summary);
 
             Assert.That(spellcaster.Magic.SpellsPerDay, Is.Not.Empty, spellcaster.Class.Summary);
 

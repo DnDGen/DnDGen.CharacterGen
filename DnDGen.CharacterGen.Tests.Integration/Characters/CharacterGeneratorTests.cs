@@ -14,6 +14,7 @@ using DnDGen.CharacterGen.Races.Randomizers.BaseRaces;
 using DnDGen.CharacterGen.Races.Randomizers.Metaraces;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.TreasureGen.Items;
+using DnDGen.CharacterGen.Verifiers.Exceptions;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
@@ -236,6 +237,55 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
             }
         }
 
+        //INFO: A level 20 Storm Giant is an epic encounter, and has the most racial hit dice of any race
+        [Repeat(100)]
+        [Test]
+        public void BUG_GenerateHighestLevelStormGiant()
+        {
+            var levelRandomizer = GetNewInstanceOf<ISetLevelRandomizer>();
+            levelRandomizer.SetLevel = 20;
+
+            var metaraceRandomizer = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.NoMeta);
+            var classNameRandomizer = GetNewInstanceOf<IClassNameRandomizer>(ClassNameRandomizerTypeConstants.AnyPlayer);
+            var abilitiesRandomizer = GetNewInstanceOf<IAbilitiesRandomizer>(AbilitiesRandomizerTypeConstants.Heroic);
+
+            var baseRaceRandomizer = GetNewInstanceOf<ISetBaseRaceRandomizer>();
+            baseRaceRandomizer.SetBaseRace = RaceConstants.BaseRaces.StormGiant;
+
+            var stormGiant = characterGenerator.GenerateWith(
+                alignmentRandomizer,
+                classNameRandomizer,
+                levelRandomizer,
+                baseRaceRandomizer,
+                metaraceRandomizer,
+                abilitiesRandomizer);
+
+            characterAsserter.AssertCharacter(stormGiant);
+            Assert.That(stormGiant.Class.Level, Is.EqualTo(20), stormGiant.Summary);
+            Assert.That(stormGiant.Class.EffectiveCharacterLevel, Is.EqualTo(43), stormGiant.Summary);
+        }
+
+        [Test]
+        public void EpicLevelsCannotBeGenerated([Values(21, 30)] int level)
+        {
+            var levelRandomizer = GetNewInstanceOf<ISetLevelRandomizer>();
+            levelRandomizer.SetLevel = level;
+
+            var metaraceRandomizer = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.NoMeta);
+            var baseRaceRandomizer = GetNewInstanceOf<RaceRandomizer>(RaceRandomizerTypeConstants.BaseRace.AnyBase);
+            var classNameRandomizer = GetNewInstanceOf<IClassNameRandomizer>(ClassNameRandomizerTypeConstants.AnyPlayer);
+            var abilitiesRandomizer = GetNewInstanceOf<IAbilitiesRandomizer>(AbilitiesRandomizerTypeConstants.Heroic);
+
+            Assert.That(() => characterGenerator.GenerateWith(
+                    alignmentRandomizer,
+                    classNameRandomizer,
+                    levelRandomizer,
+                    baseRaceRandomizer,
+                    metaraceRandomizer,
+                    abilitiesRandomizer),
+                Throws.InstanceOf<IncompatibleRandomizersException>());
+        }
+
         //INFO: Want to verify rakshasas have native sorcerer spells and additional spellcaster class spells
         [Repeat(100)]
         [Test]
@@ -298,7 +348,7 @@ namespace DnDGen.CharacterGen.Tests.Integration.Characters
             Assert.That(sorcerer.Race.BaseRace, Is.EqualTo(RaceConstants.BaseRaces.Rakshasa), sorcerer.Summary);
             Assert.That(sorcerer.Class.Name, Is.EqualTo(CharacterClassConstants.Sorcerer), sorcerer.Summary);
             Assert.That(sorcerer.Class.Level, Is.AtLeast(16), sorcerer.Summary);
-            Assert.That(sorcerer.Class.EffectiveLevel, Is.AtLeast(18), sorcerer.Summary);
+            Assert.That(sorcerer.Class.EffectiveCharacterLevel, Is.AtLeast(18), sorcerer.Summary);
             Assert.That(sorcerer.Magic.SpellsPerDay.Any(q => q.Source == CharacterClassConstants.Sorcerer && q.Level == 0), Is.True, sorcerer.Summary);
             Assert.That(sorcerer.Magic.SpellsPerDay.Any(q => q.Source == CharacterClassConstants.Sorcerer && q.Level == 1), Is.True, sorcerer.Summary);
             Assert.That(sorcerer.Magic.SpellsPerDay.Any(q => q.Source == CharacterClassConstants.Sorcerer && q.Level == 2), Is.True, sorcerer.Summary);

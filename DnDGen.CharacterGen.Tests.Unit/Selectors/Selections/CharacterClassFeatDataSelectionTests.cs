@@ -161,19 +161,27 @@ namespace DnDGen.CharacterGen.Tests.Unit.Selectors.Selections
             Assert.That(data, Is.EqualTo(BuildData("feat 2#focus 2")));
         }
 
-        [TestCase(1, false)]
-        [TestCase(2, true)]
-        [TestCase(3, true)]
-        [TestCase(4, true)]
-        [TestCase(5, false)]
-        public void CharacterLevelMustBeInBoundsToMeetRequirement(int characterLevel, bool met)
+        [Test]
+        public void CharacterLevelInBoundsMeetsRequirement([Range(2, 4)] int characterLevel)
         {
             characterClass.Level = characterLevel;
             selection.MaximumLevel = 4;
             selection.MinimumLevel = 2;
 
             var requirementsMet = selection.RequirementsMet(characterClass, race, feats);
-            Assert.That(requirementsMet, Is.EqualTo(met));
+            Assert.That(requirementsMet, Is.True);
+        }
+
+        [TestCase(1)]
+        [TestCase(5)]
+        public void CharacterLevelOutOfBoundsDoesNotMeetRequirement(int characterLevel)
+        {
+            characterClass.Level = characterLevel;
+            selection.MaximumLevel = 4;
+            selection.MinimumLevel = 2;
+
+            var requirementsMet = selection.RequirementsMet(characterClass, race, feats);
+            Assert.That(requirementsMet, Is.False);
         }
 
         [Test]

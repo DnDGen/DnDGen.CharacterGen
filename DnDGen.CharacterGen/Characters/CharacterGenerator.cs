@@ -95,6 +95,7 @@ namespace DnDGen.CharacterGen.Characters
             character.Alignment = alignmentGenerator.GenerateWith(prototype.Alignment);
             character.Class = characterClassGenerator.GenerateWith(character.Alignment, prototype.CharacterClass, prototype.Race);
             character.Race = raceGenerator.GenerateWith(character.Alignment, character.Class, prototype.Race);
+            characterClassGenerator.GenerateExperience(character.Class, character.Race);
             character.Abilities = abilitiesGenerator.GenerateWith(statsRandomizer, character.Class, character.Race);
             character.Skills = skillsGenerator.GenerateWith(character.Class, character.Race, character.Abilities);
 

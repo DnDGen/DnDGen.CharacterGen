@@ -10,6 +10,7 @@ namespace DnDGen.CharacterGen.Races
         public bool IsMale { get; set; }
         public bool HasWings { get; set; }
         public string Size { get; set; }
+        public int RacialHitDice { get; set; }
         public int ChallengeRating { get; set; }
         public int PCChallengeRatingAdjustment { get; set; }
         public int NPCChallengeRatingAdjustment { get; set; }

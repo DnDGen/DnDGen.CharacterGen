@@ -7,7 +7,6 @@ using DnDGen.CharacterGen.Races;
 using DnDGen.CharacterGen.Races.Randomizers;
 using DnDGen.CharacterGen.Races.Randomizers.BaseRaces;
 using DnDGen.CharacterGen.Races.Randomizers.Metaraces;
-using DnDGen.CharacterGen.Selectors;
 using DnDGen.CharacterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using System.Collections.Generic;
@@ -17,12 +16,13 @@ namespace DnDGen.CharacterGen.Verifiers
 {
     internal class RandomizerVerifier : IRandomizerVerifier
     {
-        private readonly ICollectionTypeAndAmountSelector typeAndAmountSelector;
+        //INFO: Higher levels are epic, with their own feats and items, which aren't implemented
+        public const int MaximumLevel = 20;
+
         private readonly ICollectionSelector collectionsSelector;
 
-        public RandomizerVerifier(ICollectionTypeAndAmountSelector typeAndAmountSelector, ICollectionSelector collectionsSelector)
+        public RandomizerVerifier(ICollectionSelector collectionsSelector)
         {
-            this.typeAndAmountSelector = typeAndAmountSelector;
             this.collectionsSelector = collectionsSelector;
         }
 
@@ -82,7 +82,7 @@ namespace DnDGen.CharacterGen.Verifiers
 
         private IEnumerable<CharacterClassPrototype> GetAllCharacterClassPrototypes(IEnumerable<string> classNames, IEnumerable<int> levels)
         {
-            //INFO: We only check the minimum because we only add to this level with the level adjustments in the class
+            //INFO: We only check the minimum because the only level limit is a maximum
             var levelToCheck = levels.Min();
             var npcs = collectionsSelector.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.NPCs);
 
@@ -143,19 +143,8 @@ namespace DnDGen.CharacterGen.Verifiers
 
         public bool VerifyRaceCompatibility(Alignment alignmentPrototype, CharacterClassPrototype classPrototype, RacePrototype racePrototype)
         {
-            var verified = Verify(alignmentPrototype, classPrototype, racePrototype);
-            if (!verified)
-                return false;
-
-            var testClass = new CharacterClass
-            {
-                Level = classPrototype.Level,
-                IsNPC = classPrototype.IsNPC
-            };
-            testClass.LevelAdjustment += typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.BaseRace).Amount;
-            testClass.LevelAdjustment += typeAndAmountSelector.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.LevelAdjustments, racePrototype.Metarace).Amount;
-
-            return testClass.EffectiveLevel <= 30;
+            return Verify(alignmentPrototype, classPrototype, racePrototype)
+                && classPrototype.Level <= MaximumLevel;
         }
 
         private bool Verify(Alignment alignmentPrototype, CharacterClassPrototype classPrototype, RacePrototype racePrototype)

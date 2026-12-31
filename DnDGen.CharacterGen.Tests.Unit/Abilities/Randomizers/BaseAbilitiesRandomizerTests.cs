@@ -29,12 +29,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Abilities.Randomizers
             Assert.That(abilities.Count, Is.EqualTo(6));
         }
 
-        [TestCase(-2)]
-        [TestCase(-1)]
-        [TestCase(0)]
-        [TestCase(1)]
-        [TestCase(2)]
-        public void AbilitiesAreRolledIndividually(int rollChange)
+        [Test]
+        public void AbilitiesAreRolledIndividually([Range(-2, 2)] int rollChange)
         {
             randomizer.Roll = 9266;
             randomizer.RollChange = rollChange;

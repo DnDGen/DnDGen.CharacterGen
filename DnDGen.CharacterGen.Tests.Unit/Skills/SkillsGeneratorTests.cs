@@ -153,28 +153,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             Assert.That(skill.HasArmorCheckPenalty, Is.False);
         }
 
-        [TestCase(1, 4)]
-        [TestCase(2, 5)]
-        [TestCase(3, 6)]
-        [TestCase(4, 7)]
-        [TestCase(5, 8)]
-        [TestCase(6, 9)]
-        [TestCase(7, 10)]
-        [TestCase(8, 11)]
-        [TestCase(9, 12)]
-        [TestCase(10, 13)]
-        [TestCase(11, 14)]
-        [TestCase(12, 15)]
-        [TestCase(13, 16)]
-        [TestCase(14, 17)]
-        [TestCase(15, 18)]
-        [TestCase(16, 19)]
-        [TestCase(17, 20)]
-        [TestCase(18, 21)]
-        [TestCase(19, 22)]
-        [TestCase(20, 23)]
-        public void GenerateWith_GetSkillPointsPerLevel(int level, int points)
+        [Test]
+        public void GenerateWith_GetSkillPointsPerLevel([Range(1, 20)] int level)
         {
+            var points = level + 3;
+
             characterClass.Level = level;
             classSkillPoints = 1;
             AddClassSkills(3);
@@ -192,18 +175,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             }
         }
 
-        [TestCase(1, 4)]
-        [TestCase(2, 8)]
-        [TestCase(3, 12)]
-        [TestCase(4, 16)]
-        [TestCase(5, 20)]
-        [TestCase(6, 24)]
-        [TestCase(7, 28)]
-        [TestCase(8, 32)]
-        [TestCase(9, 36)]
-        [TestCase(10, 40)]
-        public void GenerateWith_GetSkillPointsForClass(int classPoints, int points)
+        [Test]
+        public void GenerateWith_GetSkillPointsForClass([Range(1, 10)] int classPoints)
         {
+            var points = classPoints * 4;
+
             characterClass.Level = 1;
             classSkillPoints = classPoints;
             AddClassSkills(classPoints + 1);
@@ -213,28 +189,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             Assert.That(totalRanks, Is.EqualTo(points));
         }
 
-        [TestCase(1, 8)]
-        [TestCase(2, 10)]
-        [TestCase(3, 12)]
-        [TestCase(4, 14)]
-        [TestCase(5, 16)]
-        [TestCase(6, 18)]
-        [TestCase(7, 20)]
-        [TestCase(8, 22)]
-        [TestCase(9, 24)]
-        [TestCase(10, 26)]
-        [TestCase(11, 28)]
-        [TestCase(12, 30)]
-        [TestCase(13, 32)]
-        [TestCase(14, 34)]
-        [TestCase(15, 36)]
-        [TestCase(16, 38)]
-        [TestCase(17, 40)]
-        [TestCase(18, 42)]
-        [TestCase(19, 44)]
-        [TestCase(20, 46)]
-        public void GenerateWith_AddIntelligenceBonusToSkillPointsPerLevel(int level, int points)
+        [Test]
+        public void GenerateWith_AddIntelligenceBonusToSkillPointsPerLevel([Range(1, 20)] int level)
         {
+            var points = (level + 3) * 2;
+
             characterClass.Level = level;
             classSkillPoints = 1;
             AddClassSkills(3);
@@ -1377,28 +1336,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             Assert.That(skills[5].Bonus, Is.EqualTo(0));
         }
 
-        [TestCase(1, 8)]
-        [TestCase(2, 10)]
-        [TestCase(3, 12)]
-        [TestCase(4, 14)]
-        [TestCase(5, 16)]
-        [TestCase(6, 18)]
-        [TestCase(7, 20)]
-        [TestCase(8, 22)]
-        [TestCase(9, 24)]
-        [TestCase(10, 26)]
-        [TestCase(11, 28)]
-        [TestCase(12, 30)]
-        [TestCase(13, 32)]
-        [TestCase(14, 34)]
-        [TestCase(15, 36)]
-        [TestCase(16, 38)]
-        [TestCase(17, 40)]
-        [TestCase(18, 42)]
-        [TestCase(19, 44)]
-        [TestCase(20, 46)]
-        public void GenerateWith_HumansGetExtraSkillPointsPerLevel(int level, int points)
+        [Test]
+        public void GenerateWith_HumansGetExtraSkillPointsPerLevel([Range(1, 20)] int level)
         {
+            var points = (level + 3) * 2;
+
             characterClass.Level = level;
             classSkillPoints = 1;
             AddClassSkills(3);
@@ -1409,28 +1351,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             Assert.That(totalRanks, Is.EqualTo(points));
         }
 
-        [TestCase(1, 16)]
-        [TestCase(2, 20)]
-        [TestCase(3, 24)]
-        [TestCase(4, 28)]
-        [TestCase(5, 32)]
-        [TestCase(6, 36)]
-        [TestCase(7, 40)]
-        [TestCase(8, 44)]
-        [TestCase(9, 48)]
-        [TestCase(10, 52)]
-        [TestCase(11, 56)]
-        [TestCase(12, 60)]
-        [TestCase(13, 64)]
-        [TestCase(14, 68)]
-        [TestCase(15, 72)]
-        [TestCase(16, 76)]
-        [TestCase(17, 80)]
-        [TestCase(18, 84)]
-        [TestCase(19, 88)]
-        [TestCase(20, 92)]
-        public void GenerateWith_AllPerLevelBonusesStack(int level, int points)
+        [Test]
+        public void GenerateWith_AllPerLevelBonusesStack([Range(1, 20)] int level)
         {
+            var points = (level + 3) * 4;
+
             characterClass.Level = level;
             classSkillPoints = 2;
             abilities[AbilityConstants.Intelligence].Value = 12;
@@ -1442,48 +1367,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             Assert.That(totalRanks, Is.EqualTo(points));
         }
 
-        [TestCase(1, 1, 4)]
-        [TestCase(2, 1, 5)]
-        [TestCase(3, 1, 6)]
-        [TestCase(4, 1, 7)]
-        [TestCase(5, 1, 8)]
-        [TestCase(6, 1, 9)]
-        [TestCase(7, 1, 10)]
-        [TestCase(8, 1, 11)]
-        [TestCase(9, 1, 12)]
-        [TestCase(10, 1, 13)]
-        [TestCase(11, 1, 14)]
-        [TestCase(12, 1, 15)]
-        [TestCase(13, 1, 16)]
-        [TestCase(14, 1, 17)]
-        [TestCase(15, 1, 18)]
-        [TestCase(16, 1, 19)]
-        [TestCase(17, 1, 20)]
-        [TestCase(18, 1, 21)]
-        [TestCase(19, 1, 22)]
-        [TestCase(20, 1, 23)]
-        [TestCase(1, 2, 8)]
-        [TestCase(2, 2, 10)]
-        [TestCase(3, 2, 12)]
-        [TestCase(4, 2, 14)]
-        [TestCase(5, 2, 16)]
-        [TestCase(6, 2, 18)]
-        [TestCase(7, 2, 20)]
-        [TestCase(8, 2, 22)]
-        [TestCase(9, 2, 24)]
-        [TestCase(10, 2, 26)]
-        [TestCase(11, 2, 28)]
-        [TestCase(12, 2, 30)]
-        [TestCase(13, 2, 32)]
-        [TestCase(14, 2, 34)]
-        [TestCase(15, 2, 36)]
-        [TestCase(16, 2, 38)]
-        [TestCase(17, 2, 40)]
-        [TestCase(18, 2, 42)]
-        [TestCase(19, 2, 44)]
-        [TestCase(20, 2, 46)]
-        public void GenerateWith_MonstersGetMoreSkillPointsByMonsterHitDice(int hitDie, int monsterSkillPoints, int monsterPoints)
+        [Test]
+        public void GenerateWith_MonstersGetMoreSkillPointsByMonsterHitDice([Range(1, 20)] int hitDie, [Values(1, 2)] int monsterSkillPoints)
         {
+            var monsterPoints = (hitDie + 3) * monsterSkillPoints;
+
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, GroupConstants.Monsters))
                 .Returns(new[] { race.BaseRace, "other base race" });
 
@@ -1583,28 +1471,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             Assert.That(skills[4].RankCap, Is.EqualTo(4));
         }
 
-        [TestCase(1, 12)]
-        [TestCase(2, 15)]
-        [TestCase(3, 18)]
-        [TestCase(4, 21)]
-        [TestCase(5, 24)]
-        [TestCase(6, 27)]
-        [TestCase(7, 30)]
-        [TestCase(8, 33)]
-        [TestCase(9, 36)]
-        [TestCase(10, 39)]
-        [TestCase(11, 42)]
-        [TestCase(12, 45)]
-        [TestCase(13, 48)]
-        [TestCase(14, 51)]
-        [TestCase(15, 54)]
-        [TestCase(16, 57)]
-        [TestCase(17, 60)]
-        [TestCase(18, 63)]
-        [TestCase(19, 66)]
-        [TestCase(20, 69)]
-        public void GenerateWith_MonstersApplyIntelligenceBonusToMonsterSkillPoints(int hitDie, int monsterPoints)
+        [Test]
+        public void GenerateWith_MonstersApplyIntelligenceBonusToMonsterSkillPoints([Range(1, 20)] int hitDie)
         {
+            var monsterPoints = (hitDie + 3) * 3;
+
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, GroupConstants.Monsters))
                 .Returns(new[] { race.BaseRace, "other base race" });
 
@@ -1643,27 +1514,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
                 Assert.That(skills[i].RankCap, Is.EqualTo(hitDie + 3));
         }
 
-        [TestCase(1)]
-        [TestCase(2)]
-        [TestCase(3)]
-        [TestCase(4)]
-        [TestCase(5)]
-        [TestCase(6)]
-        [TestCase(7)]
-        [TestCase(8)]
-        [TestCase(9)]
-        [TestCase(10)]
-        [TestCase(11)]
-        [TestCase(12)]
-        [TestCase(13)]
-        [TestCase(14)]
-        [TestCase(15)]
-        [TestCase(16)]
-        [TestCase(17)]
-        [TestCase(18)]
-        [TestCase(19)]
-        [TestCase(20)]
-        public void GenerateWith_MonstersCannotHaveFewerThan1SkillPointPerMonsterHitDie(int hitDie)
+        [Test]
+        public void GenerateWith_MonstersCannotHaveFewerThan1SkillPointPerMonsterHitDie([Range(1, 20)] int hitDie)
         {
             mockCollectionsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, GroupConstants.Monsters))
                 .Returns(new[] { race.BaseRace, "other base race" });
@@ -1682,27 +1534,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Skills
             Assert.That(totalRanks, Is.EqualTo(hitDie));
         }
 
-        [TestCase(1)]
-        [TestCase(2)]
-        [TestCase(3)]
-        [TestCase(4)]
-        [TestCase(5)]
-        [TestCase(6)]
-        [TestCase(7)]
-        [TestCase(8)]
-        [TestCase(9)]
-        [TestCase(10)]
-        [TestCase(11)]
-        [TestCase(12)]
-        [TestCase(13)]
-        [TestCase(14)]
-        [TestCase(15)]
-        [TestCase(16)]
-        [TestCase(17)]
-        [TestCase(18)]
-        [TestCase(19)]
-        [TestCase(20)]
-        public void GenerateWith_CannotHaveFewerThan1SkillPointPerLevel(int level)
+        [Test]
+        public void GenerateWith_CannotHaveFewerThan1SkillPointPerLevel([Range(1, 20)] int level)
         {
             abilities[AbilityConstants.Intelligence].Value = -9266;
             characterClass.Level = level;

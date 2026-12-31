@@ -154,7 +154,7 @@ The leadership describes how many followers of each level the leader attracts, i
 
 ### Checking compatibility
 
-Not every combination of randomizers can make a character: a paladin can't be evil, for example. If you generate a character with randomizers that have no valid result, an `IncompatibleRandomizersException` is thrown. Ask the `RandomizerVerifier` first if you want to know whether a combination is valid.
+Not every combination of randomizers can make a character: a paladin can't be evil, for example. If you generate a character with randomizers that have no valid result, an `IncompatibleRandomizersException` is thrown. Ask the `RandomizerVerifier` first if you want to know whether a combination is valid. Class levels above 20 are not valid, since epic characters are not supported.
 
 ```C#
 var evilRandomizer = kernel.Get<IAlignmentRandomizer>(AlignmentRandomizerTypeConstants.Evil);
@@ -397,11 +397,17 @@ A character's alignment, class, and race, before anything else is made.
 | `Level` | `int` | The class level |
 | `LevelAdjustment` | `int` | The levels that the race adds to the character's effective level |
 | `IsNPC` | `bool` | Whether the class is an NPC class, such as Commoner or Expert |
+| `EffectiveCharacterLevel` | `int` | The class level plus the level adjustment and the racial Hit Dice |
+| `ExperiencePoints` | `int` | The experience points earned, somewhere from the start of the effective character level up to just short of the next |
+| `NextLevelExperiencePoints` | `int` | The experience points at which the next level is gained (read only) |
 | `Name` | `string` | The class, from `CharacterClassConstants` |
 | `SpecialistFields` | `IEnumerable<string>` | The schools of a specialist wizard, or the domains of a cleric |
 | `ProhibitedFields` | `IEnumerable<string>` | The schools a specialist wizard can't cast |
-| `EffectiveLevel` | `double` | The level plus the level adjustment (read only) |
 | `Summary` | `string` | The level and class, such as "Level 5 Fighter" (read only) |
+
+| Method | Returns | Description |
+| --- | --- | --- |
+| `GetMinimumExperiencePoints(int effectiveCharacterLevel)` | `int` | The experience points at which that effective character level is gained (static) |
 
 #### CharacterClassPrototype
 
@@ -430,6 +436,7 @@ A character's alignment, class, and race, before anything else is made.
 | `IsMale` | `bool` | Whether the character is male |
 | `HasWings` | `bool` | Whether the character has wings |
 | `Size` | `string` | From `RaceConstants.Sizes` |
+| `RacialHitDice` | `int` | The Hit Dice of a monster base race. 0 for other races |
 | `ChallengeRating` | `int` | The challenge rating of the race alone |
 | `PCChallengeRatingAdjustment` | `int` | What the race adds to the challenge rating of a player class |
 | `NPCChallengeRatingAdjustment` | `int` | What the race adds to the challenge rating of an NPC class |
@@ -651,6 +658,7 @@ A character's alignment, class, and race, before anything else is made.
 | `KnownSpells` | `IEnumerable<Spell>` | The spells the character knows |
 | `PreparedSpells` | `IEnumerable<Spell>` | The spells the character has prepared |
 | `ArcaneSpellFailure` | `int` | The chance, as a percentage, that an arcane spell fails because of armor |
+| `CasterLevel` | `int` | The level the character casts spells at: the class level, or half of it for a paladin or ranger from level 4. A rakshasa casts as a level 7 sorcerer on top of that. 0 for a character who can't cast |
 
 #### Spell
 
@@ -780,6 +788,10 @@ Each constants class names the values for one kind of thing. The values are the 
 | Constructor |
 | --- |
 | `RaceConstants()` |
+
+## Upgrading from 17.x
+
+Version 18.0.0 renamed `CharacterClass.EffectiveLevel`, a read-only `double`, to `EffectiveCharacterLevel`, an `int` that now includes racial Hit Dice. The `RandomizerVerifier` now rejects class levels above 20, and no longer counts the level adjustment. It targets .NET 10, as 17.x does.
 
 ## Upgrading from 16.x
 

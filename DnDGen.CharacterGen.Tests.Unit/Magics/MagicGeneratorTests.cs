@@ -70,6 +70,145 @@ namespace DnDGen.CharacterGen.Tests.Unit.Magics
         }
 
         [Test]
+        public void GenerateWith_FullSpellcaster_CasterLevelIsClassLevel([Range(1, 20)] int level)
+        {
+            SetUpSpellcasters(characterClass.Name);
+            SetUpHalfSpellcasters("other half caster");
+            characterClass.Level = level;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(level));
+        }
+
+        [Test]
+        public void GenerateWith_HalfSpellcasterBelowFourthLevel_HasNoCasterLevel([Range(1, 3)] int level)
+        {
+            SetUpSpellcasters("half caster");
+            SetUpHalfSpellcasters("half caster");
+            characterClass.Name = "half caster";
+            characterClass.Level = level;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void GenerateWith_HalfSpellcaster_CasterLevelIsHalfClassLevel([Range(4, 20)] int level)
+        {
+            SetUpSpellcasters("half caster");
+            SetUpHalfSpellcasters("half caster");
+            characterClass.Name = "half caster";
+            characterClass.Level = level;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(level / 2));
+        }
+
+        [Test]
+        public void GenerateWith_NonSpellcaster_HasNoCasterLevel()
+        {
+            SetUpSpellcasters("other class");
+            characterClass.Level = 10;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.Zero);
+        }
+
+        [Test]
+        public void GenerateWith_RakshasaSorcerer_CasterLevelStacksWithRakshasaLevels([Range(1, 20)] int level)
+        {
+            SetUpSpellcasters(CharacterClassConstants.Sorcerer);
+            SetUpHalfSpellcasters("other half caster");
+            race.BaseRace = RaceConstants.BaseRaces.Rakshasa;
+            characterClass.Name = CharacterClassConstants.Sorcerer;
+            characterClass.Level = level;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(level + MagicGenerator.RakshasaSorcererLevels));
+        }
+
+        [Test]
+        public void GenerateWith_LowLevelRakshasaOfAnotherSpellcasterClass_CasterLevelIsRakshasaLevels([Range(1, 7)] int level)
+        {
+            SetUpSpellcasters(characterClass.Name);
+            SetUpHalfSpellcasters("other half caster");
+            race.BaseRace = RaceConstants.BaseRaces.Rakshasa;
+            characterClass.Level = level;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(MagicGenerator.RakshasaSorcererLevels));
+        }
+
+        [Test]
+        public void GenerateWith_HighLevelRakshasaOfAnotherSpellcasterClass_CasterLevelIsClassLevel([Range(8, 20)] int level)
+        {
+            SetUpSpellcasters(characterClass.Name);
+            SetUpHalfSpellcasters("other half caster");
+            race.BaseRace = RaceConstants.BaseRaces.Rakshasa;
+            characterClass.Level = level;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(level));
+        }
+
+        [Test]
+        public void GenerateWith_LowLevelRakshasaHalfSpellcaster_CasterLevelIsRakshasaLevels([Range(1, 15)] int level)
+        {
+            SetUpSpellcasters("half caster");
+            SetUpHalfSpellcasters("half caster");
+            race.BaseRace = RaceConstants.BaseRaces.Rakshasa;
+            characterClass.Name = "half caster";
+            characterClass.Level = level;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(MagicGenerator.RakshasaSorcererLevels));
+        }
+
+        [Test]
+        public void GenerateWith_HighLevelRakshasaHalfSpellcaster_CasterLevelIsHalfClassLevel([Range(16, 20)] int level)
+        {
+            SetUpSpellcasters("half caster");
+            SetUpHalfSpellcasters("half caster");
+            race.BaseRace = RaceConstants.BaseRaces.Rakshasa;
+            characterClass.Name = "half caster";
+            characterClass.Level = level;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(level / 2));
+        }
+
+        [Test]
+        public void GenerateWith_RakshasaNonSpellcaster_CasterLevelIsRakshasaLevels()
+        {
+            SetUpSpellcasters("other class");
+            race.BaseRace = RaceConstants.BaseRaces.Rakshasa;
+            characterClass.Level = 10;
+
+            var magic = magicGenerator.GenerateWith(alignment, characterClass, race, stats, feats, equipment);
+            Assert.That(magic.CasterLevel, Is.EqualTo(MagicGenerator.RakshasaSorcererLevels));
+        }
+
+        [Test]
+        public void RakshasaSorcererLevelsIsSeven()
+        {
+            Assert.That(MagicGenerator.RakshasaSorcererLevels, Is.EqualTo(7));
+        }
+
+        private void SetUpHalfSpellcasters(params string[] classNames)
+        {
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.HalfSpellcasters))
+                .Returns(classNames);
+        }
+
+        private void SetUpSpellcasters(params string[] classNames)
+        {
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.ClassNameGroups, GroupConstants.Spellcasters))
+                .Returns(classNames);
+        }
+
+        [Test]
         public void GenerateSpells()
         {
             var spellsPerDay = new List<SpellQuantity>();

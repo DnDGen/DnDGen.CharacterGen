@@ -204,6 +204,36 @@ namespace DnDGen.CharacterGen.Tests.Unit.Races
             challengeRatings[metarace] = 0;
         }
 
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(19)]
+        public void GenerateWith_MonsterBaseRace_HasItsRacialHitDice(int hitDice)
+        {
+            SetUpMonster(BaseRace, hitDice);
+
+            var race = raceGenerator.GenerateWith(alignment, characterClass, racePrototype);
+            Assert.That(race.RacialHitDice, Is.EqualTo(hitDice));
+        }
+
+        [Test]
+        public void GenerateWith_NonMonsterBaseRace_HasNoRacialHitDice()
+        {
+            SetUpMonster("other base race", 4);
+
+            var race = raceGenerator.GenerateWith(alignment, characterClass, racePrototype);
+            Assert.That(race.RacialHitDice, Is.Zero);
+        }
+
+        private void SetUpMonster(string baseRace, int hitDice)
+        {
+            mockCollectionsSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Set.Collection.BaseRaceGroups, GroupConstants.Monsters))
+                .Returns([baseRace]);
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.Set.Adjustments.MonsterHitDice, baseRace))
+                .Returns(TypesAndAmounts.Build(hitDice));
+        }
+
         [Test]
         public void GeneratePrototype()
         {
