@@ -90,28 +90,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             Assert.That(savingThrows.HasFortitudeSave, Is.True);
         }
 
-        [TestCase(1, 2)]
-        [TestCase(2, 3)]
-        [TestCase(3, 3)]
-        [TestCase(4, 4)]
-        [TestCase(5, 4)]
-        [TestCase(6, 5)]
-        [TestCase(7, 5)]
-        [TestCase(8, 6)]
-        [TestCase(9, 6)]
-        [TestCase(10, 7)]
-        [TestCase(11, 7)]
-        [TestCase(12, 8)]
-        [TestCase(13, 8)]
-        [TestCase(14, 9)]
-        [TestCase(15, 9)]
-        [TestCase(16, 10)]
-        [TestCase(17, 10)]
-        [TestCase(18, 11)]
-        [TestCase(19, 11)]
-        [TestCase(20, 12)]
-        public void StrongSaveBonuses(int level, int saveBonus)
+        [Test]
+        public void StrongSaveBonuses([Range(1, 20)] int level)
         {
+            var saveBonus = level / 2 + 2;
+
             characterClass.Level = level;
             strongFortitude.Add(characterClass.Name);
 
@@ -119,28 +102,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             Assert.That(savingThrows.Fortitude, Is.EqualTo(saveBonus));
         }
 
-        [TestCase(1, 0)]
-        [TestCase(2, 0)]
-        [TestCase(3, 1)]
-        [TestCase(4, 1)]
-        [TestCase(5, 1)]
-        [TestCase(6, 2)]
-        [TestCase(7, 2)]
-        [TestCase(8, 2)]
-        [TestCase(9, 3)]
-        [TestCase(10, 3)]
-        [TestCase(11, 3)]
-        [TestCase(12, 4)]
-        [TestCase(13, 4)]
-        [TestCase(14, 4)]
-        [TestCase(15, 5)]
-        [TestCase(16, 5)]
-        [TestCase(17, 5)]
-        [TestCase(18, 6)]
-        [TestCase(19, 6)]
-        [TestCase(20, 6)]
-        public void WeakSaveBonuses(int level, int saveBonus)
+        [Test]
+        public void WeakSaveBonuses([Range(1, 20)] int level)
         {
+            var saveBonus = level / 3;
+
             characterClass.Level = level;
             var savingThrows = savingThrowsGenerator.GenerateWith(characterClass, feats, stats);
             Assert.That(savingThrows.Fortitude, Is.EqualTo(saveBonus));

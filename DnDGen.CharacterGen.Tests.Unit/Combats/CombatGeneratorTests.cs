@@ -122,28 +122,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             Assert.That(() => combatGenerator.GenerateBaseAttackWith(characterClass, race, stats), Throws.ArgumentException.With.Message.EqualTo("class name has no base attack"));
         }
 
-        [TestCase(1, 1)]
-        [TestCase(2, 2)]
-        [TestCase(3, 3)]
-        [TestCase(4, 4)]
-        [TestCase(5, 5)]
-        [TestCase(6, 6)]
-        [TestCase(7, 7)]
-        [TestCase(8, 8)]
-        [TestCase(9, 9)]
-        [TestCase(10, 10)]
-        [TestCase(11, 11)]
-        [TestCase(12, 12)]
-        [TestCase(13, 13)]
-        [TestCase(14, 14)]
-        [TestCase(15, 15)]
-        [TestCase(16, 16)]
-        [TestCase(17, 17)]
-        [TestCase(18, 18)]
-        [TestCase(19, 19)]
-        [TestCase(20, 20)]
-        public void GoodBaseAttackBonus(int level, int bonus)
+        [Test]
+        public void GoodBaseAttackBonus([Range(1, 20)] int level)
         {
+            var bonus = level;
+
             characterClass.Level = level;
             baseAttackType = GroupConstants.GoodBaseAttack;
 
@@ -151,28 +134,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             Assert.That(baseAttack.BaseBonus, Is.EqualTo(bonus));
         }
 
-        [TestCase(1, 0)]
-        [TestCase(2, 1)]
-        [TestCase(3, 2)]
-        [TestCase(4, 3)]
-        [TestCase(5, 3)]
-        [TestCase(6, 4)]
-        [TestCase(7, 5)]
-        [TestCase(8, 6)]
-        [TestCase(9, 6)]
-        [TestCase(10, 7)]
-        [TestCase(11, 8)]
-        [TestCase(12, 9)]
-        [TestCase(13, 9)]
-        [TestCase(14, 10)]
-        [TestCase(15, 11)]
-        [TestCase(16, 12)]
-        [TestCase(17, 12)]
-        [TestCase(18, 13)]
-        [TestCase(19, 14)]
-        [TestCase(20, 15)]
-        public void AverageBaseAttackBonus(int level, int bonus)
+        [Test]
+        public void AverageBaseAttackBonus([Range(1, 20)] int level)
         {
+            var bonus = level * 3 / 4;
+
             characterClass.Level = level;
             baseAttackType = GroupConstants.AverageBaseAttack;
 
@@ -180,28 +146,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Combats
             Assert.That(baseAttack.BaseBonus, Is.EqualTo(bonus));
         }
 
-        [TestCase(1, 0)]
-        [TestCase(2, 1)]
-        [TestCase(3, 1)]
-        [TestCase(4, 2)]
-        [TestCase(5, 2)]
-        [TestCase(6, 3)]
-        [TestCase(7, 3)]
-        [TestCase(8, 4)]
-        [TestCase(9, 4)]
-        [TestCase(10, 5)]
-        [TestCase(11, 5)]
-        [TestCase(12, 6)]
-        [TestCase(13, 6)]
-        [TestCase(14, 7)]
-        [TestCase(15, 7)]
-        [TestCase(16, 8)]
-        [TestCase(17, 8)]
-        [TestCase(18, 9)]
-        [TestCase(19, 9)]
-        [TestCase(20, 10)]
-        public void PoorBaseAttackBonus(int level, int bonus)
+        [Test]
+        public void PoorBaseAttackBonus([Range(1, 20)] int level)
         {
+            var bonus = level / 2;
+
             characterClass.Level = level;
             baseAttackType = GroupConstants.PoorBaseAttack;
 

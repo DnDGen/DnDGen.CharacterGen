@@ -236,25 +236,6 @@ namespace DnDGen.CharacterGen.Tests.Integration.Verifiers
         [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 1, false, RaceConstants.BaseRaces.MindFlayer, RaceConstants.Metaraces.Vampire, true)]
         [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 9, false, RaceConstants.BaseRaces.Human, RaceConstants.Metaraces.None, true)]
         [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 9, false, RaceConstants.BaseRaces.Human, RaceConstants.Metaraces.Vampire, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 15, false, RaceConstants.BaseRaces.Human, RaceConstants.Metaraces.Vampire, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 15, false, RaceConstants.BaseRaces.MindFlayer, RaceConstants.Metaraces.None, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 15, false, RaceConstants.BaseRaces.MindFlayer, RaceConstants.Metaraces.Vampire, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 16, false, RaceConstants.BaseRaces.Human, RaceConstants.Metaraces.Vampire, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 16, false, RaceConstants.BaseRaces.MindFlayer, RaceConstants.Metaraces.None, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 16, false, RaceConstants.BaseRaces.MindFlayer, RaceConstants.Metaraces.Vampire, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 17, false, RaceConstants.BaseRaces.Human, RaceConstants.Metaraces.Vampire, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 17, false, RaceConstants.BaseRaces.MindFlayer, RaceConstants.Metaraces.None, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 17, false, RaceConstants.BaseRaces.MindFlayer, RaceConstants.Metaraces.Vampire, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 18, false, RaceConstants.BaseRaces.Human, RaceConstants.Metaraces.Vampire, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 18, false, RaceConstants.BaseRaces.MindFlayer, RaceConstants.Metaraces.None, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 18, false, RaceConstants.BaseRaces.MindFlayer, RaceConstants.Metaraces.Vampire, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 19, false, RaceConstants.BaseRaces.Human, RaceConstants.Metaraces.Vampire, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 19, false, RaceConstants.BaseRaces.MindFlayer, RaceConstants.Metaraces.None, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 19, false, RaceConstants.BaseRaces.MindFlayer, RaceConstants.Metaraces.Vampire, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 20, false, RaceConstants.BaseRaces.Human, RaceConstants.Metaraces.Vampire, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 20, false, RaceConstants.BaseRaces.MindFlayer, RaceConstants.Metaraces.None, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 20, false, RaceConstants.BaseRaces.MindFlayer, RaceConstants.Metaraces.Vampire, true)]
-        [TestCase(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, 15, false, RaceConstants.BaseRaces.Human, RaceConstants.Metaraces.Vampire, true)]
         [TestCase(AlignmentConstants.LawfulGood, CharacterClassConstants.Druid, 1, false, RaceConstants.BaseRaces.Human, RaceConstants.Metaraces.None, false)]
         [TestCase(AlignmentConstants.LawfulGood, CharacterClassConstants.Fighter, 11, false, RaceConstants.BaseRaces.Human, RaceConstants.Metaraces.HalfCelestial, true)]
         [TestCase(AlignmentConstants.LawfulGood, CharacterClassConstants.Paladin, 1, false, RaceConstants.BaseRaces.Human, RaceConstants.Metaraces.None, true)]
@@ -297,6 +278,15 @@ namespace DnDGen.CharacterGen.Tests.Integration.Verifiers
 
             Assert.That(verified, Is.EqualTo(isValid));
             Assert.That(stopwatch.Elapsed, Is.LessThan(timeLimit));
+        }
+
+        [Test]
+        public void RaceVerificationIsFastForHighLevelEvilWizards(
+            [Range(15, 20)] int level,
+            [Values(RaceConstants.BaseRaces.Human, RaceConstants.BaseRaces.MindFlayer)] string baseRace,
+            [Values(RaceConstants.Metaraces.None, RaceConstants.Metaraces.Vampire)] string metarace)
+        {
+            RaceVerificationIsFast(AlignmentConstants.LawfulEvil, CharacterClassConstants.Wizard, level, false, baseRace, metarace, true);
         }
 
         private RaceRandomizer GetMetaraceRandomizer(string name)

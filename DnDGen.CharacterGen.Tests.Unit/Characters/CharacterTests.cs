@@ -128,11 +128,8 @@ namespace DnDGen.CharacterGen.Tests.Unit.Characters
             Assert.That(character.ChallengeRating, Is.EqualTo(9266 + 90210));
         }
 
-        [TestCase(-3)]
-        [TestCase(-2)]
-        [TestCase(-1)]
-        [TestCase(0)]
-        public void ChallengeRatingForNPCIsAdjustedByRace(int adjustment)
+        [Test]
+        public void ChallengeRatingForNPCIsAdjustedByRace([Range(-3, 0)] int adjustment)
         {
             character.Class.Level = 9266;
             character.Class.IsNPC = true;

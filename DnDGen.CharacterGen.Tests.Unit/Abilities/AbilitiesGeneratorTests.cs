@@ -343,28 +343,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Abilities
             Assert.That(abilities[AbilityConstants.Dexterity].Value, Is.EqualTo(9276));
         }
 
-        [TestCase(1, 0)]
-        [TestCase(2, 0)]
-        [TestCase(3, 0)]
-        [TestCase(4, 1)]
-        [TestCase(5, 1)]
-        [TestCase(6, 1)]
-        [TestCase(7, 1)]
-        [TestCase(8, 2)]
-        [TestCase(9, 2)]
-        [TestCase(10, 2)]
-        [TestCase(11, 2)]
-        [TestCase(12, 3)]
-        [TestCase(13, 3)]
-        [TestCase(14, 3)]
-        [TestCase(15, 3)]
-        [TestCase(16, 4)]
-        [TestCase(17, 4)]
-        [TestCase(18, 4)]
-        [TestCase(19, 4)]
-        [TestCase(20, 5)]
-        public void IncreaseAbility(int level, int increase)
+        [Test]
+        public void IncreaseAbility([Range(1, 20)] int level)
         {
+            var increase = level / 4;
+
             characterClass.Level = level;
             mockPercentileSelector.Setup(s => s.SelectFrom<bool>(Config.Name, TableNameConstants.Set.TrueOrFalse.IncreaseFirstPriorityAbility)).Returns(true);
 

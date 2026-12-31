@@ -289,13 +289,11 @@ namespace DnDGen.CharacterGen.Tests.Unit.Feats
             Assert.That(onlyFeat.Frequency.Quantity, Is.EqualTo(0));
         }
 
-        [TestCase(1, 2)]
-        [TestCase(2, 4)]
-        [TestCase(3, 6)]
-        [TestCase(4, 8)]
-        [TestCase(5, 10)]
-        public void RangerImprovesPowerOfFavoredEnemyFeat(int numberOfFavoredEnemies, int power)
+        [Test]
+        public void RangerImprovesPowerOfFavoredEnemyFeat([Range(1, 5)] int numberOfFavoredEnemies)
         {
+            var power = numberOfFavoredEnemies * 2;
+
             characterClass.Name = CharacterClassConstants.Ranger;
 
             while (numberOfFavoredEnemies-- > 0)
